@@ -21641,3 +21641,22 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 .seo-link-buttons { margin-bottom: 48px; }
 .fdv-page .seo-link-buttons { width: min(1280px, calc(100% - 32px)); margin: 34px auto 56px; padding: 0 30px; box-sizing: border-box; }
 @media (max-width: 760px) { .fdv-page .seo-link-buttons { padding: 0; } }
+
+/* One Featured badge everywhere a listing shows it (owner, 2026-11-28: "orange background, white text … exactly the same" on the
+   listing card, the homepage Featured cards and the project detail page): brand orange, white uppercase bold text, small square corners. */
+.listing-grid-card-featured,
+.home-card-badge-row .badge-featured,
+.fp-tag-badge,
+.listing-hero-tags .fp-badge,
+.listing-hero-tags .badge-featured {
+  background: #f47b36 !important;
+  border: 1px solid #f47b36 !important;
+  border-radius: 3px;
+  color: #fff !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.listing-grid-card-featured,
+.home-card-badge-row .badge-featured,
+.fp-tag-badge { padding: 3px 9px; font-size: 10px; line-height: 1.2; }
