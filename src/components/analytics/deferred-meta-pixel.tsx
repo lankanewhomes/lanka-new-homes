@@ -45,6 +45,9 @@ export function DeferredMetaPixel({ pixelId }: { pixelId?: string }) {
       fbq.version = "2.0";
       fbq.queue = [];
       fbq.disablePushState = true; // we send PageView on page changes ourselves, see above
+      // Without this Meta's script drops every PageView after the first one on a page that was not reloaded (checked on the
+      // live site, 2026-11-28: no PageView on in-site navigation until this flag was set, exactly one for each with it).
+      fbq.allowDuplicatePageViews = true;
       fbq("init", pixelId);
       fbq("track", "PageView", {}, { eventID: newMetaEventId() });
     }

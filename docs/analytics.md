@@ -279,6 +279,8 @@ and the custom events `DownloadBrochure` (the file opening) and `FollowDeveloper
 
 Rules that differ from GA4: `ViewContent` is sent on every page open (GA4's `view_listing` keeps the 30-minute rule). A WhatsApp lead
 is sent as `Contact` and as `Lead` with the same event id (owner, 2026-11-27: one ad goal, "Leads", covers every enquiry). Meta's own automatic PageView on history changes is switched off (`fbq.disablePushState`), ours replaces it.
+`fbq.allowDuplicatePageViews` is set because Meta's script otherwise drops every PageView after the first on a page that was not reloaded
+(checked on the live site, 2026-11-28).
 
 Lead forms create the event id before posting and send it to `/api/leads` as `metaEventId` (not stored or used by the server yet). A
 Conversions API route can read it there and send the same event with the same id.
