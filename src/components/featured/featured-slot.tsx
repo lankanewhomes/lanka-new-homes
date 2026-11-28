@@ -131,10 +131,8 @@ export async function FeaturedSlot({ placement, context = {}, fallbackContexts =
         <Section>
           <Head title={heading ?? "Featured Projects"} sub={subheading ?? "Hand-picked new homes from our partner developers."} />
           <div className="home-card-grid featured-listings-grid">
-            {items.map((item, index) => (
-              index === 0
-                ? <FeaturedTagCard key={item.project.slug} project={item.project} placement={placement} />
-                : <FeaturedCard key={item.project.slug} project={item.project} tier={item.tier} placement={placement} developer={developerBySlug.get(item.developerSlug)} />
+            {items.map((item) => (
+              <FeaturedTagCard key={item.project.slug} project={item.project} placement={placement} developer={developerBySlug.get(item.developerSlug)} />
             ))}
           </div>
         <Foot href="/projects" label="View all projects" />

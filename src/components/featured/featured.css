@@ -343,14 +343,13 @@
   .adv-page .adv-final .adv-cta a { width: 100%; text-align: center; justify-content: center; }
 }
 
-/* Homepage Featured Projects: the first card as a hanging price tag (owner, 2026-11-28). Other cards are unchanged. */
-.fp-tag-wrap { padding-top: 34px; }
+/* Homepage Featured Projects: every card drawn as a price tag (owner, 2026-11-28). */
 .fp-tag {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 46px 16px 16px;
+  padding: 46px 16px 14px;
   background: #fff;
   border: 2.5px solid #1f1f1f;
   border-radius: 12px;
@@ -360,16 +359,6 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .fp-tag:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 #2b2b2b; }
-.fp-tag-string {
-  position: absolute;
-  top: -36px;
-  left: 50%;
-  width: 2.5px;
-  height: 38px;
-  background: #1f1f1f;
-  transform: rotate(8deg);
-  transform-origin: bottom center;
-}
 .fp-tag-hole {
   position: absolute;
   top: 12px;
@@ -390,26 +379,29 @@
   background: #f4ecd8;
 }
 .fp-tag-img { object-fit: cover; }
-.fp-tag-title {
-  margin-top: 14px;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-.fp-tag-line { margin-top: 6px; font-size: 14px; line-height: 1.45; color: #4a463e; }
-.fp-tag-rule { display: block; margin: 14px 0 12px; border-top: 2.5px dashed #1f1f1f; }
-.fp-tag-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
-.fp-tag-price { font-size: 16px; font-weight: 800; }
-.fp-tag-ask {
-  flex-shrink: 0;
-  padding: 8px 14px;
-  background: #b8282f;
+.fp-tag-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  background: #f47b36;
   color: #fff;
-  font-size: 15px;
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.fp-tag:hover .fp-tag-ask { background: #9e1f26; }
-.fp-tag-price { display: flex; flex-direction: column; min-width: 0; white-space: nowrap; font-size: 15px; line-height: 1.25; }
-.fp-tag-price-label { font-size: 12px; font-weight: 600; color: #6b6355; }
-.fp-tag-ask { padding: 8px 12px; font-size: 14px; }
+.fp-tag-title { margin-top: 14px; font-size: 21px; font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; }
+.fp-tag-price { margin-top: 8px; font-size: 15px; font-weight: 700; }
+.fp-tag-dev { margin-top: 8px; font-size: 13px; color: #1f1f1f; }
+.fp-tag-line { margin-top: 2px; font-size: 13px; color: #4a463e; }
+.fp-tag-facts { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #1f1f1f; }
+.fp-tag-fact { display: inline-flex; align-items: center; gap: 5px; }
+.fp-tag-fact svg { width: 14px; height: 14px; }
+.fp-tag-fact-divider { color: #c9c3b6; }
+.fp-tag-rule { display: block; margin: auto 0 12px; padding-top: 14px; }
+.fp-tag-rule::after { content: ""; display: block; border-top: 2.5px dashed #1f1f1f; }
+.fp-tag-foot { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.fp-tag-logo { position: relative; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid #e2ddd0; background: #fff; }
+.fp-tag-logo-img { object-fit: contain; padding: 3px; }
+.fp-tag-foot-name { font-size: 14px; font-weight: 700; }
