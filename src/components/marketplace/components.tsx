@@ -133,7 +133,6 @@ import {
   CookingPot,
   Snowflake,
   Eye,
-  BadgePercent,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLanguage, useLanguage } from "@/components/layout/language-provider";
@@ -1887,19 +1886,39 @@ export function ProjectHero({
   );
 }
 
+// Owner, 2026-11-26 (option C): the offer as ticked points under one heading,
+// with the small print (units, closing date, T&C) on one muted line below.
+// If the first sentence lists terms separated by commas, those become the
+// points and the remaining sentences the small print; otherwise every sentence
+// is a point.
+export function splitOfferText(text: string): { points: string[]; smallPrint: string[] } {
+  const sentences = text
+    .split(/(?<=\.)\s+/)
+    .map((part) => part.trim().replace(/\.$/, ""))
+    .filter(Boolean);
+  const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+  const firstParts = (sentences[0] ?? "").split(",").map((part) => part.trim()).filter(Boolean);
+  if (firstParts.length > 1) {
+    return { points: firstParts.map(capitalise), smallPrint: sentences.slice(1) };
+  }
+  return { points: sentences.map(capitalise), smallPrint: [] };
+}
+
 function SpecialOfferBox({ hotDeal }: { hotDeal: NonNullable<Project["hotDeal"]> }) {
-  const [open, setOpen] = useState(false);
+  const text = hasDisplayValue(hotDeal.description) ? hotDeal.description : hotDeal.title;
+  const { points, smallPrint } = splitOfferText(text ?? "");
   return (
     <div className="special-offer-box">
-      <BadgePercent className="special-offer-box-icon" aria-hidden="true" />
-      <div className="special-offer-box-body">
-        <button type="button" className="special-offer-box-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          See 1 special offer available
-          <ChevronRight className={`special-offer-box-chevron${open ? " is-open" : ""}`} aria-hidden="true" />
-        </button>
-        <p className="special-offer-box-title">{hotDeal.title}</p>
-        {open && hasDisplayValue(hotDeal.description) ? <p className="special-offer-box-desc">{hotDeal.description}</p> : null}
-      </div>
+      <p className="special-offer-box-heading">Limited-time offer from the developer</p>
+      <ul className="special-offer-box-points">
+        {points.map((point) => (
+          <li key={point}>
+            <Check className="special-offer-box-tick" aria-hidden="true" />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+      {smallPrint.length ? <p className="special-offer-box-small">{smallPrint.join(" · ")}</p> : null}
     </div>
   );
 }

@@ -342,3 +342,74 @@
   .adv-page .adv-lead-types ul { grid-template-columns: 1fr; }
   .adv-page .adv-final .adv-cta a { width: 100%; text-align: center; justify-content: center; }
 }
+
+/* Homepage Featured Projects: the first card as a hanging price tag (owner, 2026-11-28). Other cards are unchanged. */
+.fp-tag-wrap { padding-top: 34px; }
+.fp-tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 46px 16px 16px;
+  background: #fff;
+  border: 2.5px solid #1f1f1f;
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 #2b2b2b;
+  color: #1f1f1f;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.fp-tag:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 #2b2b2b; }
+.fp-tag-string {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 2.5px;
+  height: 38px;
+  background: #1f1f1f;
+  transform: rotate(8deg);
+  transform-origin: bottom center;
+}
+.fp-tag-hole {
+  position: absolute;
+  top: 12px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #1f1f1f;
+  border-radius: 50%;
+  background: #fdf5e8;
+}
+.fp-tag-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-top: 4px;
+  overflow: hidden;
+  border: 1px solid #e2ddd0;
+  background: #f4ecd8;
+}
+.fp-tag-img { object-fit: cover; }
+.fp-tag-title {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.fp-tag-line { margin-top: 6px; font-size: 14px; line-height: 1.45; color: #4a463e; }
+.fp-tag-rule { display: block; margin: 14px 0 12px; border-top: 2.5px dashed #1f1f1f; }
+.fp-tag-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.fp-tag-price { font-size: 16px; font-weight: 800; }
+.fp-tag-ask {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: #b8282f;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.fp-tag:hover .fp-tag-ask { background: #9e1f26; }
+.fp-tag-price { display: flex; flex-direction: column; min-width: 0; white-space: nowrap; font-size: 15px; line-height: 1.25; }
+.fp-tag-price-label { font-size: 12px; font-weight: 600; color: #6b6355; }
+.fp-tag-ask { padding: 8px 12px; font-size: 14px; }

@@ -1,6 +1,6 @@
 import { ListingPageBody, type SponsoredEntry } from "@/components/marketplace/listing-page";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd, jsonLdScriptProps, type BreadcrumbEntry } from "@/lib/seo";
-import { SeoAboutBlock } from "@/components/marketplace/seo-about-block";
+import { SeoLinkButtons, linksFromParagraphs } from "@/components/marketplace/seo-about-block";
 import { FeaturedSlot } from "@/components/featured/featured-slot";
 import { getFeaturedData } from "@/lib/featured/store";
 import { activeItems, selectFeatured } from "@/lib/featured/engine";
@@ -90,7 +90,7 @@ export async function ProjectListingShell({
       {banner}
       <ListingPageBody projects={organic.map(slimForHome)} h1={h1} eyebrow={eyebrow} singularEyebrow={singularEyebrow} intro={intro} basePath={basePath} filterGroups={filterGroups} emptyStateText={emptyStateText} citySectionHeading={citySectionHeading} sponsored={sponsored} premiumPinSlugs={premiumPinSlugs} topSlot={pinned ?? topSlot} />
       {empty}
-      {about ? <SeoAboutBlock title={about.title} paragraphs={about.paragraphs} /> : null}
+      {about ? <SeoLinkButtons links={linksFromParagraphs(about.paragraphs)} /> : null}
     </div>
   );
 }

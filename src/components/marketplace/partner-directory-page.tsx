@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SeoLinkButtons } from "@/components/marketplace/seo-about-block";
 import { PartnerDirectoryCard } from "@/components/marketplace/partner-directory-card";
 
 export type PartnerDirectoryEntry = {
@@ -119,31 +120,7 @@ export function PartnerDirectoryPage({
         )}
       </section>
 
-      <section className="fdv-box fdv-box--dark guides-howto" aria-label={about.title}>
-        <div className="guides-howto-grid">
-          <div className="guides-howto-text">
-            <h2>{about.title}</h2>
-            {about.paragraphs.map((text) => (
-              <p key={text.slice(0, 40)}>{text}</p>
-            ))}
-          </div>
-          {related.length > 0 ? (
-            <div className="guides-howto-box">
-              <h3>Keep exploring</h3>
-              <ul>
-                {related.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>
-                      <strong>{link.label}</strong>
-                      {link.note ? <span>{link.note}</span> : null}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-      </section>
+      <SeoLinkButtons heading="Keep exploring" links={related.map((link) => ({ label: link.label, href: link.href }))} />
     </div>
   );
 }

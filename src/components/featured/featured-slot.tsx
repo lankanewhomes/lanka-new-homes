@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { FeaturedCard, DemoFlag } from "@/components/featured/featured-card";
+import { FeaturedTagCard } from "@/components/featured/featured-tag-card";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
 import { slimForHome } from "@/lib/home-slim";
 import { FeaturedTrack } from "@/components/featured/featured-track";
@@ -130,8 +131,10 @@ export async function FeaturedSlot({ placement, context = {}, fallbackContexts =
         <Section>
           <Head title={heading ?? "Featured Projects"} sub={subheading ?? "Hand-picked new homes from our partner developers."} />
           <div className="home-card-grid featured-listings-grid">
-            {items.map((item) => (
-              <FeaturedCard key={item.project.slug} project={item.project} tier={item.tier} placement={placement} developer={developerBySlug.get(item.developerSlug)} />
+            {items.map((item, index) => (
+              index === 0
+                ? <FeaturedTagCard key={item.project.slug} project={item.project} placement={placement} />
+                : <FeaturedCard key={item.project.slug} project={item.project} tier={item.tier} placement={placement} developer={developerBySlug.get(item.developerSlug)} />
             ))}
           </div>
         <Foot href="/projects" label="View all projects" />
