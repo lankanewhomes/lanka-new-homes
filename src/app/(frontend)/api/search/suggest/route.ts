@@ -109,7 +109,7 @@ export async function GET(request: Request) {
       return hay.includes(q) || wordsOf(q).every((word) => hay.includes(word));
     });
     const [hit] = hits;
-    if (hit) sponsored = { label: hit.project.name, detail: "Sponsored", href: `/projects/${hit.project.slug}`, sponsored: true, developer: hit.developerSlug };
+    if (hit) sponsored = { label: hit.project.name, detail: "Featured", href: `/projects/${hit.project.slug}`, sponsored: true, developer: hit.developerSlug };
     featured = toCards(state, hits);
   } catch {
     // never let an ad lookup break search

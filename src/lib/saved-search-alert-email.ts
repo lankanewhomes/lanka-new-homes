@@ -31,7 +31,7 @@ function formatLkrShort(amount: number): string {
 
 export function renderSavedSearchAlertEmailHTML(input: SavedSearchAlertEmailInput): string {
   const greetingName = input.buyerName ? escapeHtml(input.buyerName) : "there"
-  // Featured placements are labelled "Sponsored" (not "Featured"): next to a buyer's own real matches that reads more honestly (owner build note 2026-09-24, item 9).
+  // Paid placements carry the Featured tag (owner, 2026-11-29: "where ever its says sponsosed badge change it to featured badge"; was "Sponsored" since 2026-09-24).
   const searchBlocks = input.groups
     .map((group) =>
       [

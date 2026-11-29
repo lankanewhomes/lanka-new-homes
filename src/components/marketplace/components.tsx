@@ -4406,7 +4406,7 @@ export function Header({ menuCard }: { menuCard?: React.ReactNode } = {}) {
                 <SearchFeaturedStrip layout="grid" items={navFeatured} onPick={() => setNavSearchOpen(false)} />
                 {(navFeatured.length ? navSuggestions.filter((suggestion) => !suggestion.sponsored) : navSuggestions).map((suggestion) => (
                   <button key={`${suggestion.detail}-${suggestion.label}`} type="button" role="option" aria-selected={false} onMouseDown={(event) => event.preventDefault()} onClick={() => { if (suggestion.sponsored) trackFeatured("click", { placement: "search-autocomplete", projectSlug: suggestion.href.split("/").pop(), developer: suggestion.developer }); setNavSearchOpen(false); setNavQuery(suggestion.label); router.push(suggestion.href); }}>
-                    <IconSearch size={16} aria-hidden="true" /><span>{suggestion.label}</span><small>{suggestion.sponsored ? <em className="fp-sponsored" style={{ fontStyle: "normal" }}>Sponsored</em> : suggestion.detail}</small>
+                    <IconSearch size={16} aria-hidden="true" /><span>{suggestion.label}</span><small>{suggestion.sponsored ? <em className="fp-sponsored" style={{ fontStyle: "normal" }}>Featured</em> : suggestion.detail}</small>
                   </button>
                 ))}
               </div>

@@ -50,7 +50,7 @@ const FAQS = [
   { question: "Can I change which projects are promoted?", answer: "Yes. The package belongs to your company, not to one project. Swap the projects in your slots as often as you like until the end date." },
   { question: "Where exactly will my project show?", answer: "Only on pages that match it: the same location and the same type of home. A Colombo apartment project is not shown on a Kandy villa page." },
   { question: "How are projects ordered when several developers pay?", answer: `Elite first, then Premium, then Featured. Inside each package projects take turns fairly. No page pins more than ${MAX_PINNED_PER_PAGE} projects, and the normal search results keep their own order.` },
-  { question: "Will buyers know it is paid?", answer: "Yes. Paid project cards are labelled Featured, and banners and articles are labelled Sponsored." },
+  { question: "Will buyers know it is paid?", answer: "Yes. Paid project cards, banners and articles all carry a Featured badge." },
   { question: `Can I combine the ${FOUNDING_PARTNER.label} offer with a longer-term discount?`, answer: "No. They do not add up. You get whichever of the two saves you more." },
   { question: "What happens if a lead is not real?", answer: `${LEAD_NOTE} A lead is one of: ${LEAD_TYPES.join(", ")}.` },
 ];

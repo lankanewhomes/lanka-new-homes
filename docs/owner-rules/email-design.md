@@ -24,7 +24,7 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | `emailBulletSections` | Numbered topic + bullets | One box, thin dividers, orange number before the bold topic line |
 | `emailPanel` | Tinted panel | `#faf7f2` (or a given tint) with a 4px orange left rule; used for the Verified Developer steps and "where buyers see it" |
 | `emailFacts` | Label / value table | Same tinted card with the orange left rule; empty values are dropped |
-| `emailListingCard` | One listing | Bordered card, orange left rule, bold name, muted "city · price" line, "View listing →" link UNDER the name, never beside it (phones, 2026-11-19). Sponsored cards get the `#fef1e8` tint and a Sponsored tag |
+| `emailListingCard` | One listing | Bordered card, orange left rule, bold name, muted "city · price" line, "View listing →" link UNDER the name, never beside it (phones, 2026-11-19). Sponsored cards get the `#fef1e8` tint and a Featured tag (was "Sponsored" until 2026-11-29) |
 | `emailSectionLabel` | Orange caps label | Above a group of listing cards (saved-search name, developer name). This is the only place small caps are allowed |
 | `emailButton` | One action button | Square (no radius), orange `#f47b36`, dark ink text (never white on orange), 16px bold, 15px / 30px padding; optional small secondary link below |
 | `emailButtonRow` | Several buttons | Stacked one on top of the other, each full width, never side by side (owner, 2026-11-23: "put one on top and other on bottom. Be constant"). WhatsApp button is green `#25d366` with white text so it stands apart (2026-10-18); Call / Email are dark ink with white text |

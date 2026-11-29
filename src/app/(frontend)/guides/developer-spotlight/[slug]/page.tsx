@@ -38,7 +38,7 @@ export default async function DeveloperSpotlightPage({ params }: Props) {
         <section className="fdv-hero fdv-hero--split" aria-label={headline}>
           <div className="fdv-hero-split-inner">
             <div className="fdv-hero-content">
-              <p className="fp-spotlight-label"><span className="fp-sponsored">Sponsored</span>{FEATURED_DEMO ? <span className="fp-demo-flag">DEMO</span> : null}</p>
+              <p className="fp-spotlight-label"><span className="fp-sponsored">Featured</span>{FEATURED_DEMO ? <span className="fp-demo-flag">DEMO</span> : null}</p>
               <h1 className="fdv-hero-headline">{headline}</h1>
               <p className="fdv-hero-sub">{developer.description}</p>
               <div className="fdv-hero-ctas">
