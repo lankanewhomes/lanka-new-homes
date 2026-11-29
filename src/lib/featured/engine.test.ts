@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Project } from "@/types";
 import { MAX_PINNED_PER_PAGE } from "./config";
-import { eliteHeroPackages, matchesLocation, matchesType, orderFeatured, rotateFairly, selectFeatured, websiteLinkFor, websiteUrl } from "./engine";
+import { eliteHeroPackages, matchesLocation, matchesType, orderFeatured, rotateFairly, selectFeatured, sellingLine, websiteLinkFor, websiteUrl } from "./engine";
 import type { FeaturedItem, FeaturedState } from "./types";
 
 const NOW = new Date("2026-11-20T10:00:00Z");
@@ -95,6 +95,32 @@ describe("elite hero week", () => {
     const s = state([pkg("elite-1", "a", "elite", ["a1"])]);
     const weeks = [1, 8, 15, 22].filter((day) => eliteHeroPackages(s, new Date(Date.UTC(2026, 10, day))).length === 1);
     expect(weeks.length).toBe(1);
+  });
+});
+
+describe("pinning a featured project on a page that lists it", () => {
+  // d1 is a villa in Colombo, c1 an apartment in Kandy; the page is "apartments in Colombo".
+  const s = state([pkg("p5", "d", "premium", ["d1"]), pkg("p4", "c", "premium", ["c1"])]);
+  const page = { type: "Apartments", location: "Colombo", now: NOW };
+  it("a villa is not pinned on an apartments page that does not list it", () => {
+    expect(selectFeatured(s, projects, "results-top", page).map((item) => item.project.slug)).toEqual([]);
+  });
+  it("it is pinned when the page lists it itself, and projects the page does not list still are not", () => {
+    expect(selectFeatured(s, projects, "results-top", { ...page, includeSlugs: ["a1", "d1"] }).map((item) => item.project.slug)).toEqual(["d1"]);
+  });
+});
+
+describe("selling line on Featured cards", () => {
+  it("uses the listing's own first highlight and never invents one", () => {
+    expect(sellingLine({ highlights: ["", "Rent paid out every quarter in USD", "Second"] })).toBe("Rent paid out every quarter in USD");
+    expect(sellingLine({ highlights: [] })).toBeUndefined();
+    expect(sellingLine({ highlights: undefined })).toBeUndefined();
+  });
+  it("cuts a long highlight at a word", () => {
+    const line = sellingLine({ highlights: ["Also sold in shares: USD 25,000 for one twelfth of the villa, with rent paid out every quarter"] }, 60)!;
+    expect(line.length).toBeLessThanOrEqual(61);
+    expect(line.endsWith("…")).toBe(true);
+    expect(line.startsWith("Also sold in shares: USD 25,000")).toBe(true);
   });
 });
 

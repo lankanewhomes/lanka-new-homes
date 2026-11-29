@@ -41,6 +41,7 @@ export type SlotContext = {
   developerSlug?: string; // current project's developer (for competitor-free pages)
   city?: string; // homepage city tiles
   query?: string; // autocomplete
+  includeSlugs?: string[]; // projects the page itself lists: always eligible there, whatever the page's main place or type
   limit?: number;
   now?: Date;
 };

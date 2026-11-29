@@ -3,7 +3,7 @@ import { buildBreadcrumbJsonLd, buildItemListJsonLd, jsonLdScriptProps, type Bre
 import { SeoLinkButtons, linksFromParagraphs } from "@/components/marketplace/seo-about-block";
 import { FeaturedSlot } from "@/components/featured/featured-slot";
 import { getFeaturedData } from "@/lib/featured/store";
-import { activeItems, selectFeatured } from "@/lib/featured/engine";
+import { activeItems, selectFeatured, sellingLine } from "@/lib/featured/engine";
 import { MAX_PINNED_PER_PAGE, TIER_RANK } from "@/lib/featured/config";
 import type { SlotContext } from "@/lib/featured/types";
 import { slimForHome } from "@/lib/home-slim";
@@ -70,16 +70,18 @@ export async function ProjectListingShell({
     const ctx = featuredContext ?? inferListingContext(projects);
     const hasContext = Boolean(ctx.location || ctx.type);
     const { state, projects: all, developers } = await getFeaturedData();
-    const pinnedItems = selectFeatured(state, all, "results-top", { ...ctx, limit: MAX_PINNED_PER_PAGE });
+    // Pinned top spots also go to featured projects this page lists itself (owner, 2026-11-29: the top of a list is the spot buyers click).
+    const pinCtx: SlotContext = { ...ctx, includeSlugs: projects.map((project) => project.slug) };
+    const pinnedItems = selectFeatured(state, all, "results-top", { ...pinCtx, limit: MAX_PINNED_PER_PAGE });
     const pinnedSlugs = new Set(pinnedItems.map((item) => item.project.slug));
     organic = projects.filter((project) => !pinnedSlugs.has(project.slug)); // organic results keep their normal order
     sponsored = selectFeatured(state, all, "results-inline", { ...ctx, limit: 6 })
       .filter((item) => !pinnedSlugs.has(item.project.slug))
-      .map((item) => ({ project: slimForHome(item.project), tier: item.tier, logo: developers.find((d) => d.slug === item.developerSlug)?.logo }));
+      .map((item) => ({ project: slimForHome(item.project), tier: item.tier, logo: developers.find((d) => d.slug === item.developerSlug)?.logo, line: sellingLine(item.project) }));
     const onPage = new Set(projects.map((project) => project.slug));
     premiumPinSlugs = activeItems(state, all, new Date()).filter((item) => onPage.has(item.project.slug) && TIER_RANK[item.tier] >= TIER_RANK.featured).map((item) => item.project.slug);
     if (hasContext) banner = <FeaturedSlot placement="results-banner" context={ctx} />;
-    pinned = pinnedItems.length ? <FeaturedSlot placement="results-top" context={ctx} /> : null;
+    pinned = pinnedItems.length ? <FeaturedSlot placement="results-top" context={pinCtx} /> : null;
     if (projects.length === 0) empty = <FeaturedSlot placement="results-empty" context={{ ...ctx, location: undefined, limit: 3 }} />;
   }
 

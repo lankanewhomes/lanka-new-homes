@@ -4,10 +4,12 @@ import { getActiveHeroAds } from "@/lib/hero-ad-store";
 import type { HeroAd } from "@/types";
 import { MAX_HERO_SLIDES } from "./config";
 import { FEATURED_DEMO, FEATURED_ENABLED } from "./demo";
-import { activeBookings, eliteHeroPackages } from "./engine";
+import { activeBookings, eliteHeroPackages, sellingLine } from "./engine";
+import { formatLkr } from "@/lib/format";
 import { getFeaturedData } from "./store";
 
-export type HeroSlide = HeroAd & { sponsored?: boolean };
+// place / price / line: the caption drawn on a paid project slide (owner, 2026-11-29: the slide had 99 views and no clicks as a bare photo).
+export type HeroSlide = HeroAd & { sponsored?: boolean; place?: string; price?: string; line?: string };
 
 export async function getHeroSlides(now = new Date()): Promise<HeroSlide[]> {
   if (!FEATURED_ENABLED) return []; // switched off: the homepage keeps loading its hero ads exactly as before
@@ -17,7 +19,13 @@ export async function getHeroSlides(now = new Date()): Promise<HeroSlide[]> {
   const slides: HeroSlide[] = [];
   const add = (id: string, developerSlug: string, developerName: string, projectSlug: string | undefined, image: string, headline: string, linkUrl: string) => {
     if (!image || (projectSlug && slides.some((slide) => slide.projectSlug === projectSlug))) return;
-    slides.push({ id, developerSlug, developerName, projectSlug, image, headline, linkUrl, startDate: day, endDate: day, status: "approved", order: slides.length, priceLkr: null, submittedAt: day, sponsored: true });
+    const project = projectSlug ? bySlug.get(projectSlug) : undefined;
+    slides.push({
+      id, developerSlug, developerName, projectSlug, image, headline, linkUrl, startDate: day, endDate: day, status: "approved", order: slides.length, priceLkr: null, submittedAt: day, sponsored: true,
+      place: project?.location || project?.city || undefined,
+      price: project && project.startingPriceLkr > 0 ? `From ${formatLkr(project.startingPriceLkr)}` : undefined, // same wording as the listing cards
+      line: project ? sellingLine(project, 80) : undefined,
+    });
   };
 
   for (const booking of activeBookings(state, now, "hero-slide")) {

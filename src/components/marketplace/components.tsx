@@ -2349,7 +2349,7 @@ export function RequestInfoDialog({
       }
 
       setSubmitted(true);
-      recordFeaturedLead(); // credits the lead to the Featured placement the visitor clicked, if any
+      recordFeaturedLead({ projectSlug: project.slug, developerSlug: project.developerSlug }); // credits the lead to the Featured placement the visitor clicked, if it was this listing or this developer
       const { utm_campaign } = getStoredUtmParams();
       trackEvent("generate_lead", {
         listing_id: project.slug,

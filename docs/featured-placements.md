@@ -74,6 +74,33 @@ by `useDefaultFeatured` and kept five minutes. From the second letter on, only t
 drop-downs use `layout="grid"`: the first two cards side by side above the quick links or the suggestions (`.fp-search--grid`), and
 the plain "Sponsored" row is dropped whenever cards show. The phone keeps the swipeable row of up to 4.
 
+## Getting Featured noticed and clicked (2026-11-29)
+
+Numbers for 23 to 29 Nov: top of results 114 views / 9 clicks; homepage hero 99 / 0; homepage row 34 / 0; inline card 33 / 0.
+Owner: "do all 1-6" of the list that followed.
+
+- **Selling line on Featured cards.** `sellingLine(project)` in `engine.ts` = the listing's own first highlight, cut at a word; a
+  listing with no highlights gets no line (nothing is invented). Shown under the price on Featured listing cards
+  (`featured.line` on `ListingGridCard`, `.listing-grid-card-hook`: 2 lines, thin orange bar on the left) for the pinned, inline and
+  slot cards, and on the search bar cards together with the price ("From Rs. …", same wording as listing cards).
+  To give a listing a line, add a highlight to the project; the first one is used.
+- **Homepage hero slide.** A paid project slide now carries a caption over a dark fade at the bottom of the photo: project name,
+  place, price and the selling line (`place` / `price` / `line` on `HeroSlide`, `.fp-hero-caption`), and the "View project" pill is
+  solid orange (`.fp-hero-button`). Unpaid slides are unchanged.
+- **Pinned on pages that list the project.** `SlotContext.includeSlugs`: a featured project the page lists itself is always eligible
+  for the top spots there, even when the page's main place or type differs (`listing-shell.tsx` passes the page's own slugs). Fixes
+  `/projects/luxury`, which listed three Maison Ceylon villas but pinned none. Villas, Beachfront, Galle and Luxury houses already pinned.
+- **Homepage row.** Already the first section under the hero (`featuredSlots.afterStats`); not moved.
+- **Enquiry credit.** `recordFeaturedLead({ projectSlug, developerSlug })`: WhatsApp enquiries now count (they never did; the first
+  Maison Ceylon enquiry, Villa Senehasa on 27 Nov by WhatsApp two minutes after a pinned click, was not credited). The click is
+  remembered in the tab and, for 24 hours, in the browser. An enquiry is credited only when it is for the clicked project or the same
+  developer (before, any later enquiry on any listing was). Past enquiries are not back-filled.
+- **Social and newsletter (Elite perks).** Reels for Villa Samagi and Villa Sahana went out on Instagram, TikTok and Facebook on
+  26 Nov (`scripts/featured-social-check.ts` lists a developer's logged posts). The weekly newsletter has no Featured slot yet and
+  the owner skipped the 23 Nov issue, so no newsletter feature has been sent.
+- Known oddity, left alone: pages with no clear main place or type (for example houses in Kandy, apartments in Rajagiriya) pin any
+  Premium or Elite project, so the south coast villas show there too.
+
 ## Website link add-on (2026-11-26)
 
 Owner: a developer who wants their own website on the Featured search cards pays extra, as an add-on. Add-on type `website-link`

@@ -56,7 +56,9 @@ const neighborhoods = [
 // Fallback hero: 4 slides that move along every eligible project, 4 places every HERO_ROTATION_DAYS days (no score).
 const HERO_SLIDE_COUNT = 4;
 const HERO_ROTATION_DAYS = 3;
-const toHeroSlide = (project: { heroImage: string; slug: string; name: string }) => ({ src: project.heroImage, href: `/projects/${project.slug}`, alt: project.name, sponsored: false, slug: undefined as string | undefined, developer: undefined as string | undefined });
+// A hero slide as sent by the server. place / price / line are the caption of a paid project slide (see lib/featured/hero.ts).
+type HeroSlideAd = HeroAd & { sponsored?: boolean; place?: string; price?: string; line?: string };
+const toHeroSlide = (project: { heroImage: string; slug: string; name: string }) => ({ src: project.heroImage, href: `/projects/${project.slug}`, alt: project.name, sponsored: false, slug: undefined as string | undefined, developer: undefined as string | undefined, place: undefined as string | undefined, price: undefined as string | undefined, line: undefined as string | undefined });
 
 const PRICE_BANDS: { label: string; q: string; min?: number; max?: number }[] = [
   { label: "Under Rs. 30M", q: "under 30M", max: 30_000_000 },
@@ -86,7 +88,7 @@ export function HomeClient({
   featuredSlots,
 }: {
   /** Paid hero slides (max 3), chosen on the server so the first slide is in the page HTML. Omitted = fetched in the browser as before. */
-  initialHeroAds?: (HeroAd & { sponsored?: boolean })[];
+  initialHeroAds?: HeroSlideAd[];
   /** Server-rendered Featured blocks (see components/featured/featured-slot.tsx) placed between the homepage sections. */
   featuredSlots?: { afterStats?: React.ReactNode; afterNewListings?: React.ReactNode; beforeCities?: React.ReactNode };
   landPlotTotal?: number;
@@ -117,7 +119,7 @@ export function HomeClient({
   // carousel moves backward past it.
   const [maxHeroSlideReached, setMaxHeroSlideReached] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
-  const [heroAds, setHeroAds] = useState<(HeroAd & { sponsored?: boolean })[]>(initialHeroAds ?? []);
+  const [heroAds, setHeroAds] = useState<HeroSlideAd[]>(initialHeroAds ?? []);
   const [rotationWindow] = useState(() => Math.floor(Date.now() / 86_400_000 / HERO_ROTATION_DAYS));
 
   // "Explore by city": cities with the most projects first (owner, 2026-10-14). The count uses the same rule as the search the tile
@@ -194,7 +196,7 @@ export function HomeClient({
 
   const heroSlides = useMemo(() => (
     heroAds.length > 0
-      ? heroAds.map((ad) => ({ src: ad.image, href: ad.linkUrl, alt: ad.headline, sponsored: Boolean(ad.sponsored), slug: ad.projectSlug, developer: ad.developerSlug }))
+      ? heroAds.map((ad) => ({ src: ad.image, href: ad.linkUrl, alt: ad.headline, sponsored: Boolean(ad.sponsored), slug: ad.projectSlug, developer: ad.developerSlug, place: ad.place, price: ad.price, line: ad.line }))
       : fallbackProjectSlides
   ), [heroAds, fallbackProjectSlides]);
 
@@ -403,7 +405,7 @@ export function HomeClient({
     <section className="luxury-hero-two" aria-label="Luxury listing search hero">
       <div className="luxury-hero-two-media">
         <div className="luxury-hero-two-track" style={{ transform: `translateX(-${heroSlide * 100}%)` }}>
-          {heroSlides.map((slide, index) => <div className="luxury-hero-two-slide" key={`${slide.src}-${index}`}><Link href={slide.href} className="luxury-hero-two-slide-link" aria-hidden={index !== heroSlide} tabIndex={index === heroSlide ? 0 : -1} onClick={slide.sponsored ? () => trackFeatured("click", { placement: "home-hero", projectSlug: slide.slug, developer: slide.developer }) : undefined}>{index <= maxHeroSlideReached ? <Image src={slide.src} alt={index === heroSlide ? slide.alt : ""} fill priority={index === 0} sizes="100vw" /> : null}{slide.sponsored ? <span className="fp-sponsored" style={{ position: "absolute", top: 16, left: 16, zIndex: 3 }}>Sponsored</span> : null}<span className="luxury-hero-two-view-project"><ArrowUpRight className="luxury-hero-two-view-project-icon" size={16} strokeWidth={1.5} aria-hidden="true" />View project</span></Link></div>)}
+          {heroSlides.map((slide, index) => <div className="luxury-hero-two-slide" key={`${slide.src}-${index}`}><Link href={slide.href} className="luxury-hero-two-slide-link" aria-hidden={index !== heroSlide} tabIndex={index === heroSlide ? 0 : -1} onClick={slide.sponsored ? () => trackFeatured("click", { placement: "home-hero", projectSlug: slide.slug, developer: slide.developer }) : undefined}>{index <= maxHeroSlideReached ? <Image src={slide.src} alt={index === heroSlide ? slide.alt : ""} fill priority={index === 0} sizes="100vw" /> : null}{slide.sponsored ? <span className="fp-sponsored" style={{ position: "absolute", top: 16, left: 16, zIndex: 3 }}>Sponsored</span> : null}{slide.sponsored && slide.slug ? <span className="fp-hero-caption"><strong>{slide.alt}</strong>{slide.place || slide.price ? <span className="fp-hero-caption-facts">{slide.place ? <span>{slide.place}</span> : null}{slide.price ? <b>{slide.price}</b> : null}</span> : null}{slide.line ? <span className="fp-hero-caption-line">{slide.line}</span> : null}</span> : null}<span className={`luxury-hero-two-view-project${slide.sponsored && slide.slug ? " fp-hero-button" : ""}`}><ArrowUpRight className="luxury-hero-two-view-project-icon" size={16} strokeWidth={1.5} aria-hidden="true" />View project</span></Link></div>)}
         </div>
         <div className="luxury-hero-two-overlay" />
         <button type="button" className="luxury-hero-two-arrow" aria-label="Previous slide" onClick={showPreviousHeroSlide}><ChevronLeft size={18} /></button>
@@ -466,7 +468,7 @@ export function HomeClient({
               <input autoFocus aria-label="Search location" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Enter a location, address, or project" />
             </label>
             <SearchFeaturedStrip items={searchTerm.trim().length < 2 ? defaultFeatured : searchFeatured} onPick={() => setMobileSearchOpen(false)} />
-            {searchSuggestions.length > 0 ? (
+            {searchSuggestions.some((suggestion) => !searchFeatured.length || !suggestion.sponsored) ? (
               <div className="mobile-location-search-suggestions" role="listbox" aria-label="Search suggestions">
                 {(searchFeatured.length ? searchSuggestions.filter((suggestion) => !suggestion.sponsored) : searchSuggestions).map((suggestion) => (
                   <button key={`${suggestion.detail}-${suggestion.label}`} type="button" role="option" onClick={() => selectSearchSuggestion(suggestion)}>

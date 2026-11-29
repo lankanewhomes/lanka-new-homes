@@ -204,7 +204,7 @@ function FilterPill({ label, options, value, onChange }: { label: string; option
   );
 }
 
-export function ListingGridCard({ project, basePath = "/projects", featured }: { project: Project; basePath?: string; /** Paid Featured placement: same card, plus a "Featured" badge on the photo (and the developer logo for Premium and Elite). */ featured?: { tier: FeaturedTier; logo?: string; hasVideo?: boolean; developerName?: string; label?: string } }) {
+export function ListingGridCard({ project, basePath = "/projects", featured }: { project: Project; basePath?: string; /** Paid Featured placement: same card, plus a "Featured" badge on the photo (and the developer logo for Premium and Elite). */ featured?: { tier: FeaturedTier; logo?: string; hasVideo?: boolean; developerName?: string; label?: string; /** One selling line under the price: the listing's own first highlight (never invented). */ line?: string } }) {
   const { saved, toggle } = useSavedListing(project.slug);
   const { t, tPrice } = useListingT();
   const isLand = basePath === "/land";
@@ -315,6 +315,7 @@ export function ListingGridCard({ project, basePath = "/projects", featured }: {
             ? (hasLandSize ? tPrice(`From ${project.floorAreaRange}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)
             : (hasPrice ? tPrice(`From ${formatLkr(project.startingPriceLkr)}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)}
         </p>
+        {featured?.line ? <p className="listing-grid-card-hook">{featured.line}</p> : null}
         <p className="listing-grid-card-agency">{project.developerName}</p>
         <p className="listing-grid-card-address">{project.location}</p>
 
@@ -357,12 +358,12 @@ export function ListingGridCard({ project, basePath = "/projects", featured }: {
 }
 
 /** A paid "Featured" project shown as a sponsored card inside the results (after every 6th result). Same card, orange frame + label. */
-export type SponsoredEntry = { project: Project; tier: FeaturedTier; logo?: string };
+export type SponsoredEntry = { project: Project; tier: FeaturedTier; logo?: string; line?: string };
 
 function SponsoredInlineCard({ entry, basePath }: { entry: SponsoredEntry; basePath: string }) {
   return (
     <FeaturedTrack placement="results-inline" projectSlug={entry.project.slug} developer={entry.project.developerSlug} demo={FEATURED_DEMO} className="fp-inline-slot">
-      <ListingGridCard project={entry.project} basePath={basePath} featured={{ tier: entry.tier, logo: entry.logo, developerName: entry.project.developerName }} />
+      <ListingGridCard project={entry.project} basePath={basePath} featured={{ tier: entry.tier, logo: entry.logo, developerName: entry.project.developerName, line: entry.line }} />
     </FeaturedTrack>
   );
 }

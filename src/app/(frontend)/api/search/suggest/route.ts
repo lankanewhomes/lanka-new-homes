@@ -4,7 +4,8 @@ import { getAllLands } from "@/lib/land-store";
 import { getAllDevelopers } from "@/lib/developer-store";
 import { searchablePages } from "@/lib/listing-categories";
 import { getFeaturedData } from "@/lib/featured/store";
-import { selectFeatured, websiteLinkFor } from "@/lib/featured/engine";
+import { selectFeatured, sellingLine, websiteLinkFor } from "@/lib/featured/engine";
+import { formatLkr } from "@/lib/format";
 import type { FeaturedItem, FeaturedState } from "@/lib/featured/types";
 import type { FeaturedSuggestion } from "@/components/featured/search-featured";
 
@@ -71,6 +72,8 @@ function toCards(state: FeaturedState, items: FeaturedItem[]): FeaturedSuggestio
     developer: item.developerSlug,
     tier: item.tier,
     website: websiteLinkFor(state, item.developerSlug, item.project.slug), // paid "website-link" add-on only
+    price: item.project.startingPriceLkr > 0 ? `From ${formatLkr(item.project.startingPriceLkr)}` : undefined, // same wording as the listing cards
+    line: sellingLine(item.project, 60),
   }));
 }
 

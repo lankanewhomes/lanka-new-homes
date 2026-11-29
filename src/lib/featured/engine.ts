@@ -126,7 +126,10 @@ export function selectFeatured(state: FeaturedState, projects: Project[], placem
   const now = ctx.now ?? new Date();
   const minTier = PLACEMENT_MIN_TIER[placement] ?? "featured";
   let items = activeItems(state, projects, now).filter((item) => TIER_RANK[item.tier] >= TIER_RANK[minTier]);
-  items = items.filter((item) => matchesContext(item.project, ctx));
+  // A featured project that the page already lists belongs on that page, even when the page's main place or type is another one
+  // (the Luxury page is mostly apartments but lists villas too): `includeSlugs` carries the page's own listings.
+  const onPage = ctx.includeSlugs?.length ? new Set(ctx.includeSlugs) : null;
+  items = items.filter((item) => matchesContext(item.project, ctx) || Boolean(onPage?.has(item.project.slug)));
   if (ctx.projectSlug) items = items.filter((item) => item.project.slug !== ctx.projectSlug);
   if (COMPETITOR_FREE_PLACEMENTS.has(placement) && isCompetitorFree(state, ctx.developerSlug, now)) {
     items = items.filter((item) => item.developerSlug === ctx.developerSlug);
@@ -146,6 +149,18 @@ export function featuredDevelopers(state: FeaturedState, placement: Placement, n
   }
   const pseudo: FeaturedItem[] = [...best].map(([developerSlug, tier]) => ({ developerSlug, tier, packageId: developerSlug, project: undefined as unknown as Project }));
   return orderFeatured(pseudo, now, placement).slice(0, limit).map(({ developerSlug, tier }) => ({ developerSlug, tier }));
+}
+
+/**
+ * The one selling line shown on a Featured card: the listing's own first highlight, as entered for the project page. Nothing is made up:
+ * a listing with no highlights gets no line. Long highlights are cut at a word so the line fits a card.
+ */
+export function sellingLine(project: Pick<Project, "highlights">, max = 70): string | undefined {
+  const first = (project.highlights ?? []).map((line) => String(line ?? "").trim()).find(Boolean);
+  if (!first) return undefined;
+  if (first.length <= max) return first;
+  const cut = first.slice(0, max);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 40)).replace(/[\s,;:.-]+$/, "")}…`;
 }
 
 /** A full http(s) web address, or undefined: the only kind of link a "website-link" booking may carry. */

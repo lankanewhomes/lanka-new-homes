@@ -11,6 +11,7 @@ import { captureUtmParams, getLandingPage, getStoredUtmParams, getTrafficSource,
 import { getSessionId } from "@/components/marketplace/view-tracker";
 import { newMetaEventId } from "@/lib/metaPixel";
 import { UpdatesOptIn } from "@/components/marketplace/updates-optin";
+import { recordFeaturedLead } from "@/components/featured/featured-track";
 
 // "Capture their number before opening WhatsApp" (owner, 2026-11-09). Every WhatsApp button on a listing calls openWhatsAppCapture();
 // this host (mounted once in the site layout) shows a small window asking for a name and WhatsApp number, saves a lead for the
@@ -134,6 +135,8 @@ function WhatsAppCaptureDialog({ detail, onClose }: { detail: WhatsAppCaptureDet
       }),
       keepalive: true,
     }).catch(() => {});
+    // A WhatsApp enquiry after a Featured click counts for that placement too (it never did before 2026-11-29).
+    recordFeaturedLead({ projectSlug: detail.projectSlug, developerSlug: detail.developerSlug || undefined });
     trackEvent("generate_lead", {
       listing_id: detail.projectSlug,
       listing_name: detail.projectName,

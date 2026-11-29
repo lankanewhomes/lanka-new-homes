@@ -11,7 +11,7 @@ import type { FeaturedTier } from "@/lib/featured/config";
 // "search-autocomplete": Premium and Elite, see PLACEMENT_MIN_TIER). One swipeable row above the suggestions so it stays on screen
 // with the keyboard open; best tier first, as sent by /api/search/suggest. Each card counts one view and its clicks.
 // `website` is the developer's own site: only sent when they have booked the "website-link" add-on (extra cost).
-export type FeaturedSuggestion = { slug: string; name: string; place: string; href: string; image: string; developer: string; tier: FeaturedTier; website?: string };
+export type FeaturedSuggestion = { slug: string; name: string; place: string; href: string; image: string; developer: string; tier: FeaturedTier; website?: string; /** "From Rs. …", as on the listing cards; absent when the listing has no price */ price?: string; /** the listing's own first highlight */ line?: string };
 
 /** Reads the `featured` list of an /api/search/suggest answer; anything unexpected becomes an empty list. */
 export function readFeaturedSuggestions(data: unknown): FeaturedSuggestion[] {
@@ -66,8 +66,10 @@ export function SearchFeaturedStrip({ items: all, onPick, layout = "row" }: { it
                   <em className="fp-badge">Featured</em>
                   <strong>{item.name}</strong>
                   {item.place ? <small>{item.place}</small> : null}
+                  {item.price ? <b className="fp-search-price">{item.price}</b> : null}
                 </span>
               </Link>
+              {item.line ? <Link href={item.href} className="fp-search-hook" onClick={onPick}>{item.line}</Link> : null}
               {item.website ? (
                 <a
                   href={item.website}

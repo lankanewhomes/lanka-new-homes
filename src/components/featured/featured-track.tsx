@@ -28,21 +28,51 @@ export function trackFeatured(kind: "impression" | "click", props: TrackProps) {
   trackEvent(`featured_${kind}`, { placement: props.placement, project_slug: props.projectSlug ?? "", developer: props.developer ?? "" });
   beacon(kind, props);
   if (kind === "click") {
-    try {
-      sessionStorage.setItem(FEATURED_REF_KEY, JSON.stringify({ placement: props.placement, projectSlug: props.projectSlug, developer: props.developer }));
-    } catch {
-      // storage unavailable
-    }
+    // Kept in this tab and, for a day, in the browser: a buyer who opens the listing in a new tab or enquires later the same day still counts.
+    const ref = JSON.stringify({ placement: props.placement, projectSlug: props.projectSlug, developer: props.developer, at: Date.now() });
+    try { sessionStorage.setItem(FEATURED_REF_KEY, ref); } catch { /* storage unavailable */ }
+    try { localStorage.setItem(FEATURED_REF_KEY, ref); } catch { /* storage unavailable */ }
   }
 }
 
-export function recordFeaturedLead(demo = false) {
+const FEATURED_REF_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+type FeaturedRef = TrackProps & { at?: number };
+
+/** The Featured click this enquiry may be credited to: the last one in this tab, else the last one in this browser within a day. */
+export function readFeaturedRef(now = Date.now()): FeaturedRef | null {
+  const read = (storage: Storage | undefined): FeaturedRef | null => {
+    try {
+      const raw = storage?.getItem(FEATURED_REF_KEY);
+      return raw ? (JSON.parse(raw) as FeaturedRef) : null;
+    } catch {
+      return null;
+    }
+  };
+  const tab = typeof sessionStorage === "undefined" ? null : read(sessionStorage);
+  if (tab?.placement) return tab;
+  const browser = typeof localStorage === "undefined" ? null : read(localStorage);
+  return browser?.placement && typeof browser.at === "number" && now - browser.at <= FEATURED_REF_MAX_AGE_MS ? browser : null;
+}
+
+/** Should an enquiry on `lead` be credited to the Featured click `ref`? Only when it is for the clicked project or the same developer. */
+export function creditsFeaturedLead(ref: Pick<TrackProps, "projectSlug" | "developer"> | null, lead?: { projectSlug?: string; developerSlug?: string }): boolean {
+  if (!ref) return false;
+  if (!lead) return true; // caller did not say which listing: keep the old behaviour
+  if (lead.projectSlug && ref.projectSlug && lead.projectSlug === ref.projectSlug) return true;
+  return Boolean(lead.developerSlug && ref.developer && lead.developerSlug === ref.developer);
+}
+
+/**
+ * Credits an enquiry (form, brochure or WhatsApp) to the Featured placement the visitor clicked. Pass the listing the enquiry is for:
+ * an enquiry on another developer's listing is not credited (before 2026-11-29 any later enquiry was, and WhatsApp enquiries never were).
+ */
+export function recordFeaturedLead(lead?: { projectSlug?: string; developerSlug?: string }, demo = false) {
   try {
-    const raw = sessionStorage.getItem(FEATURED_REF_KEY);
-    if (!raw) return;
-    const ref = JSON.parse(raw) as TrackProps;
-    trackEvent("featured_lead", { placement: ref.placement, project_slug: ref.projectSlug ?? "", developer: ref.developer ?? "" });
-    beacon("lead", { ...ref, demo });
+    const ref = readFeaturedRef();
+    if (!ref || !creditsFeaturedLead(ref, lead)) return;
+    const credited: TrackProps = { placement: ref.placement, projectSlug: lead?.projectSlug ?? ref.projectSlug, developer: lead?.developerSlug ?? ref.developer };
+    trackEvent("featured_lead", { placement: credited.placement, project_slug: credited.projectSlug ?? "", developer: credited.developer ?? "" });
+    beacon("lead", { ...credited, demo });
   } catch {
     // ignore
   }
