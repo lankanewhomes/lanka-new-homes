@@ -7,6 +7,7 @@
 //   OUT=<folder> ...                                                   also save each developer's email as <slug>.html (owner, 2026-11-29: "create me the email for it")
 //   SEND=remaining ... [--apply]                                       send this week's report to the developers with activity who have not had it yet, enquiry rule or not;
 //                                                                      without --apply it only lists them. Only after the owner approved.
+//   PREVIEW=<developer slug> ...                                       email that developer's report to the owner's Gmail only, subject marked [PREVIEW] (owner, 2026-11-29: "let me see a preview")
 import path from 'node:path'
 import { config as loadEnv } from 'dotenv'
 loadEnv({ path: path.join(process.cwd(), '.env.local') })
@@ -63,6 +64,15 @@ if (process.env.OUT) {
     console.log(`| ${r.input.developerName} | ${r.slug}.html | ${r.subject} |`)
   }
   console.log(`Saved ${active.length} emails to ${process.env.OUT}`)
+}
+
+if (process.env.PREVIEW) {
+  const r = reports.find((x) => x.slug === process.env.PREVIEW)
+  if (!r) { console.log(`No report for developer slug "${process.env.PREVIEW}" this week.`); process.exit(1) }
+  const { sendMail } = await import('../src/lib/mailer')
+  const OWNER = 'lankanewhomes@gmail.com'
+  await sendMail({ to: OWNER, from: 'developers@lankanewhomes.com', replyTo: 'developers@lankanewhomes.com', subject: `[PREVIEW] ${r.subject}`, html: renderDeveloperWeeklyReportHTML(r.input) })
+  console.log(`Preview of ${r.input.developerName}'s report sent to ${OWNER} only.`)
 }
 
 if (process.env.SEND === 'remaining') {
