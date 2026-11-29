@@ -484,17 +484,6 @@ export function HomeClient({
     ) : null}
 
     <main className="home-content">
-      {/* Owner, 2026-10-01: live counts sit in their own box under the hero, same width as New listings. */}
-      <section className="home-stats home-stats--row" aria-label="LankaNewHomes by the numbers">
-        <p className="home-stats-lead">Live counts of what is listed on LankaNewHomes right now — straight from developers and builders.</p>
-        <div className="home-stats-grid">
-          <Link href="/projects" className="home-stat"><strong>{projects.length}</strong><span>Project Listings</span></Link>
-          <Link href="/land" className="home-stat"><strong>{lands.length}</strong><span>Land Listings</span></Link>
-          <Link href="/projects" className="home-stat"><strong>{floorPlanCount}</strong><span>Floor Plans</span></Link>
-          <Link href="/land" className="home-stat"><strong>{landPlotTotal}</strong><span>Land Plots</span></Link>
-        </div>
-      </section>
-
       {featuredSlots?.afterStats}
 
       {featuredProjects.length > 0 ? (
@@ -611,6 +600,18 @@ export function HomeClient({
           ) : null}
         </section>
       ) : null}
+
+      {/* Owner, 2026-10-01: live counts in their own box, same width as New listings. Moved 2026-11-29 ("put this info somehwere else")
+          from under the hero to just above the free-listing pitch, where the numbers back it up. */}
+      <section className="home-stats home-stats--row" aria-label="LankaNewHomes by the numbers">
+        <p className="home-stats-lead">Live counts of what is listed on LankaNewHomes right now — straight from developers and builders.</p>
+        <div className="home-stats-grid">
+          <Link href="/projects" className="home-stat"><strong>{projects.length}</strong><span>Project Listings</span></Link>
+          <Link href="/land" className="home-stat"><strong>{lands.length}</strong><span>Land Listings</span></Link>
+          <Link href="/projects" className="home-stat"><strong>{floorPlanCount}</strong><span>Floor Plans</span></Link>
+          <Link href="/land" className="home-stat"><strong>{landPlotTotal}</strong><span>Land Plots</span></Link>
+        </div>
+      </section>
 
       {/* Free-listing pitch to developers, right after "Explore by city" (owner, 2026-10-05; first placed after New listings
           on 2026-09-24). Not in the hero. */}
