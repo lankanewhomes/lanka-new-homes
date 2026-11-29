@@ -97,7 +97,7 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Approval | The owner approves on `/dashboard/newsletter` (tick the box, "Approve and send"), or tells Claude, who runs `npx tsx scripts/newsletter.ts send --apply`. Nothing goes to subscribers before that |
 | Recipients | Only status `subscribed` in Contacts & subscribers (`loadSendableRecipients`), every box counts; sent from `no-reply@` with the unsubscribe line and headers |
 | Test copy | "Send me a test copy" on the page, or `npx tsx scripts/newsletter.ts test`: one copy to the owner's Gmail marked `[TEST COPY]`; the issue stays a draft |
-| Preview without sending | `npx tsx scripts/newsletter.ts preview` (add `OUT=<folder>` to save the HTML); `draft` writes the row; `send` without `--apply` only lists the recipients |
+| Preview without sending | `npx tsx scripts/newsletter.ts preview` (add `OUT=<folder>` to save the HTML); `draft` writes the row; `send` without `--apply` only lists the recipients; `skip` marks the week skipped when the owner says not to send (owner, 2026-11-29: "dont send newsletter" for the week of 23 Nov) |
 | Guard | Off the live site the real send diverts one sample to the test inbox, like every other email channel; `--apply` sets `LEAD_ALERTS_LIVE=true` for the real send |
 | One per week | A sent or skipped issue is final; the cron does not rebuild it |
 

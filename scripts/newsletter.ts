@@ -5,6 +5,7 @@
 //   npx tsx scripts/newsletter.ts test               send ONE copy of this week's draft to the owner's Gmail, marked [TEST COPY]
 //   npx tsx scripts/newsletter.ts send               show who would get this week's newsletter; sends nothing
 //   npx tsx scripts/newsletter.ts send --apply       the real send to every subscriber, only after the owner approved
+//   npx tsx scripts/newsletter.ts skip               mark this week's draft skipped (owner said not to send it); nothing is sent
 import path from 'node:path'
 import { config as loadEnv } from 'dotenv'
 loadEnv({ path: path.join(process.cwd(), '.env.local') })
@@ -61,8 +62,14 @@ if (cmd === 'draft') {
   const r = await weekly.sendNewsletterIssue(payload, issue.id)
   console.log(JSON.stringify(r, null, 2))
   process.exit(r.failed.length ? 1 : 0)
+} else if (cmd === 'skip') {
+  const issue = await weekly.findWeeklyIssue(payload)
+  if (!issue) { console.log('No issue for this week, nothing to skip.'); process.exit(1) }
+  if (issue.status !== 'draft') { console.log(`Issue ${issue.id} is already ${issue.status}; left alone.`); process.exit(0) }
+  const r = await weekly.skipNewsletterIssue(payload, issue.id)
+  console.log(`Issue ${r.id} (${weekly.weekLabel(new Date(r.weekOf))}) marked ${r.status}. Nothing was sent.`)
 } else {
-  console.log(`Unknown command "${cmd}". Use preview, draft, test or send.`)
+  console.log(`Unknown command "${cmd}". Use preview, draft, test, send or skip.`)
   process.exit(1)
 }
 process.exit(0)
