@@ -7,7 +7,7 @@ const SH = __dirname + '/'
 ;(async () => {
   const loc = fs.readFileSync(dir + '/location.txt', 'utf8').trim(); const cap = fs.readFileSync(dir + '/caption-fb.txt', 'utf8').trim()
   const files = fs.readdirSync(dir).filter(f => /^slide-\d+\.png$/.test(f)).sort().map(f => dir + '/' + f)
-  const b = await chromium.connectOverCDP('http://127.0.0.1:9333'); const p = b.contexts()[0].pages().find(x => x.url().includes('facebook.com')) || await b.contexts()[0].newPage()
+  const b = await chromium.connectOverCDP('http://127.0.0.1:9333', { timeout: 120000 }); const p = b.contexts()[0].pages().find(x => x.url().includes('facebook.com')) || await b.contexts()[0].newPage()
   p.on('dialog', d => d.accept().catch(() => {})); const problems = []
   await p.goto('https://www.facebook.com/lankanewhomes', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(6000)
   await p.getByText(/What.s on your mind/).first().click(); await p.waitForTimeout(3000)
