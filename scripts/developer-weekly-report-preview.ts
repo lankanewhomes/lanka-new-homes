@@ -4,6 +4,9 @@
 //   npx tsx scripts/developer-weekly-report-preview.ts                 this week
 //   NOW=2026-11-22 npx tsx scripts/developer-weekly-report-preview.ts  as if run on that day
 //   ALL=1 ...                                                          include developers with no views and no enquiries this week
+//   OUT=<folder> ...                                                   also save each developer's email as <slug>.html (owner, 2026-11-29: "create me the email for it")
+//   SEND=remaining ... [--apply]                                       send this week's report to the developers with activity who have not had it yet, enquiry rule or not;
+//                                                                      without --apply it only lists them. Only after the owner approved.
 import path from 'node:path'
 import { config as loadEnv } from 'dotenv'
 loadEnv({ path: path.join(process.cwd(), '.env.local') })
@@ -45,4 +48,40 @@ console.log('')
 console.log('| Developer | Views | vs last week | Enquiries | Waiting for reply | Listings seen | Featured | Verified | Email on file | Gets the report | Already sent |')
 console.log('|---|---|---|---|---|---|---|---|---|---|---|')
 for (const r of rows) console.log(`| ${r.developer} | ${r.views} | ${r.vsLastWeek} | ${r.enquiries} | ${r.waiting} | ${r.listings} | ${r.featured} | ${r.verified} | ${r.email} | ${r.sends} | ${r.alreadySent} |`)
+
+const active = reports.filter((r) => process.env.ALL || r.input.views || r.input.enquiries || r.input.featured.length)
+const { renderDeveloperWeeklyReportHTML } = await import('../src/lib/developer-weekly-report-email')
+
+if (process.env.OUT) {
+  const fs = await import('node:fs')
+  fs.mkdirSync(process.env.OUT, { recursive: true })
+  console.log('')
+  console.log('| Developer | File | Subject |')
+  console.log('|---|---|---|')
+  for (const r of active) {
+    fs.writeFileSync(path.join(process.env.OUT, `${r.slug}.html`), renderDeveloperWeeklyReportHTML(r.input))
+    console.log(`| ${r.input.developerName} | ${r.slug}.html | ${r.subject} |`)
+  }
+  console.log(`Saved ${active.length} emails to ${process.env.OUT}`)
+}
+
+if (process.env.SEND === 'remaining') {
+  const apply = process.argv.includes('--apply')
+  const targets = active.filter((r) => r.to && !sentTo.has(r.to.toLowerCase()))
+  console.log('')
+  console.log(`${apply ? 'Sending' : 'Would send'} this week's report to ${targets.length} developers who have not had it yet:`)
+  const { sendMail } = await import('../src/lib/mailer')
+  const FROM = 'developers@lankanewhomes.com'
+  for (const r of targets) {
+    if (!apply) { console.log(`  ${r.input.developerName}`); continue }
+    try {
+      await sendMail({ to: r.to as string, from: FROM, replyTo: FROM, subject: r.subject, html: renderDeveloperWeeklyReportHTML(r.input) })
+      console.log(`  OK   ${r.input.developerName}`)
+    } catch (error) {
+      console.log(`  FAIL ${r.input.developerName}: ${error instanceof Error ? error.message : error}`)
+    }
+    await new Promise((res) => setTimeout(res, 800)) // stay under Resend's rate limit
+  }
+  if (!apply) console.log('Dry run: nothing sent. Add --apply after the owner approved.')
+}
 process.exit(0)
