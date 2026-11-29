@@ -59,7 +59,7 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Account emails (confirm email, reset password, sign-in link) | One note: "This inbox is not monitored ... support@lankanewhomes.com". The address must stay readable grey on white (it was white on white once, fixed 2026-11-23) | `no-reply@` |
 | Mailbox / sending | Google Workspace is the only mailbox: one real mailbox with `no-reply@`, `support@`, `developers@` as aliases (Zoho deleted 2026-11-23). `sendMail` in `src/lib/mailer.ts` sends through Resend and tracks links, except password and confirmation emails | |
 
-## The 22 designs (numbers as in the test subjects `[TEST n/22]`)
+## The 23 designs (numbers as in the test subjects `[TEST n/23]`)
 
 | n | Design | File |
 |---|---|---|
@@ -85,6 +85,21 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | 20 | Account: confirm your email | `src/collections/auth/verification-email.ts` |
 | 21 | Account: reset your password | `src/collections/auth/verification-email.ts` |
 | 22 | Account: sign-in link | `src/collections/auth/verification-email.ts` |
+| 23 | Newsletter: ready to approve (owner notice, Thursdays) | `src/lib/newsletter-approval-email.ts` |
+
+## Weekly newsletter (owner, 2026-11-29: "you need to send weekly emails newsletter ... once I approve it, you send it")
+
+| Step | Rule |
+|---|---|
+| Thursday 9:00 am Sri Lanka | The cron (`/api/cron/newsletter-draft`, `cloudflare/worker.js`) builds this week's draft: projects and land that went live in the last 7 days (newest first, at most 6 projects and 4 lands), plus any article from the last 14 days. Nothing new = a fallback of recently updated listings, marked so the owner can skip |
+| The draft | One `newsletter-issues` row per week (Monday to Sunday), status draft / sent / skipped. Subject and intro use the real counts only |
+| The notice | Design 23 goes to the owner's Gmail once per week: subject, opening line, the items as listing cards, one button to `/dashboard/newsletter` |
+| Approval | The owner approves on `/dashboard/newsletter` (tick the box, "Approve and send"), or tells Claude, who runs `npx tsx scripts/newsletter.ts send --apply`. Nothing goes to subscribers before that |
+| Recipients | Only status `subscribed` in Contacts & subscribers (`loadSendableRecipients`), every box counts; sent from `no-reply@` with the unsubscribe line and headers |
+| Test copy | "Send me a test copy" on the page, or `npx tsx scripts/newsletter.ts test`: one copy to the owner's Gmail marked `[TEST COPY]`; the issue stays a draft |
+| Preview without sending | `npx tsx scripts/newsletter.ts preview` (add `OUT=<folder>` to save the HTML); `draft` writes the row; `send` without `--apply` only lists the recipients |
+| Guard | Off the live site the real send diverts one sample to the test inbox, like every other email channel; `--apply` sets `LEAD_ALERTS_LIVE=true` for the real send |
+| One per week | A sent or skipped issue is final; the cron does not rebuild it |
 
 ## Never
 
@@ -104,10 +119,10 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Step | How |
 |---|---|
 | Before changing any email | Read this file and `src/lib/email-layout.ts`; change the helper, not one template, when the look changes |
-| Render all 22 without sending | `DRY=1 OUT=<empty folder> npx tsx scripts/send-all-test-emails.ts` writes `1.html` to `22.html`; it reads no database and sends nothing |
+| Render all 23 without sending | `DRY=1 OUT=<empty folder> npx tsx scripts/send-all-test-emails.ts` writes `1.html` to `23.html`; it reads no database and sends nothing |
 | Look at them | Open the files in a browser at phone width (390px). Check: steps line up, buttons stacked, dark footer last, notes above it, no horizontal scroll |
 | Say the caveat | A browser preview is not the Gmail app; say so every time. Dark mode and step spacing can only be confirmed in the Gmail app on the owner's phone |
-| Send test emails | Only when the owner asks (owner, 2026-11-23: "send me test emails"): `npx tsx scripts/send-all-test-emails.ts` (or `ONLY=3,7`). It sends to the owner's Gmail only, subjects `[TEST n/22]`, sample data, links to the live site. Add a new design to this script in the same change |
+| Send test emails | Only when the owner asks (owner, 2026-11-23: "send me test emails"): `npx tsx scripts/send-all-test-emails.ts` (or `ONLY=3,7`). It sends to the owner's Gmail only, subjects `[TEST n/23]`, sample data, links to the live site. Add a new design to this script in the same change |
 | Never send to a developer or buyer unasked | `owner-preferences.md` |
 | Before pushing | Type-check and tests as in `workflow-and-git.md`; then update this file and `docs/design.md` if a rule changed |
 
@@ -117,3 +132,4 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 |---|---|
 | `[TEST 16]` step spacing in the Gmail app on the owner's phone | 🟡 Owner was asked to look; not confirmed |
 | Newsletter unsubscribe line just above the dark footer | 🟡 Owner has not said whether that placement is fine |
+| Weekly newsletter day (Thursday 9:00 am Sri Lanka) | 🟡 Chosen by Claude on 2026-11-29; change the weekday in `cloudflare/worker.js` if the owner prefers another |

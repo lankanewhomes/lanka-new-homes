@@ -1,0 +1,221 @@
+import type { Payload } from 'payload'
+import type { Land, Project } from '@/types'
+import { blogPosts, type BlogPost } from './blog'
+import { formatLkrShort } from './natural-search'
+import { renderNewsletter, type NewsletterItem } from './newsletter-email'
+import { loadSendableRecipients } from './subscribers'
+
+// The weekly newsletter (owner, 2026-11-29: "you need to send weekly emails newsletter ... what needs to be sent, once I approve it,
+// you send it"). Every Thursday at 9:00 am Sri Lanka time the cron (/api/cron/newsletter-draft, cloudflare/worker.js) builds this
+// week's draft from what went live on the site in the last 7 days (new projects, new land, new articles), saves it as a
+// newsletter-issues row and emails the owner a "ready to approve" notice (design 23). Nothing reaches a subscriber until the owner
+// approves it: the Approve button in /dashboard/newsletter, or `npx tsx scripts/newsletter.ts send --apply`. Recipients always come
+// from loadSendableRecipients (status "subscribed" only, src/lib/subscribers.ts). One issue per week; a sent or skipped issue is final.
+
+export const SITE = 'https://www.lankanewhomes.com'
+export const NEWSLETTER_FROM = 'no-reply@lankanewhomes.com'
+/** Where the "ready to approve" notice and test copies go: the owner's business Gmail (owner-preferences.md, "My gmail"). */
+export const NEWSLETTER_APPROVER = process.env.NEWSLETTER_APPROVER_EMAIL || 'lankanewhomes@gmail.com'
+const DAY = 86400000
+const MAX_PROJECTS = 6
+const MAX_LANDS = 4
+const MAX_ARTICLES = 2
+const FALLBACK_LISTINGS = 4
+const ISSUES = 'newsletter-issues' as const
+
+export type WeeklyContent = {
+  subject: string
+  intro: string
+  items: NewsletterItem[]
+  counts: { projects: number; lands: number; articles: number }
+  /** True when nothing new went live: the items are recently updated listings instead, so the owner can still decide to send or skip. */
+  empty: boolean
+}
+
+export type Issue = {
+  id: number | string
+  weekOf: string
+  subject: string
+  intro?: string | null
+  items?: unknown
+  status: 'draft' | 'sent' | 'skipped'
+  noticeSentAt?: string | null
+  testSentAt?: string | null
+  sentAt?: string | null
+  sentCount?: number | null
+  failedCount?: number | null
+  failedTo?: string | null
+  notes?: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+/** Monday 00:00 UTC of the week that contains `now` (weeks run Monday to Sunday). */
+export function weekOf(now: Date): Date {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7))
+  return d
+}
+
+export const weekLabel = (monday: Date) => `Week of ${monday.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}`
+
+const inLastDays = (iso: string | undefined, now: Date, days: number) => {
+  if (!iso) return false
+  const t = new Date(iso).getTime()
+  return Number.isFinite(t) && t <= now.getTime() && t > now.getTime() - days * DAY
+}
+const newestFirst = (a?: string, b?: string) => (b ?? '').localeCompare(a ?? '')
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+
+export type ProjectLite = Pick<Project, 'slug' | 'name' | 'city' | 'developerName' | 'startingPriceLkr' | 'createdAt' | 'publishedAt' | 'updatedAt'>
+export type LandLite = Pick<Land, 'slug' | 'title' | 'city' | 'sellerName' | 'priceLkr' | 'createdAt'>
+export type PostLite = Pick<BlogPost, 'title' | 'excerpt' | 'path' | 'publishDate' | 'draft'>
+
+const projectItem = (p: ProjectLite): NewsletterItem => ({
+  title: p.name,
+  text: [p.city, p.developerName, p.startingPriceLkr > 0 ? `from ${formatLkrShort(p.startingPriceLkr)}` : ''].filter(Boolean).join(' · '),
+  href: `${SITE}/projects/${p.slug}`,
+  cta: 'View listing',
+})
+const landItem = (l: LandLite): NewsletterItem => ({
+  title: l.title,
+  text: [l.city, l.sellerName, l.priceLkr > 0 ? formatLkrShort(l.priceLkr) : ''].filter(Boolean).join(' · '),
+  href: `${SITE}/land/${l.slug}`,
+  cta: 'View land',
+})
+const postItem = (a: PostLite): NewsletterItem => ({
+  title: a.title,
+  text: a.excerpt.length > 150 ? `${a.excerpt.slice(0, 147).trimEnd()}...` : a.excerpt,
+  href: `${SITE}${a.path}`,
+  cta: 'Read more',
+})
+
+/** Pure: picks this week's items. New = went live in the last 7 days (articles: 14 days, they are rare). Only real counts, nothing invented. */
+export function pickWeeklyContent(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date()): WeeklyContent {
+  const liveAt = (p: ProjectLite) => p.publishedAt ?? p.createdAt
+  const newProjects = projects.filter((p) => inLastDays(liveAt(p), now, 7)).sort((a, b) => newestFirst(liveAt(a), liveAt(b))).slice(0, MAX_PROJECTS)
+  const newLands = lands.filter((l) => inLastDays(l.createdAt, now, 7)).sort((a, b) => newestFirst(a.createdAt, b.createdAt)).slice(0, MAX_LANDS)
+  const newPosts = posts.filter((a) => !a.draft && inLastDays(a.publishDate, now, 14)).sort((a, b) => newestFirst(a.publishDate, b.publishDate)).slice(0, MAX_ARTICLES)
+  const counts = { projects: newProjects.length, lands: newLands.length, articles: newPosts.length }
+  const listings = counts.projects + counts.lands
+  if (listings > 0) {
+    const parts = [counts.projects ? plural(counts.projects, 'new project') : '', counts.lands ? plural(counts.lands, 'new land listing') : ''].filter(Boolean)
+    const articles = counts.articles ? (counts.articles === 1 ? ', plus a new article' : ', plus new articles') : ''
+    return {
+      subject: `New on LankaNewHomes this week: ${plural(listings, 'new listing')}`,
+      intro: `${parts.join(' and ')} went live on LankaNewHomes in the last 7 days${articles}. Here is what is new.`,
+      items: [...newProjects.map(projectItem), ...newLands.map(landItem), ...newPosts.map(postItem)],
+      counts,
+      empty: false,
+    }
+  }
+  if (counts.articles) {
+    return { subject: 'New on LankaNewHomes this week', intro: 'No new listings went live this week, but there is a new article for you.', items: newPosts.map(postItem), counts, empty: false }
+  }
+  const recent = [...projects].sort((a, b) => newestFirst(a.updatedAt ?? a.createdAt, b.updatedAt ?? b.createdAt)).slice(0, FALLBACK_LISTINGS)
+  return { subject: 'This week on LankaNewHomes', intro: 'No new listings went live this week. Here are a few listings that were updated recently.', items: recent.map(projectItem), counts, empty: true }
+}
+
+/** Loads the live listings (published projects, all lands) and the blog, and picks this week's content. */
+export async function buildWeeklyContent(now = new Date()): Promise<WeeklyContent> {
+  const [{ getAllProjects }, { getAllLands }] = await Promise.all([import('./project-store'), import('./land-store')])
+  const [projects, lands] = await Promise.all([getAllProjects(), getAllLands()])
+  return pickWeeklyContent(projects, lands, Object.values(blogPosts), now)
+}
+
+export const issueItems = (issue: Issue): NewsletterItem[] => (Array.isArray(issue.items) ? (issue.items as NewsletterItem[]) : [])
+
+/** The issue of the week that contains `now`, whatever its status, or null. */
+export async function findWeeklyIssue(payload: Payload, now = new Date()): Promise<Issue | null> {
+  const monday = weekOf(now)
+  const next = new Date(monday.getTime() + 7 * DAY)
+  const res = await payload.find({ collection: ISSUES, where: { and: [{ weekOf: { greater_than_equal: monday.toISOString() } }, { weekOf: { less_than: next.toISOString() } }] }, limit: 1, depth: 0, overrideAccess: true })
+  return (res.docs[0] as unknown as Issue | undefined) ?? null
+}
+
+/** Creates this week's draft from the current listings, or rebuilds it while it is still a draft. A sent or skipped issue is left alone. */
+export async function prepareWeeklyIssue(payload: Payload, now = new Date()): Promise<{ issue: Issue; action: 'created' | 'rebuilt' | 'unchanged' }> {
+  const existing = await findWeeklyIssue(payload, now)
+  if (existing && existing.status !== 'draft') return { issue: existing, action: 'unchanged' }
+  const content = await buildWeeklyContent(now)
+  const data = { weekOf: weekOf(now).toISOString(), subject: content.subject, intro: content.intro, items: content.items, status: 'draft' as const }
+  if (existing) return { issue: (await payload.update({ collection: ISSUES, id: existing.id, data, overrideAccess: true })) as unknown as Issue, action: 'rebuilt' }
+  return { issue: (await payload.create({ collection: ISSUES, data, overrideAccess: true })) as unknown as Issue, action: 'created' }
+}
+
+export async function getIssue(payload: Payload, id: number | string): Promise<Issue | null> {
+  return (await payload.findByID({ collection: ISSUES, id, depth: 0, overrideAccess: true }).catch(() => null)) as unknown as Issue | null
+}
+
+export async function listIssues(payload: Payload, limit = 12): Promise<Issue[]> {
+  const res = await payload.find({ collection: ISSUES, sort: '-weekOf', limit, depth: 0, overrideAccess: true })
+  return res.docs as unknown as Issue[]
+}
+
+/** Thursday cron: build or rebuild the draft, then tell the owner once that it is ready to approve. Safe to run twice. */
+export async function runWeeklyNewsletterDraft(payload: Payload, now = new Date()): Promise<{ issueId: number | string; action: string; status: string; items: number; noticeSentTo: string | null }> {
+  const { issue, action } = await prepareWeeklyIssue(payload, now)
+  let noticeSentTo: string | null = null
+  if (issue.status === 'draft' && !issue.noticeSentAt) {
+    const { sendMail } = await import('./mailer')
+    const { newsletterApprovalSubject, renderNewsletterApprovalHTML } = await import('./newsletter-approval-email')
+    const recipients = await loadSendableRecipients(payload)
+    const html = renderNewsletterApprovalHTML({ subject: issue.subject, intro: issue.intro ?? '', items: issueItems(issue), weekLabel: weekLabel(new Date(issue.weekOf)), subscribers: recipients.length, dashboardUrl: `${SITE}/dashboard/newsletter` })
+    await sendMail({ to: NEWSLETTER_APPROVER, from: NEWSLETTER_FROM, subject: newsletterApprovalSubject(issue.subject), html })
+    await payload.update({ collection: ISSUES, id: issue.id, data: { noticeSentAt: now.toISOString() }, overrideAccess: true })
+    noticeSentTo = NEWSLETTER_APPROVER
+  }
+  return { issueId: issue.id, action, status: issue.status, items: issueItems(issue).length, noticeSentTo }
+}
+
+/** One copy of the issue to the owner (or another address), marked as a test copy in the subject. Does not change the issue's status. */
+export async function sendNewsletterTest(payload: Payload, id: number | string, to = NEWSLETTER_APPROVER): Promise<{ to: string; subject: string }> {
+  const issue = await getIssue(payload, id)
+  if (!issue) throw new Error('Newsletter issue not found')
+  const { sendMail } = await import('./mailer')
+  const mail = await renderNewsletter({ subject: issue.subject, intro: issue.intro ?? '', items: issueItems(issue), email: to })
+  const subject = `[TEST COPY] ${mail.subject}`
+  await sendMail({ to, from: NEWSLETTER_FROM, subject, html: mail.html, text: mail.text, headers: mail.headers })
+  await payload.update({ collection: ISSUES, id: issue.id, data: { testSentAt: new Date().toISOString() }, overrideAccess: true })
+  return { to, subject }
+}
+
+export type SendResult = { mode: 'live' | 'test' | 'nothing'; recipients: number; sent: number; failed: { to: string; error: string }[]; testInbox?: string; why?: string }
+
+/** The real send, after the owner approved. Live only on the live site (or LEAD_ALERTS_LIVE=true, set by scripts/newsletter.ts --apply);
+ *  anywhere else one sample goes to the test inbox and the issue stays a draft, the same guard every other email channel uses. */
+export async function sendNewsletterIssue(payload: Payload, id: number | string): Promise<SendResult> {
+  const issue = await getIssue(payload, id)
+  if (!issue) throw new Error('Newsletter issue not found')
+  if (issue.status !== 'draft') return { mode: 'nothing', recipients: 0, sent: 0, failed: [], why: `this issue was already ${issue.status}` }
+  const recipients = await loadSendableRecipients(payload)
+  if (!recipients.length) return { mode: 'nothing', recipients: 0, sent: 0, failed: [], why: 'nobody is subscribed' }
+  const { sendMail } = await import('./mailer')
+  const { DEFAULT_TEST_INBOX, isProductionDeployment } = await import('./lead-alerts')
+  const input = { subject: issue.subject, intro: issue.intro ?? '', items: issueItems(issue) }
+  if (!isProductionDeployment()) {
+    const testInbox = process.env.LEAD_ALERTS_OVERRIDE_TO || process.env.LEAD_ALERTS_TEST_INBOX || DEFAULT_TEST_INBOX
+    const mail = await renderNewsletter({ ...input, email: testInbox })
+    await sendMail({ to: testInbox, from: NEWSLETTER_FROM, subject: `[TEST — would go to ${recipients.length} subscribers] ${mail.subject}`, html: mail.html, text: mail.text, headers: mail.headers })
+    return { mode: 'test', recipients: recipients.length, sent: 0, failed: [], testInbox }
+  }
+  const failed: { to: string; error: string }[] = []
+  let sent = 0
+  for (const to of recipients) {
+    try {
+      const mail = await renderNewsletter({ ...input, email: to })
+      await sendMail({ to, from: NEWSLETTER_FROM, subject: mail.subject, html: mail.html, text: mail.text, headers: mail.headers })
+      sent++
+    } catch (error) {
+      failed.push({ to, error: error instanceof Error ? error.message : String(error) })
+    }
+    if (recipients.length > 1) await new Promise((r) => setTimeout(r, 600)) // Resend allows two requests a second
+  }
+  await payload.update({ collection: ISSUES, id: issue.id, data: { status: 'sent', sentAt: new Date().toISOString(), sentCount: sent, failedCount: failed.length, failedTo: failed.map((f) => `${f.to}: ${f.error}`).join('\n') || null }, overrideAccess: true })
+  return { mode: 'live', recipients: recipients.length, sent, failed }
+}
+
+/** The owner decided not to send this week. Final: the Thursday cron will not rebuild a skipped issue. */
+export async function skipNewsletterIssue(payload: Payload, id: number | string): Promise<Issue> {
+  return (await payload.update({ collection: ISSUES, id, data: { status: 'skipped' }, overrideAccess: true })) as unknown as Issue
+}

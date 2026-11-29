@@ -32,6 +32,7 @@ const { renderDeveloperVerifiedHTML, developerVerifiedSubject } = await import('
 const { renderDeveloperMissingInfoHTML, developerMissingInfoSubject } = await import('../src/lib/developer-missing-info-email')
 const { renderOutreachEmail } = await import('../src/lib/outreach-templates')
 const { renderVerificationEmailHTML, renderPasswordResetEmailHTML, renderSignInLinkEmailHTML } = await import('../src/collections/auth/verification-email')
+const { renderNewsletterApprovalHTML, newsletterApprovalSubject } = await import('../src/lib/newsletter-approval-email')
 
 // Sample data only. The listing links open real pages on the site so the buttons can be tried.
 const PROJECT = 'Sample Residences'
@@ -89,6 +90,9 @@ for (const id of ['listing-update', 'verify-company', 'complete-profile', 'lead-
 mails.push({ name: 'Account: confirm your email', from: NOREPLY, subject: 'Confirm your email (sample)', html: renderVerificationEmailHTML({ verificationURL: `${SITE}/developers/login`, loginURL: `${SITE}/developers/login` }) })
 mails.push({ name: 'Account: reset your password', from: NOREPLY, subject: 'Reset your password (sample)', html: renderPasswordResetEmailHTML({ resetURL: `${SITE}/developers/login` }) })
 mails.push({ name: 'Account: sign-in link', from: NOREPLY, subject: 'Your LankaNewHomes sign-in link (sample)', html: renderSignInLinkEmailHTML({ signInURL: `${SITE}/developers/login` }) })
+
+// 23: the Thursday notice to the owner that the weekly newsletter draft is ready to approve (owner, 2026-11-29). Items are the sample newsletter's.
+mails.push({ name: 'Newsletter: ready to approve (owner notice)', from: NOREPLY, subject: newsletterApprovalSubject(SAMPLE_NEWSLETTER.subject), html: renderNewsletterApprovalHTML({ subject: SAMPLE_NEWSLETTER.subject, intro: SAMPLE_NEWSLETTER.intro, items: SAMPLE_NEWSLETTER.items, weekLabel: 'Week of 23 Nov 2026', subscribers: 3, dashboardUrl: `/dashboard/newsletter` }) })
 
 const only = (process.env.ONLY ?? '').split(',').map((s) => Number(s.trim())).filter(Boolean)
 let sent = 0

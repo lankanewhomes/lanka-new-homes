@@ -100,6 +100,7 @@ export interface Config {
     'placement-pricing': PlacementPricing;
     'plan-waitlist': PlanWaitlist;
     subscribers: Subscriber;
+    'newsletter-issues': NewsletterIssue;
     'team-members': TeamMember;
     articles: Article;
     media: Media;
@@ -151,6 +152,7 @@ export interface Config {
     'placement-pricing': PlacementPricingSelect<false> | PlacementPricingSelect<true>;
     'plan-waitlist': PlanWaitlistSelect<false> | PlanWaitlistSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    'newsletter-issues': NewsletterIssuesSelect<false> | NewsletterIssuesSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -7688,15 +7690,15 @@ export interface Outreach {
   status?: ('draft' | 'sent' | 'clicked' | 'replied' | 'no_reply') | null;
   sentAt?: string | null;
   /**
-   * Emails sent from this screen are marked Resend. Pick Zoho for emails you typed in Zoho Mail and logged here by hand.
+   * Emails sent from this screen are marked Resend. Pick Typed by hand for emails you wrote in the mailbox and logged here.
    */
   channel?: ('zoho' | 'resend') | null;
   /**
-   * Filled in from the template when you send. Type one yourself for emails you send from Zoho.
+   * Filled in from the template when you send. Type one yourself for emails you send from the mailbox.
    */
   subject?: string | null;
   /**
-   * Filled in automatically when you send from here. For Zoho emails type e.g. "Erwan (contact@maisonceylon.com)".
+   * Filled in automatically when you send from here. For hand-typed emails type e.g. "Erwan (contact@maisonceylon.com)".
    */
   recipient?: string | null;
   /**
@@ -7878,6 +7880,7 @@ export interface WhatsappMessage {
     | boolean
     | null;
   status: 'received' | 'draft' | 'sent' | 'delivered' | 'read' | 'failed';
+  archived?: boolean | null;
   error?: string | null;
   waMessageId?: string | null;
   developer?: (number | null) | Developer;
@@ -7907,7 +7910,7 @@ export interface DeveloperActivity {
   createdAt: string;
 }
 /**
- * The Zoho mailboxes shown in the CMS mail client. Open the client at /cms/mail.
+ * The mailboxes shown in the CMS mail client. Open the client at /cms/mail.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "mail-accounts".
@@ -7917,11 +7920,11 @@ export interface MailAccount {
   email: string;
   displayName?: string | null;
   /**
-   * Filled in automatically from Zoho.
+   * Filled in automatically. (Old field name; it holds the mailbox id.)
    */
   zohoAccountId?: string | null;
   /**
-   * mock or zoho: which provider filled the cached mail.
+   * mock or google: which provider filled the cached mail.
    */
   source?: string | null;
   /**
@@ -7958,7 +7961,7 @@ export interface MailFolder {
 export interface MailMessage {
   id: number;
   /**
-   * <zohoAccountId>:<zohoMessageId>, so one Zoho message is one row.
+   * <account id>:<message id>, so one message is one row.
    */
   messageKey: string;
   account: number | MailAccount;
@@ -8324,6 +8327,38 @@ export interface Subscriber {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-issues".
+ */
+export interface NewsletterIssue {
+  id: number;
+  weekOf: string;
+  subject: string;
+  intro?: string | null;
+  items?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  status: 'draft' | 'sent' | 'skipped';
+  noticeSentAt?: string | null;
+  testSentAt?: string | null;
+  sentAt?: string | null;
+  sentCount?: number | null;
+  failedCount?: number | null;
+  /**
+   * Addresses the send failed for, one per line, with the error.
+   */
+  failedTo?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "articles".
  */
 export interface Article {
@@ -8538,6 +8573,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'subscribers';
         value: number | Subscriber;
+      } | null)
+    | ({
+        relationTo: 'newsletter-issues';
+        value: number | NewsletterIssue;
       } | null)
     | ({
         relationTo: 'team-members';
@@ -9971,6 +10010,7 @@ export interface WhatsappMessagesSelect<T extends boolean = true> {
   templateName?: T;
   templateParams?: T;
   status?: T;
+  archived?: T;
   error?: T;
   waMessageId?: T;
   developer?: T;
@@ -10264,6 +10304,26 @@ export interface SubscribersSelect<T extends boolean = true> {
   message?: T;
   source?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-issues_select".
+ */
+export interface NewsletterIssuesSelect<T extends boolean = true> {
+  weekOf?: T;
+  subject?: T;
+  intro?: T;
+  items?: T;
+  status?: T;
+  noticeSentAt?: T;
+  testSentAt?: T;
+  sentAt?: T;
+  sentCount?: T;
+  failedCount?: T;
+  failedTo?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

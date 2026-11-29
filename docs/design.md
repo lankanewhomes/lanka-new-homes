@@ -2898,7 +2898,12 @@ floor-plan and preview pages do not carry it yet.
 
 ### Newsletter template and preview (2026-11-18)
 - `renderNewsletter()` (src/lib/newsletter-email.ts) builds every marketing email: the unsubscribe line is a note row just above the dark footer (owner, 2026-11-23: the dark footer with the site blurb, www link and Follow us is ALWAYS the last thing in every email; all notes go above it), and the mail app's own Unsubscribe header is returned too. Send only to Contacts & subscribers with status `subscribed`.
-- /dashboard/newsletter (admin): subscriber counts, a sample newsletter in a frame with the unsubscribe line at the end, and the list of people who unsubscribed.
+- /dashboard/newsletter (admin): subscriber counts, this week's newsletter with its preview and buttons, the past issues, and the list of people who unsubscribed.
+
+### Weekly newsletter (2026-11-29)
+- Owner: "you need to send weekly emails newsletter ... what needs to be sent, once I approve it, you send it". Flow: every Thursday 03:30 UTC (9:00 am Sri Lanka) the worker calls `/api/cron/newsletter-draft`, which builds this week's draft (`src/lib/newsletter-weekly.ts`: projects and land that went live in the last 7 days, newest first, at most 6 + 4, plus articles from the last 14 days; nothing new = recently updated listings, flagged `empty`) into a `newsletter-issues` row (Payload-only, `supabase/migrations/20261129120000_newsletter_issues.sql`) and emails the owner the "ready to approve" notice (`src/lib/newsletter-approval-email.ts`, email design 23) once per week.
+- Nothing reaches subscribers until the owner approves: `/dashboard/newsletter` shows the draft (subject, opening line, items table, the real preview) with "Approve and send to N subscribers" (tick box first), "Send me a test copy" (owner's Gmail, `[TEST COPY]`), "Rebuild draft from the latest listings" and "Skip this week"; past issues table underneath. Server actions in `newsletter/actions.ts`; notice banner via `?notice=&ok=` like the Featured page.
+- Command line (`scripts/newsletter.ts`): `preview` (no database write, `OUT=` saves the HTML), `draft`, `test`, `send` (lists recipients only) and `send --apply` (the real send, sets `LEAD_ALERTS_LIVE=true`). Off the live site a send diverts one sample to the test inbox, like every other email channel. One issue per week; sent or skipped is final.
 
 ## Header mega menu (desktop)
 

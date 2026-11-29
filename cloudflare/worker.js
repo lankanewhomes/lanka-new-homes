@@ -45,6 +45,11 @@ export default {
     if (controller.cron === WEEKLY_REPORT_TICK && new Date(controller.scheduledTime).getUTCDay() === 0) {
       ctx.waitUntil(call("/api/cron/developer-weekly-report"));
     }
+    // Weekly newsletter draft: Thursdays only, same 03:30 UTC tick (9:00 am in Sri Lanka). Builds the draft and emails the owner a
+    // "ready to approve" notice; subscribers get nothing until the owner approves it in /dashboard/newsletter (owner, 2026-11-29).
+    if (controller.cron === WEEKLY_REPORT_TICK && new Date(controller.scheduledTime).getUTCDay() === 4) {
+      ctx.waitUntil(call("/api/cron/newsletter-draft"));
+    }
   },
 };
 

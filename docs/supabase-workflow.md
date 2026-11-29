@@ -99,9 +99,10 @@ any `scripts/*.ts` that calls `getPayload` *without* `NODE_ENV=production`
 Payload-only collections (no Supabase mirror, by design): `leads`,
 `analytics`, `payments`, `saved-listings`, and — added 2026-09-11 —
 `social-assets` and `social-posts` (generated reel/carousel URLs and the
-Facebook/Instagram post log; see `docs/social-publishing.md`). The public
-site never reads these, so nothing in `docs/supabase-schema.sql` changes
-when they do.
+Facebook/Instagram post log; see `docs/social-publishing.md`), and — added
+2026-11-29 — `newsletter-issues` (one weekly newsletter draft per week,
+table written by hand in `supabase/migrations/20261129120000_newsletter_issues.sql`
+because dev-mode push is off). The public site never reads these.
 
 ## Connection
 
