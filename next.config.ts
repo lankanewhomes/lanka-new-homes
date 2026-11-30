@@ -120,6 +120,16 @@ const nextConfig: NextConfig = {
       // site down), so it was removed. Do the lankanewhomes.com -> www.lankanewhomes.com redirect as a Cloudflare Redirect Rule instead.
       // Mistyped link seen in GA (Nov 2026): "ji-adore" instead of "j-adore".
       { source: "/projects/ji-adore-negombo", destination: "/projects/j-adore-negombo", permanent: true },
+      // 404s seen in GA (owner, 2026-11-30: "add redirects"). Misspelt project links go to the right page; removed floor plans go to
+      // their project (or, for the Ithiri add-on, the Bungalow Ithiri listing); a project never on the site goes to the projects list.
+      // Unpublished projects (Harbour View, Green Arcade, Oceanfront Marine Drive, Prime Marina 2, Viyathpura) are deliberately NOT
+      // redirected: the owner is checking them.
+      { source: "/projects/imaarat-bambalapititiya", destination: "/projects/imaarat-bambalapitiya", permanent: true },
+      { source: "/projects/lakefront-residences", destination: "/projects/lakefront-residencies", permanent: true },
+      { source: "/projects/vauxhall-dstrect", destination: "/projects/vauxhall-dstrct", permanent: true },
+      { source: "/projects/starbase-kadawatha", destination: "/projects", permanent: true },
+      { source: "/projects/villa-senehasa/floor-plans/bungalow-ithiri-add-on", destination: "/projects/bungalow-ithiri", permanent: true },
+      { source: "/projects/viman-ja-ela-apartments/floor-plans/:plan", destination: "/projects/viman-ja-ela-apartments", permanent: true },
       // Marina Square listing renamed 2026-11-09 (owner request).
       { source: "/projects/marina-square-colombo-15", destination: "/projects/marina-square-uptown-colombo", permanent: true },
       { source: "/listing-preview/marina-square-colombo-15", destination: "/listing-preview/marina-square-uptown-colombo", permanent: true },
