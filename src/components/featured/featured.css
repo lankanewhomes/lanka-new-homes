@@ -259,8 +259,10 @@
   .new-listings-section .featured-listings-grid > .fp-card { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
   /* Phone: the first Featured card starts under the heading and its sub-line (owner, 2026-11-29). The swipe row bleeds 14px past the
      text on both sides and snaps each card to its own edge, which pulled the first card 14px left of the heading; the snap line now
-     sits at the text edge. Featured sections only. */
-  .new-listings-section.fp-listings .featured-listings-grid { scroll-padding-inline: 14px; }
+     sits at the text edge. Featured first; New listings and Land for Sale the same from 2026-11-30 (owner: "do for new listings
+     and land for sale"), so every swipe row on the homepage starts under its heading. */
+  .new-listings-section .featured-listings-grid { scroll-padding-inline: 14px; }
+  .pg-page .new-listings-section .featured-listings-grid { scroll-padding-inline: 18px; } /* those pages bleed 18px, not 14 */
 }
 
 /* Badge bottom-right so the photo counter (1/6) on the left stays visible, never wraps */
