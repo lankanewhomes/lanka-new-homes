@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { projects } from "@/data/projects";
 import { getAllProjects, getProjectBySlug } from "@/lib/project-store";
 import { getDeveloperBySlug } from "@/lib/developer-store";
@@ -77,7 +77,10 @@ export default async function FloorPlanDetailPage({ params }: FloorPlanPageProps
   const project = await getProjectBySlug(slug);
   const floorPlan = project?.floorPlans.find((item) => item.slug === floorPlanId || item.id === floorPlanId);
 
-  if (!project || !floorPlan) return notFound();
+  if (!project) return notFound();
+  // A plan that was renamed or removed (Search Console 404s, owner 2026-12-01 "fix it"): send the visitor to the floor plans of the
+  // project, or to the project itself when it has none left, instead of a dead page.
+  if (!floorPlan) permanentRedirect(project.floorPlans.length > 0 ? `/projects/${project.slug}/floor-plans` : `/projects/${project.slug}`);
 
   const [developer, allProjects] = await Promise.all([getDeveloperBySlug(project.developerSlug), getAllProjects()]);
   const similarListings = pickSimilarListings(project, allProjects, 4);
