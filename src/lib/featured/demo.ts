@@ -19,10 +19,9 @@ import type { AddOnBooking, FeaturedPackage, FeaturedState } from "./types";
 // Kill switch: build with NEXT_PUBLIC_FEATURED_ENABLED=0 to turn every slot off again.
 export const FEATURED_DEMO = process.env.NEXT_PUBLIC_FEATURED_DEMO === "1"; // preview build only: demo data + noindex. Never on the live build.
 export const FEATURED_ENABLED = FEATURED_DEMO || process.env.NEXT_PUBLIC_FEATURED_ENABLED !== "0";
-// The /advertise pricing page is NOT live yet (owner, 2026-11-21: "don't make the advertise page live, keep a preview"). It only
-// exists on the preview build. To publish it later, build with NEXT_PUBLIC_ADVERTISE_PUBLIC=1.
-// Also visible on the local dev server (never in a production build), so the page can be checked without a preview build.
-export const ADVERTISE_PUBLIC = FEATURED_DEMO || process.env.NEXT_PUBLIC_ADVERTISE_PUBLIC === "1" || process.env.NODE_ENV === "development";
+// The /advertise pricing page is LIVE (owner, 2026-12-01: "I want /advertise"; it was preview-only since 2026-11-21).
+// Kill switch: build with NEXT_PUBLIC_ADVERTISE_PUBLIC=0 to hide it again (it then answers 404).
+export const ADVERTISE_PUBLIC = FEATURED_DEMO || process.env.NEXT_PUBLIC_ADVERTISE_PUBLIC !== "0";
 
 type DemoPlan = { developerSlug: string; tier: FeaturedTier; foundingPartner?: boolean };
 
