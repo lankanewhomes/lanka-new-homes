@@ -142,7 +142,7 @@ const nextConfig: NextConfig = {
       { source: "/developers/pantages-hotel", destination: "/developers", permanent: true },
       { source: "/developers/abans-group", destination: "/developers", permanent: true },
       { source: "/developers/rupan-new-construc", destination: "/developers", permanent: true },
-      { source: "/pricing", destination: "/advertise", permanent: true },
+      { source: "/pricing", destination: "/", permanent: true },
       { source: "/projects/cinnamon-grove-villas", destination: "/projects", permanent: true },
       // Marina Square listing renamed 2026-11-09 (owner request).
       { source: "/projects/marina-square-colombo-15", destination: "/projects/marina-square-uptown-colombo", permanent: true },
