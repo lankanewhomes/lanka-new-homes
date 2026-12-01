@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/_next/static/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
+      // Search result pages (/search?q=Godagama, /search?city=Mirissa) filter in the browser, so for a town with no listings Google sees
+      // an empty page and reports a "Soft 404" (28 of them, Search Console 2026-12-01). Keep them out of the index; links still followed.
+      { source: "/search", has: [{ type: "query", key: "q" }], headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
+      { source: "/search", has: [{ type: "query", key: "city" }], headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
       {
         source: "/:path*",
         headers: [
@@ -130,6 +134,16 @@ const nextConfig: NextConfig = {
       { source: "/projects/starbase-kadawatha", destination: "/projects", permanent: true },
       { source: "/projects/villa-senehasa/floor-plans/bungalow-ithiri-add-on", destination: "/projects/bungalow-ithiri", permanent: true },
       { source: "/projects/viman-ja-ela-apartments/floor-plans/:plan", destination: "/projects/viman-ja-ela-apartments", permanent: true },
+      // Search Console "Not found (404)" export, 2026-12-01 (owner: "fix it"). /land/<name>/plots was the lot-map page removed on
+      // 2026-10-19 (149 of the 184 dead addresses): send each to its land listing. Developers no longer on the site go to the developer
+      // list, the old /pricing page to /advertise (where the packages now live), and Cinnamon Grove Villas (never listed) to /projects.
+      { source: "/land/:slug/plots", destination: "/land/:slug", permanent: true },
+      { source: "/land/:slug/plots/:rest*", destination: "/land/:slug", permanent: true },
+      { source: "/developers/pantages-hotel", destination: "/developers", permanent: true },
+      { source: "/developers/abans-group", destination: "/developers", permanent: true },
+      { source: "/developers/rupan-new-construc", destination: "/developers", permanent: true },
+      { source: "/pricing", destination: "/advertise", permanent: true },
+      { source: "/projects/cinnamon-grove-villas", destination: "/projects", permanent: true },
       // Marina Square listing renamed 2026-11-09 (owner request).
       { source: "/projects/marina-square-colombo-15", destination: "/projects/marina-square-uptown-colombo", permanent: true },
       { source: "/listing-preview/marina-square-colombo-15", destination: "/listing-preview/marina-square-uptown-colombo", permanent: true },
