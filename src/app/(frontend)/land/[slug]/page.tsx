@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: LandPageProps): Promise<Metad
     title: fitTitle(`${land.title} - Land for Sale in ${land.location}`, `${land.title} - Land for Sale`),
     description: land.summary?.trim() || fallbackLandDescription(land),
     alternates: { canonical: `/land/${land.slug}`, types: { "text/markdown": `/llms/land/${land.slug}.md` } },
-    robots: land.status === "Sold" ? { index: false, follow: true } : undefined,
+    // Sold land stays indexable, like sold-out projects (owner, 2026-12-01: "bring it back. sold land"); it was noindex since 2026-09-02.
   }, { socialTitle: `${land.title} - Land for Sale in ${land.location}`, image: land.heroImage, imageAlt: land.title });
 }
 

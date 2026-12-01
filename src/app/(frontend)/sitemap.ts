@@ -232,9 +232,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: imagesOrEmpty(developer.logo),
   }));
 
-  // Sold land pages are noindex (land/[slug]/page.tsx), so they stay out of the sitemap: listing them sent Google 66 mixed signals
-  // ("Excluded by noindex" in Search Console, owner 2026-12-01 "fix it").
-  const landRoutes: MetadataRoute.Sitemap = lands.filter((land) => land.status !== "Sold").map((land) => ({
+  // Sold land is listed and indexable again, like sold-out projects (owner, 2026-12-01: "bring it back. sold land").
+  const landRoutes: MetadataRoute.Sitemap = lands.map((land) => ({
     url: toAbsoluteUrl(`/land/${land.slug}`),
     lastModified: now,
     changeFrequency: "weekly",
