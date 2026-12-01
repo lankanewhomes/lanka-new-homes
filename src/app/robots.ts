@@ -20,7 +20,6 @@ export default function robots(): MetadataRoute.Robots {
     "/admin-login",
     "/listing-preview/",
     "/neighborhood-preview/",
-    "/pricing-preview",
     "/*?*view=map*",
     "/*?*&*",
   ];
