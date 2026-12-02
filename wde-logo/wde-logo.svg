@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="1040" height="240" role="img" aria-label="WDE – Web Design Etobicoke">
+  <g>
+    <rect width="120" height="120" rx="24" fill="#0F2A4A"/>
+    <path d="M0 24a24 24 0 0 1 24-24h72a24 24 0 0 1 24 24v10H0z" fill="#16406E"/>
+    <circle cx="20" cy="17" r="4.5" fill="#FF6B4A"/>
+    <circle cx="34" cy="17" r="4.5" fill="#FFC857"/>
+    <circle cx="48" cy="17" r="4.5" fill="#2EC4B6"/>
+    <g fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 54 L19 94 L26 70 L33 94 L40 54"/>
+      <path d="M52 54 V94 H58 A15 20 0 0 0 58 54 Z"/>
+      <path d="M106 54 H88 V94 H106"/>
+    </g>
+    <path d="M91 74 H103" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g font-family="'Helvetica Neue', Arial, sans-serif" fill="#0F2A4A">
+    <text x="146" y="62" font-size="44" font-weight="800" textLength="286" lengthAdjust="spacingAndGlyphs">WEB DESIGN</text>
+    <text x="148" y="100" font-size="30" font-weight="600" textLength="284" lengthAdjust="spacing" fill="#2EC4B6">ETOBICOKE</text>
+  </g>
+</svg>
