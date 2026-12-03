@@ -488,7 +488,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "gray",
         body: "Five mistakes cause most of the damage.",
         image: { src: "https://media.lankanewhomes.com/blog/before-buying-land-in-sri-lanka/land-mistakes-t.png", alt: "Five costly mistakes when buying land" },
-        callout: "Ask your lawyer for the full cost: stamp duty, legal and notary fees, and registration. If someone sells for the owner under a power of attorney, check their authority. Not a Sri Lankan citizen? Special rules apply, so get legal advice first.",
+        callout: "Ask your lawyer for the full cost: stamp duty, legal and notary fees, and registration. If someone sells for the owner under a power of attorney, check their authority. Not a Sri Lankan citizen? Special rules apply, so get legal advice first. Living abroad and planning to return? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad).",
       },
     ],
     cta: {
@@ -697,7 +697,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "What should you do next?",
         tone: "sage",
-        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay.",
+        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad).",
       },
     ],
     cta: {
@@ -791,7 +791,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "What should you do next?",
         tone: "gray",
-        body: "If property is your route, compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka), look at the [area guides](/neighborhoods), and read about [investment property](/guides/investment-property) if you plan to rent the home out while you live abroad.",
+        body: "If property is your route, compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka), look at the [area guides](/neighborhoods), and read about [investment property](/guides/investment-property) if you plan to rent the home out while you live abroad. Planning to live in Sri Lanka again? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad).",
       },
     ],
     cta: {
@@ -803,7 +803,7 @@ export const blogPosts: Record<string, BlogPost> = {
       ],
     },
   },
-  // DRAFT 2026-12-02 (owner: "lets do 8 ... get images from unsplash, pexels ... let me see the preview"), article 8 of the "Sri Lankans abroad" list.
+  // PUBLISHED 2026-12-02 (owner: "push it", after previewing the draft). Written the same day (owner: "lets do 8 ... get images from unsplash, pexels"), article 8 of the "Sri Lankans abroad" list.
   // Research: Ubersuggest (moving back to sri lanka: 20 a month; sri lanka dual citizenship: 2,900, covered by the live dual citizenship article, so this
   // post links to it instead of repeating it) and AI SEO Crew; Land (Restrictions on Alienation) Act text (section 2 bars transfers to foreigners, section
   // 3(1)(b) condominium parcels paid by inward foreign remittance, 3(1)(d) inheritance or gift, 3(1)(e) dual citizens; consolidated copy with the 2017 and
@@ -823,7 +823,6 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-02",
     readMinutes: 7,
-    draft: true,
     heroImage: "https://media.lankanewhomes.com/projects/the-palace-gampaha/gallery/the-palace-gampaha_apartment-blocks-and-pool.jpg",
     heroImageAlt: "Apartment blocks and a swimming pool at a completed home in Gampaha",
     intro:

@@ -37,6 +37,7 @@ export async function GET() {
     `- [Questions to ask a developer before you buy](${site}/blog/questions-to-ask-before-buying-a-home-in-sri-lanka): deeds, payment schedules, build progress, finishes and late handover`,
     `- [Land, apartment or house in Sri Lanka](${site}/blog/land-apartment-or-house-in-sri-lanka): cost, work and risk of each choice`,
     `- [Sri Lanka dual citizenship: how to apply, cost and the 2026 rules](${site}/blog/sri-lanka-dual-citizenship-new-rules-2026): online applications, the age limit for children, fees, the seven ways to qualify and what it means for home buyers`,
+    `- [Moving back to Sri Lanka after years abroad](${site}/blog/moving-back-to-sri-lanka-after-years-abroad): citizenship status, tax residency, bank accounts, where to live, ready homes or land, title checks, Customs allowances and paying from abroad`,
     `- [For developers](${site}/for-developers): how developers list projects`,
     `- [About](${site}/about)`,
     `- [Contact](${site}/contact)`,
