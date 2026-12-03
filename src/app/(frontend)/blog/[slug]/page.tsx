@@ -117,6 +117,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {section.image ? (
               <figure className="blog-article-figure">
                 <Image src={section.image.src} alt={section.image.alt} width={1200} height={675} sizes="(min-width: 860px) 760px, 100vw" />
+                {section.image.credit ? <figcaption className="blog-article-figure-credit">{section.image.credit}</figcaption> : null}
               </figure>
             ) : null}
             {section.bullets ? (
@@ -148,6 +149,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </section>
           );
         })}
+        {post.sources?.length ? (
+          <section className="blog-article-sources" aria-label="Sources">
+            <h2>Sources</h2>
+            <ul>
+              {post.sources.map((source) => (
+                <li key={source.href}>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer nofollow">{source.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
 
       <div className="blog-article-cta">

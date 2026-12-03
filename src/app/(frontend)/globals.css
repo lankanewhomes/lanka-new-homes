@@ -21620,6 +21620,14 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 .blog-article-body a.blog-example { text-decoration: none; color: #1f1f1f; }
 .blog-article-body a.blog-example:hover { color: #1f1f1f; }
 
+/* Blog: small muted photo credit under a free-licence photo, and the short Sources list at the end of an article (owner, 2026-12-02). */
+.blog-article-figure-credit { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #6b6355; }
+.blog-article-body section.blog-article-sources { margin: 8px 0 0; padding: 0; }
+.blog-article-body .blog-article-sources h2 { margin: 0 0 10px; font-size: 18px; }
+.blog-article-sources ul { margin: 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.6; color: #6b6355; }
+.blog-article-sources a { color: #6b6355; text-decoration-color: #c9c3b3; }
+.blog-article-sources a:hover { color: #1f1f1f; }
+
 /* Listing and directory pages: links as one row of buttons instead of the About text (owner, 2026-11-27). */
 .seo-link-buttons { margin: 32px 0 8px; }
 .seo-link-buttons-heading { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #1f1f1f; }
