@@ -10,6 +10,9 @@ export type BlogSection = {
   bullets?: string[];
   /** Illustration shown between the paragraph and the list. */
   image?: { src: string; alt: string; /** Small muted line under the photo, e.g. "Photo: Pexels". */ credit?: string };
+  /** A row of small captioned photos (e.g. four areas), shown where `image` would be. `galleryCredit` is the muted credit line under the row. */
+  gallery?: { src: string; alt: string; caption: string }[];
+  galleryCredit?: string;
   /** Real listings that show the point (owner, 2026-11-27: "update with visuals… i want the user engaging… use the images from the website").
    * Shown as photo cards that open the listing; one card is wide, two or three sit in a row. */
   examples?: BlogExample[];
@@ -812,19 +815,19 @@ export const blogPosts: Record<string, BlogPost> = {
     path: "/blog/moving-back-to-sri-lanka-after-years-abroad",
     metaTitle: "Moving Back to Sri Lanka: What to Know Before You Buy",
     metaDescription:
-      "Moving back to Sri Lanka after years abroad? Your citizenship status, renting first, where to live, Customs allowances and how to buy a home or land safely.",
+      "Moving back to Sri Lanka after years abroad? Citizenship, tax, bank accounts, where to live, title checks and how to buy a home or land safely.",
     title: "Moving Back to Sri Lanka After Years Abroad: What to Know Before You Buy",
     excerpt:
       "Your citizenship status decides how you can buy. Here is what to sort out, in order, before you pay a deposit on a home or land in Sri Lanka.",
     category: "Buying guide",
     author: "LankaNewHomes",
     publishDate: "2026-12-02",
-    readMinutes: 5,
+    readMinutes: 7,
     draft: true,
     heroImage: "https://media.lankanewhomes.com/projects/the-palace-gampaha/gallery/the-palace-gampaha_apartment-blocks-and-pool.jpg",
     heroImageAlt: "Apartment blocks and a swimming pool at a completed home in Gampaha",
     intro:
-      "Before you buy a home in Sri Lanka after years abroad, settle three things: your citizenship status, where you will live, and who will check the paperwork. Status comes first, because Sri Lankan law bars land transfers to foreigners but exempts dual citizens. This guide takes the steps in order, with figures from Sri Lanka Customs and listings from LankaNewHomes in December 2026. It is general information, not legal advice.",
+      "Before you buy a home in Sri Lanka after years abroad, settle three things: your citizenship status, where you will live, and who will check the paperwork. Status comes first, because Sri Lankan law bars land transfers to foreigners but exempts dual citizens. This guide takes the steps in order, from citizenship, tax and bank accounts to choosing an area, checking the title and shipping your belongings. Figures come from Sri Lankan government pages, and listing counts from LankaNewHomes in December 2026. It is general information, not legal advice.",
     sections: [
       {
         heading: "Quick answer",
@@ -832,6 +835,7 @@ export const blogPosts: Record<string, BlogPost> = {
         body: "Sort out your status, rent first, then buy something you can inspect.",
         bullets: [
           "If you gave up your Sri Lankan citizenship, the law treats you as a foreigner for land, unless you hold dual citizenship.",
+          "Once you live in Sri Lanka for 183 days or more in a year, you are likely to be a tax resident. Ask a tax adviser before you move.",
           "Rent for a few months before you buy, if you can.",
           "A finished home is the easier first purchase after years away.",
           "Pay by bank transfer, and have your own attorney-at-law check the documents.",
@@ -841,19 +845,32 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "Can you buy property if you left Sri Lanka years ago?",
         tone: "gray",
         body: "It depends on your citizenship today. If you still hold Sri Lankan citizenship, you buy like any other citizen. If you took another passport and your Sri Lankan citizenship ended, the Land (Restrictions on Alienation) Act bars you from receiving land, unless an exemption applies.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/paperwork.jpg", alt: "An open passport with entry stamps on top of a travel map", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/flag.jpg", alt: "The Sri Lankan flag, with its golden lion, flying against a pale sky", credit: "Photo: Pexels" },
         bullets: [
           "A dual citizen of Sri Lanka is exempt. Our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) covers how to apply and what it costs.",
           "A condominium unit is exempt, if the whole price is paid up front through an inward foreign remittance before the deed is signed.",
           "Land you inherit, or receive as a gift, from a close relative who owns it is exempt.",
         ],
-        callout: "Not sure which group you are in? Ask an attorney-at-law before you pay a deposit. Our [guide for foreign buyers](/guides/foreigners-buying-property) explains the other routes.",
+        callout: "Not sure which group you are in? Ask an attorney-at-law before you pay a deposit. Our [guide for foreign buyers](/guides/foreigners-buying-property) explains the other routes, and the [golden visa guide](/guides/golden-visa) covers family members who are not Sri Lankan.",
+      },
+      {
+        heading: "What changes on paper when you move back?",
+        tone: "sage",
+        body: "Buying is only part of it. Three other things change the day you start living in Sri Lanka again: your tax position, your bank accounts and your family's visas.",
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/street.jpg", alt: "A Sri Lankan town street at dusk with old shopfronts and tuk-tuks", credit: "Photo: Unsplash" },
+        bullets: [
+          "Tax: under the Inland Revenue Act you count as a tax resident if you live in Sri Lanka, or spend 183 days or more there in a 12-month period. Residents are taxed on worldwide income. The rules on income earned abroad were changed in 2025 and have been amended since, so ask a tax adviser before you move.",
+          "Bank accounts: the old NRFC and RFC accounts are now Personal Foreign Currency Accounts. A Sri Lankan who works abroad can hold the non-resident kind while abroad and for 182 days after returning, then the resident kind once living in Sri Lanka. Take your passport, NIC or driving licence, and ask your bank which account you should hold.",
+          "Family: a spouse or child with a foreign passport needs a visa to live in Sri Lanka. The Department of Immigration and Emigration has residence visa categories for a foreign spouse of a Sri Lankan citizen and for children of Sri Lankan parents.",
+          "Passport and ID: a Sri Lankan abroad can apply for a passport through the nearest Sri Lankan mission. Keep your NIC and birth certificate safe, because the Department asks for both.",
+        ],
+        callout: "Do these in your first month back, before you commit to a purchase. Your tax position and your visa can decide how much home you can afford.",
       },
       {
         heading: "Should you rent first, or buy straight away?",
         tone: "cream",
         body: "Our advice is to rent for the first few months, if you can. Roads, traffic and the places people choose to live all change in a few years. Living in an area shows you what a brochure does not.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/keys.jpg", alt: "A smiling couple holding the keys to their new home among moving boxes", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/house.jpg", alt: "A white Sri Lankan house with a red tiled roof, wooden windows and potted plants", credit: "Photo: Unsplash" },
         bullets: [
           "Drive the daily trip to school and work at the hours you will travel.",
           "Visit in the rainy season, and ask neighbours whether the road or the land floods.",
@@ -865,12 +882,18 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "Where in Sri Lanka should you live?",
         tone: "gray",
         body: "Most new homes are around Colombo. Of the 145 projects on LankaNewHomes in December 2026, 99 are in Colombo district, 18 in Gampaha, 5 in Kandy and 4 in Galle. Of the 350 land listings, 135 are in Colombo district, 64 in Gampaha, 39 in Kalutara, 27 in Galle, 26 in Kurunegala and 16 in Kandy.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/hero.jpg", alt: "The Colombo skyline at dusk, reflected in Beira Lake", credit: "Photo: Pexels" },
+        gallery: [
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-colombo.jpg", alt: "The Colombo skyline at dusk, reflected in Beira Lake", caption: "Colombo" },
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-kandy.jpg", alt: "Kandy town around its lake, seen from the hills", caption: "Kandy" },
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-galle.jpg", alt: "Galle Fort and its lighthouse beside the sea", caption: "Galle" },
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-hills.jpg", alt: "Green tea country in Sri Lanka's hill country", caption: "Hill country" },
+        ],
+        galleryCredit: "Photos: Pexels (Colombo, Kandy, hill country) and Unsplash (Galle)",
         bullets: [
-          "Colombo and its suburbs: the widest choice, close to work, schools and hospitals. See [homes in Colombo](/projects/colombo).",
-          "Gampaha: towns such as Negombo, Kadawatha and Wattala, north of Colombo.",
-          "Kandy and the hill country: a cooler climate and a quieter pace, with fewer new homes to choose from.",
-          "Galle and the south coast: a coastal setting, with fewer listings.",
+          "Colombo and its suburbs: the widest choice, close to work, schools and hospitals. See [homes in Colombo](/projects/colombo), or the areas of [Malabe](/neighborhoods/malabe), [Kottawa](/neighborhoods/kottawa), [Thalawathugoda](/neighborhoods/thalawathugoda) and [Battaramulla](/neighborhoods/battaramulla).",
+          "Gampaha: towns such as [Gampaha](/neighborhoods/gampaha), [Kadawatha](/neighborhoods/kadawatha) and [Wattala](/neighborhoods/wattala), north of Colombo. See the [land in Gampaha district](/land/district/gampaha).",
+          "Kandy and the hill country: a cooler climate and a quieter pace, with fewer new homes to choose from. See [houses in Kandy](/projects/houses-for-sale-in-kandy), [Digana](/neighborhoods/digana) and [Nuwara Eliya](/neighborhoods/nuwara-eliya).",
+          "Galle and the south coast: a coastal setting, with fewer listings. See [Galle](/neighborhoods/galle), [Ahangama](/neighborhoods/ahangama), the [south coast](/neighborhoods/south-coast) and [land in Galle district](/land/district/galle).",
         ],
         callout: "Compare the areas first in our [area guides](/neighborhoods).",
       },
@@ -883,7 +906,7 @@ export const blogPosts: Record<string, BlogPost> = {
           { name: "The Palace, Gampaha", href: "/projects/the-palace-gampaha", src: "https://media.lankanewhomes.com/projects/the-palace-gampaha/gallery/the-palace-gampaha_apartment-blocks-and-pool.jpg", alt: "Apartment blocks and a swimming pool at The Palace in Gampaha", note: "Completed apartments in Gampaha, from Rs. 25 million" },
         ],
         body: "Often, yes. A finished home lets you inspect the real building and move in without managing a build. 22 of the 145 projects on LankaNewHomes are completed. Here are three, with their starting prices.",
-        callout: "See every [new home for sale](/projects), and check the status on each listing.",
+        callout: "See every [new home for sale](/projects), and check the status on each listing. For typical prices, read [apartment prices in Colombo](/guides/apartment-prices-in-colombo) and [house prices in Sri Lanka](/guides/house-prices-in-sri-lanka).",
       },
       {
         heading: "What if you want to build your own home?",
@@ -894,8 +917,11 @@ export const blogPosts: Record<string, BlogPost> = {
           { name: "Premier, Kadawatha", href: "/land/premier-kadawatha", src: "https://media.lankanewhomes.com/lands/premier-kadawatha/gallery/premier-kadawatha_photo-01.jpg", alt: "A tree-lined road through the plots at Premier in Kadawatha", note: "Plots in Kadawatha, from Rs. 925,000 a perch" },
         ],
         body: "Land gives you control, and also work: approvals, a builder and many decisions, often from abroad. On LankaNewHomes, 284 of the 350 [land listings](/land) are available. Prices are quoted per perch.",
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/paddy.jpg", alt: "The sun setting over a paddy field and village houses in Sri Lanka", credit: "Photo: Unsplash" },
         bullets: [
           "Ask an attorney-at-law to trace the title before you pay. Read [how to check land before you buy](/blog/before-buying-land-in-sri-lanka).",
+          "Ask whether the land is under title registration (the Bim Saviya programme). There, the Registration of Title Act, No. 21 of 1998, gives the owner a state guarantee, and a court can order compensation from the Title Insurance Fund. Claims must reach court within three years. Elsewhere, ownership is traced through the registered deeds.",
+          "Start with the [guide to buying land in Sri Lanka](/guides/buy-land-in-sri-lanka), then see the [best land for sale around Colombo](/land/best-land-for-sale-in-colombo).",
           "Choose a builder whose finished homes you can visit.",
           "Compare the cost and the wait with [buying a ready home](/blog/land-apartment-or-house-in-sri-lanka).",
         ],
@@ -905,7 +931,7 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "How do you bring your things home?",
         tone: "gray",
         body: "Sri Lanka Customs sets a duty-free allowance by how long you were abroad. For more than 365 days it lists US$1,750 for goods bought at the duty-free shop and US$1,000 for unaccompanied baggage.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/airport.jpg", alt: "A mother crouching beside her young daughter, who sits on a suitcase in an airport corridor", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/market.jpg", alt: "Workers moving sacks of goods on a hand cart in a busy Colombo street market", credit: "Photo: Pexels" },
         bullets: [
           "Under 90 days abroad: US$187.50 at the duty-free shop and US$125 unaccompanied. Between 90 and 365 days: US$625 and US$500.",
           "Customs adds a further allowance for passengers who have remitted foreign currency to Sri Lanka, from US$600 (US$2,400 to US$4,799 sent) up to US$4,800 (US$24,000 or more).",
@@ -917,23 +943,33 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "How do you pay and handle the paperwork from abroad?",
         tone: "sage",
         body: "Keep every step traceable and in writing. Most of the risk in buying from abroad is in what nobody wrote down.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/family-call.jpg", alt: "A man on a video call with his family on a laptop", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/villa.jpg", alt: "A villa veranda with white columns, palm trees and a pool on Sri Lanka's south coast", credit: "Photo: Unsplash" },
         bullets: [
           "Pay by bank transfer to the account named in the agreement, never in cash, and keep every transfer record.",
           "If you buy an apartment on a foreign passport, the whole price must come as an inward foreign remittance before the deed is signed.",
           "Ask your attorney whether you need a power of attorney, and where it must be signed and attested.",
-          "Ask for a written list of every cost: stamp duty, legal fees and registration.",
+          "Ask for a written list of every cost: stamp duty, legal fees and registration. Stamp duty on property transfers goes to the provincial councils, so the amount depends on the transfer, and your attorney should give you the figure in writing.",
         ],
         callout: "Choose your own attorney-at-law. Do not use one chosen by the seller.",
       },
       {
         heading: "What should you do next?",
         tone: "cream",
-        body: "Work in this order. Confirm your citizenship status, then apply for [dual citizenship](/blog/sri-lanka-dual-citizenship-new-rules-2026) if you need it. Rent for a few months. Shortlist two or three homes or plots, using our [new homes](/projects), [land](/land) and [area guides](/neighborhoods). Then ask an attorney to check the documents before you pay.",
+        body: "Work in this order, and give each step the time it needs.",
+        bullets: [
+          "Before you fly: confirm your citizenship status, and apply for [dual citizenship](/blog/sri-lanka-dual-citizenship-new-rules-2026) if you need it. Talk to a tax adviser, and check what Customs lets you bring.",
+          "In the first month: open the right bank accounts, sort out your family's visas and rent a home.",
+          "In the first three months: learn two or three areas, using our [area guides](/neighborhoods), then shortlist homes or plots from our [new homes](/projects) and [land](/land).",
+          "Before you pay: have your own attorney check the documents, trace the title and list every cost.",
+          "Plan to rent the home out while you are still abroad? Read our [investment property guide](/guides/investment-property).",
+        ],
       },
     ],
     sources: [
       { label: "Sri Lanka Customs: travellers and baggage allowances", href: "https://customs.gov.lk/personal/travellers" },
+      { label: "Registrar General's Department: title registration (Bim Saviya) and the Title Insurance Fund", href: "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/title/title-registration" },
+      { label: "National Savings Bank: Personal Foreign Currency Accounts", href: "https://www.nsb.lk/?p=1306" },
+      { label: "Inland Revenue Act, No. 24 of 2017", href: "https://www.documents.gov.lk/view/acts/2017/10/24-2017_E.pdf" },
       { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy)", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
     ],
     cta: {

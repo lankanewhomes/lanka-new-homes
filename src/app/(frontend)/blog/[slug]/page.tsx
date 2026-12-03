@@ -120,6 +120,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {section.image.credit ? <figcaption className="blog-article-figure-credit">{section.image.credit}</figcaption> : null}
               </figure>
             ) : null}
+            {section.gallery?.length ? (
+              <figure className="blog-gallery">
+                <div className="blog-gallery-grid">
+                  {section.gallery.map((photo) => (
+                    <div key={photo.src} className="blog-gallery-item">
+                      <span className="blog-gallery-media">
+                        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 860px) 170px, 50vw" className="blog-gallery-img" />
+                      </span>
+                      <span className="blog-gallery-caption">{photo.caption}</span>
+                    </div>
+                  ))}
+                </div>
+                {section.galleryCredit ? <figcaption className="blog-article-figure-credit">{section.galleryCredit}</figcaption> : null}
+              </figure>
+            ) : null}
             {section.bullets ? (
               <ul className="blog-article-list">
                 {section.bullets.map((item) => (
@@ -135,7 +150,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       <Image src={example.src} alt={example.alt} fill sizes="(min-width: 860px) 320px, 100vw" className="blog-example-img" />
                     </span>
                     <span className="blog-example-text">
-                      <span className="blog-example-eyebrow">On LankaNewHomes</span>
                       <span className="blog-example-name">{example.name}</span>
                       <span className="blog-example-note">{example.note}</span>
                       <span className="blog-example-more">View listing <span aria-hidden="true">→</span></span>
