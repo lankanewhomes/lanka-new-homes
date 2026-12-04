@@ -24,6 +24,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/guides/house-prices-in-sri-lanka": "House Prices in Sri Lanka",
   "/guides/buy-land-in-sri-lanka": "Buying Land in Sri Lanka",
   "/land": "Land for Sale",
+  "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad": "Retiring in Sri Lanka",
   "/projects/houses-for-sale-in-colombo": "Houses in Colombo",
   "/projects/cheap-apartments-for-sale-in-colombo": "Cheap Apartments in Colombo",
   "/projects/luxury-apartments-for-sale-in-colombo": "Luxury Apartments in Colombo",

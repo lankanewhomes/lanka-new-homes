@@ -697,7 +697,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "What should you do next?",
         tone: "sage",
-        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad).",
+        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad). Choosing a home for retirement? Read the [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
       },
     ],
     cta: {
