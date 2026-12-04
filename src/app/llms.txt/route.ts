@@ -38,6 +38,7 @@ export async function GET() {
     `- [Land, apartment or house in Sri Lanka](${site}/blog/land-apartment-or-house-in-sri-lanka): cost, work and risk of each choice`,
     `- [Sri Lanka dual citizenship: how to apply, cost and the 2026 rules](${site}/blog/sri-lanka-dual-citizenship-new-rules-2026): online applications, the age limit for children, fees, the seven ways to qualify and what it means for home buyers`,
     `- [Moving back to Sri Lanka after years abroad](${site}/blog/moving-back-to-sri-lanka-after-years-abroad): citizenship status, tax residency, bank accounts, where to live, ready homes or land, title checks, Customs allowances and paying from abroad`,
+    `- [Retiring in Sri Lanka: a guide for Sri Lankans abroad](${site}/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad): citizenship status, healthcare, how income reaches you, where to live, retirement communities and what to check in a home`,
     `- [For developers](${site}/for-developers): how developers list projects`,
     `- [About](${site}/about)`,
     `- [Contact](${site}/contact)`,

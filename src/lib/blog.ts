@@ -791,7 +791,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "What should you do next?",
         tone: "gray",
-        body: "If property is your route, compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka), look at the [area guides](/neighborhoods), and read about [investment property](/guides/investment-property) if you plan to rent the home out while you live abroad. Planning to live in Sri Lanka again? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad).",
+        body: "If property is your route, compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka), look at the [area guides](/neighborhoods), and read about [investment property](/guides/investment-property) if you plan to rent the home out while you live abroad. Planning to live in Sri Lanka again? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad). Retiring there? Read [retiring in Sri Lanka: a guide for Sri Lankans abroad](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
       },
     ],
     cta: {
@@ -961,6 +961,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "In the first three months: learn two or three areas, using our [area guides](/neighborhoods), then shortlist homes or plots from our [new homes](/projects) and [land](/land).",
           "Before you pay: have your own attorney check the documents, trace the title and list every cost.",
           "Plan to rent the home out while you are still abroad? Read our [investment property guide](/guides/investment-property).",
+          "Coming back to retire? Read our [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad) for healthcare, money and what to check in a home.",
         ],
       },
     ],
@@ -992,7 +993,6 @@ export const blogPosts: Record<string, BlogPost> = {
   "retiring-in-sri-lanka-guide-for-sri-lankans-abroad": {
     slug: "retiring-in-sri-lanka-guide-for-sri-lankans-abroad",
     path: "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad",
-    draft: true,
     metaTitle: "Retiring in Sri Lanka: A Guide for Sri Lankans Abroad",
     metaDescription:
       "Retiring in Sri Lanka after living abroad? Citizenship, visas for family, healthcare, money, where to live and what to check in a retirement home.",
