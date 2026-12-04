@@ -981,6 +981,169 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Check your citizenship status", "Rent first, then shortlist", "Have your attorney check before you pay"],
     },
   },
+  // DRAFT 2026-12-04 (owner: "create me an article, you choose from the list"). Article 7 of the "Sri Lankans abroad" list, chosen because it pairs with the
+  // Greendale retirement reels made the same day and has real search demand (Ubersuggest: "retire in sri lanka" 320 a month globally, Feb and Sep peaks of 590).
+  // Research: UNFPA Sri Lanka issue brief 2024 (one in four over 60 by 2041, from 12.4% in 2012); Protection of the Rights of Elders Act, No. 9 of 2000 (section 44:
+  // "elder" means over sixty; National Council for Elders, sections 2 and 12); National Council for Elders annual report 2021 (elders' identity cards); Department of
+  // Immigration and Emigration pages (My Dream Home and Resident Guest Scheme are now extensions only for existing holders; a "relation of a Sri Lankan citizen"
+  // category exists); WHO health system review (free medicines and investigations, government the main inpatient provider); UK Home Office country note 2024
+  // (public system free for citizens, life expectancy). Listing facts from our two retirement listings (llms markdown, 2026-12-04). Retirement-visa fees, pension
+  // remittance rules and deposit rates are NOT stated: CBSL pages return 403 to fetchers and the visa figures on third-party sites conflict.
+  "retiring-in-sri-lanka-guide-for-sri-lankans-abroad": {
+    slug: "retiring-in-sri-lanka-guide-for-sri-lankans-abroad",
+    path: "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad",
+    draft: true,
+    metaTitle: "Retiring in Sri Lanka: A Guide for Sri Lankans Abroad",
+    metaDescription:
+      "Retiring in Sri Lanka after living abroad? Citizenship, visas for family, healthcare, money, where to live and what to check in a retirement home.",
+    title: "Retiring in Sri Lanka: A Complete Guide for Sri Lankans Living Abroad",
+    excerpt:
+      "Your passport decides how you can buy, and your health decides where you should. Here is what to settle, in order, before you retire in Sri Lanka.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-04",
+    readMinutes: 8,
+    heroImage: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-photo.jpg",
+    heroImageAlt: "A completed blue single-storey retirement cottage with a porch and flowering trees in Athurugiriya",
+    intro:
+      "Before you retire in Sri Lanka, settle four things: your citizenship status, your healthcare, how your income will reach you, and a home that suits you at 70 as well as at 60. Status comes first, because Sri Lankan law bars land transfers to foreigners but exempts dual citizens. This guide takes the four in order, then looks at where to live and what to check in a retirement home. Figures come from Sri Lankan government pages, UNFPA and the WHO, and listing details from LankaNewHomes in December 2026. It is general information, not legal advice.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "Fix your status, pick a home close to good care, and check the paperwork before you pay.",
+        bullets: [
+          "If you still hold Sri Lankan citizenship, or hold dual citizenship, you buy like any citizen. If you gave up your citizenship, the law treats you as a foreigner for land.",
+          "Sri Lanka's state hospitals are free at the point of use, but private care is paid for and specialist waits can be long. Live within reach of a hospital.",
+          "Ask your pension provider and a tax adviser how your income will reach Sri Lanka before you move.",
+          "A ready home on one level, or with a working lift, is easier at 70 than a plan on paper.",
+          "Have your own attorney-at-law check the documents, and pay by bank transfer.",
+        ],
+      },
+      {
+        heading: "Is Sri Lanka ready for older residents?",
+        tone: "gray",
+        body: "More of the country is growing old. UNFPA says one in four Sri Lankans will be over 60 by 2041, up from 12.4% at the 2012 census. The law has a place for older people: the Protection of the Rights of Elders Act, No. 9 of 2000, defines an elder as anyone over sixty and set up a National Council for Elders to protect their welfare and rights.",
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/coast.jpg", alt: "A quiet palm-lined beach on Sri Lanka's south coast near Tangalle", credit: "Photo: Unsplash" },
+        bullets: [
+          "The National Council for Elders issues identity cards for senior citizens. It issued 43,364 new cards in 2021.",
+          "Banks treat people aged 60 and over as senior citizens under a Central Bank directive, and offer special deposit rates. Ask each bank for its current rate.",
+        ],
+        callout: "Ask the National Secretariat for Elders which benefits you can claim, and keep your Sri Lankan National Identity Card safe, because the state offices ask for it.",
+      },
+      {
+        heading: "What does your passport decide?",
+        tone: "sage",
+        body: "Citizenship decides how you can buy a home and how long you can stay. Sri Lankan citizens, including dual citizens, can buy land. If your Sri Lankan citizenship ended when you took another passport, the Land (Restrictions on Alienation) Act bars you from receiving land, with a few exceptions.",
+        bullets: [
+          "Dual citizenship: a dual citizen can buy land and live in Sri Lanka without a visa. Our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) covers the process and the fees.",
+          "Condominium unit: exempt if the whole price comes in as an inward foreign remittance before the deed is signed. Our [guide for foreign buyers](/guides/foreigners-buying-property) explains this route.",
+          "Foreign spouse or children: they need a residence visa. The Department of Immigration and Emigration lists a category for relations of a Sri Lankan citizen.",
+          "Foreign retirees: the My Dream Home and Resident Guest Scheme visas are, on the Department's pages, now extensions for existing holders only. Read our [golden visa guide](/guides/golden-visa) for the investment route, and confirm with the Department before you plan around any visa.",
+        ],
+        callout: "Moving back for good? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad) for tax residency, bank accounts and Customs allowances.",
+      },
+      {
+        heading: "How good is healthcare for a retiree?",
+        tone: "cream",
+        body: "Better than many expect, with limits. The WHO notes that Sri Lanka's government hospitals provide medicines and investigations free of charge and remain the main provider of inpatient care. The UK Home Office puts life expectancy at 77.2 years (2021). Alongside the state system there is a private, fee-for-service sector, and the state hospitals can have long waits for specialist care and advanced procedures.",
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/home.jpg", alt: "A white tropical house with a veranda and garden in Sri Lanka", credit: "Photo: Pexels" },
+        bullets: [
+          "Free state care is for Sri Lankan citizens. A foreign passport holder should expect to pay, so check what your health insurance covers in Sri Lanka.",
+          "Our rule of thumb: pick a home within about 30 minutes of a hospital. A beautiful house two hours from a specialist is hard to live in at 75.",
+          "Specialist and private care tends to be concentrated in Colombo and the other big cities. Smaller towns have clinics, but fewer specialists.",
+          "Bring your records and a list of your medicines in English, and ask your doctor abroad what you will need to continue.",
+        ],
+        callout: "Visit the hospital you would use before you buy, and ask how long it takes by road at rush hour.",
+      },
+      {
+        heading: "How will your income reach you?",
+        tone: "gray",
+        body: "Plan this before you move. Rules on remitting a foreign pension into Sri Lanka, on foreign currency accounts and on tax change, and some of the official pages are hard to reach from abroad, so we do not quote figures here.",
+        bullets: [
+          "Ask your pension provider whether it pays into a foreign currency account in Sri Lanka, and whether it needs proof that you are alive each year.",
+          "Ask a tax adviser how your pension and savings are taxed once you live in Sri Lanka for 183 days or more in a year. We explain the residency test in our [moving back guide](/blog/moving-back-to-sri-lanka-after-years-abroad).",
+          "Keep part of your savings in your old country if you will travel back for treatment or family.",
+          "Plan to rent the home out while you are away? Read our [investment property guide](/guides/investment-property).",
+        ],
+      },
+      {
+        heading: "Where should you retire in Sri Lanka?",
+        tone: "sage",
+        gallery: [
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-colombo.jpg", alt: "The Colombo skyline at dusk, reflected in Beira Lake", caption: "Colombo" },
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-kandy.jpg", alt: "Kandy town around its lake, seen from the hills", caption: "Kandy" },
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-galle.jpg", alt: "Galle Fort and its lighthouse beside the sea", caption: "Galle" },
+          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-hills.jpg", alt: "Green tea country in Sri Lanka's hill country", caption: "Hill country" },
+        ],
+        galleryCredit: "Photos: Pexels (Colombo, Kandy, hill country) and Unsplash (Galle)",
+        body: "Retirees tend to trade a busy address for a calmer one, but not for a remote one. Weigh the pace of the place against the distance to care, shops and family.",
+        bullets: [
+          "Colombo's suburbs: the best access to hospitals, shops and flights, with a quiet side street often a few minutes from the main road. See [Athurugiriya](/neighborhoods/athurugiriya), [Nugegoda](/neighborhoods/nugegoda), [Mount Lavinia](/neighborhoods/mount-lavinia) and [Battaramulla](/neighborhoods/battaramulla).",
+          "Kandy and the hill country: a cooler climate and a slower pace, with Kandy's hospitals close. See [Kandy](/neighborhoods/kandy), [Peradeniya](/neighborhoods/peradeniya) and [Nuwara Eliya](/neighborhoods/nuwara-eliya). Cool, hilly roads can be hard on knees, so test the slopes.",
+          "Galle and the south coast: a coastal setting and a slower pace. See [Galle](/neighborhoods/galle), [Ahangama](/neighborhoods/ahangama) and [Hikkaduwa](/neighborhoods/hikkaduwa). Specialist care is mostly in Colombo, a drive away.",
+          "Negombo, Gampaha and Kalutara: close to Colombo and the airport. See [Negombo](/neighborhoods/negombo), [Gampaha](/neighborhoods/gampaha) and [Kalutara](/neighborhoods/kalutara).",
+        ],
+        callout: "Compare the areas in our [area guides](/neighborhoods).",
+      },
+      {
+        heading: "Is a retirement community worth considering?",
+        tone: "cream",
+        examples: [
+          { name: "Greendale Retirement Cottages, Athurugiriya", href: "/projects/greendale-retirement-cottages", src: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-photo.jpg", alt: "A completed blue single-storey retirement cottage with a porch at Greendale in Athurugiriya", note: "Completed cottages for ages 55 and over, from Rs. 46 million" },
+          { name: "Greendale Retirement Apartments, Athurugiriya", href: "/projects/greendale-retirement-apartments", src: "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_exterior-front-elevation.jpg", alt: "The front of the retirement apartment block at Greendale in Athurugiriya", note: "96 apartments at the finishing stage, from Rs. 36.1 million" },
+        ],
+        body: "For some people, yes. A retirement community puts care, company and security on site. On LankaNewHomes, the two Greendale listings in Athurugiriya are built for older residents. The developer lists age-friendly design (SOS buttons, grab bars, wheelchair access), a medical centre with a doctor on call, and facilities such as a pool, library and jogging track.",
+        callout: "Check what you pay each month and what the fee covers, and ask who can buy the home when you sell. Get both in writing.",
+      },
+      {
+        heading: "What should you check in a home before you retire?",
+        tone: "gray",
+        image: { src: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_interior-bathroom.jpg", alt: "A step-free bathroom with a grab rail and a fold-down shower seat in a Greendale retirement cottage" },
+        body: "Choose for the person you will be at 80. A checklist saves expensive mistakes.",
+        bullets: [
+          "Access: a home on one level, or a block with a working lift and a backup generator, and no steps at the door.",
+          "Bathrooms: space for a walk-in shower and grab bars, and non-slip floors.",
+          "Distance: how far to a hospital, a pharmacy, shops and a bus or taxi stand.",
+          "Quiet and safety: 24-hour security, street lighting and a neighbourhood you have walked at night.",
+          "Costs: ask for the monthly service charge, repairs and power backup in writing.",
+          "Title: have your own attorney-at-law trace it. Read [how to check a home before you buy](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka) and, for land, [before buying land](/blog/before-buying-land-in-sri-lanka).",
+        ],
+        callout: "See every [new home for sale](/projects), and compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka).",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "sage",
+        body: "Work in this order, and give each step the time it needs.",
+        bullets: [
+          "A year before: confirm your citizenship status and, if you need it, apply for [dual citizenship](/blog/sri-lanka-dual-citizenship-new-rules-2026). Ask your pension provider and a tax adviser how your income will arrive.",
+          "Six months before: visit for a few weeks. Stay in two or three areas, see the hospital you would use and look at ready homes in our [new homes](/projects).",
+          "Before you pay: have your own attorney-at-law check the documents and list every cost, and pay by bank transfer to the account in the agreement.",
+          "After you move: rent a home first if you are unsure, and keep a caretaker's number for your old home.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "UNFPA Sri Lanka: Population dynamics issue brief, 2024", href: "https://srilanka.unfpa.org/sites/default/files/pub-pdf/2024-08/UNFPA%20Issue%20Brief%20Population%20Dynamics%202024.pdf" },
+      { label: "Protection of the Rights of Elders Act, No. 9 of 2000 (section 44, interpretation)", href: "https://lankalaw.net/wp-content/uploads/2025/02/2000Y0V0C9A.html" },
+      { label: "National Council for Elders: annual report 2021 (elders' identity cards)", href: "https://www.parliament.lk/uploads/documents/paperspresented/1706003044055589.pdf" },
+      { label: "Sunday Times, 19 May 2019: 60 and over designated as senior citizens for banking", href: "https://www.pressreader.com/sri-lanka/sunday-times-sri-lanka/20190519/282488595187688" },
+      { label: "WHO: Sri Lanka health system review", href: "https://apo.who.int/publications/sri-lanka-health-system-review" },
+      { label: "UK Home Office: country information note on healthcare in Sri Lanka, December 2024", href: "https://www.gov.uk/government/publications/sri-lanka-country-policy-and-information-notes/country-information-note-healthcare-and-medical-treatment-sri-lanka-december-2024-accessible" },
+      { label: "Department of Immigration and Emigration: My Dream Home visa programme", href: "https://immigration.gov.lk/pages_e.php?id=19" },
+      { label: "Department of Immigration and Emigration: residence visas", href: "https://immigration.gov.lk/pages_e.php?id=18" },
+      { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy)", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
+    ],
+    cta: {
+      heading: "Find a home for your next chapter.",
+      body: "Browse new homes and land, and message us from wherever you are.",
+      links: [
+        { label: "Browse new homes", href: "/projects" },
+        { label: "Browse land", href: "/land" },
+      ],
+      steps: ["Check your citizenship status", "Choose a home near good care", "Have your attorney check before you pay"],
+    },
+  },
 };
 
 export function buildBlogMetadata(post: BlogPost): Metadata {
