@@ -2,7 +2,7 @@
 
 | Rule | Detail |
 |---|---|
-| Local folder first | Write changes in the one local folder, commit only your own files, then push (owner 2026-11-15). Since 2026-11-25 that folder is `c:\Users\rupan\OneDrive\Desktop\lnh\lankanewhomes` on the Windows PC (owner: "i dont use mac anymore"); the old Mac folder `/Volumes/MyStorage/LNH/lankanewhomes` is retired. No worktrees, no copies of the repo |
+| Local folder first | Write changes in the one local folder, commit only your own files, then push (owner 2026-11-15). Since 2026-12-04 that folder is `C:\Users\rupan\Desktop\lnh\lankanewhomes` on the Windows PC (owner, 2026-12-04: "This folder C:\Users\rupan\Desktop\lnh\lankanewhomes is the folder I have told you to work on local folder"; not the OneDrive copy, which broke on 2026-11-25; "i dont use mac anymore"); the old Mac folder `/Volumes/MyStorage/LNH/lankanewhomes` is retired. No worktrees, no copies of the repo |
 | Branch | Push only to `cloudflare-migration`; never `main`; no PR unless asked (owner 2026-11-05: "I don't want to use main anymore") |
 | Remote | Named `lankanewhomes` (not `origin`): `https://github.com/lankanewhomes/lanka-new-homes`; the only allowed remote; switch with `gh auth switch -u lankanewhomes` |
 | Local folder state (2026-11-15) | Historical, Mac only: it had diverged from the remote (17 ahead, 73 behind). The Mac is retired (2026-11-25); the PC folder tracks `lankanewhomes/cloudflare-migration` directly |

@@ -12,6 +12,7 @@ const CRON_ROUTES = {
   "0 8 * * 1": "/api/cron/analytics-digest", // Mondays 08:00 UTC
   "0 2 * * *": "/api/cron/subscription-expiry", // daily 02:00 UTC
   "0 */6 * * *": "/api/cron/bay-one-availability", // every 6 hours: Bay One units sold / available
+  "0 13,14 * * *": "/api/cron/daily-digest", // daily report to the owner: 13:00 and 14:00 UTC, the route sends only when it is 9 am in Toronto (summer and winter time)
   "30 3 * * *": "/api/cron/social-sync", // daily 03:30 UTC (9:00 in Sri Lanka): import Instagram/Facebook posts, reels, videos and stories and match them to listings
   "*/5 * * * *": "/api/mail/sync", // every 5 minutes: the mailbox -> CMS mail sync (does nothing while MAIL_MOCK_MODE is on)
   "3-58/5 * * * *": "/api/cron/social-publish", // every 5 minutes (offset): post any scheduled Instagram / Facebook post that is due

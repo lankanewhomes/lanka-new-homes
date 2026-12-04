@@ -59,7 +59,7 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Account emails (confirm email, reset password, sign-in link) | One note: "This inbox is not monitored ... support@lankanewhomes.com". The address must stay readable grey on white (it was white on white once, fixed 2026-11-23) | `no-reply@` |
 | Mailbox / sending | Google Workspace is the only mailbox: one real mailbox with `no-reply@`, `support@`, `developers@` as aliases (Zoho deleted 2026-11-23). `sendMail` in `src/lib/mailer.ts` sends through Resend and tracks links, except password and confirmation emails | |
 
-## The 23 designs (numbers as in the test subjects `[TEST n/23]`)
+## The 24 designs (numbers as in the test subjects `[TEST n/24]`)
 
 | n | Design | File |
 |---|---|---|
@@ -86,6 +86,21 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | 21 | Account: reset your password | `src/collections/auth/verification-email.ts` |
 | 22 | Account: sign-in link | `src/collections/auth/verification-email.ts` |
 | 23 | Newsletter: ready to approve (owner notice, Thursdays) | `src/lib/newsletter-approval-email.ts` |
+| 24 | Daily report (owner, every day 9:00 am Toronto time) | `src/lib/daily-digest-email.ts` |
+
+## Daily report (owner, 2026-12-04: "send me an email everyday about the analytics, all the key events and also the leads info: lead name, country, developers ... how: brochure, request form ... at 9am everyday Canada time"; recipient "lankanewhomes@gmail.com")
+
+| Part | Rule |
+|---|---|
+| When | Every day at 9:00 am Toronto time. Cloudflare crons run in UTC and Toronto moves between UTC-5 and UTC-4, so the worker calls `/api/cron/daily-digest` at both 13:00 and 14:00 UTC (`cloudflare/worker.js`, `wrangler.jsonc`) and the route sends only in the 9 o'clock hour in Toronto (`isDigestHour`). The other call answers "skipped" |
+| What it covers | The 24 hours before the top of the hour (9:00 am yesterday to 9:00 am today, Toronto time), compared with the 24 hours before that. Same counting as the dashboard: no duplicates, no bots, no data-centre traffic, nothing before the analytics start date |
+| Tiles | Page views, visitors, new leads, contact clicks (WhatsApp, phone, email, brochure download), each with the change against the day before |
+| New leads | Every lead of the window as a card: name, country (full name from the ISO code) and city, time, how they asked (Request info, Brochure request, WhatsApp, Added manually), listing and floor plan, developer, phone, email, preferred contact, the first 160 characters of the message. Summary lines by how, country and developer. Shows 15 cards at most, then "N more". Also how many leads still wait for a first reply |
+| Key events | All 14 event types, always listed (zero included) with the day before and the change |
+| Other tables | Busiest listings (views, contacts), busiest developers (views, contacts, leads), where visitors came from, devices and top cities |
+| Recipient and sender | `DAILY_DIGEST_EMAIL` env var if set, else lankanewhomes@gmail.com; from `no-reply@`. Internal: owner only, never a developer or buyer |
+| Commands | `npx tsx scripts/daily-digest.ts preview` (prints the numbers; `OUT=<folder>` saves the HTML; sends nothing) and `npx tsx scripts/daily-digest.ts send` (sends now). `NOW=<ISO instant>` runs it as of another time |
+| Not in it | Events carry no country (only a city), so country appears for leads only. WhatsApp leads can arrive without a WhatsApp click event, so contact clicks can read 0 on a day with WhatsApp leads |
 
 ## Weekly newsletter (owner, 2026-11-29: "you need to send weekly emails newsletter ... once I approve it, you send it")
 
@@ -119,10 +134,10 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Step | How |
 |---|---|
 | Before changing any email | Read this file and `src/lib/email-layout.ts`; change the helper, not one template, when the look changes |
-| Render all 23 without sending | `DRY=1 OUT=<empty folder> npx tsx scripts/send-all-test-emails.ts` writes `1.html` to `23.html`; it reads no database and sends nothing |
+| Render all 24 without sending | `DRY=1 OUT=<empty folder> npx tsx scripts/send-all-test-emails.ts` writes `1.html` to `24.html`; it reads no database and sends nothing |
 | Look at them | Open the files in a browser at phone width (390px). Check: steps line up, buttons stacked, dark footer last, notes above it, no horizontal scroll |
 | Say the caveat | A browser preview is not the Gmail app; say so every time. Dark mode and step spacing can only be confirmed in the Gmail app on the owner's phone |
-| Send test emails | Only when the owner asks (owner, 2026-11-23: "send me test emails"): `npx tsx scripts/send-all-test-emails.ts` (or `ONLY=3,7`). It sends to the owner's Gmail only, subjects `[TEST n/23]`, sample data, links to the live site. Add a new design to this script in the same change |
+| Send test emails | Only when the owner asks (owner, 2026-11-23: "send me test emails"): `npx tsx scripts/send-all-test-emails.ts` (or `ONLY=3,7`). It sends to the owner's Gmail only, subjects `[TEST n/24]`, sample data, links to the live site. Add a new design to this script in the same change |
 | Never send to a developer or buyer unasked | `owner-preferences.md` |
 | Before pushing | Type-check and tests as in `workflow-and-git.md`; then update this file and `docs/design.md` if a rule changed |
 
@@ -132,4 +147,5 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 |---|---|
 | `[TEST 16]` step spacing in the Gmail app on the owner's phone | 🟡 Owner was asked to look; not confirmed |
 | Newsletter unsubscribe line just above the dark footer | 🟡 Owner has not said whether that placement is fine |
+| Daily report: first automatic send | 🟡 First one arrives the morning after the deploy at 9:00 am Toronto time; a first copy was sent by hand on 2026-12-04 |
 | Weekly newsletter day (Thursday 9:00 am Sri Lanka) | 🟡 Chosen by Claude on 2026-11-29; change the weekday in `cloudflare/worker.js` if the owner prefers another |

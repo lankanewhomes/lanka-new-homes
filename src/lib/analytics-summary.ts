@@ -41,7 +41,7 @@ const EVENT_TYPE_LABELS: Record<string, string> = Object.fromEntries(ANALYTICS_E
 // a Google-tagged UTM (utm_source containing "google" + a paid medium),
 // paid_social from a Facebook/Instagram/Meta-tagged one. Nothing new to
 // collect, just a friendlier label for what's already stored.
-const TRAFFIC_SOURCE_LABELS: Record<string, string> = {
+export const TRAFFIC_SOURCE_LABELS: Record<string, string> = {
   organic_search: 'Organic search',
   ai_assistant: 'AI assistants (ChatGPT, Perplexity, Claude, Gemini)',
   organic_social: 'Organic social (Facebook/Instagram, unpaid)',

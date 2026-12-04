@@ -2905,6 +2905,11 @@ floor-plan and preview pages do not carry it yet.
 - Nothing reaches subscribers until the owner approves: `/dashboard/newsletter` shows the draft (subject, opening line, items table, the real preview) with "Approve and send to N subscribers" (tick box first), "Send me a test copy" (owner's Gmail, `[TEST COPY]`), "Rebuild draft from the latest listings" and "Skip this week"; past issues table underneath. Server actions in `newsletter/actions.ts`; notice banner via `?notice=&ok=` like the Featured page.
 - Command line (`scripts/newsletter.ts`): `preview` (no database write, `OUT=` saves the HTML), `draft`, `test`, `send` (lists recipients only), `send --apply` (the real send, sets `LEAD_ALERTS_LIVE=true`) and `skip` (the owner said not to send this week). Off the live site a send diverts one sample to the test inbox, like every other email channel. One issue per week; sent or skipped is final.
 
+### Daily report to the owner (2026-12-04)
+- Owner: "I want you to send me an email everyday about the analytics, all the key events and also the leads info (lead name, country, developers ... how: brochure, request form ...) ... at 9am everyday Canada time", to lankanewhomes@gmail.com. Email design 24, `src/lib/daily-digest-email.ts`; data in `src/lib/daily-digest.ts` (Payload `analytics` events and `leads`, same exclusions as the dashboard: no duplicates, no bots, no data-centre traffic, nothing before `ANALYTICS_START`).
+- Timing: `/api/cron/daily-digest`, called by the worker at 13:00 and 14:00 UTC (`wrangler.jsonc` cron `0 13,14 * * *`); only the call that lands at 9 o'clock Toronto time sends (EST winter = 14:00 UTC, EDT summer = 13:00 UTC). Window: the 24 hours before the top of that hour, compared with the 24 before.
+- New helpers in `src/lib/email-layout.ts`: `emailStatTiles` (big-number tiles with change) and `emailDataTable` (small bordered table). Commands: `scripts/daily-digest.ts preview|send`. Not built: country for page views (events carry only a city).
+
 ## Header mega menu (desktop)
 
 Set 2026-11-20 (owner sent a reference of a full-width shop menu). Hovering

@@ -43,9 +43,12 @@ instead of claiming a green build; deploys are Cloudflare only.
 Every session must write its changes into the one local folder first,
 commit only its own files there, then push to `cloudflare-migration` so
 Cloudflare builds it (owner, 2026-11-15: "always update the local folder and
-push it after"). Since 2026-11-25 that folder is
-`c:\Users\rupan\OneDrive\Desktop\lnh\lankanewhomes` on the owner's Windows
-PC (owner: "i dont use mac anymore"); the old Mac folder is retired. No git
+push it after"). Since 2026-12-04 that folder is
+`C:\Users\rupan\Desktop\lnh\lankanewhomes` on the owner's Windows PC
+(owner, 2026-12-04: "This folder C:\Users\rupan\Desktop\lnh\lankanewhomes
+is the folder I have told you to work on local folder"; not the OneDrive
+copy, which broke on 2026-11-25; the Mac is retired: "i dont use mac
+anymore"). No git
 worktrees and no copies of the repo; several chats share this one working
 tree, so never `git add -A`. Scripts that change Supabase data are saved in
 that folder's `scripts/` and pushed too.

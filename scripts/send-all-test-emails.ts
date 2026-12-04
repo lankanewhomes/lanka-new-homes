@@ -33,6 +33,8 @@ const { renderDeveloperMissingInfoHTML, developerMissingInfoSubject } = await im
 const { renderOutreachEmail } = await import('../src/lib/outreach-templates')
 const { renderVerificationEmailHTML, renderPasswordResetEmailHTML, renderSignInLinkEmailHTML } = await import('../src/collections/auth/verification-email')
 const { renderNewsletterApprovalHTML, newsletterApprovalSubject } = await import('../src/lib/newsletter-approval-email')
+const { renderDailyDigestHTML, sampleDailyDigest } = await import('../src/lib/daily-digest-email')
+const { dailyDigestSubject } = await import('../src/lib/daily-digest')
 
 // Sample data only. The listing links open real pages on the site so the buttons can be tried.
 const PROJECT = 'Sample Residences'
@@ -93,6 +95,9 @@ mails.push({ name: 'Account: sign-in link', from: NOREPLY, subject: 'Your LankaN
 
 // 23: the Thursday notice to the owner that the weekly newsletter draft is ready to approve (owner, 2026-11-29). Items are the sample newsletter's.
 mails.push({ name: 'Newsletter: ready to approve (owner notice)', from: NOREPLY, subject: newsletterApprovalSubject(SAMPLE_NEWSLETTER.subject), html: renderNewsletterApprovalHTML({ subject: SAMPLE_NEWSLETTER.subject, intro: SAMPLE_NEWSLETTER.intro, items: SAMPLE_NEWSLETTER.items, weekLabel: 'Week of 23 Nov 2026', subscribers: 3, dashboardUrl: `/dashboard/newsletter` }) })
+
+// 24: the daily report to the owner at 9:00 am Toronto time (owner, 2026-12-04). Sample numbers, no database.
+{ const d = sampleDailyDigest(); mails.push({ name: 'Daily report (owner, 9 am Toronto)', from: NOREPLY, subject: dailyDigestSubject(d), html: renderDailyDigestHTML(d) }) }
 
 const only = (process.env.ONLY ?? '').split(',').map((s) => Number(s.trim())).filter(Boolean)
 let sent = 0

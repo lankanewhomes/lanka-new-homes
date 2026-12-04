@@ -119,3 +119,28 @@ export function emailListingCard(opts: { name: string; href?: string | null; met
 /** Plain team sign-off for buyer emails (no mailbox shown). */
 export const emailTeamSignoff = () =>
   `  <tr><td style="padding:18px 32px 30px;font-size:15px;line-height:1.65;color:${TEXT};"><p style="margin:0;">Warm regards,<br><strong>LankaNewHomes Team</strong></p></td></tr>`
+
+/** A row of big-number tiles under an orange top rule, each with a change line against the previous period (daily report, 2026-12-04). */
+export function emailStatTiles(items: { label: string; value: number; before: number }[], compareLabel = 'vs the 24 hours before'): string {
+  const change = (value: number, before: number) => {
+    if (before === 0) return value > 0 ? `<span style="color:#1a6b2f;font-weight:700;">New</span> <span style="color:${MUTED};">${esc(compareLabel)}</span>` : `<span style="color:${MUTED};">No change</span>`
+    const pct = Math.round(((value - before) / before) * 100)
+    if (pct === 0) return `<span style="color:${MUTED};">Same ${esc(compareLabel)}</span>`
+    return `<span style="color:${pct > 0 ? '#1a6b2f' : '#c0392b'};font-weight:700;">${pct > 0 ? '&#9650; +' : '&#9660; '}${pct}%</span> <span style="color:${MUTED};">${esc(compareLabel)}</span>`
+  }
+  const cells = items.map((t, idx) => `<td width="${Math.floor(100 / items.length)}%" valign="top" style="padding:16px 8px;background:#faf7f2;border:1px solid ${LINE};${idx ? 'border-left:0;' : ''}text-align:center;">
+        <div style="font-size:28px;line-height:1.1;font-weight:700;color:${INK};">${t.value.toLocaleString('en-US')}</div>
+        <div style="margin:6px 0;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${INK};">${esc(t.label)}</div>
+        <div style="font-size:11px;line-height:1.4;">${change(t.value, t.before)}</div>
+      </td>`).join('')
+  return `  <tr><td style="padding:18px 32px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-top:4px solid ${ORANGE};"><tr>${cells}</tr></table></td></tr>`
+}
+
+/** A small bordered data table: grey caps header row, thin lines. Cells are HTML (the caller escapes). */
+export function emailDataTable(headers: { label: string; align?: 'left' | 'right' }[], rows: string[][]): string {
+  const th = `padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${MUTED};background:#faf7f2;border-bottom:1px solid ${LINE};`
+  const td = `padding:10px 12px;font-size:14px;line-height:1.4;color:${INK};border-bottom:1px solid ${LINE};`
+  const head = headers.map((h) => `<th align="${h.align ?? 'left'}" style="${th}">${esc(h.label)}</th>`).join('')
+  const body = rows.map((r) => `<tr>${r.map((c, i) => `<td align="${headers[i]?.align ?? 'left'}" valign="top" style="${td}">${c}</td>`).join('')}</tr>`).join('')
+  return `  <tr><td style="padding:0 32px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};border-bottom:0;"><tr>${head}</tr>${body}</table></td></tr>`
+}
