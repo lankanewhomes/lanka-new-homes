@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 import { loadLeadListing } from '@/lib/lead-listing'
-import { resolveLeadAlertRouting } from '@/lib/lead-alerts'
+import { leadsLockedFor, lockedLeadFor, resolveLeadAlertRouting } from '@/lib/lead-alerts'
 import { leadReminderSubject, renderLeadReminderEmailHTML } from '@/lib/lead-reminder-email'
 import { leadReplyUrl } from '@/lib/lead-reply-links'
 import { toWhatsAppNumber } from '@/lib/whatsapp'
@@ -126,6 +126,7 @@ export async function sendLeadReminders(payload: Payload, opts: { now?: Date; en
         email: buyerEmail ? leadReplyUrl(serverURL, id, 'email') : null,
       },
       dashboardUrl: `${serverURL}/cms/collections/leads/${id}`,
+      locked: leadsLockedFor(developerDoc, recipient !== developerDoc) ? lockedLeadFor(serverURL, developerDoc, text((developerDoc.lead_alerts as AnyDoc | undefined)?.email) || text(developerDoc.contact_email) || to) : null,
     }
     try {
       await payload.sendEmail({ to, ...(cc.length ? { cc } : {}), from: process.env.EMAIL_FROM, subject: leadReminderSubject(input), html: renderLeadReminderEmailHTML(input) })

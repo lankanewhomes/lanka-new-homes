@@ -23,7 +23,7 @@
 // LEAD_ALERTS_TEST_INBOX, else delivered@resend.dev (accepts + discards).
 
 import type { Payload, PayloadRequest } from 'payload'
-import { renderLeadAlertEmailHTML } from '@/lib/lead-alert-email'
+import { maskEmail, maskPhone, renderLeadAlertEmailHTML } from '@/lib/lead-alert-email'
 import { leadNoticeSubject, renderLeadNoticeHTML } from '@/lib/lead-notice-email'
 import { renderLeadConfirmationEmailHTML } from '@/lib/lead-confirmation-email'
 import { leadReplyUrl } from '@/lib/lead-reply-links'
@@ -111,6 +111,20 @@ function relId(value: unknown): string | number | undefined {
 }
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
+
+/** Owner 2026-12-04: "they will need to register to see the leads". A developer with no linked account gets the alert with the buyer's phone and
+ * email masked and a "Register and get Verified" button instead of the reply buttons. Not applied to an agency that handles the sale (it has no
+ * developer account to register). LEAD_ALERTS_LOCK=false switches this off everywhere (kill switch). */
+export function leadsLockedFor(developerDoc: AnyDoc, viaAgency: boolean): boolean {
+  if (process.env.LEAD_ALERTS_LOCK === 'false') return false
+  return !viaAgency && !relId(developerDoc.user)
+}
+
+/** The register link and the address to register with, for the locked alert and reminder. */
+export function lockedLeadFor(serverURL: string, developerDoc: AnyDoc, registerEmail: string) {
+  const utm = `utm_source=lead-alert&utm_medium=email&utm_campaign=locked-lead${text(developerDoc.slug) ? `&utm_content=${encodeURIComponent(text(developerDoc.slug))}` : ''}`
+  return { registerUrl: `${serverURL}/developers/register?${utm}`, registerEmail: registerEmail || null }
+}
 
 // `req` matters when called from the Leads afterChange hook: the lead row is
 // still inside that request's transaction, so the alert-log write below
@@ -205,6 +219,8 @@ export async function sendLeadAlerts(payload: Payload, lead: LeadLike, opts: { r
     call: buyerPhone ? leadReplyUrl(serverURL, lead.id, 'call') : null,
     email: buyerEmail ? leadReplyUrl(serverURL, lead.id, 'email') : null,
   }
+  // Developer not registered yet: the buyer's phone and email never leave this server in the alert (email or WhatsApp).
+  const locked = leadsLockedFor(developerDoc, developer !== developerDoc) ? lockedLeadFor(serverURL, developerDoc, developerEmail || alertEmail) : null
 
   // Email.
   if (alertEmail) {
@@ -213,27 +229,29 @@ export async function sendLeadAlerts(payload: Payload, lead: LeadLike, opts: { r
         to: alertEmail,
         ...(ccEmails.length ? { cc: ccEmails } : {}),
         from: process.env.EMAIL_FROM,
-        subject: `${subjectPrefix}${brochure && !brochure.sent ? 'Brochure requested, please send it' : sourceLabel}: ${planName ? `${planName} · ` : ''}${projectName} — ${buyerName}${buyerPhone ? ` (${buyerPhone})` : ''}`,
-        html: renderLeadAlertEmailHTML({ projectName, planName, sourceLabel, buyerName, buyerPhone, buyerEmail, preferredContact: preferred, message, receivedAt, replyLinks, dashboardUrl, brochure, projectUrl }),
+        subject: `${subjectPrefix}${brochure && !brochure.sent ? 'Brochure requested, please send it' : sourceLabel}: ${planName ? `${planName} · ` : ''}${projectName} — ${buyerName}${buyerPhone && !locked ? ` (${buyerPhone})` : ''}`,
+        html: renderLeadAlertEmailHTML({ projectName, planName, sourceLabel, buyerName, buyerPhone, buyerEmail, preferredContact: preferred, message, receivedAt, replyLinks, dashboardUrl, brochure, projectUrl, locked }),
         text: [
           `${sourceLabel}: ${planName ? `${planName} · ` : ''}${projectName}`,
           ...(brochure ? ['', brochure.sent ? `${buyerName} asked for the brochure. We emailed them the brochure we hold. Please follow up.` : `${buyerName} asked for the brochure. We do not have a brochure for this listing, so none was sent. Please send it to them directly.`] : []),
           '',
           `Name: ${buyerName}`,
-          buyerPhone ? `Phone: ${buyerPhone}` : null,
-          buyerEmail ? `Email: ${buyerEmail}` : null,
+          buyerPhone ? `Phone: ${locked ? maskPhone(buyerPhone) : buyerPhone}` : null,
+          buyerEmail ? `Email: ${locked ? maskEmail(buyerEmail) : buyerEmail}` : null,
           preferred ? `Preferred contact: ${preferred}` : null,
           message ? `Message: ${message}` : null,
           `Listing: ${projectUrl}`,
           '',
-          `View in dashboard: ${dashboardUrl}`,
+          ...(locked
+            ? [`Register and get Verified to see this lead${locked.registerEmail ? ` (register with ${locked.registerEmail})` : ''}: ${locked.registerUrl}`]
+            : [`View in dashboard: ${dashboardUrl}`]),
         ].filter(Boolean).join('\n'),
       })
       outcome.email = 'sent'
       // Note the send on the lead straight away (2026-11-15). The full trail is written at the end of this function, but on Cloudflare the
       // request was sometimes cut off before reaching it, so the 10-minute sweep saw "no alert recorded" and emailed the developer again.
       await payload
-        .update({ collection: 'leads', id: lead.id, data: { alert_summary: `Email sent → ${alertEmail}${routing.mode === 'test' ? ` (TEST: ${routing.reason})` : ''}` } as never, overrideAccess: true, context: { skipLeadHooks: true, skipSupabaseSync: true }, req: opts.req })
+        .update({ collection: 'leads', id: lead.id, data: { alert_summary: `Email sent → ${alertEmail}${routing.mode === 'test' ? ` (TEST: ${routing.reason})` : ''}${locked ? ' (locked: developer not registered)' : ''}` } as never, overrideAccess: true, context: { skipLeadHooks: true, skipSupabaseSync: true }, req: opts.req })
         .catch(() => undefined)
     } catch (error) {
       outcome.email = 'failed'
@@ -258,7 +276,7 @@ export async function sendLeadAlerts(payload: Payload, lead: LeadLike, opts: { r
       bodyParams: [
         planName ? `${planName} at ${projectName}` : projectName,
         buyerName,
-        buyerPhone ?? buyerEmail ?? '-',
+        locked ? (buyerPhone ? maskPhone(buyerPhone) : buyerEmail ? maskEmail(buyerEmail) : '-') : (buyerPhone ?? buyerEmail ?? '-'),
         preferred ?? 'Any',
         message ?? buyerWhatsAppMessage(projectName, planName),
       ],
@@ -328,7 +346,7 @@ export async function sendLeadAlerts(payload: Payload, lead: LeadLike, opts: { r
     ...(buyerEmail ? [{ channel: 'buyer confirmation', to: buyerEmail, status: brochureHandledByRoute ? 'skipped (brochure email sent instead)' : outcome.buyer, routing: 'buyer', at }] : []),
   ]
   const summary = alertEmail
-    ? `Email ${outcome.email} → ${alertEmail}${routing.mode === 'test' ? ` (TEST: ${routing.reason})` : ''}${alertWhatsApp && outcome.whatsapp === 'sent' ? ' · WhatsApp sent' : ''}`
+    ? `Email ${outcome.email} → ${alertEmail}${routing.mode === 'test' ? ` (TEST: ${routing.reason})` : ''}${locked ? ' (locked: developer not registered)' : ''}${alertWhatsApp && outcome.whatsapp === 'sent' ? ' · WhatsApp sent' : ''}`
     : 'No alert — developer has no email'
   try {
     await payload.update({

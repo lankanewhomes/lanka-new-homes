@@ -99,6 +99,9 @@ mails.push({ name: 'Newsletter: ready to approve (owner notice)', from: NOREPLY,
 // 24: the daily report to the owner at 9:00 am Toronto time (owner, 2026-12-04). Sample numbers, no database.
 { const d = sampleDailyDigest(); mails.push({ name: 'Daily report (owner, 9 am Toronto)', from: NOREPLY, subject: dailyDigestSubject(d), html: renderDailyDigestHTML(d) }) }
 
+// 25: the lead alert for a developer who has NOT registered yet (owner, 2026-12-04): phone and email blurred, one "Register to see this lead" button.
+mails.push({ name: 'Lead alert, locked (developer not registered)', from: NOREPLY, subject: `New lead: ${PLAN} · ${PROJECT} — register and get Verified to see it`, html: renderLeadAlertEmailHTML({ ...buyer, projectName: PROJECT, planName: PLAN, sourceLabel: 'Enquiry', receivedAt: now, projectUrl, replyLinks, dashboardUrl, locked: { registerUrl: `${SITE}/developers/register?utm_source=lead-alert&utm_medium=email&utm_campaign=locked-lead`, registerEmail: 'sales@sampledeveloper.com' } }) })
+
 const only = (process.env.ONLY ?? '').split(',').map((s) => Number(s.trim())).filter(Boolean)
 let sent = 0
 let failed = 0
