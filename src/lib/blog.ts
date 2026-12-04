@@ -1003,8 +1003,8 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-04",
     readMinutes: 8,
-    heroImage: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-photo.jpg",
-    heroImageAlt: "A completed blue single-storey retirement cottage with a porch and flowering trees in Athurugiriya",
+    heroImage: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/coast.jpg",
+    heroImageAlt: "A quiet palm-lined beach on Sri Lanka's south coast near Tangalle, seen from above",
     intro:
       "Before you retire in Sri Lanka, settle four things: your citizenship status, your healthcare, how your income will reach you, and a home that suits you at 70 as well as at 60. Status comes first, because Sri Lankan law bars land transfers to foreigners but exempts dual citizens. This guide takes the four in order, then looks at where to live and what to check in a retirement home. Figures come from Sri Lankan government pages, UNFPA and the WHO, and listing details from LankaNewHomes in December 2026. It is general information, not legal advice.",
     sections: [
@@ -1024,7 +1024,7 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "Is Sri Lanka ready for older residents?",
         tone: "gray",
         body: "More of the country is growing old. UNFPA says one in four Sri Lankans will be over 60 by 2041, up from 12.4% at the 2012 census. The law has a place for older people: the Protection of the Rights of Elders Act, No. 9 of 2000, defines an elder as anyone over sixty and set up a National Council for Elders to protect their welfare and rights.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/coast.jpg", alt: "A quiet palm-lined beach on Sri Lanka's south coast near Tangalle", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-photo.jpg", alt: "A completed blue single-storey retirement cottage with a porch and flowering trees in Athurugiriya" },
         bullets: [
           "The National Council for Elders issues identity cards for senior citizens. It issued 43,364 new cards in 2021.",
           "Banks treat people aged 60 and over as senior citizens under a Central Bank directive, and offer special deposit rates. Ask each bank for its current rate.",
