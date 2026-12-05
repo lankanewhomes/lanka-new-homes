@@ -23,14 +23,22 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       await Promise.race([
         (async () => {
           const payload = await getPayload({ config });
-          const pool = (payload.db as unknown as { pool: { query: (text: string, values: unknown[]) => Promise<unknown> } }).pool;
-          await pool.query(
-            `update payload.email_log
-                set open_count = coalesce(open_count, 0) + 1,
-                    first_opened_at = coalesce(first_opened_at, now())
-              where track_id = $1`,
+          const pool = (payload.db as unknown as { pool: { query: (text: string, values: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> } }).pool;
+          const res = await pool.query(
+            `update payload.email_log e
+                set open_count = coalesce(e.open_count, 0) + 1,
+                    first_opened_at = coalesce(e.first_opened_at, now())
+               from (select id, first_opened_at from payload.email_log where track_id = $1) old
+              where e.id = old.id
+          returning old.first_opened_at as was_opened, e.developer_name, e.subject, e.to_email`,
             [id],
           );
+          // Owner reminder (2026-12-04): the first open of each email tells the owner which developer opened it.
+          const row = res.rows[0];
+          if (row && !row.was_opened && !/lankanewhomes@gmail\.com/i.test(String(row.to_email ?? ""))) {
+            const { sendActivityNotice } = await import("@/lib/developer-activity-notice");
+            await sendActivityNotice({ what: "opened", developer: String(row.developer_name || "A developer"), subject: String(row.subject ?? ""), sentTo: String(row.to_email ?? ""), at: new Date() });
+          }
         })(),
         new Promise((resolve) => setTimeout(resolve, 6000)),
       ]);

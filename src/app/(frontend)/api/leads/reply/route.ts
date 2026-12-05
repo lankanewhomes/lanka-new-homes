@@ -69,6 +69,13 @@ export async function GET(req: Request) {
     context: { replyVia: via, skipSupabaseSync: true },
   });
 
+  // Owner reminder (2026-12-04): a developer tapped a reply button in a lead alert. Never blocks the redirect for more than a few seconds.
+  const { sendActivityNotice } = await import("@/lib/developer-activity-notice");
+  await Promise.race([
+    sendActivityNotice({ what: "replied", developer: text(lead.developer_name) || "A developer", buyer: text(lead.name) || undefined, listing: planName ? `${planName} · ${projectName}` : projectName, via, at: new Date() }),
+    new Promise((resolve) => setTimeout(resolve, 5000)),
+  ]);
+
   const target = targetFor(via, { buyerPhone, buyerEmail, buyerName, projectName, planName });
   if (!target) {
     return page("No contact details", `<h1>Marked as contacted</h1><p>${buyerName} didn’t leave a ${via === "email" ? "email address" : "phone number"}, so there’s nothing to open.</p>`);
