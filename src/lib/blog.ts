@@ -1144,6 +1144,172 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Check your citizenship status", "Choose a home near good care", "Have your attorney check before you pay"],
     },
   },
+  "best-places-to-buy-a-holiday-home-in-sri-lanka": {
+    slug: "best-places-to-buy-a-holiday-home-in-sri-lanka",
+    path: "/blog/best-places-to-buy-a-holiday-home-in-sri-lanka",
+    metaTitle: "Holiday Home in Sri Lanka: Beach, Hills or Hometown?",
+    metaDescription:
+      "Buying a holiday home in Sri Lanka? Compare beach, hill country and hometown: travel time, rain, building rules, renting it out and what to check before you pay.",
+    title: "Beach, Hills or Hometown? Best Places in Sri Lanka to Buy a Holiday Home",
+    excerpt:
+      "A holiday home only works if you actually go. Here is how the beach, the hill country and your hometown compare, and what to check before you buy.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-05",
+    readMinutes: 8,
+    // Hidden draft until the owner says publish (content-blog-and-guides.md): reachable by its direct link only.
+    draft: true,
+    heroImage: "https://media.lankanewhomes.com/projects/mira-weligama/gallery/mira-weligama_exterior-aerial-lagoon.jpg",
+    heroImageAlt: "The developer's image of a beachfront apartment building between a lagoon and the beach on Weligama Bay",
+    intro:
+      "The best place for a holiday home in Sri Lanka is the one you will reach often, with the people you travel with. For most families abroad that means choosing between three kinds of place: the beach, the hill country or the town your family comes from. Each has its own travel time, weather, building rules and running costs. This guide compares them, then covers renting the home out and the checks to make before you pay. Facts come from Sri Lankan law and official pages, listed under Sources. Listings are as shown on LankaNewHomes on 5 December 2026.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "Pick the place you will go to most often, then check the paperwork that goes with that kind of place.",
+        bullets: [
+          "Beach: the quickest from Colombo and the easiest to rent out, but building near the sea needs a permit, and salt air and monsoon rain are hard on an empty home.",
+          "Hills: cooler, greener and quieter, but a long way from the airport, and steep land needs a landslide check.",
+          "Hometown: the easiest to look after, because family are close by and can keep an eye on it.",
+          "Your passport decides what you can buy. Citizens, including dual citizens, can buy land. A foreign passport holder mostly buys a condominium unit paid for from abroad.",
+          "If you want to rent it to tourists, find out first whether it must be registered with Sri Lanka Tourism.",
+        ],
+      },
+      {
+        heading: "How will you use it?",
+        tone: "gray",
+        body: "Before you look at places, be honest about how you will use the home. A home you visit for two weeks at Christmas is a different purchase from one you use every month, or one you hope will earn rent while you are away.",
+        bullets: [
+          "How long is the trip? Short visits suit a place close to the airport, because a long road at each end eats into the holiday.",
+          "Who comes with you? Parents and young children do better with a hospital, a pharmacy and a shop close by.",
+          "Who looks after it? An empty home needs a caretaker you trust, in the same town.",
+          "Will you rent it out? That changes where you buy, what you buy and which rules apply.",
+        ],
+        callout: "Not sure you want a second home at all? Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) first.",
+      },
+      {
+        heading: "Is the beach the right choice?",
+        tone: "sage",
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/coast.jpg", alt: "A quiet palm-lined beach on Sri Lanka's south coast near Tangalle, seen from above", credit: "Photo: Unsplash" },
+        body: "The beach is the classic choice, and the easiest to reach from Colombo. The Asian Development Bank reports that the Southern Expressway trims the Colombo to Galle journey to about an hour, from about three. That makes the south coast practical for a short visit.",
+        bullets: [
+          "South coast: Galle, Hikkaduwa, Ahangama, Weligama and Tangalle are well-known holiday coasts. See [Galle](/neighborhoods/galle), [Hikkaduwa](/neighborhoods/hikkaduwa), [Ahangama](/neighborhoods/ahangama), [Weligama](/neighborhoods/weligama) and [Tangalle](/neighborhoods/tangalle).",
+          "West coast: Wadduwa, Panadura and Negombo are the beaches closest to Colombo. See [Wadduwa](/neighborhoods/wadduwa), [Panadura](/neighborhoods/panadura) and [Negombo](/neighborhoods/negombo).",
+          "Rain: the southwest monsoon, which starts around May, brings heavy rain to the southwest of the island and to the mountain slopes. The northeast monsoon, from about December, mainly affects the north and east. Visit in the wet season before you buy, not only in the sunny one.",
+          "The coastal zone: under the Coast Conservation and Coastal Resource Management Act, the coastal zone reaches 300 metres inland from the mean high water line, and building there needs a permit issued under section 14 of the Act. Ask the seller for the permit.",
+        ],
+        examples: [
+          { name: "ICON V, Talpe", href: "/projects/luxury-apartments-icon-v-talpe", src: "https://media.lankanewhomes.com/projects/luxury-apartments-icon-v-talpe/gallery/luxury-apartments-icon-v-talpe_beachfront-exterior.jpg", alt: "The developer's image of the ICON V twin towers behind the beach and rock pools at Talpe", note: "A 17-storey twin-tower building opposite the Talpe rock pools, from Rs. 27 million" },
+          { name: "Crystal Sands Sky Villas, Hikkaduwa", href: "/projects/crystal-sands-sky-villas", src: "https://media.lankanewhomes.com/projects/crystal-sands-sky-villas/gallery/crystal-sands-sky-villas_building-exterior.jpg", alt: "The developer's image of the Crystal Sands Sky Villas building among palm trees on the beach at Hikkaduwa", note: "26 sky villas, each with a plunge pool, from Rs. 66.1 million" },
+          { name: "Oceanista Residencies, Panadura", href: "/projects/oceanista-panadura", src: "https://media.lankanewhomes.com/projects/oceanista-panadura/gallery/oceanista-panadura_beachfront-exterior.jpg", alt: "The developer's image of the nine-storey Oceanista building on the beach at Panadura", note: "A nine-storey beachfront building near Wadduwa, from Rs. 36 million" },
+        ],
+        callout: "See more in [beachfront homes](/projects/beachfront), [houses for sale in Galle](/projects/houses-for-sale-in-galle) and [land for sale in Ahangama](/land/land-for-sale-in-ahangama).",
+      },
+      {
+        heading: "Is the hill country the right choice?",
+        tone: "cream",
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-hills.jpg", alt: "Green tea country in Sri Lanka's hill country", credit: "Photo: Pexels" },
+        body: "The hills trade the sea for cool air. Wikipedia describes Nuwara Eliya as the coolest area in Sri Lanka, with a mean annual temperature of 16 degrees Celsius, a real change from the coast. The cost is distance: the hill towns are a long drive from the airport on winding roads.",
+        bullets: [
+          "Kandy and Digana: a city with hospitals and a cooler climate than the coast. See [Kandy](/neighborhoods/kandy) and [Digana](/neighborhoods/digana).",
+          "Nuwara Eliya, Ella and Bandarawela: cool, green and quiet, with fewer shops and clinics close by. See [Nuwara Eliya](/neighborhoods/nuwara-eliya), [Ella](/neighborhoods/ella) and [Bandarawela](/neighborhoods/bandarawela).",
+          "Landslides: the National Building Research Organisation (NBRO) offers a landslide hazard map of your area and a landslide risk assessment report for construction. It has also been working on landslide risk and resettlement in districts such as Badulla since Cyclone Ditwah. For a steep plot, check the map and ask for the report.",
+          "Roads: drive the last stretch in the rain. A road that is easy in February can be hard in the monsoon.",
+        ],
+        examples: [
+          { name: "Vyan Villas Ella", href: "/projects/vyan-villas-ella", src: "https://media.lankanewhomes.com/projects/vyan-villas-ella/gallery/vyan-villas-ella_aerial-villas-forest.jpg", alt: "The developer's aerial image of villas among the trees on forest land in Ella", note: "Freehold villas on five acres of forest land in Ella, beside a natural stream" },
+          { name: "Glenhaven, Nuwara Eliya", href: "/projects/glenhaven-nuwara-eliya", src: "https://media.lankanewhomes.com/projects/glenhaven-nuwara-eliya/gallery/glenhaven-nuwara-eliya_building-exterior.jpg", alt: "The developer's image of the Glenhaven apartment building below misty hills with a waterfall in Nuwara Eliya", note: "Apartments on Glenfall Road, price on request" },
+          { name: "Scottish Island, Digana", href: "/projects/scottish-island-digana", src: "https://media.lankanewhomes.com/projects/scottish-island-digana/gallery/scottish-island-digana_photo-3.jpg", alt: "The developer's image of a pool terrace with a lake view at Scottish Island in Digana, near Kandy", note: "Houses near Kandy, from Rs. 80 million" },
+        ],
+        callout: "See more in [houses for sale in Nuwara Eliya](/projects/houses-for-sale-in-nuwara-eliya) and [houses for sale in Kandy](/projects/houses-for-sale-in-kandy).",
+      },
+      {
+        heading: "Is your hometown the right choice?",
+        tone: "sage",
+        body: "For many Sri Lankans abroad, the best holiday home is in the town they grew up in. You know the area, family live nearby, and someone can look after the home when you are away. A visit also becomes easier to plan when the home is a few minutes from your parents.",
+        bullets: [
+          "Jaffna: a northern city with new apartment buildings near its historic sites. See [Jaffna](/neighborhoods/jaffna) and [houses for sale in Jaffna](/projects/houses-for-sale-in-jaffna).",
+          "Inland towns: read our area guides for [Kurunegala](/neighborhoods/kurunegala), [Matale](/neighborhoods/matale) and [Dambulla](/neighborhoods/dambulla). If your town has no listing yet, message us.",
+          "Let family look, not sign: a relative can visit a site for you, but should not sign or pay on your behalf. Pay by bank transfer to the account named in the agreement.",
+          "Family land needs the same checks as any land. Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) before you pay for a plot you know the story of.",
+        ],
+        examples: [
+          { name: "Yarl Royal Palace, Jaffna", href: "/projects/yarl-royal-palace-jaffna", src: "https://media.lankanewhomes.com/projects/yarl-royal-palace-jaffna/gallery/yarl-royal-palace-jaffna_aerial-day.jpg", alt: "The developer's aerial image of the Yarl Royal Palace tower on Kandy Road in Jaffna", note: "A residential tower on Kandy Road facing the Old Park, price on request" },
+          { name: "Nallur Signature, Jaffna", href: "/projects/nallur-signature-jaffna", src: "https://media.lankanewhomes.com/projects/nallur-signature-jaffna/gallery/nallur-signature-jaffna_building-exterior.jpg", alt: "The developer's image of the Nallur Signature apartment building and gate on Nallur Cross Road in Jaffna", note: "Apartments on Nallur Cross Road, price on request" },
+        ],
+        callout: "No listing in your town yet? Browse all [new homes](/projects) and [land](/land).",
+      },
+      {
+        heading: "What does your passport decide?",
+        tone: "gray",
+        body: "Citizenship decides what you can buy, whatever place you choose. Sri Lankan citizens, including dual citizens, can buy land. If you hold only a foreign passport, the Land (Restrictions on Alienation) Act bars you from receiving land, with a few exceptions.",
+        bullets: [
+          "Condominium unit: exempt if the whole price comes in as an inward foreign remittance before the deed is signed. Our [guide for foreign buyers](/guides/foreigners-buying-property) explains this route.",
+          "Dual citizenship: a dual citizen can buy land like any citizen. Our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) covers the process and the fees.",
+          "Inheritance or gift: the Act has an exemption for a foreign next of kin. Ask your attorney-at-law how it applies to you.",
+        ],
+        callout: "Settle your status with your own attorney-at-law before you pick a place, because it decides whether a plot or only a unit is open to you.",
+      },
+      {
+        heading: "Can you rent it out?",
+        tone: "cream",
+        body: "Many buyers hope a holiday home will pay for itself while they are away. Treat rent as a bonus until you have seen a full year of bookings. If you will rent to tourists, check the rules first.",
+        bullets: [
+          "Registration: Sri Lanka Tourism says on its home stay page that every owner of a home stay unit, bungalow or rented house or apartment under its scheme shall get registered with Sri Lanka Tourism.",
+          "Size: its pages describe a home stay unit as at most 4 bedrooms in your own residence, and say boutique villas must have a minimum of 5 rooms. Ask Sri Lanka Tourism which category a villa you do not live in belongs to.",
+          "Apartments and serviced blocks: ask whether the building runs a rental pool and what it keeps from each booking.",
+          "Caretaker: someone to hand over keys, clean and call a plumber. Agree the fee in writing.",
+          "Return: read our [investment property guide](/guides/investment-property) before you count on rent.",
+        ],
+        callout: "Ask for real booking figures, not a promised return. If a seller quotes a guaranteed return, ask for it in the contract.",
+      },
+      {
+        heading: "What should you check before you pay?",
+        tone: "gray",
+        body: "The checks differ a little by place, but the list is short.",
+        bullets: [
+          "Title: have your own attorney-at-law trace it. Read [how to check a home before you buy](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka).",
+          "Permits: on the coast, the coastal zone permit; in the hills, the NBRO landslide map; anywhere, the building approval.",
+          "Access: a road you can drive all year, water, power and a mobile signal.",
+          "Running costs: service charge, caretaker, insurance and repairs, in writing.",
+          "Season: see the place in the wet season as well as the dry one.",
+          "Payment: by bank transfer to the account named in the agreement, never in cash.",
+        ],
+        callout: "See every [new home for sale](/projects) and all [land for sale](/land).",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "sage",
+        body: "Work in this order, and give each step the time it needs.",
+        bullets: [
+          "Decide how you will use the home: how long, with whom, and whether it will be rented.",
+          "Check your status: citizen, dual citizen or foreign passport. If you are eligible and want it, read about [dual citizenship](/blog/sri-lanka-dual-citizenship-new-rules-2026).",
+          "Visit two or three places, once in the wet season, and look at the road, the nearest hospital and the neighbours.",
+          "Before you pay: have your own attorney-at-law check the title and the permits, and list every cost.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Asian Development Bank: expressway between Colombo and Galle improves trade", href: "https://www.adb.org/results/sri-lanka-transport-expressway-between-colombo-and-galle-improves-trade" },
+      { label: "Coast Conservation and Coastal Resource Management Act (consolidated 2024): section 14 and the definition of the Coastal Zone", href: "https://lankalaw.net/wp-content/uploads/2025/03/Coast-Conservation-Consolidated-2024.pdf" },
+      { label: "Wikipedia: Geography of Sri Lanka (climate and monsoons)", href: "https://en.wikipedia.org/wiki/Geography_of_Sri_Lanka" },
+      { label: "Wikipedia: Nuwara Eliya (climate)", href: "https://en.wikipedia.org/wiki/Nuwara_Eliya" },
+      { label: "National Building Research Organisation: landslide hazard maps and risk assessment for development", href: "https://nbri.gov.lk/" },
+      { label: "Sri Lanka Tourism: home stay units, bungalows, rented houses and rented apartments", href: "https://sltda.gov.lk/home-stay" },
+      { label: "Sri Lanka Tourism: register with us (home stay and boutique villa categories)", href: "https://www.sltda.gov.lk/register-with-us" },
+      { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy)", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
+    ],
+    cta: {
+      heading: "Find a holiday home you will actually use.",
+      body: "Browse beach, hill and hometown listings, and message us from wherever you are.",
+      links: [
+        { label: "Browse new homes", href: "/projects" },
+        { label: "Browse land", href: "/land" },
+      ],
+      steps: ["Decide how you will use it", "Check the permits for that place", "Have your attorney check before you pay"],
+    },
+  },
 };
 
 export function buildBlogMetadata(post: BlogPost): Metadata {
