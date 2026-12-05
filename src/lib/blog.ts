@@ -1310,6 +1310,165 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Decide how you will use it", "Check the permits for that place", "Have your attorney check before you pay"],
     },
   },
+  "buying-land-in-sri-lanka-with-a-foreign-passport": {
+    slug: "buying-land-in-sri-lanka-with-a-foreign-passport",
+    path: "/blog/buying-land-in-sri-lanka-with-a-foreign-passport",
+    metaTitle: "Buying Land in Sri Lanka With a Foreign Passport",
+    metaDescription:
+      "Can you buy land in Sri Lanka on a foreign passport? What the Act bars, the four exemptions, the 99-year lease and when dual citizenship is the answer.",
+    title: "Buying Land in Sri Lanka with a Foreign Passport: Do You Need Dual Citizenship?",
+    excerpt:
+      "A foreign passport alone does not let you buy land in Sri Lanka. Four lawful routes do: dual citizenship, a condominium unit, a long lease or a gift from family.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-05",
+    readMinutes: 8,
+    // Hidden draft until the owner says publish (content-blog-and-guides.md): reachable by its direct link only.
+    draft: true,
+    heroImage: "https://media.lankanewhomes.com/lands/prime-azure-ahangama/gallery/prime-azure-ahangama_photo-01.jpg",
+    heroImageAlt: "A numbered plot marker among rubber trees on a residential land project near Ahangama",
+    intro:
+      "You cannot buy land in Sri Lanka on a foreign passport alone. The Land (Restrictions on Alienation) Act, No. 38 of 2014 bars the transfer of land to a foreigner, and a transfer that breaks the Act is void. The Act also lists exemptions, and four of them matter to a buyer with a foreign passport: becoming a dual citizen, buying a condominium unit paid for from abroad, taking a lease of up to 99 years, and receiving land from a relative by gift or inheritance. This guide explains each one using the text of the Act (the 2024 consolidated copy). It is general information, not legal advice, and laws change, so have your own attorney-at-law confirm the current position before you pay.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "Land cannot be transferred to a foreigner. Four routes are open, and each has its own conditions.",
+        bullets: [
+          "The Act bars the transfer of land to a foreigner, to a company that is 50% or more foreign-owned, and to a foreign company. A transfer that breaks the Act is void (section 18).",
+          "Dual citizenship opens land to you on the same terms as any citizen (section 3(1)(e)).",
+          "A condominium unit is exempt if the whole price arrives as an inward foreign remittance before the deed is signed (section 3(1)(b)).",
+          "A lease to a foreigner can run for up to 99 years (section 5). It is a lease, not ownership.",
+          "Land from a relative by gift, will or inheritance is exempt (section 3(1)(d)). A sale between relatives is not on the list.",
+          "Do not rely on a relative's name or a company to get around the rule. Ask your own attorney-at-law first.",
+        ],
+      },
+      {
+        heading: "What does the law actually say?",
+        tone: "gray",
+        body: "Section 2 of the Act prohibits the transfer of title to land in Sri Lanka to three kinds of buyer, unless an exemption in section 3 applies.",
+        bullets: [
+          "A foreigner.",
+          "A company incorporated in Sri Lanka in which foreign shareholding, direct or indirect, is 50% or above.",
+          "A foreign company.",
+        ],
+        callout: "The Act says a transfer that breaks its rules \"shall be void and shall have no effect in law\" (section 18), and the Registrar of Lands will not register a transfer unless satisfied that it complies (section 4).",
+      },
+      {
+        heading: "Route 1: do you need dual citizenship?",
+        tone: "sage",
+        body: "Dual citizenship is the route that opens land, houses and condominium units to you on the same terms as any citizen. The Act exempts land transferred to a dual citizen of Sri Lanka within the meaning of the Citizenship Act (section 3(1)(e)), with none of the conditions that come with the other routes.",
+        bullets: [
+          "Our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) covers the 2026 online process, the fees and who qualifies.",
+          "Wait until it is granted before you sign a land deed, and ask your attorney-at-law to confirm your status in writing. Until then, treat yourself as a foreigner for land.",
+          "Not Sri Lankan by origin? Read our [guide for foreign buyers](/guides/foreigners-buying-property) instead.",
+        ],
+        examples: [
+          { name: "Elysia, Karapitiya, Galle", href: "/land/elysia-karapitiya", src: "https://media.lankanewhomes.com/lands/elysia-karapitiya/gallery/elysia-karapitiya_photo-01.webp", alt: "A newly built road with retaining walls and plots at the Elysia land project in Karapitiya, Galle", note: "Residential plots on Maitipe 1st Lane, Karapitiya, Galle." },
+          { name: "Great 10, Meepawala, Galle", href: "/land/great-10-galle", src: "https://media.lankanewhomes.com/lands/great-10-galle/gallery/great-10-galle_photo-01.jpg", alt: "A roadside plot among palm trees at the Great 10 land project in Meepawala, Galle", note: "Residential plots in a family-oriented neighbourhood of Galle." },
+        ],
+        callout: "Browse [land for sale](/land), and read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) before you pay for a plot.",
+      },
+      {
+        heading: "Route 2: a condominium unit paid for from abroad",
+        tone: "cream",
+        body: "The Act exempts a condominium parcel specified under the Apartment Ownership Law, on one condition: the entire value must be paid up front through an inward foreign remittance before the deed of transfer is signed (section 3(1)(b)).",
+        bullets: [
+          "The condition is about how the money arrives: in full, as an inward foreign remittance, before the deed. Ask your bank and your attorney what proof they will want.",
+          "The unit must be a condominium parcel. A house or villa on its own plot is land, so this exemption does not cover it unless it is sold as a condominium parcel.",
+          "Payment plans: if you pay a developer in stages over several years, the Act still says the entire value must be paid before the deed. Ask the developer when the deed is signed and how its plan fits the rule.",
+          "Floors: this copy of the Act sets no floor level. You may read elsewhere about a \"4th floor\" rule, so ask your attorney whether any current condition applies to the unit you want.",
+          "Our [guide for foreign buyers](/guides/foreigners-buying-property) walks through the buying process.",
+        ],
+        examples: [
+          { name: "Rush Court 5, Colombo 14", href: "/projects/rush-court-5-colombo-14", src: "https://media.lankanewhomes.com/projects/rush-court-5-colombo-14/gallery/rush-court-5-colombo-14_exterior-01.jpg", alt: "The developer's image of the Rush Court 5 apartment building on a street in Colombo 14", note: "Apartments in Colombo 14, from Rs. 30 million" },
+          { name: "Vauxhall DSTRCT, Colombo 02", href: "/projects/vauxhall-dstrct", src: "https://media.lankanewhomes.com/projects/vauxhall-dstrct/gallery/vauxhall-dstrct_tower-render-hero.jpg", alt: "The developer's image of the Vauxhall DSTRCT tower beside lower buildings in Colombo 02", note: "Apartments on Vauxhall Street, Colombo 02, from Rs. 68 million" },
+          { name: "The Golf, Colombo 08", href: "/projects/the-golf-colombo-08", src: "https://media.lankanewhomes.com/projects/the-golf-colombo-08/gallery/the-golf-colombo-08_royal-colombo-golf-course-view.jpg", alt: "The view over a golf course towards the Colombo skyline from The Golf apartments in Colombo 08", note: "Apartments on Lake Drive, Colombo 08, from Rs. 95.7 million" },
+        ],
+        callout: "Ask each developer to confirm in writing that your unit is a registered condominium parcel. See [apartments in Colombo](/projects/colombo) and [luxury apartments](/projects/luxury).",
+      },
+      {
+        heading: "Route 3: a lease of up to 99 years",
+        tone: "gray",
+        body: "The Act allows land to be leased to a foreigner, a foreign company or a company that is 50% or more foreign-owned, but caps the lease at 99 years (section 5). The Land Lease Tax of 15% of the total rent that the Act first set does not apply to leases signed on or after 1 January 2016 (sections 5A and 6).",
+        bullets: [
+          "A lease is not ownership. When it ends, the land goes back to the owner, so ask what happens at the end, whether it can be renewed and whether you can sell the lease.",
+          "Check that the lessor really owns the land and that the lease is registered. Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka).",
+          "A building on leased land is worth less as the years run down, so ask how a later buyer would value yours.",
+        ],
+      },
+      {
+        heading: "Route 4: land from your family",
+        tone: "sage",
+        body: "The Act exempts land transferred by intestacy, gift or testamentary disposition to a foreign next of kin of the owner, under Sri Lanka's law of succession (section 3(1)(d)). If a parent leaves you land, or gives it to you, a foreign passport does not stop you receiving it.",
+        bullets: [
+          "The notary who attests the deed certifies that you are the owner's next of kin, and the Registrar of Lands registers it on that certificate. If the relationship is in doubt, the Registrar refers the question to the District Court (section 4(2)).",
+          "A sale is not on the list. If the owner sells to you, even at a family price, this exemption does not cover it. Ask your attorney whether a gift fits what the family wants.",
+          "The Act applies to every later transfer of that land too (section 3(4)), so your own buyer must be a citizen or fit an exemption.",
+        ],
+      },
+      {
+        heading: "Can a company or a relative buy it for you?",
+        tone: "cream",
+        body: "Many buyers ask about shortcuts. The Act closes the obvious ones.",
+        bullets: [
+          "Company: a Sri Lankan company that is 50% or more foreign-owned is treated like a foreigner. A company under 50% can buy, but its foreign shareholding must stay under 50% for 20 years from the transfer or the transfer becomes void (section 2(2)).",
+          "Checks: the company's secretary must report to the Registrar of Lands every six months, and the Registrar notes the folio if the limit is passed (section 4(3) and (4)).",
+          "A relative's name: if a citizen relative buys, the land is theirs in law, not yours. Take your attorney's written advice before any arrangement of this kind.",
+        ],
+        callout: "If a seller or agent offers a shortcut, ask for it in writing from your own attorney-at-law, not theirs.",
+      },
+      {
+        heading: "Which route fits you?",
+        tone: "sage",
+        body: "Match the route to what you want to own.",
+        bullets: [
+          "A house or plot of your own: dual citizenship.",
+          "An apartment: a condominium unit paid for from abroad.",
+          "A place to build and use for decades, without citizenship: a lease of up to 99 years, knowing it ends.",
+          "Family land: a gift or inheritance.",
+        ],
+        callout: "Planning to come home for good? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad) and [retiring in Sri Lanka](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
+      },
+      {
+        heading: "What should you check before you pay?",
+        tone: "gray",
+        body: "Whichever route you choose, the paperwork decides whether the purchase stands.",
+        bullets: [
+          "Your status in writing: citizen, dual citizen or foreign passport, from your own attorney-at-law.",
+          "The exemption: which one the deed relies on, named in your attorney's letter.",
+          "The money: for a condominium unit, proof that the whole price arrived as an inward foreign remittance, dated before the deed.",
+          "Title: have your attorney trace it. Read [how to check a home before you buy](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka).",
+          "Registration: the deed or lease must be registered at the Land Registry.",
+          "Payment: by bank transfer to the account named in the agreement, never in cash.",
+        ],
+        callout: "Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) before you choose.",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "sage",
+        body: "Work in this order, and give each step the time it needs.",
+        bullets: [
+          "Find out your status: citizen, dual citizen or foreign passport, and say which you hold to your attorney-at-law.",
+          "Choose the route that fits what you want to own, using the list above.",
+          "Browse [new homes](/projects) and [land](/land) that suit that route.",
+          "Before you pay: have your attorney check the title, the exemption and the remittance, and list every cost.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy): sections 2 to 5A, 6 and 18", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
+    ],
+    cta: {
+      heading: "Find land or an apartment you can buy.",
+      body: "Browse new homes and land across Sri Lanka, and message us from wherever you are.",
+      links: [
+        { label: "Browse new homes", href: "/projects" },
+        { label: "Browse land", href: "/land" },
+      ],
+      steps: ["Check your status", "Choose the route", "Have your attorney check before you pay"],
+    },
+  },
 };
 
 export function buildBlogMetadata(post: BlogPost): Metadata {
