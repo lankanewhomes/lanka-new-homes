@@ -52,6 +52,7 @@ export function lockedLeadRows(locked: LockedLead): string {
       bodyHtml: `Register your free developer account${locked.registerEmail ? ' with this email address:' : '.'}${locked.registerEmail ? `<div style="margin:8px 0;font-size:17px;font-weight:700;color:${INK};">${esc(locked.registerEmail)}</div>` : ''}We then link the account to your page, turn on your Verified Developer badge and show you the buyer's phone number and email. It is free and takes about two minutes.`,
     }),
     emailButton('Register to get your leads', locked.registerUrl),
+    `  <tr><td align="center" style="padding:0 32px 4px;font-size:12px;color:#6b6a66;">Questions? Just reply to this email and our team will help.</td></tr>`,
   ].join('\n')
 }
 

@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 import { loadLeadListing } from '@/lib/lead-listing'
-import { leadsLockedFor, lockedLeadFor, resolveLeadAlertRouting } from '@/lib/lead-alerts'
+import { LOCKED_FROM, leadsLockedFor, lockedLeadFor, resolveLeadAlertRouting } from '@/lib/lead-alerts'
 import { leadReminderSubject, renderLeadReminderEmailHTML } from '@/lib/lead-reminder-email'
 import { leadReplyUrl } from '@/lib/lead-reply-links'
 import { toWhatsAppNumber } from '@/lib/whatsapp'
@@ -129,7 +129,7 @@ export async function sendLeadReminders(payload: Payload, opts: { now?: Date; en
       locked: leadsLockedFor(developerDoc, recipient !== developerDoc) ? lockedLeadFor(serverURL, developerDoc, text((developerDoc.lead_alerts as AnyDoc | undefined)?.email) || text(developerDoc.contact_email) || to) : null,
     }
     try {
-      await payload.sendEmail({ to, ...(cc.length ? { cc } : {}), from: process.env.EMAIL_FROM, subject: leadReminderSubject(input), html: renderLeadReminderEmailHTML(input) })
+      await payload.sendEmail({ to, ...(cc.length ? { cc } : {}), from: input.locked ? LOCKED_FROM : process.env.EMAIL_FROM, ...(input.locked ? { replyTo: LOCKED_FROM } : {}), subject: leadReminderSubject(input), html: renderLeadReminderEmailHTML(input) })
       await payload.update({ collection: 'leads', id, data: { reminder_count: next, last_reminder_at: now.toISOString() } as never, overrideAccess: true, context: { skipLeadHooks: true, skipSupabaseSync: true } } as never)
       results.push({ id, reminder: next, to, status: 'sent' })
     } catch (error) {

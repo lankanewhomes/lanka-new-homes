@@ -115,6 +115,7 @@ const text = (value: unknown): string => (typeof value === 'string' ? value.trim
 /** Owner 2026-12-04: "they will need to register to see the leads". A developer with no linked account gets the alert with the buyer's phone and
  * email masked and a "Register and get Verified" button instead of the reply buttons. Not applied to an agency that handles the sale (it has no
  * developer account to register). LEAD_ALERTS_LOCK=false switches this off everywhere (kill switch). */
+export const LOCKED_FROM = 'developers@lankanewhomes.com'
 export function leadsLockedFor(developerDoc: AnyDoc, viaAgency: boolean): boolean {
   if (process.env.LEAD_ALERTS_LOCK === 'false') return false
   return !viaAgency && !relId(developerDoc.user)
@@ -228,7 +229,9 @@ export async function sendLeadAlerts(payload: Payload, lead: LeadLike, opts: { r
       await payload.sendEmail({
         to: alertEmail,
         ...(ccEmails.length ? { cc: ccEmails } : {}),
-        from: process.env.EMAIL_FROM,
+        // A locked alert asks the developer to register, so it comes from a mailbox we read and a reply reaches us (owner, 2026-12-04).
+        from: locked ? LOCKED_FROM : process.env.EMAIL_FROM,
+        ...(locked ? { replyTo: LOCKED_FROM } : {}),
         subject: `${subjectPrefix}${brochure && !brochure.sent ? 'Brochure requested, please send it' : sourceLabel}: ${planName ? `${planName} · ` : ''}${projectName} — ${buyerName}${buyerPhone && !locked ? ` (${buyerPhone})` : ''}`,
         html: renderLeadAlertEmailHTML({ projectName, planName, sourceLabel, buyerName, buyerPhone, buyerEmail, preferredContact: preferred, message, receivedAt, replyLinks, dashboardUrl, brochure, projectUrl, locked }),
         text: [
