@@ -2136,7 +2136,7 @@ export function StatsContactCard({ project, developer, requestInfoVariant = "sta
   const name = developer?.name ?? project.developerName ?? project.contact.name;
   const projectSocialEntries = Object.entries(project.socialLinks ?? {}).filter(([, url]) => hasDisplayValue(url)) as [string, string][];
   const developerSocialEntries = Object.entries(developer?.socialLinks ?? {}).filter(([, url]) => hasDisplayValue(url)) as [string, string][];
-  // WhatsApp gets its own labelled tap-to-chat row (tracked like phone
+  // WhatsApp gets its own tracked button in the card CTAs (tracked like phone
   // clicks), so it's dropped from the social icon strip to avoid showing twice.
   const contactWhatsAppHref = listingWhatsAppHref(project.socialLinks?.whatsapp ?? developer?.socialLinks?.whatsapp, project.name);
   const socialEntries = (projectSocialEntries.length > 0 ? projectSocialEntries : developerSocialEntries)
@@ -2179,18 +2179,7 @@ export function StatsContactCard({ project, developer, requestInfoVariant = "sta
             <Clock3 className="h-4 w-4" aria-hidden="true" /> {project.contact.hours}
           </span>
         ) : null}
-
-        {contactWhatsAppHref ? (
-          <a
-            href={contactWhatsAppHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="stats-contact-card-row stats-contact-card-row-whatsapp"
-            onClick={(event) => captureWhatsAppClick(event, contactWhatsAppHref, project)}
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp
-          </a>
-        ) : null}
+        {/* No separate "Chat on WhatsApp" row here (owner, 2026-12-06): the WhatsApp button below already covers it. */}
       </div>
 
       {socialEntries.length > 0 ? (
