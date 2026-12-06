@@ -1,3 +1,4 @@
+import type { Where } from 'payload'
 import { emailFacts, emailHero, emailShell, esc } from './email-layout'
 
 // A short note to the owner the moment a developer opens one of our emails (first open of each email only) or taps a reply button in a
@@ -17,8 +18,13 @@ export type ActivityNotice = {
   listing?: string
   via?: string
   at: Date
+  /** This developer's buyer enquiries in the last 30 days: answered vs still waiting (owner, 2026-12-06: per-developer responded vs not responded). */
+  tally?: ResponseTally
 }
 
+export type ResponseTally = { days: number; leads: number; responded: number; waiting: number }
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.lankanewhomes.com').replace(/\/$/, '')
 const VIA: Record<string, string> = { whatsapp: 'Reply on WhatsApp', call: 'Call', email: 'Email' }
 
 export const activityNoticeSubject = (n: ActivityNotice) =>
@@ -36,7 +42,9 @@ export function renderActivityNoticeHTML(n: ActivityNotice): string {
       ['Buyer', n.buyer ? esc(n.buyer) : ''],
       ['Listing', n.listing ? esc(n.listing) : ''],
       ['When', `${esc(when)} (Sri Lanka time)`],
+      ['Last ' + (n.tally?.days ?? 30) + ' days', n.tally && n.tally.leads ? `${n.tally.responded} of ${n.tally.leads} ${n.tally.leads === 1 ? 'lead' : 'leads'} responded, ${n.tally.waiting} not responded yet` : n.tally ? 'No leads in this period' : ''],
     ]),
+    `  <tr><td style="padding:6px 32px 0;font-size:14px;line-height:1.6;"><a href="${SITE}/dashboard/lead-activity" style="color:#f47b36;font-weight:700;">See every developer's responded and not responded leads</a></td></tr>`,
     `  <tr><td style="padding:14px 32px 26px;font-size:13px;line-height:1.6;color:#6b6a66;">Opens are approximate: Apple Mail can count an open before the person reads the email.</td></tr>`,
   ].join('\n')
   return emailShell({ preheader: activityNoticeSubject(n), title: activityNoticeSubject(n), body })
@@ -47,6 +55,7 @@ export async function sendActivityNotice(n: ActivityNotice): Promise<void> {
     if (process.env.ACTIVITY_NOTICE === 'false') return
     const { isProductionDeployment } = await import('./lead-alerts')
     if (!isProductionDeployment()) return
+    if (!n.tally && n.developer) n = { ...n, tally: await developerResponseTally(n.developer).catch(() => undefined) }
     const { sendMail } = await import('./mailer')
     await sendMail({
       to: process.env.ACTIVITY_NOTICE_TO || process.env.DAILY_DIGEST_EMAIL || 'lankanewhomes@gmail.com',
@@ -58,3 +67,21 @@ export async function sendActivityNotice(n: ActivityNotice): Promise<void> {
     console.error('activity notice not sent:', error instanceof Error ? error.message : error)
   }
 }
+
+/** Buyer enquiries for this developer in the last `days` days: "responded" once the lead has left New (a reply button was tapped or the
+ * status was changed), "waiting" while it is still New. Matched on the lead's developer name, which is filled in from the listing. */
+export async function developerResponseTally(developer: string, days = 30): Promise<ResponseTally | undefined> {
+  if (!developer || developer === 'A developer') return undefined
+  const { getPayload } = await import('payload')
+  const { default: config } = await import('../../payload.config')
+  const payload = await getPayload({ config })
+  const since = new Date(Date.now() - days * 24 * 3600 * 1000).toISOString()
+  const base: Where[] = [{ developer_name: { equals: developer } }, { createdAt: { greater_than_equal: since } }]
+  const [all, waiting] = await Promise.all([
+    payload.count({ collection: 'leads', where: { and: base }, overrideAccess: true }),
+    payload.count({ collection: 'leads', where: { and: [...base, { status: { equals: 'new' } }] }, overrideAccess: true }),
+  ])
+  return tallyFrom(days, all.totalDocs, waiting.totalDocs)
+}
+
+export const tallyFrom = (days: number, leads: number, waiting: number): ResponseTally => ({ days, leads, waiting, responded: Math.max(0, leads - waiting) })
