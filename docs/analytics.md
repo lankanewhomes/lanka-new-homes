@@ -296,3 +296,14 @@ Instagram ads / Other). An ad lead is a lead whose `origin.traffic_source` is `p
 `utm_source=facebook` (or `instagram`, `meta`, `fb`, `ig`, `an`, `msg`) and a `utm_medium` containing `paid`, `cpc` or `ppc`. In Ads Manager,
 URL parameters of every ad: `utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}`. An ad without these is filed as an
 ordinary social or direct visit, because Facebook's own click id (`fbclid`) is on unpaid post links too and cannot tell them apart.
+
+### Developer sign-up (added 2026-12-05)
+
+| Event | Fired when | Parameters |
+|---|---|---|
+| `sign_up` (GA4 recommended event) | A developer account is created: the sign-up form on `/developers/register` sends the developer to `/developers/register/thank-you`, which fires it once (`src/components/auth/developer-signup-thanks.tsx`) | `method` (`email`), `role` (`developer`), `landing_page`, `traffic_source`, `utm_campaign` (when the session had one, e.g. `locked-lead` from a locked lead alert) |
+
+- It fires only right after a real sign-up (the form leaves a flag in sessionStorage), so opening the thank-you URL by hand or refreshing never counts. The owner's own browser is never counted (`trackEvent` skips it).
+- The thank-you page is also its own page view (`/developers/register/thank-you`, not indexed), so a destination-based conversion works as well.
+- Counts email sign-ups only. Google and Facebook sign-ups do not pass through this page yet.
+- To use it as a conversion: in GA4 Admin > Events, mark `sign_up` as a key event (it only shows there after GA has received it once). To split by campaign, register `utm_campaign`/`traffic_source` as custom dimensions if they are not already.

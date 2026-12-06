@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { trackEvent as trackMetaEvent } from "@/lib/metaPixel";
+import { SIGNUP_DONE_KEY } from "@/components/auth/developer-signup-thanks";
 
 // Same order as auth-form.tsx's buyer-facing PROVIDERS (Facebook, LinkedIn,
 // Google) — the two were inconsistent before (this list only had Google and
@@ -78,7 +79,6 @@ function PayloadLoginFormInner({ mode = "login" }: { mode?: "login" | "signup" }
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [checkEmail, setCheckEmail] = useState(false);
   const searchParams = useSearchParams();
 
   // Google sign-in failures redirect back here with ?error= (there's no
@@ -138,8 +138,8 @@ function PayloadLoginFormInner({ mode = "login" }: { mode?: "login" | "signup" }
       if (mode === "signup") {
         await onSubmitSignup(); // throws when the account was not created
         trackMetaEvent("CompleteRegistration", { content_name: "developer" }); // Meta Pixel: a developer account was created
-        setCheckEmail(true);
-        setLoading(false);
+        try { sessionStorage.setItem(SIGNUP_DONE_KEY, email.trim() || "1"); } catch { /* storage blocked: the thank-you page still shows, only the GA event is skipped */ }
+        window.location.href = "/developers/register/thank-you"; // thank-you page: tells them to confirm their email and sends the GA4 sign_up event
         return;
       }
       await onSubmitLogin();
@@ -149,10 +149,6 @@ function PayloadLoginFormInner({ mode = "login" }: { mode?: "login" | "signup" }
       setLoading(false);
     }
   };
-
-  if (checkEmail) {
-    return <p className="auth-success">Almost there — check {email} for a confirmation link to activate your account.</p>;
-  }
 
   return (
     <div>

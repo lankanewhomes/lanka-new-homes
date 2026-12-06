@@ -20302,6 +20302,40 @@ body:has(.compare-bar) {
   line-height: 1.2;
 }
 
+/* Thank-you page after developer sign-up (/developers/register/thank-you): body text in the card, a muted note, then the log-in button. */
+.login-page .signup-thanks .auth-success {
+  margin: 10px 0 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2b2b29;
+}
+
+.login-page .signup-thanks .login-card-note {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b6a66;
+}
+
+.login-page .signup-thanks .signup-thanks-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: #f47b36;
+  border: 1px solid #f47b36;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-page .signup-thanks .signup-thanks-button:hover {
+  background: #ff9a5c;
+}
+
 .login-page .fdv-box-card svg {
   margin-bottom: 10px;
   color: #3a3a38;
