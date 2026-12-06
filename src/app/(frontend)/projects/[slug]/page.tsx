@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getLandBySlug } from "@/lib/land-store";
 import { projects } from "@/data/projects";
 import { getAllProjects, getProjectBySlug } from "@/lib/project-store";
 import { getNeighborhoodBySlug } from "@/lib/neighborhood-store";
@@ -108,7 +109,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  if (!project) return notFound();
+  if (!project) {
+    // A land listing opened under /projects/ (AI assistants guess this address): send the visitor to the real page instead of a 404 (GA4, 2026-12-06).
+    if (await getLandBySlug(slug)) permanentRedirect(`/land/${slug}`);
+    return notFound();
+  }
 
   const [neighborhood, developer, allProjects] = await Promise.all([
     project.neighborhoodSlug ? getNeighborhoodBySlug(project.neighborhoodSlug) : Promise.resolve(undefined),
