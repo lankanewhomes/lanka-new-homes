@@ -17,6 +17,8 @@ display on retina screens. (Before this the mark was the live-text wordmark "Lan
 2026-09-07; the old `public/logo-wordmark*.svg` files and the dashboard, login cards and emails still use it until they are
 updated. As of 2026-11-01 the /press brand kit and the Organization / blog-publisher schema logo use the new PNGs; the CMS sidebar and login still use the old SVGs.) `public/logo.svg` (the old orange house badge) is not used in the site chrome; OG/social images still reference it.
 
+**Press page brand basics (2026-12-06):** /press has a "Brand at a glance." box (name written as one word, tagline, colours Ink #1C1C20 / Orange #F47B36 / Stone #F1F0EC / White, Archivo, official links). Keep it to what press needs; badges and social post layouts stay off the public page.
+
 Footer (`Footer` in `components.tsx`, `.site-footer` / `.footer-inner` in
 globals.css): dark `#1c1c20`, content in the sitewide 1290px container so it
 shares the header's left edge; brand block (wordmark, tagline, "List your

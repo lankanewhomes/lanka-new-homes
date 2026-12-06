@@ -21728,3 +21728,14 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
   .lnh-not-found-box { padding: 28px 18px; }
   .lnh-not-found-box h1 { font-size: 26px; }
 }
+
+/* /press "Brand at a glance" (owner, 2026-12-06). */
+.press-brand-card { display: flex; flex-direction: column; gap: 8px; }
+.press-brand-card p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: var(--fdv-ink); }
+.press-brand-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fdv-muted); }
+.press-brand-name { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.press-brand-swatches, .press-brand-links { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.press-brand-swatches li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; font-size: 15px; }
+.press-brand-swatch { width: 28px; height: 28px; border: 1px solid var(--fdv-line); }
+.press-brand-swatches code { font-size: 13px; color: var(--fdv-muted); }
+.press-brand-links a { font-size: 15px; color: var(--fdv-ink); text-decoration: underline; text-underline-offset: 3px; }
