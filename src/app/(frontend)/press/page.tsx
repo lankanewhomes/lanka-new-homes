@@ -29,6 +29,24 @@ const BRAND_ASSETS = [
   { label: "Favicon", href: "/brand/lankanewhomes-favicon.png", cardClassName: "press-asset-preview-light press-asset-preview-icon" },
 ] as const;
 
+// Owner, 2026-12-06: add the brand sheet to the press page, "only what is
+// necessary". Press only needs the basics to write about us correctly: the
+// name, tagline, colours, typeface and official links. Badges and social
+// post layouts stay internal (brand sheet on the design canvas).
+const BRAND_COLOURS = [
+  { name: "Ink", hex: "#1C1C20" },
+  { name: "Orange", hex: "#F47B36" },
+  { name: "Stone", hex: "#F1F0EC" },
+  { name: "White", hex: "#FFFFFF" },
+] as const;
+
+const OFFICIAL_LINKS = [
+  { label: "lankanewhomes.com", href: "https://lankanewhomes.com" },
+  { label: "Instagram @lankanewhomes", href: "https://www.instagram.com/lankanewhomes/" },
+  { label: "TikTok @lankanewhomes", href: "https://www.tiktok.com/@lankanewhomes" },
+  { label: "facebook.com/lankanewhomes", href: "https://www.facebook.com/lankanewhomes" },
+] as const;
+
 export default async function PressPage() {
   const [projects, lands, developers, neighborhoods] = await Promise.all([
     getAllProjects(),
@@ -126,6 +144,47 @@ export default async function PressPage() {
               </span>
             </a>
           ))}
+        </div>
+      </section>
+
+      <section className="fdv-box fdv-box--gray" id="brand-guidelines" aria-label="Brand guidelines">
+        <div className="wdx-section-head" data-reveal>
+          <h2>Brand at a glance.</h2>
+          <p>How to write our name, and the colours, typeface and links to use.</p>
+        </div>
+        <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
+          <div className="fdv-box-card press-brand-card">
+            <span className="press-brand-label">Name</span>
+            <strong className="press-brand-name">LankaNewHomes</strong>
+            <p>One word, capital L, N and H. Not &ldquo;Lanka New Homes&rdquo;.</p>
+            <span className="press-brand-label">Tagline</span>
+            <p>Discover new homes and land for sale across Sri Lanka, all in one place.</p>
+          </div>
+          <div className="fdv-box-card press-brand-card">
+            <span className="press-brand-label">Colours</span>
+            <ul className="press-brand-swatches">
+              {BRAND_COLOURS.map((colour) => (
+                <li key={colour.hex}>
+                  <span className="press-brand-swatch" style={{ background: colour.hex }} aria-hidden="true" />
+                  <span>{colour.name}</span>
+                  <code>{colour.hex}</code>
+                </li>
+              ))}
+            </ul>
+            <span className="press-brand-label">Typeface</span>
+            <p>Archivo (free on Google Fonts)</p>
+          </div>
+          <div className="fdv-box-card press-brand-card">
+            <span className="press-brand-label">Official links</span>
+            <ul className="press-brand-links">
+              {OFFICIAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                </li>
+              ))}
+            </ul>
+            <p>Write the web address in lowercase, without &ldquo;www&rdquo; or &ldquo;https://&rdquo;.</p>
+          </div>
         </div>
       </section>
 
