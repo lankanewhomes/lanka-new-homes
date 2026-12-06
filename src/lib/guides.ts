@@ -45,7 +45,7 @@ export const guides: Record<string, Guide> = {
       { question: "Can foreigners buy an apartment below the 4th floor?", answer: "Direct freehold ownership below the 4th floor is restricted, but foreign buyers can still access these units through a locally incorporated company or a long-term lease structure." },
       { question: "How do foreign buyers pay for property in Sri Lanka?", answer: "Funds are typically remitted in foreign currency through an Inward Investment Account (IIA) opened at a licensed commercial bank in Sri Lanka." },
     ],
-    relatedPaths: ["/guides/investment-property", "/guides/golden-visa", "/projects/luxury", "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad"],
+    relatedPaths: ["/guides/investment-property", "/guides/golden-visa", "/projects/luxury", "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad", "/blog/buying-land-in-sri-lanka-with-a-foreign-passport"],
   },
   "investment-property": {
     slug: "investment-property",

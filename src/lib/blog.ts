@@ -697,7 +697,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "What should you do next?",
         tone: "sage",
-        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad). Choosing a home for retirement? Read the [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
+        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad). Want a second home to visit instead? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka). Choosing a home for retirement? Read the [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
       },
     ],
     cta: {
@@ -760,7 +760,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "cream",
         body: "Sri Lankans who took, or are about to take, citizenship of another country.",
         image: { src: "https://media.lankanewhomes.com/blog/sri-lanka-dual-citizenship-new-rules-2026/citizenship-routes-v2.png", alt: "Two routes: resume Sri Lankan citizenship you lost, or retain it before taking another citizenship; one other country only" },
-        callout: "Not Sri Lankan by origin? See [foreigners buying property](/guides/foreigners-buying-property) and the [golden visa guide](/guides/golden-visa).",
+        callout: "Not Sri Lankan by origin? See [foreigners buying property](/guides/foreigners-buying-property), [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) and the [golden visa guide](/guides/golden-visa).",
       },
       {
         heading: "What are the seven ways to qualify?",
@@ -850,7 +850,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "A condominium unit is exempt, if the whole price is paid up front through an inward foreign remittance before the deed is signed.",
           "Land you inherit, or receive as a gift, from a close relative who owns it is exempt.",
         ],
-        callout: "Not sure which group you are in? Ask an attorney-at-law before you pay a deposit. Our [guide for foreign buyers](/guides/foreigners-buying-property) explains the other routes, and the [golden visa guide](/guides/golden-visa) covers family members who are not Sri Lankan.",
+        callout: "Not sure which group you are in? Ask an attorney-at-law before you pay a deposit. Our article on [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) explains the other routes, and the [golden visa guide](/guides/golden-visa) covers family members who are not Sri Lankan.",
       },
       {
         heading: "What changes on paper when you move back?",
@@ -962,6 +962,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Before you pay: have your own attorney check the documents, trace the title and list every cost.",
           "Plan to rent the home out while you are still abroad? Read our [investment property guide](/guides/investment-property).",
           "Coming back to retire? Read our [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad) for healthcare, money and what to check in a home.",
+          "Not ready to move yet? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
         ],
       },
     ],
@@ -1157,8 +1158,6 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-05",
     readMinutes: 8,
-    // Hidden draft until the owner says publish (content-blog-and-guides.md): reachable by its direct link only.
-    draft: true,
     heroImage: "https://media.lankanewhomes.com/projects/mira-weligama/gallery/mira-weligama_exterior-aerial-lagoon.jpg",
     heroImageAlt: "The developer's image of a beachfront apartment building between a lagoon and the beach on Weligama Bay",
     intro:
@@ -1323,8 +1322,6 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-05",
     readMinutes: 8,
-    // Hidden draft until the owner says publish (content-blog-and-guides.md): reachable by its direct link only.
-    draft: true,
     heroImage: "https://media.lankanewhomes.com/lands/prime-azure-ahangama/gallery/prime-azure-ahangama_photo-01.jpg",
     heroImageAlt: "A numbered plot marker among rubber trees on a residential land project near Ahangama",
     intro:

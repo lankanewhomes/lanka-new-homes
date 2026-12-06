@@ -39,6 +39,8 @@ export async function GET() {
     `- [Sri Lanka dual citizenship: how to apply, cost and the 2026 rules](${site}/blog/sri-lanka-dual-citizenship-new-rules-2026): online applications, the age limit for children, fees, the seven ways to qualify and what it means for home buyers`,
     `- [Moving back to Sri Lanka after years abroad](${site}/blog/moving-back-to-sri-lanka-after-years-abroad): citizenship status, tax residency, bank accounts, where to live, ready homes or land, title checks, Customs allowances and paying from abroad`,
     `- [Retiring in Sri Lanka: a guide for Sri Lankans abroad](${site}/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad): citizenship status, healthcare, how income reaches you, where to live, retirement communities and what to check in a home`,
+    `- [Holiday home in Sri Lanka: beach, hills or hometown](${site}/blog/best-places-to-buy-a-holiday-home-in-sri-lanka): how to choose where to buy, travel time, weather, building rules, renting it out and checks before you pay`,
+    `- [Buying land in Sri Lanka with a foreign passport](${site}/blog/buying-land-in-sri-lanka-with-a-foreign-passport): what the Land (Restrictions on Alienation) Act bars and the four lawful routes: dual citizenship, a condominium unit, a lease up to 99 years, and a gift or inheritance`,
     `- [For developers](${site}/for-developers): how developers list projects`,
     `- [About](${site}/about)`,
     `- [Contact](${site}/contact)`,
