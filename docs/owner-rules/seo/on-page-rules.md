@@ -14,5 +14,5 @@
 | Server rendering | Listing text must be in the first HTML response (no client-only text) |
 | FAQs | Not on project, land or blog pages (owner removed them); neighbourhood pages and guides keep theirs |
 | Numbers | Only published figures; never invent a market price (e.g. 1-acre land page uses published per-perch prices only) |
-| Share tags | Use `withSocial` / `socialMetadata` in `src/lib/seo.ts`; never hand-write a partial `openGraph`; default image `public/og-default.jpg` (1200x630) |
+| Share tags | Use `withSocial` / `socialMetadata` in `src/lib/seo.ts`; never hand-write a partial `openGraph`; default image `public/og-default-2.jpg` (1200x630) |
 | Brand name | Site name is "LankaNewHomes" (alternate "Lanka New Homes"); one address, `www` |

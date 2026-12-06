@@ -105,8 +105,8 @@ export function jsonLdScriptProps(data: object) {
 // url, type, site name, 1200x630 image with alt, twitter card). A page's own `openGraph` replaces the root layout's
 // entirely in Next, so pages must always spread this in rather than set a partial openGraph.
 export const SITE_NAME = "LankaNewHomes";
-export const DEFAULT_OG_IMAGE = "/og-default.jpg";
-export const DEFAULT_OG_IMAGE_ALT = "LankaNewHomes: new homes in Sri Lanka";
+export const DEFAULT_OG_IMAGE = "/og-default-2.jpg";
+export const DEFAULT_OG_IMAGE_ALT = "LankaNewHomes: discover new homes and land for sale across Sri Lanka";
 
 type SocialInput = {
   /** Full page/entity name for the share card, never shortened with an ellipsis. */
@@ -153,7 +153,7 @@ export function socialMetadata({ title, description, path, image, imageAlt, type
   };
 }
 
-const DEFAULT_DESCRIPTION = "Discover new homes and apartment communities across Sri Lanka.";
+const DEFAULT_DESCRIPTION = "Discover new homes and land for sale across Sri Lanka, all in one place.";
 
 type ImageEntry = string | URL | { url: string | URL; alt?: string };
 

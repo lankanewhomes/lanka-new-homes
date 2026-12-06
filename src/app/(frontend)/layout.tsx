@@ -40,7 +40,7 @@ export const metadata: Metadata = withSocial({
     default: "LankaNewHomes | New Homes in Sri Lanka",
     template: "%s | LankaNewHomes",
   },
-  description: "Discover new homes and apartment communities across Sri Lanka.",
+  description: "Discover new homes and land for sale across Sri Lanka, all in one place.",
   // The Featured-placements preview (FEATURED_DEMO, see lib/featured/demo.ts) is never indexed.
   robots: FEATURED_DEMO ? { index: false, follow: false, nocache: true } : { index: true, follow: true },
   // Set once the user has a verification code from Google Search Console —
