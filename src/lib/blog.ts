@@ -107,7 +107,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "sage",
         body: "Yes. \"From Rs. X\" keeps a serious buyer on the page. \"Contact us for pricing\" sends them to a developer who showed a number. A floor plan locked behind a form is one more step most visitors will not take.",
         image: { src: "https://media.lankanewhomes.com/blog/7-ways-to-make-your-project-website-sell-more-units/site-numbers-t.png", alt: "72 of 107 LankaNewHomes projects publish a starting price, 92 show floor plans and 10 publish a price for individual floor plans" },
-        callout: "See how [project pages](/projects) show a starting price and floor plans next to each other.",
+        callout: "See how [project pages](/projects) show a starting price and floor plans next to each other, and read [what buyers actually look for](/blog/what-buyers-actually-look-for-in-a-new-home-in-sri-lanka) in a new home.",
       },
       {
         heading: "How easy should it be to contact you?",
@@ -251,7 +251,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "gray",
         body: "Look past the address. \"Colombo 5\" tells you less than it used to. What matters is the drive to your office, your child's school and the nearest hospital, and how the road feels at rush hour.",
         image: { src: "https://media.lankanewhomes.com/blog/what-buyers-actually-look-for-in-a-new-home-in-sri-lanka/buy-commute-t.png", alt: "Check the commute to your office, the distance to schools and hospitals, and the nearest expressway entrance" },
-        callout: "Browse [projects](/projects) by area, and read our [neighbourhood guides](/neighborhoods) to see what each area is like.",
+        callout: "Browse [projects](/projects) by area, and read our [neighbourhood guides](/neighborhoods) to see what each area is like. Still deciding on the type of home? Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka).",
       },
       {
         heading: "Will your furniture fit the floor plan?",
@@ -280,7 +280,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "gray",
         body: "A price means little without the deposit, the stage payments and the amount due at handover. When two similar homes cost about the same, the one with the clearer plan is the safer choice.",
         image: { src: "https://media.lankanewhomes.com/blog/what-buyers-actually-look-for-in-a-new-home-in-sri-lanka/buy-payment-t.png", alt: "Ask for the deposit, the stage payments and the amount due at handover" },
-        callout: "Put every figure in writing before you pay a deposit.",
+        callout: "Put every figure in writing before you pay a deposit. Take our [five questions to ask before buying](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka) to the meeting.",
       },
       {
         heading: "Does the developer reply?",
@@ -488,7 +488,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "gray",
         body: "Five mistakes cause most of the damage.",
         image: { src: "https://media.lankanewhomes.com/blog/before-buying-land-in-sri-lanka/land-mistakes-t.png", alt: "Five costly mistakes when buying land" },
-        callout: "Ask your lawyer for the full cost: stamp duty, legal and notary fees, and registration. If someone sells for the owner under a power of attorney, check their authority. Not a Sri Lankan citizen? Special rules apply, so get legal advice first. Living abroad and planning to return? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad).",
+        callout: "Ask your lawyer for the full cost: stamp duty, legal and notary fees, and registration. If someone sells for the owner under a power of attorney, check their authority. Not a Sri Lankan citizen? Special rules apply, so read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) and get legal advice first. Living abroad and planning to return? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad).",
       },
     ],
     cta: {
@@ -603,7 +603,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "sage",
         body: "Screenshot this and take it with you.",
         image: { src: "https://media.lankanewhomes.com/blog/questions-to-ask-before-buying-a-home-in-sri-lanka/q-checklist.png", alt: "Checklist for the meeting: deed date, payment schedule, dated progress photos, a written list of finishes and late handover terms" },
-        callout: "Ask in writing, and ask your own attorney to read the agreement before you sign.",
+        callout: "Ask in writing, and ask your own attorney to read the agreement before you sign. Buying a plot instead? Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka), or compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka).",
       },
     ],
     cta: {
@@ -692,7 +692,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Choose an apartment if you want to be close to work and services, want shared security and want to move in without managing a build.",
           "Choose a house if you want a private garden and a finished home now.",
         ],
-        callout: "Not sure? Compare real listings: [new homes](/projects), [land](/land) and the [area guides](/neighborhoods) for the places you are considering.",
+        callout: "Not sure? Compare real listings: [new homes](/projects), [land](/land) and the [area guides](/neighborhoods) for the places you are considering, and see [what buyers actually look for](/blog/what-buyers-actually-look-for-in-a-new-home-in-sri-lanka). Hold only a foreign passport? Read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) first.",
       },
       {
         heading: "What should you do next?",
@@ -753,7 +753,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "sage",
         body: "A [home in Sri Lanka](/projects) worth Rs. 2.5 million or more can be the asset behind your application, at any age.",
         image: { src: "https://media.lankanewhomes.com/blog/sri-lanka-dual-citizenship-new-rules-2026/citizenship-home-buyers-v2.png", alt: "For home buyers: a home worth Rs. 2.5 million or more can qualify, at any age, and the deed must be in your name" },
-        callout: "Buying off-plan? The home counts only once the deed is in your name, so [ask when you will receive the deed](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka).",
+        callout: "Buying off-plan? The home counts only once the deed is in your name, so [ask when you will receive the deed](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka). Buying a second home to visit? See [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
       },
       {
         heading: "Who can apply?",
@@ -1042,7 +1042,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Foreign spouse or children: they need a residence visa. The Department of Immigration and Emigration lists a category for relations of a Sri Lankan citizen.",
           "Foreign retirees: the My Dream Home and Resident Guest Scheme visas are, on the Department's pages, now extensions for existing holders only. Read our [golden visa guide](/guides/golden-visa) for the investment route, and confirm with the Department before you plan around any visa.",
         ],
-        callout: "Moving back for good? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad) for tax residency, bank accounts and Customs allowances.",
+        callout: "Gave up your Sri Lankan citizenship? Read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) for the four routes still open. Moving back for good? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad) for tax residency, bank accounts and Customs allowances.",
       },
       {
         heading: "How good is healthcare for a retiree?",
@@ -1085,7 +1085,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Galle and the south coast: a coastal setting and a slower pace. See [Galle](/neighborhoods/galle), [Ahangama](/neighborhoods/ahangama) and [Hikkaduwa](/neighborhoods/hikkaduwa). Specialist care is mostly in Colombo, a drive away.",
           "Negombo, Gampaha and Kalutara: close to Colombo and the airport. See [Negombo](/neighborhoods/negombo), [Gampaha](/neighborhoods/gampaha) and [Kalutara](/neighborhoods/kalutara).",
         ],
-        callout: "Compare the areas in our [area guides](/neighborhoods).",
+        callout: "Compare the areas in our [area guides](/neighborhoods). Want a coast or hill-country home to visit first? See [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
       },
       {
         heading: "Is a retirement community worth considering?",
@@ -1185,7 +1185,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Who looks after it? An empty home needs a caretaker you trust, in the same town.",
           "Will you rent it out? That changes where you buy, what you buy and which rules apply.",
         ],
-        callout: "Not sure you want a second home at all? Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) first.",
+        callout: "Not sure you want a second home at all? Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) first. Planning to live here for good? Read [moving back to Sri Lanka](/blog/moving-back-to-sri-lanka-after-years-abroad) or the [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
       },
       {
         heading: "Is the beach the right choice?",
@@ -1248,7 +1248,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Dual citizenship: a dual citizen can buy land like any citizen. Our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) covers the process and the fees.",
           "Inheritance or gift: the Act has an exemption for a foreign next of kin. Ask your attorney-at-law how it applies to you.",
         ],
-        callout: "Settle your status with your own attorney-at-law before you pick a place, because it decides whether a plot or only a unit is open to you.",
+        callout: "Settle your status with your own attorney-at-law before you pick a place, because it decides whether a plot or only a unit is open to you. Our article on [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) explains every route.",
       },
       {
         heading: "Can you rent it out?",
