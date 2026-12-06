@@ -263,6 +263,10 @@
      and land for sale"), so every swipe row on the homepage starts under its heading. */
   .new-listings-section .featured-listings-grid { scroll-padding-inline: 14px; }
   .pg-page .new-listings-section .featured-listings-grid { scroll-padding-inline: 18px; } /* those pages bleed 18px, not 14 */
+  /* Phone: the same 22px between the sub-line and the cards as on desktop and in New listings / Land for Sale (owner, 2026-12-06).
+     The phone swipe-row rule in globals.css (margin: 0 -14px) zeroed the 22px top margin of Featured rows, so the cards sat on the sub-line. */
+  .new-listings-section.fp-listings .featured-listings-grid,
+  .pg-page .new-listings-section.fp-listings .featured-listings-grid { margin-top: 22px; }
 }
 
 /* Badge bottom-right so the photo counter (1/6) on the left stays visible, never wraps */
