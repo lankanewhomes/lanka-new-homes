@@ -7,6 +7,7 @@ these files are the short rules.
 | File | Read it when |
 |---|---|
 | `reply-style.md` | Every reply to the owner (tables, status dots) |
+| `brand-guide.md` | ANY reel, post, cover, content graphic or website design: follow the brand guide canvas (owner 2026-12-07) |
 | `brand-colors.md` | Any colour choice, on the site, graphics, covers or reels |
 | `typography.md` | Any text size, weight or font |
 | `ui-design-rules.md` | Any new or changed page, section, box, icon, badge or button |
