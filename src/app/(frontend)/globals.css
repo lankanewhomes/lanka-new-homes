@@ -21739,3 +21739,82 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 .press-brand-swatch { width: 28px; height: 28px; border: 1px solid var(--fdv-line); }
 .press-brand-swatches code { font-size: 13px; color: var(--fdv-muted); }
 .press-brand-links a { font-size: 15px; color: var(--fdv-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Brand-sheet badges (owner, 2026-12-06: "update the website, I made adjustments to badges"). One shape and one colour per
+   kind, taken from the "Badges · as used on lankanewhomes.com" section of the brand sheet: Archivo 11 px bold uppercase,
+   0.05em tracking, 6 px 9 px padding, 3 px corners, ink text #1C1C20 unless the badge is dark. `:root` + !important so these
+   win over the older per-page badge rules above and in featured.css. Status colours come from src/lib/status-badge.ts. */
+:root .listing-hero-tags span,
+:root .listing-hero-tags a,
+:root .home-card-badge-row span,
+:root .plans-home-badge-row span,
+:root .listing-grid-card-status,
+:root .project-popup-status,
+:root .listing-grid-card-featured,
+:root .fp-tag-badge,
+:root .fp-sponsored,
+:root .badge-contact-pricing,
+:root .stats-contact-card-badge,
+:root .developer-profile-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding: 6px 9px;
+  border-radius: 3px !important;
+  border: 0 !important;
+  color: #1c1c20;
+}
+/* Outlined badges keep the same outer size: 1.5 px border, 1.5 px less padding. */
+:root .badge-st-nearly,
+:root .badge-st-done { padding: 5px 8px !important; }
+
+/* Status */
+:root .badge-featured,
+:root .fp-badge,
+:root .fp-tag-badge,
+:root .fp-sponsored,
+:root .listing-grid-card-featured { background: #f47b36 !important; color: #1c1c20 !important; border: 0 !important; }
+:root .badge-premium { background: #f47b36 !important; color: #1c1c20 !important; }
+:root .badge-st-selling { background: #1c1c20 !important; color: #fff !important; }
+:root .badge-st-nearly { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #1c1c20 !important; }
+:root .badge-st-pre { background: #f1ecf3 !important; color: #1c1c20 !important; }
+:root .badge-st-building { background: #f4efcf !important; color: #1c1c20 !important; }
+:root .badge-st-done { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #b9b6ae !important; }
+:root .badge-st-sold,
+:root .listing-hero-tag-sold-out,
+:root .listing-grid-card-status-sold-out,
+:root .project-popup-status-sold-out { background: #5f6876 !important; color: #fff !important; border: 0 !important; }
+
+/* Move-in */
+:root .badge-st-move-in,
+:root .badge-move-in-now,
+:root .badge-quick-move-in { background: #dfeae8 !important; color: #1c1c20 !important; }
+
+/* Payment plans */
+:root .badge-payment-plan { background: #f4efcf !important; color: #1c1c20 !important; border: 0 !important; }
+
+/* Ownership & use (the five marketing badges shown on the site, src/lib/marketing-badges.ts) */
+:root .badge-marketing { background: #f5e8e0 !important; color: #1c1c20 !important; }
+
+/* Land use, location and other plain badges (Residential, Commercial, Beachfront…) */
+:root .badge-extra,
+:root .badge-location,
+:root .badge-availability { background: #e8ede2 !important; color: #1c1c20 !important; }
+
+/* Price, beds & media */
+:root .badge-contact-pricing { background: #f1ecf3 !important; color: #1c1c20 !important; }
+
+/* Trust badges are not on the brand sheet: same shape, quiet stone background, ink text. */
+:root .badge-verified,
+:root .badge-responder,
+:root .developer-profile-badge { background: #f1f0ec !important; color: #1c1c20 !important; }
+
+/* Floor-plan photo pills: Available = Now selling, Limited = Nearly sold out, Sold Out = Sold out. */
+:root .plans-status-pill { border-radius: 3px; background: #1c1c20; color: #fff; font-size: 11px; letter-spacing: 0.05em; padding: 0 9px; min-height: 24px; }
+:root .plans-status-pill-booked { background: #fff; color: #1c1c20; box-shadow: inset 0 0 0 1.5px #1c1c20; }
+:root .plans-status-pill-sold { background: #5f6876; color: #fff; }
+/* A photo status pill whose status has no colour of its own stays dark with white text, like Now selling. */
+:root .listing-grid-card-status,
+:root .project-popup-status { background: #1c1c20; color: #fff; }

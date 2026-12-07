@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { AlsoLike } from "@/components/featured/also-like";
+import { statusBadgeClass } from "@/lib/status-badge";
 import { recordFeaturedLead, trackFeatured } from "@/components/featured/featured-track";
 import { isInternalBrowser } from "@/lib/internal-traffic";
 import Link from "next/link";
@@ -1781,8 +1782,8 @@ export function ProjectHero({
 
       {(hasDisplayValue(project.status) || isUpcomingMoveIn(project) || project.isFeatured || paidFeatured || project.isMoveInNow || hasQuickMoveIn(project) || Boolean(project.paymentPlanBadge) || extraBadges.length > 0) ? (
         <div className="listing-hero-tags" aria-label="Listing status tags">
-          {hasDisplayValue(project.status) ? <span className={`listing-hero-tag-status${(statusLabelOverride ?? project.status) === "Sold Out" ? " listing-hero-tag-sold-out" : ""}`}>{t(statusLabelOverride ?? project.status)}</span> : null}
-          {isUpcomingMoveIn(project) ? <span className="listing-hero-tag-move-in">{t("Move in")} {project.completionYear}</span> : null}
+          {hasDisplayValue(project.status) ? <span className={`listing-hero-tag-status ${statusBadgeClass(statusLabelOverride ?? project.status)}${(statusLabelOverride ?? project.status) === "Sold Out" ? " listing-hero-tag-sold-out" : ""}`}>{t(statusLabelOverride ?? project.status)}</span> : null}
+          {isUpcomingMoveIn(project) ? <span className="listing-hero-tag-move-in badge-st-move-in">{t("Move in")} {project.completionYear}</span> : null}
           {project.isMoveInNow ? <span className="listing-badge-pill badge-move-in-now">{t("Move-In Now")}</span> : null}
           {hasQuickMoveIn(project) ? <span className="listing-badge-pill badge-quick-move-in">{t("Quick Move-In")}</span> : null}
           {paidFeatured ? <span className="listing-badge-pill fp-badge">{t("Featured")}</span> : null}

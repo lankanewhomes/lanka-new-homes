@@ -2,6 +2,7 @@
 
 import { bedroomsMatch, cityMatches, parseNaturalSearch, typeMatches } from "@/lib/natural-search";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
+import { statusBadgeClass } from "@/lib/status-badge";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -255,7 +256,7 @@ export function ListingGridCard({ project, basePath = "/projects", featured }: {
         ) : (
           <div className="listing-grid-card-image listing-grid-card-image-placeholder" aria-hidden="true" />
         )}
-        <span className={`listing-grid-card-status${project.status === "Sold Out" ? " listing-grid-card-status-sold-out" : ""}`}>{t(statusPillLabel(project))}</span>
+        <span className={`listing-grid-card-status ${statusBadgeClass(statusPillLabel(project))}${project.status === "Sold Out" ? " listing-grid-card-status-sold-out" : ""}`}>{t(statusPillLabel(project))}</span>
         {featured ? (
           <span className="listing-grid-card-featured fp-badge">{featured.label ?? "Featured"}</span>
         ) : null}
@@ -306,7 +307,7 @@ export function ListingGridCard({ project, basePath = "/projects", featured }: {
               <span className="badge-featured">{t("Featured")}</span>
             ) : null}
             {project.paymentPlanBadge ? <span className="badge-payment-plan">{project.paymentPlanBadge}</span> : null}
-            {cardMarketingBadges.map((label) => <span key={label} className="badge-payment-plan">{label}</span>)}
+            {cardMarketingBadges.map((label) => <span key={label} className="badge-marketing">{label}</span>)}
           </div>
         ) : null}
         <Link href={href} className="listing-grid-card-name">{project.name}</Link>

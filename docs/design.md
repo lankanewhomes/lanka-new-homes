@@ -214,6 +214,31 @@ containing block for its absolutely-positioned children:
 
 ## Status / badge pills
 
+**Brand-sheet badges (owner, 2026-12-06).** Every badge now follows the "Badges" section of the brand sheet (design canvas
+"LankaNewHomes Logo"): Archivo 11 px bold uppercase, 0.05em tracking, 6 px 9 px padding, 3 px corners, no border except the
+two outlined ones, ink text #1C1C20 unless the badge is dark. The rules are the "Brand-sheet badges" block at the end of
+`src/app/(frontend)/globals.css`; status colours come from `statusBadgeClass()` in `src/lib/status-badge.ts`. These win over
+the older colours described further down this file (green status, blue move-in, red sold out, purple payment plan, white-text Featured).
+
+| Badge | Class | Colour |
+|---|---|---|
+| Featured / Premium | `.badge-featured`, `.fp-badge`, `.fp-tag-badge`, `.fp-sponsored`, `.badge-premium` | Orange #F47B36, ink text |
+| Now Selling / Available | `.badge-st-selling` | Ink #1C1C20, white text |
+| Nearly Sold Out / Limited | `.badge-st-nearly` | White, 1.5 px ink border |
+| Coming Soon / Launching Soon / Preconstruction | `.badge-st-pre` | Lilac #F1ECF3 |
+| Under Construction / Nearly Complete | `.badge-st-building` | Sand #F4EFCF |
+| Completed | `.badge-st-done` | White, 1.5 px #B9B6AE border |
+| Sold Out / Sold | `.badge-st-sold` (+ the old `-sold-out` classes) | Slate #5F6876, white text |
+| Move in now / Move in {year} / Quick Move-In | `.badge-st-move-in`, `.badge-move-in-now`, `.badge-quick-move-in` | Mint #DFEAE8 |
+| Payment plans | `.badge-payment-plan` | Sand #F4EFCF |
+| Ownership & use (the five marketing badges) | `.badge-marketing` (cards too) | Blush #F5E8E0 |
+| Land use, location, ADD ON, other plain badges | `.badge-extra`, `.badge-location`, `.badge-availability` | Sage #E8EDE2 |
+| Contact for pricing | `.badge-contact-pricing` | Lilac #F1ECF3 |
+| Verified Developer / Responds within 24 hours (not on the sheet) | `.badge-verified`, `.badge-responder` | Stone #F1F0EC |
+| Floor-plan photo pill | `.plans-status-pill` (Available ink, Limited outlined, Sold Out slate) | as above |
+
+Older notes (colours superseded by the table above):
+
 Each pill type has its own dedicated CSS class — never relying on sibling
 order (e.g. `:last-child`) to pick a color, since pills get added/removed
 per project and order isn't stable.
