@@ -697,7 +697,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "What should you do next?",
         tone: "sage",
-        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad). Want a second home to visit instead? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka). Choosing a home for retirement? Read the [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
+        body: "Write down your budget including the costs after purchase, the longest commute you accept, and when you want to move in. Then look at two or three options in each category in the same area, and ask an attorney-at-law to check the documents before you pay. Moving back after years abroad? Read [what to know before you buy](/blog/moving-back-to-sri-lanka-after-years-abroad). Buying from abroad first? Read [how to buy from overseas](/blog/buy-property-in-sri-lanka-from-overseas). Want a second home to visit instead? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka). Choosing a home for retirement? Read the [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
       },
     ],
     cta: {
@@ -963,6 +963,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Plan to rent the home out while you are still abroad? Read our [investment property guide](/guides/investment-property).",
           "Coming back to retire? Read our [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad) for healthcare, money and what to check in a home.",
           "Not ready to move yet? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
+          "Buying before you move? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas).",
         ],
       },
     ],
@@ -1439,7 +1440,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Registration: the deed or lease must be registered at the Land Registry.",
           "Payment: by bank transfer to the account named in the agreement, never in cash.",
         ],
-        callout: "Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) before you choose.",
+        callout: "Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) before you choose. Buying while you live abroad? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas).",
       },
       {
         heading: "What should you do next?",
@@ -1479,8 +1480,6 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-07",
     readMinutes: 9,
-    // Hidden draft until the owner says publish (content-blog-and-guides.md): reachable by its direct link only.
-    draft: true,
     heroImage: "https://media.lankanewhomes.com/projects/cinnamon-life-apartments/gallery/cinnamon-life-apartments_aerial-exterior.jpg",
     heroImageAlt: "The developer's aerial image of the Cinnamon Life complex beside the lake in Colombo, with the Lotus Tower behind",
     intro:
