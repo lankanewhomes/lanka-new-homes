@@ -1,6 +1,10 @@
 import type { Payload } from 'payload'
 import { ANALYTICS_START, fromAnalyticsStart } from './analytics-start'
-import { developerWeeklyReportSubject, renderDeveloperWeeklyReportHTML, weeklyReportRange, type DeveloperWeeklyReportInput } from './developer-weekly-report-email'
+import { LEAD_SOURCE_OPTIONS } from '@/collections/Leads'
+import { countryName } from './daily-digest'
+import { developerWeeklyReportSubject, renderDeveloperWeeklyReportHTML, weeklyReportRange, type DeveloperWeeklyReportInput, type WeeklyReportLead } from './developer-weekly-report-email'
+import { maskEmail, maskPhone } from './lead-alert-email'
+import { leadsLockedFor } from './lead-alerts'
 import { PLACEMENT_LABEL, type Placement } from './featured/config'
 import { supabaseAdmin } from './supabase'
 
@@ -24,6 +28,10 @@ type Ev = { project_slug: string; developer_slug: string; event_type: string; vi
 type Feat = { developer_slug: string | null; event: string; placement: string }
 type Pkg = { developer_slug: string; start_date: string; end_date: string; note: string | null; data: { free?: boolean } | null }
 type Lead = { project_slug: string; developer_slug: string; status: string; created_at: string }
+
+type PayloadLead = { name?: string | null; email?: string | null; phone?: string | null; source?: string | null; status?: string | null; listing_name?: string | null; createdAt: string; project?: unknown; land?: unknown; origin?: { country?: string | null } | null }
+const LEAD_HOW: Record<string, string> = Object.fromEntries(LEAD_SOURCE_OPTIONS.map((o) => [o.value, o.label]))
+const LEAD_STATUS: Record<string, string> = { new: 'New, needs a reply', contacted: 'Contacted', site_visit: 'Site visit', closed: 'Closed' }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the Supabase query builder type changes with every chained call
 type Query = any
@@ -57,12 +65,20 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
   ])
   // Land plots (owner, 2026-11-22: "include the lands also"). Land views are not in project_views: they are in the Payload analytics list
   // with `land` set. Same exclusions as the listing counters (no duplicates, no bots). A land belongs to the developer in its `seller` field.
-  const [lands, landViews] = await Promise.all([
+  const [lands, landViews, projectDocs, leadDocs] = await Promise.all([
     payload.find({ collection: 'lands' as never, limit: 2000, depth: 0, overrideAccess: true }),
     payload.find({
       collection: 'analytics' as never,
       where: { and: [{ land: { exists: true } }, { event_type: { equals: 'view' } }, { is_duplicate: { equals: false } }, { is_bot: { equals: false } }, { timestamp: { greater_than_equal: fromAnalyticsStart(prevStart.toISOString()) } }, { timestamp: { less_than: endIso } }] } as never,
       limit: 20000, depth: 0, pagination: false, overrideAccess: true,
+    }),
+    // Project id -> developer, to file each Payload lead under the developer who owns the listing.
+    payload.find({ collection: 'projects', limit: 5000, depth: 0, pagination: false, select: { developer: true }, overrideAccess: true }),
+    // This week's leads with who, where from, which listing and how (request form, brochure, WhatsApp). The leads section of the email.
+    payload.find({
+      collection: 'leads',
+      where: { and: [{ createdAt: { greater_than_equal: fromAnalyticsStart(startIso) } }, { createdAt: { less_than: endIso } }] },
+      sort: '-createdAt', limit: 5000, depth: 0, pagination: false, overrideAccess: true,
     }),
   ])
   const relId = (v: unknown) => (v && typeof v === 'object' ? (v as { id: number | string }).id : (v as number | string | null | undefined))
@@ -77,6 +93,15 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
   for (const v of landViews.docs as unknown as { land?: unknown; timestamp: string }[]) {
     const land = landById.get(String(relId(v.land)))
     if (land?.developer) events.push({ project_slug: `land:${land.slug}`, developer_slug: land.developer, event_type: 'view', viewed_at: new Date(v.timestamp).toISOString() })
+  }
+  const projectDev = new Map((projectDocs.docs as unknown as { id: number | string; developer?: unknown }[]).map((p) => [String(p.id), devSlugById.get(String(relId(p.developer))) ?? '']))
+  const leadsByDev = new Map<string, WeeklyReportLead[]>()
+  for (const l of leadDocs.docs as unknown as PayloadLead[]) {
+    const slug = l.project ? projectDev.get(String(relId(l.project))) : l.land ? landById.get(String(relId(l.land)))?.developer : ''
+    if (!slug) continue
+    const row = leadsByDev.get(slug) ?? []
+    row.push({ name: (l.name || '').trim() || 'A buyer', country: countryName(l.origin?.country), day: new Date(l.createdAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short' }), listing: l.listing_name || 'Listing', how: LEAD_HOW[l.source ?? ''] ?? 'Request info', contact: l.phone ? maskPhone(l.phone) : l.email ? maskEmail(l.email) : '', status: LEAD_STATUS[l.status ?? ''] ?? 'New' })
+    leadsByDev.set(slug, row)
   }
   const nameOf = new Map(projects.map((p) => [p.slug, p.name]))
   const thisWeek = (iso: string) => iso >= startIso
@@ -124,6 +149,10 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
       previousEnquiries: mine.filter((l) => lastWeek(l.created_at)).length,
       waitingForReply: mine.filter((l) => l.status === 'New').length,
       listings,
+      leads: leadsByDev.get(slug) ?? [],
+      // Same rule as the instant lead alert (owner, 2026-12-04: "they will need to register to see the leads"): no account yet = names only, contact masked.
+      leadsLocked: leadsLockedFor(dev as never, false),
+      registerEmail: String(dev.lead_alerts?.email || dev.contact_email || '').trim() || null,
       featured: [...byPlacement].map(([placement, c]) => ({ label: PLACEMENT_LABEL[placement as Placement] ?? placement, ...c })).sort((a, b) => b.impressions - a.impressions),
       featuredTrial: trial ? { from: new Date(`${trial.start_date}T06:00:00Z`), to: new Date(`${trial.end_date}T06:00:00Z`) } : null,
       dashboardUrl: `${SITE}/developers/dashboard`,

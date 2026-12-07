@@ -2937,6 +2937,9 @@ floor-plan and preview pages do not carry it yet.
 - Timing: `/api/cron/daily-digest`, called by the worker at 13:00 and 14:00 UTC (`wrangler.jsonc` cron `0 13,14 * * *`); only the call that lands at 9 o'clock Toronto time sends (EST winter = 14:00 UTC, EDT summer = 13:00 UTC). Window: the 24 hours before the top of that hour, compared with the 24 before.
 - New helpers in `src/lib/email-layout.ts`: `emailStatTiles` (big-number tiles with change) and `emailDataTable` (small bordered table). Commands: `scripts/daily-digest.ts preview|send`. Not built: country for page views (events carry only a city).
 
+### Developer weekly report: leads section (2026-12-07)
+- Owner: "send the weekly report to the developers, also mention if got any leads, include that also, they need to register to see the leads". `src/lib/developer-weekly-report-email.ts` (`leadsSection`) lists the week's enquiries (buyer, country, listing, how). A developer with no account sees the contact masked and a Register box and button (same lock as the instant lead alert, `leadsLockedFor`); a registered developer sees each lead's status and an "Open my leads" button. A buyer's real phone or email is never in the email. Full rules: `docs/owner-rules/email-design.md`, "Developer weekly report".
+
 ## Header mega menu (desktop)
 
 Set 2026-11-20 (owner sent a reference of a full-width shop menu). Hovering

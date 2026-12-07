@@ -102,6 +102,17 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Commands | `npx tsx scripts/daily-digest.ts preview` (prints the numbers; `OUT=<folder>` saves the HTML; sends nothing) and `npx tsx scripts/daily-digest.ts send` (sends now). `NOW=<ISO instant>` runs it as of another time |
 | Not in it | Events carry no country (only a city), so country appears for leads only. WhatsApp leads can arrive without a WhatsApp click event, so contact clicks can read 0 on a day with WhatsApp leads |
 
+## Developer weekly report (design 11; owner, 2026-11-22: "every sunday we need to send"; 2026-12-07: "mention if got any leads, include that also, they need to register to see the leads")
+
+| Part | Rule |
+|---|---|
+| When and to whom | Sundays at 9:00 am Sri Lanka (`/api/cron/developer-weekly-report`, `src/lib/developer-weekly-report.ts`), from `developers@`. A developer gets it in a week with at least 1 enquiry (`MIN_ENQUIRIES_TO_SEND`) or a Featured package; one per week per address |
+| Leads section | "Your leads this week" sits under the two number tiles: one row per enquiry (at most 8, then "Plus N more"): buyer name, country (from the ISO code), day, listing, how (Request info, Brochure request, WhatsApp, Added manually). Read from the Payload `leads` list and filed under the developer who owns the project or land |
+| Developer without an account | Same rule as the instant lead alert (owner, 2026-12-04: "they will need to register to see the leads"; `leadsLockedFor` in `lead-alerts.ts`): the contact column shows the phone (or email) masked and blurred, then a "Register to see your leads" box that names the address to register with, and one orange "Register to see my leads" button with "Already registered? Log in". The bottom "Get verified" block is left out then, so the ask is not repeated. `LEAD_ALERTS_LOCK=false` switches the lock off |
+| Developer with an account | The third column is each lead's status (New, needs a reply / Contacted / Site visit / Closed) and one button "Open my leads" to `/dashboard/leads` |
+| Never | A buyer's real phone number or email is never in this email, locked or not; the dashboard is where a registered developer sees them |
+| Test | `OUT_DIR=<folder> NOW=<a Sunday> npx tsx scripts/preview-developer-weekly-report-email.ts` writes one HTML per developer and sends nothing; `HTML=<file> npx tsx scripts/send-weekly-report-test-email.ts` sends one `[TEST]` copy to the owner's Gmail only |
+
 ## Weekly newsletter (owner, 2026-11-29: "you need to send weekly emails newsletter ... once I approve it, you send it")
 
 | Step | Rule |
