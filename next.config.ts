@@ -41,10 +41,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/_next/static/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
-      // Search result pages (/search?q=Godagama, /search?city=Mirissa) filter in the browser, so for a town with no listings Google sees
-      // an empty page and reports a "Soft 404" (28 of them, Search Console 2026-12-01). Keep them out of the index; links still followed.
-      { source: "/search", has: [{ type: "query", key: "q" }], headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
-      { source: "/search", has: [{ type: "query", key: "city" }], headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
+      // The noindex for /search?q= and /search?city= pages (Soft 404s, Search Console 2026-12-01) now lives in src/middleware.ts: the `has: query`
+      // header rule that was here also hit plain /search on Cloudflare (2026-12-06).
       {
         source: "/:path*",
         headers: [

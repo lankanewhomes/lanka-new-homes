@@ -28,6 +28,12 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   const response = NextResponse.next();
   // Featured-placements preview: tell every crawler not to index or follow anything (removed with the demo flag, see lib/featured/demo.ts).
   if (FEATURED_DEMO) response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  // Search result pages (/search?q=Godagama, /search?city=Mirissa) are kept out of the index: for a town with no listings Google saw an empty page
+  // and reported a "Soft 404" (Search Console 2026-12-01). The plain /search page stays indexable. This used to be a next.config.ts header rule with
+  // a `has: query` condition, but on Cloudflare that condition was ignored and it put noindex on plain /search too (found 2026-12-06 from the
+  // Search Console "Excluded by noindex" validation failure).
+  const { pathname, searchParams } = request.nextUrl;
+  if (pathname === "/search" && (searchParams.has("q") || searchParams.has("city"))) response.headers.set("X-Robots-Tag", "noindex, follow");
   return response;
 }
 
