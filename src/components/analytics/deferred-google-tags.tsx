@@ -25,9 +25,16 @@ export function DeferredGoogleTags({ gaId, gtmId }: { gaId?: string; gtmId?: str
     };
     const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
     events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
-    const timer = window.setTimeout(go, 4000);
+    // The idle timer only counts while the page is on screen. Facebook and Instagram open every shared link from their own servers (Prineville,
+    // Luleå, Forest City, Boardman, Dublin, Fort Worth) in a Chrome nobody is looking at; GA4 recorded those as ~270 "users" in 28 days with
+    // 0-3 seconds of engagement, which pulled the site average down (owner, 2026-12-06). A real visitor who opens the page in a background tab
+    // still gets counted as soon as they switch to it (visibilitychange), or when they touch the page.
+    const onVisible = () => { if (document.visibilityState === "visible") go(); };
+    const timer = window.setTimeout(() => { if (document.visibilityState === "visible") go(); }, 4000);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
       events.forEach((e) => window.removeEventListener(e, go));
     };
   }, []);
