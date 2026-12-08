@@ -110,6 +110,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) {
+    // A link pasted with the next word glued on ("/projects/canterbury-lexusHow": a Facebook post with the web address and the text on the next
+    // line; GA4 showed 10 "Page not found" views on 2026-12-08). Our slugs are all lower case, so cut at the first capital letter and send the visitor
+    // to the real page when it exists.
+    const upper = slug.search(/[A-Z]/);
+    if (upper > 0) {
+      const cleaned = slug.slice(0, upper).replace(/-+$/, "");
+      if (cleaned && (await getProjectBySlug(cleaned))) permanentRedirect(`/projects/${cleaned}`);
+      if (cleaned && (await getLandBySlug(cleaned))) permanentRedirect(`/land/${cleaned}`);
+    }
     // A land listing opened under /projects/ (AI assistants guess this address): send the visitor to the real page instead of a 404 (GA4, 2026-12-06).
     if (await getLandBySlug(slug)) permanentRedirect(`/land/${slug}`);
     return notFound();

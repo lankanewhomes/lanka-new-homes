@@ -1,7 +1,7 @@
 import { toAbsoluteUrl, withSocial } from "@/lib/seo";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { CheckCircle2, CircleDollarSign, Compass, HousePlus, Layers, MapPin, Ruler, Tag } from "lucide-react";
 import { getLandBySlug, getSimilarLandCandidates } from "@/lib/land-store";
 import { buildLandDetailRows, formatLandSize, landToProjectShape } from "@/lib/land-to-project";
@@ -71,7 +71,13 @@ export async function generateMetadata({ params }: LandPageProps): Promise<Metad
 export default async function LandDetailPage({ params }: LandPageProps) {
   const { slug } = await params;
   const land = await getLandBySlug(slug);
-  if (!land) return notFound();
+  if (!land) {
+    // Same glued-on-word fix as /projects/<slug> (a pasted link with the next word attached, e.g. "/land/some-plotHow").
+    const upper = slug.search(/[A-Z]/);
+    const cleaned = upper > 0 ? slug.slice(0, upper).replace(/-+$/, "") : "";
+    if (cleaned && (await getLandBySlug(cleaned))) permanentRedirect(`/land/${cleaned}`);
+    return notFound();
+  }
 
   const project = landToProjectShape(land);
   const otherLands = (await getSimilarLandCandidates(land)).map(landToProjectShape);
