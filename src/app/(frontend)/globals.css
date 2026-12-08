@@ -21820,3 +21820,5 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* A photo status pill whose status has no colour of its own stays dark with white text. */
 :root .listing-grid-card-status,
 :root .project-popup-status { background: #1c1c20; color: #fff; }
+/* Video badge on Featured listing cards: ink with white text and the play triangle (brand sheet "Price, beds & media", 2026-12-08). */
+:root .listing-grid-card-builder b { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.2; padding: 6px 9px; border: 0; border-radius: 3px; background: #1c1c20; color: #fff; }

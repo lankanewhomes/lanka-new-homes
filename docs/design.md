@@ -234,6 +234,7 @@ the older colours described further down this file (green status, blue move-in, 
 | Ownership & use (the five marketing badges) | `.badge-marketing` (cards too) | Blush #F5E8E0 |
 | Land use, location, ADD ON, other plain badges | `.badge-extra`, `.badge-location`, `.badge-availability` | Sage #E8EDE2 |
 | Contact for pricing | `.badge-contact-pricing` | Lilac #F1ECF3 |
+| Video (Featured listing cards) | `.listing-grid-card-builder b` | Ink #1C1C20, white text, play triangle |
 | Verified Developer | `.badge-verified` | Mint #DFEAE8 with the check (2026-12-08) |
 | Responds within 24 hours (not on the sheet) | `.badge-responder` | Stone #F1F0EC |
 | Floor-plan photo pill | `.plans-status-pill` (Available green, Limited outlined, Sold Out slate) | as above |
