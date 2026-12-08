@@ -21779,6 +21779,7 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 :root .badge-premium { background: #f47b36 !important; color: #1c1c20 !important; }
 /* Now selling: green #2E7D4F, white text (brand sheet, 2026-12-08). */
 :root .badge-st-selling { background: #2e7d4f !important; color: #fff !important; }
+:root .badge-st-available { background: #0f766e !important; color: #fff !important; }
 :root .badge-st-nearly { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #1c1c20 !important; }
 :root .badge-st-pre { background: #f1ecf3 !important; color: #1c1c20 !important; }
 :root .badge-st-building { background: #f4efcf !important; color: #1c1c20 !important; }

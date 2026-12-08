@@ -5,7 +5,8 @@ export function statusBadgeClass(label: string | null | undefined): string {
   if (!s) return "";
   if (s === "sold out" || s === "sold") return "badge-st-sold";
   if (s === "nearly sold out" || s === "limited units" || s === "last few units" || s === "reserved") return "badge-st-nearly";
-  if (s === "now selling" || s === "available") return "badge-st-selling";
+  if (s === "now selling") return "badge-st-selling";
+  if (s === "available") return "badge-st-available"; // land listings (brand sheet "Land listings", 2026-12-08)
   if (s === "coming soon" || s === "launching soon" || s === "preconstruction" || s === "pre-construction") return "badge-st-pre";
   if (s === "under construction" || s === "nearly complete") return "badge-st-building";
   if (s === "completed" || s === "complete" || s === "ready") return "badge-st-done";

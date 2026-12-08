@@ -223,7 +223,8 @@ the older colours described further down this file (green status, blue move-in, 
 | Badge | Class | Colour |
 |---|---|---|
 | Featured / Premium | `.badge-featured`, `.fp-badge`, `.fp-tag-badge`, `.fp-sponsored`, `.badge-premium` | Orange #F47B36, ink text |
-| Now Selling / Available | `.badge-st-selling` | Green #2E7D4F, white text (2026-12-08) |
+| Now Selling | `.badge-st-selling` | Green #2E7D4F, white text (2026-12-08) |
+| Available (land listings) | `.badge-st-available` | Deep teal #0F766E, white text (owner 2026-12-08); Reserved and Sold on land use the Nearly sold out / Sold out styles |
 | Nearly Sold Out / Limited | `.badge-st-nearly` | White, 1.5 px ink border |
 | Coming Soon / Launching Soon / Preconstruction | `.badge-st-pre` | Lilac #F1ECF3 |
 | Under Construction / Nearly Complete | `.badge-st-building` | Sand #F4EFCF |
