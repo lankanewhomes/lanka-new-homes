@@ -21777,7 +21777,8 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 :root .fp-sponsored,
 :root .listing-grid-card-featured { background: #f47b36 !important; color: #1c1c20 !important; border: 0 !important; }
 :root .badge-premium { background: #f47b36 !important; color: #1c1c20 !important; }
-:root .badge-st-selling { background: #1c1c20 !important; color: #fff !important; }
+/* Now selling: green #2E7D4F, white text (brand sheet, 2026-12-08). */
+:root .badge-st-selling { background: #2e7d4f !important; color: #fff !important; }
 :root .badge-st-nearly { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #1c1c20 !important; }
 :root .badge-st-pre { background: #f1ecf3 !important; color: #1c1c20 !important; }
 :root .badge-st-building { background: #f4efcf !important; color: #1c1c20 !important; }
@@ -21806,15 +21807,16 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* Price, beds & media */
 :root .badge-contact-pricing { background: #f1ecf3 !important; color: #1c1c20 !important; }
 
-/* Trust badges are not on the brand sheet: same shape, quiet stone background, ink text. */
-:root .badge-verified,
+/* Responds within 24 hours is not on the brand sheet: same shape, quiet stone background, ink text. */
 :root .badge-responder,
 :root .developer-profile-badge { background: #f1f0ec !important; color: #1c1c20 !important; }
+/* Verified developer: mint #DFEAE8, ink text, with its check icon (brand sheet "Developer", 2026-12-08). */
+:root .badge-verified { background: #dfeae8 !important; color: #1c1c20 !important; }
 
 /* Floor-plan photo pills: Available = Now selling, Limited = Nearly sold out, Sold Out = Sold out. */
-:root .plans-status-pill { border-radius: 3px; background: #1c1c20; color: #fff; font-size: 11px; letter-spacing: 0.05em; padding: 0 9px; min-height: 24px; }
+:root .plans-status-pill { border-radius: 3px; background: #2e7d4f; color: #fff; font-size: 11px; letter-spacing: 0.05em; padding: 0 9px; min-height: 24px; }
 :root .plans-status-pill-booked { background: #fff; color: #1c1c20; box-shadow: inset 0 0 0 1.5px #1c1c20; }
 :root .plans-status-pill-sold { background: #5f6876; color: #fff; }
-/* A photo status pill whose status has no colour of its own stays dark with white text, like Now selling. */
+/* A photo status pill whose status has no colour of its own stays dark with white text. */
 :root .listing-grid-card-status,
 :root .project-popup-status { background: #1c1c20; color: #fff; }

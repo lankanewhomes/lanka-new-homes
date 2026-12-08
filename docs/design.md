@@ -223,7 +223,7 @@ the older colours described further down this file (green status, blue move-in, 
 | Badge | Class | Colour |
 |---|---|---|
 | Featured / Premium | `.badge-featured`, `.fp-badge`, `.fp-tag-badge`, `.fp-sponsored`, `.badge-premium` | Orange #F47B36, ink text |
-| Now Selling / Available | `.badge-st-selling` | Ink #1C1C20, white text |
+| Now Selling / Available | `.badge-st-selling` | Green #2E7D4F, white text (2026-12-08) |
 | Nearly Sold Out / Limited | `.badge-st-nearly` | White, 1.5 px ink border |
 | Coming Soon / Launching Soon / Preconstruction | `.badge-st-pre` | Lilac #F1ECF3 |
 | Under Construction / Nearly Complete | `.badge-st-building` | Sand #F4EFCF |
@@ -234,8 +234,9 @@ the older colours described further down this file (green status, blue move-in, 
 | Ownership & use (the five marketing badges) | `.badge-marketing` (cards too) | Blush #F5E8E0 |
 | Land use, location, ADD ON, other plain badges | `.badge-extra`, `.badge-location`, `.badge-availability` | Sage #E8EDE2 |
 | Contact for pricing | `.badge-contact-pricing` | Lilac #F1ECF3 |
-| Verified Developer / Responds within 24 hours (not on the sheet) | `.badge-verified`, `.badge-responder` | Stone #F1F0EC |
-| Floor-plan photo pill | `.plans-status-pill` (Available ink, Limited outlined, Sold Out slate) | as above |
+| Verified Developer | `.badge-verified` | Mint #DFEAE8 with the check (2026-12-08) |
+| Responds within 24 hours (not on the sheet) | `.badge-responder` | Stone #F1F0EC |
+| Floor-plan photo pill | `.plans-status-pill` (Available green, Limited outlined, Sold Out slate) | as above |
 
 Older notes (colours superseded by the table above):
 
