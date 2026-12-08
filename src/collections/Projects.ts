@@ -61,6 +61,7 @@ const PROJECT_STATUS_OPTIONS = [
 const PAYMENT_PLAN_BADGE_OPTIONS = [
   'Flexible Payment Plan',
   '0% Down Payment',
+  '20% Down Payment',
   'Easy Installments',
   'Interest-Free Installments',
   'Early Bird Pricing',

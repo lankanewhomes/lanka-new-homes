@@ -2863,6 +2863,7 @@ export interface Project {
     | (
         | 'Flexible Payment Plan'
         | '0% Down Payment'
+        | '20% Down Payment'
         | 'Easy Installments'
         | 'Interest-Free Installments'
         | 'Early Bird Pricing'

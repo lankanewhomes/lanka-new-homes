@@ -384,7 +384,7 @@ Custom admin views (pages that are not collections): `dashboard`, `/import`, `/l
 | `isMoveInNow` | Move in now | checkbox |  | default: false; custom validation |  |  |
 | `isDesignBuild` | Design & Build | checkbox |  | default: false; custom validation | hint: This project was delivered under a Design & Build contract model. |  |
 | `isVerified` | Is Verified | checkbox |  | default: false; custom validation | read-only; hint: Auto-set true once every item on the Verification tab is checked off. |  |
-| `paymentPlanBadge` | Payment Plan Badge | select |  | options: Flexible Payment Plan · 0% Down Payment · Easy Installments · Interest-Free Installments · Early Bird Pricing; custom validation | hint: Optional — shows as a badge on the listing card, same way Featured does. Free to set, no payment required (li… |  |
+| `paymentPlanBadge` | Payment Plan Badge | select |  | options: Flexible Payment Plan · 0% Down Payment · 20% Down Payment · Easy Installments · Interest-Free Installments · Early Bird Pricing; custom validation | hint: Optional — shows as a badge on the listing card, same way Featured does. Free to set, no payment required (li… |  |
 | `paymentPlanBadge_other` | Payment Plan Badge (Other) | text |  | custom validation | hint: Custom value, used when Payment Plan Badge above doesn't have the right option. |  |
 | `availabilityBadge` | Availability Badge | select |  | options: Limited Units · Last Few Units; custom validation | hint: Optional — shows as a badge alongside the others (e.g. "Only 3 units left" via Other). |  |
 | `availabilityBadge_other` | Availability Badge (Other) | text |  | custom validation | hint: Custom value, used when Availability Badge above doesn't have the right option. |  |
