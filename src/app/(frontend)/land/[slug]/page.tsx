@@ -193,6 +193,7 @@ export default async function LandDetailPage({ params }: LandPageProps) {
         backLabel="Land for Sale"
         statusLabelOverride={land.status}
         extraBadges={[
+          "Land for sale", // sage badge from the brand sheet "Land listings" row (owner 2026-12-08)
           ...(developer?.respondsWithinHour ? [{ label: "Responds within 24 hours", kind: "responder" as const }] : []),
           // Land has no package system yet (Projects-only, src/lib/packages.ts), so no "★ Featured" here; the free
           // Verified Developer badge doesn't depend on a package, so it can show.
