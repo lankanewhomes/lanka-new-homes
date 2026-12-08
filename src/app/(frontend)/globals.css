@@ -21810,8 +21810,8 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* Responds within 24 hours is not on the brand sheet: same shape, quiet stone background, ink text. */
 :root .badge-responder,
 :root .developer-profile-badge { background: #f1f0ec !important; color: #1c1c20 !important; }
-/* Verified developer: mint #DFEAE8, ink text, with its check icon (brand sheet "Developer", 2026-12-08). */
-:root .badge-verified { background: #dfeae8 !important; color: #1c1c20 !important; }
+/* Verified developer: blue #42A5F5 with white text and a white check, like the verified seal (brand sheet "Developer", owner 2026-12-08). */
+:root .badge-verified { background: #42a5f5 !important; border-color: #42a5f5 !important; color: #fff !important; }
 
 /* Floor-plan photo pills: Available = Now selling, Limited = Nearly sold out, Sold Out = Sold out. */
 :root .plans-status-pill { border-radius: 3px; background: #2e7d4f; color: #fff; font-size: 11px; letter-spacing: 0.05em; padding: 0 9px; min-height: 24px; }

@@ -28,7 +28,7 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | `emailSectionLabel` | Orange caps label | Above a group of listing cards (saved-search name, developer name). This is the only place small caps are allowed |
 | `emailButton` | One action button | Square (no radius), orange `#f47b36`, dark ink text (never white on orange), 16px bold, 15px / 30px padding; optional small secondary link below |
 | `emailButtonRow` | Several buttons | Stacked one on top of the other, each full width, never side by side (owner, 2026-11-23: "put one on top and other on bottom. Be constant"). WhatsApp button is green `#25d366` with white text so it stands apart (2026-10-18); Call / Email are dark ink with white text |
-| `verifiedPill` | ✓ Verified Developer | Cyan pill, 11px bold uppercase, same as the site's `.badge-verified` |
+| `verifiedPill` | ✓ Verified Developer | Blue #42A5F5 pill, white text, 11px bold uppercase, same as the site's `.badge-verified` |
 | `emailNoteRow` | A note | Only way to add a note; see the shell table for where notes go |
 | `darkBg` / `lightOnDark` | Dark boxes | Every dark container (header, footer, the weekly report's Featured box) stays black in the Gmail app's dark mode: `darkBg` paints the colour as a one-colour gradient too, `lightOnDark` keeps the text light (owner, 2026-11-22) |
 

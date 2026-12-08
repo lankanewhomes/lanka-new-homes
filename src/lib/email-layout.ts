@@ -47,9 +47,9 @@ export const emailHero = (title: string, lead?: string) =>
 
 export const emailPara = (html: string, muted = false) => `  <tr><td style="padding:12px 32px 4px;font-size:15px;line-height:1.65;color:${muted ? MUTED : TEXT};">${html}</td></tr>`
 
-// Same look as the site's .badge-verified pill (globals.css): cyan, 3px corners, 11px bold uppercase.
+// Same look as the site's .badge-verified pill (globals.css): blue #42A5F5, white text, 3px corners, 11px bold uppercase (owner 2026-12-08).
 export const verifiedPill = () =>
-  `<span style="display:inline-block;background:#ecfeff;border:1px solid #67e8f9;color:#0e7490;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;">&#10003; Verified Developer</span>`
+  `<span style="display:inline-block;background:#42a5f5;border:1px solid #42a5f5;color:#ffffff;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:0.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;">&#10003; Verified Developer</span>`
 
 /** Numbered steps. Same look as emailCompactList (owner, 2026-11-23: "I like this design. Can you implement it"): one bordered box,
  *  small orange numbers, a bold lead-in and a short line each. Kept as its own name so older callers do not change. */
