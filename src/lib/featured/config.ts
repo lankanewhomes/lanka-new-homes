@@ -22,7 +22,6 @@ export const TIERS: Record<
       "Premium map pin (bigger, branded, always visible)",
       "Spot in Similar and Nearby projects",
       "Spot on the thank-you page after an enquiry",
-      "Your social media links (Facebook, Instagram, TikTok, YouTube) shown on your listings", // owner, 2026-12-09: unpaid listings show WhatsApp only
       "Monthly performance report",
     ],
   },
@@ -55,6 +54,7 @@ export const TIERS: Record<
       "Card in the Projects menu",
       "Homepage developer logo bar",
       "1 week on the homepage hero every month",
+      "Your social media icons (Facebook, Instagram, TikTok, YouTube) on your listings and profile", // owner, 2026-12-09: Elite only; everyone else gets the WhatsApp and Request info buttons
       "Competitor-free project pages (no other developer's featured projects on yours)",
       "1 newsletter feature + 2 social posts a month",
     ],

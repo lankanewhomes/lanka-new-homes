@@ -152,12 +152,13 @@ describe("website link add-on", () => {
 });
 
 describe("paid social links", () => {
-  it("only developers with an active package keep social icons; unpaid keep WhatsApp only", async () => {
-    const { hasActivePackage, onlyWhatsApp } = await import("./engine");
-    const state = { demo: false, bookings: [], packages: [{ id: "p", developerSlug: "paid-dev", tier: "featured" as const, startDate: "2026-01-01", endDate: "2026-12-31", slots: 1, projectSlugs: [] }] };
-    expect(hasActivePackage(state, "paid-dev", new Date("2026-06-01"))).toBe(true);
-    expect(hasActivePackage(state, "free-dev", new Date("2026-06-01"))).toBe(false);
-    expect(hasActivePackage(state, "paid-dev", new Date("2027-02-01"))).toBe(false);
+  it("only developers with an active Elite package keep social icons; unpaid keep WhatsApp only", async () => {
+    const { hasSocialIconsPerk, onlyWhatsApp } = await import("./engine");
+    const state = { demo: false, bookings: [], packages: [{ id: "p", developerSlug: "paid-dev", tier: "elite" as const, startDate: "2026-01-01", endDate: "2026-12-31", slots: 1, projectSlugs: [] }, { id: "q", developerSlug: "featured-dev", tier: "premium" as const, startDate: "2026-01-01", endDate: "2026-12-31", slots: 1, projectSlugs: [] }] };
+    expect(hasSocialIconsPerk(state, "featured-dev", new Date("2026-06-01"))).toBe(false); // Premium and Featured do not unlock icons
+    expect(hasSocialIconsPerk(state, "paid-dev", new Date("2026-06-01"))).toBe(true);
+    expect(hasSocialIconsPerk(state, "free-dev", new Date("2026-06-01"))).toBe(false);
+    expect(hasSocialIconsPerk(state, "paid-dev", new Date("2027-02-01"))).toBe(false);
     expect(onlyWhatsApp({ whatsapp: "94771234567", facebook: "https://fb.com/x" } as { whatsapp?: string })).toEqual({ whatsapp: "94771234567" });
     expect(onlyWhatsApp(undefined)).toBeUndefined();
   });

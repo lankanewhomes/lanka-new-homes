@@ -109,10 +109,10 @@ export function activeItems(state: FeaturedState, projects: Project[], now: Date
   return [...items.values()];
 }
 
-/** True when this developer has any active paid package (Featured, Premium or Elite). */
-export function hasActivePackage(state: FeaturedState, developerSlug: string | undefined, now: Date): boolean {
+/** True when this developer has an active Elite package (the top tier). Social icons on listings and profiles are an Elite perk (owner, 2026-12-09). */
+export function hasSocialIconsPerk(state: FeaturedState, developerSlug: string | undefined, now: Date): boolean {
   if (!developerSlug) return false;
-  return activePackages(state, now).some((pkg) => pkg.developerSlug === developerSlug);
+  return activePackages(state, now).some((pkg) => pkg.developerSlug === developerSlug && pkg.tier === "elite");
 }
 
 /** Social links left on a listing when the developer has no paid package: WhatsApp only (it is the enquiry button). Owner, 2026-12-09. */
