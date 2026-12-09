@@ -2141,7 +2141,7 @@ export function StatsContactCard({ project, developer, requestInfoVariant = "sta
   // clicks), so it's dropped from the social icon strip to avoid showing twice.
   const contactWhatsAppHref = listingWhatsAppHref(project.socialLinks?.whatsapp ?? developer?.socialLinks?.whatsapp, project.name);
   const socialEntries = (projectSocialEntries.length > 0 ? projectSocialEntries : developerSocialEntries)
-    .filter(([platform]) => !(platform === "whatsapp" && contactWhatsAppHref));
+    .filter(([platform]) => platform !== "whatsapp"); // WhatsApp is only ever the tracked button below, never an icon (owner, 2026-12-09)
 
   return (
     <div className="stats-contact-card">
