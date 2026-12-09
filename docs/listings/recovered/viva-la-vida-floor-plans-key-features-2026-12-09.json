@@ -1,0 +1,347 @@
+{
+ "floorPlans": [
+  {
+   "id": "6a9ef53da013562158e275d3",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-1.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 3,
+   "planName": "Type A",
+   "terraces": 4,
+   "bathrooms": 3,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": null,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": "Balconies & verandahs",
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1850,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-a"
+  },
+  {
+   "id": "6a9ef53da013562158e275d4",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-2.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 3,
+   "planName": "Type A1",
+   "terraces": 3,
+   "bathrooms": 2,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": 1,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": "Balconies & verandahs",
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1300,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-a1"
+  },
+  {
+   "id": "6a9ef53da013562158e275d5",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-3.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 4,
+   "planName": "Type B",
+   "terraces": 4,
+   "bathrooms": 3,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": null,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": "Balconies & verandahs",
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1600,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-b"
+  },
+  {
+   "id": "6a9ef53da013562158e275d6",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-4.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 3,
+   "planName": "Type B1",
+   "terraces": 3,
+   "bathrooms": 3,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": 1,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": "Balconies & verandahs",
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1650,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-b1"
+  },
+  {
+   "id": "6a9e6671384755c0d7f16c92",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-5.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 3,
+   "planName": "Type C",
+   "terraces": 4,
+   "bathrooms": 2,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": null,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": "Balconies & verandahs",
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1855,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-c"
+  },
+  {
+   "id": "6a9e6671384755c0d7f16c93",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-6.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 3,
+   "planName": "Type C1",
+   "terraces": 2,
+   "bathrooms": 3,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": null,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": "Balconies",
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1597,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-c1"
+  },
+  {
+   "id": "6a9e6671384755c0d7f16c94",
+   "image": "https://media.lankanewhomes.com/projects/viva-la-vida/floor-plans/viva-la-vida_artboard-7.png",
+   "deposit": null,
+   "image3d": null,
+   "bedrooms": 4,
+   "planName": "Type C2",
+   "terraces": null,
+   "bathrooms": 3,
+   "cornerUnit": false,
+   "floorRange": null,
+   "floorFinish": null,
+   "imageMetric": null,
+   "landPerches": null,
+   "powderRooms": null,
+   "quickMoveIn": false,
+   "terraceSqFt": null,
+   "terraceType": null,
+   "unitsInPlan": null,
+   "availability": "Available",
+   "ensuiteBaths": null,
+   "outdoorSpace": null,
+   "ceilingHeight": null,
+   "floorAreaSqFt": 1878,
+   "parkingSpaces": null,
+   "planDocuments": [],
+   "unitsAvailable": null,
+   "balconySizeSqFt": null,
+   "pricePerSqFtLkr": null,
+   "interiorSizeSqFt": null,
+   "startingPriceLkr": 0,
+   "floorAvailability": [],
+   "maintenancePerMonthLkr": null,
+   "slug": "type-c2"
+  }
+ ],
+ "unitFeatures": [
+  {
+   "key": "specifications",
+   "items": [
+    {
+     "field": "Sub Structure",
+     "value": "Random rubble masonry work, RCC columns & RCC plinth beam."
+    },
+    {
+     "field": "Super Structure",
+     "value": "RCC columns, beams, slab etc.; brick walls 9\" thick for load-bearing walls, 4½\" thick partition walls to satisfy the design requirement."
+    },
+    {
+     "field": "Roof & Ceiling",
+     "value": "Zinc-alum roofing sheets and lunumidella timber ceiling (exposed rafter)."
+    },
+    {
+     "field": "Plumbing Work",
+     "value": "All bathroom fittings, water closet, vanity basin and four-piece accessories as directed by the architect."
+    },
+    {
+     "field": "Water Supply",
+     "value": "UPVC cold-water pipe network via a 1,000-litre overhead water tank. Hot water for bathrooms via a 15-litre geyser."
+    },
+    {
+     "field": "Storm Water Drainage",
+     "value": "Zinc-alum gutter and down pipes fixed to the roof, including manholes and gully, connected to the main drain."
+    },
+    {
+     "field": "General",
+     "value": "Garden area levelled and turfed / interlock paving pathway; separate electricity and water meters for each housing unit."
+    }
+   ],
+   "label": "Specifications"
+  },
+  {
+   "key": "finishes",
+   "items": [
+    {
+     "field": "Finishes",
+     "value": "Living, dining, pantry, balconies and bedrooms laid with 24\"×24\" / 12\"×12\" porcelain floor tiles, as per the architect's advice."
+    },
+    {
+     "field": "Toilets",
+     "value": "Ceramic or porcelain tiles laid; surface water-proofed."
+    },
+    {
+     "field": "Toilet Walls",
+     "value": "Ceramic or porcelain tiles up to ceiling height."
+    },
+    {
+     "field": "Wall Finishes",
+     "value": "Smooth plaster on inside walls with two coats of wall putty, one coat of wall filler and two coats of emulsion paint. Semi-rough plaster on external walls with wall primer and two coats of weather-shield paint."
+    },
+    {
+     "field": "Doors and Windows",
+     "value": "Main door: engineered-timber sash and timber frame. Internal doors: engineered-timber sash and timber frame. Windows: powder-coated aluminium sections with 5 mm thick glass. Locks: 'Mortise' (or equivalent) lock with handle on the front door; lever-type on other internal doors, knob-type on bathroom doors."
+    },
+    {
+     "field": "Pantry Cupboard",
+     "value": "Fitted pantry cupboard set with granite top, including burner, oven, hood and stainless-steel sink."
+    },
+    {
+     "field": "Staircase Hand Rail",
+     "value": "Steel and timber mixed, as per the architect's directions."
+    },
+    {
+     "field": "Colour Scheme",
+     "value": "As directed by the architect."
+    }
+   ],
+   "label": "Finishes"
+  },
+  {
+   "key": "general-features",
+   "items": [
+    {
+     "field": "Air Conditioner",
+     "value": "12,000 BTU air conditioners for all bedrooms."
+    }
+   ],
+   "label": "General Features"
+  },
+  {
+   "key": "indoor",
+   "items": [
+    {
+     "field": "Kitchen",
+     "value": "Signature open kitchen and pantry"
+    },
+    {
+     "field": "Living Areas",
+     "value": "Spacious layouts with natural ventilation"
+    }
+   ],
+   "label": "Indoor Features"
+  }
+ ]
+}
