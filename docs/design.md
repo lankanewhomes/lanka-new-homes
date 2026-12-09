@@ -906,6 +906,8 @@ Analytics event (`/api/events/whatsapp-click`), bump
 `whatsapp_click_count` on the project and show as "WhatsApp clicks" on the
 dashboard — same path as phone clicks. No number, no button.
 
+Developer profile pages (`/developers/<slug>`, owner 2026-12-09): the WhatsApp icon in the social strip is replaced by a green **WhatsApp** button under "Follow developer" (`.developer-profile-whatsapp-button`), for every developer except Maison Ceylon, which keeps the icon. Clicks still log `click_whatsapp_profile`.
+
 ## Move-In Year picker (CMS)
 
 `completionYear` on Projects is still a plain number in the database, but

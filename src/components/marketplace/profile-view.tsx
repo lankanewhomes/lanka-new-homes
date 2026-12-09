@@ -9,6 +9,7 @@ import { FEATURED_LABEL, FEATURED_TOOLTIP, VERIFIED_DEVELOPER_LABEL, VERIFIED_DE
 import type { CoDeveloperEntry, CompanyProfile, Developer, ProfileEntityType, Project, Review } from "@/types";
 import { formatOfficeHours } from "@/lib/format";
 import { whatsappChatHref } from "@/lib/whatsapp";
+import { openWhatsAppCapture } from "@/components/marketplace/whatsapp-capture";
 import { getPackage, isPaidPackageTier } from "@/lib/packages";
 import { RequestInfoDialog, SOCIAL_ICON } from "@/components/marketplace/components";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
@@ -226,7 +227,14 @@ export function ProfileView({
             target="_blank"
             rel="noopener noreferrer"
             className="stats-contact-card-btn stats-contact-card-btn-whatsapp"
-            onClick={() => logProfileWhatsAppClick(entity.slug, entityType)}
+            onClick={(event) => {
+              logProfileWhatsAppClick(entity.slug, entityType);
+              // Like the listings (owner 2026-12-09): ask for name + number first (whatsapp-capture.tsx), then open WhatsApp. The href stays for new-tab clicks.
+              if (!contactProject || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+              event.preventDefault();
+              const location = contactProject.city && !contactProject.location?.toLowerCase().includes(contactProject.city.toLowerCase()) ? [contactProject.location, contactProject.city].filter(Boolean).join(", ") : (contactProject.location || contactProject.city || "");
+              openWhatsAppCapture({ href: whatsappHref, projectSlug: contactProject.slug, projectName: contactProject.name, location, developerSlug: contactProject.developerSlug, heroImage: contactProject.heroImage });
+            }}
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
           </a>

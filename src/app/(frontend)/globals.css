@@ -7076,6 +7076,48 @@ a.neighborhood-gallery-credit:hover {
   background: #333;
 }
 
+.developer-profile-whatsapp-button {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #25d366;
+  background: #25d366;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.developer-profile-request-button {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f47b36;
+  background: #f47b36;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.developer-profile-request-button:hover {
+  background: #e0692a;
+  border-color: #e0692a;
+}
+
+.developer-profile-whatsapp-button:hover {
+  background: #1ebe5a;
+  border-color: #1ebe5a;
+}
+
 .developer-profile-follow-button.is-following {
   background: #fff;
   color: #1f1f1f;
