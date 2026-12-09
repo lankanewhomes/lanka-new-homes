@@ -18,3 +18,11 @@
 | Scripts | Save data-changing scripts in `scripts/` and push them; dry-run first (`--apply` to write) |
 | After a data change | Pages can show an old cached copy until the next deploy: verify on the live page |
 | Phone numbers | Never store lead or contact phone numbers in memory or docs |
+
+## New listings: source and sold-out (owner 2026-12-09)
+
+- PropertyGuide is only the LIST of projects to add. Facts, photos and floor plans come from the DEVELOPER's OWN website ("don't just rely on PropertyGuide"). A developer with no own site / no project page cannot be added: tell the owner.
+- Never add a sold-out listing. Check the developer's own site: every unit type SOLD or "Sold Out" = skip (Aquaria by Access Residencies was removed for this).
+- Build as UNPUBLISHED drafts, one whole developer at a time when possible, owner reviews the preview link, then says "publish".
+- No price on the developer's site = "Contact for pricing" (0). Add a badge only from a fact the developer states.
+- Cross-check a developer's own site list against ours first: Home Lands Skyline and Prime Lands (apartments and houses) are already complete.
