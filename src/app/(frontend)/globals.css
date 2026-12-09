@@ -7123,6 +7123,23 @@ a.neighborhood-gallery-credit:hover {
   color: #1f1f1f;
 }
 
+/* WhatsApp + Request info in the developer sidebar match the Write a review / Follow buttons above them (owner 2026-12-09: pill buttons looked off). */
+.developer-profile-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.developer-profile-ctas .stats-contact-card-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
 .developer-profile-follow-button.is-following:hover {
   background: #f7f7f7;
 }
