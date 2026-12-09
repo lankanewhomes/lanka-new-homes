@@ -118,3 +118,6 @@ Featured views, clicks and leads from the owner's own devices are never recorded
 `isInternalBrowser()` is true, and `/api/featured/track` checks `isInternalRequest()` again on the server (opt-out cookie
 `lnh_internal=1`, CMS login cookie, `INTERNAL_IPS`, bots). GA4 `featured_*` events were already skipped by `trackEvent`. Rows recorded
 before this date may include internal visits; they cannot be told apart afterwards.
+
+## Social links are a paid perk (owner, 2026-12-09)
+Owner: "if someone pays they are allowed to have social media links in their listings", then "make it hidden"; goal: buyers stay on the site and become leads. A listing's contact card (project, land, plot, floor-plan pages) shows the developer's Facebook / Instagram / TikTok / YouTube icons only while the developer has an active Featured, Premium or Elite package. Otherwise only WhatsApp stays (it is the enquiry button). The saved links are not deleted. Code: `withPaidSocialLinks` in `src/lib/featured/store.ts`, `hasActivePackage` / `onlyWhatsApp` in `engine.ts`. Developer profile pages are unchanged. Listed in the Featured tier in `config.ts`.

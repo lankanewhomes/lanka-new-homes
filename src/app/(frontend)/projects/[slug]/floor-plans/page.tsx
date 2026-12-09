@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPaidSocialLinks } from "@/lib/featured/store";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { getAllProjects, getProjectBySlug } from "@/lib/project-store";
@@ -41,6 +42,7 @@ export default async function FloorPlansPage({ params }: FloorPlansPageProps) {
   const [developer, allProjects] = await Promise.all([getDeveloperBySlug(project.developerSlug), getAllProjects()]);
   const similarListings = pickSimilarListings(project, allProjects, 4);
 
+  const contactCard = await withPaidSocialLinks(project, developer); // social icons only for paying developers (owner, 2026-12-09)
   return (
     <div className="space-y-8">
       <ProjectHero
@@ -65,7 +67,7 @@ export default async function FloorPlansPage({ params }: FloorPlansPageProps) {
 
         <PlansAndHomesSection project={project} />
 
-        <StatsContactCard project={project} developer={developer} />
+        <StatsContactCard project={contactCard.project} developer={contactCard.developer} />
 
         <SimilarListingsSection listings={similarListings} />
       </div>

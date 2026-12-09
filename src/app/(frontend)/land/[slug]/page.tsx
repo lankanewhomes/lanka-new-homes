@@ -1,4 +1,5 @@
 import { toAbsoluteUrl, withSocial } from "@/lib/seo";
+import { withPaidSocialLinks } from "@/lib/featured/store";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -183,6 +184,7 @@ export default async function LandDetailPage({ params }: LandPageProps) {
         }),
   };
 
+  const contactCard = await withPaidSocialLinks(project, developer); // social icons only for paying developers (owner, 2026-12-09)
   return (
     <div className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
@@ -276,7 +278,7 @@ export default async function LandDetailPage({ params }: LandPageProps) {
           neighborhood={neighborhood ? { name: neighborhood.name, slug: neighborhood.slug, heroImage: neighborhood.heroImage, description: neighborhood.description, highlights: neighborhood.highlights } : undefined}
         />
 
-        <StatsContactCard project={project} developer={developer} requestInfoVariant="inquiry" />
+        <StatsContactCard project={contactCard.project} developer={contactCard.developer} requestInfoVariant="inquiry" />
 
         <SimilarListingsSection listings={similarListings} basePath="/land" />
 

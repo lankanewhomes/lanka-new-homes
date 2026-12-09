@@ -109,6 +109,18 @@ export function activeItems(state: FeaturedState, projects: Project[], now: Date
   return [...items.values()];
 }
 
+/** True when this developer has any active paid package (Featured, Premium or Elite). */
+export function hasActivePackage(state: FeaturedState, developerSlug: string | undefined, now: Date): boolean {
+  if (!developerSlug) return false;
+  return activePackages(state, now).some((pkg) => pkg.developerSlug === developerSlug);
+}
+
+/** Social links left on a listing when the developer has no paid package: WhatsApp only (it is the enquiry button). Owner, 2026-12-09. */
+export function onlyWhatsApp<T extends { whatsapp?: string } | undefined>(links: T): T {
+  if (!links) return links;
+  return (links.whatsapp ? { whatsapp: links.whatsapp } : {}) as T;
+}
+
 /** True when this developer has an active Elite package: their project pages show no other developer's featured projects. */
 export function isCompetitorFree(state: FeaturedState, developerSlug: string | undefined, now: Date): boolean {
   if (!developerSlug) return false;

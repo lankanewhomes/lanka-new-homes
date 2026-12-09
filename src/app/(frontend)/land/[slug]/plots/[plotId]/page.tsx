@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPaidSocialLinks } from "@/lib/featured/store";
 import { notFound } from "next/navigation";
 import { getLandBySlug, getSimilarLandCandidates } from "@/lib/land-store";
 import { buildLandDetailRows, landToProjectShape } from "@/lib/land-to-project";
@@ -73,6 +74,7 @@ export default async function LandPlotDetailPage({ params }: PlotPageProps) {
   const otherLands = (await getSimilarLandCandidates(land)).map(landToProjectShape);
   const similarListings = pickSimilarListings(project, otherLands, 4);
 
+  const contactCard = await withPaidSocialLinks(project, developer); // social icons only for paying developers (owner, 2026-12-09)
   return (
     <div className="space-y-8">
       <FloorPlanViewTracker projectSlug={land.slug} floorPlanId={plot.id} floorPlanName={plot.planName} developerSlug={land.sellerSlug ?? ""} />
@@ -105,7 +107,7 @@ export default async function LandPlotDetailPage({ params }: PlotPageProps) {
 
         <PlansAndHomesSection project={project} title="Other plots" excludeFloorPlanId={plot.id} showQuickMoveIns={false} showBedBath={false} planHrefBase={`/land/${land.slug}/plots`} />
 
-        <StatsContactCard project={project} developer={developer} requestInfoVariant="inquiry" />
+        <StatsContactCard project={contactCard.project} developer={contactCard.developer} requestInfoVariant="inquiry" />
 
         <SimilarListingsSection listings={similarListings} basePath="/land" />
       </div>

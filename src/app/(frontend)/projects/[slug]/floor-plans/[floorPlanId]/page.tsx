@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPaidSocialLinks } from "@/lib/featured/store";
 import { notFound, permanentRedirect } from "next/navigation";
 import { projects } from "@/data/projects";
 import { getAllProjects, getProjectBySlug } from "@/lib/project-store";
@@ -88,6 +89,7 @@ export default async function FloorPlanDetailPage({ params }: FloorPlanPageProps
   const { balcony: balconyFromFeatures, rest: keyFeatures } = splitBalconyFeature(project.unitFeatures);
   const balcony = balconyFromFeatures ?? (project.balcony?.trim() ? project.balcony.trim() : undefined);
 
+  const contactCard = await withPaidSocialLinks(project, developer); // social icons only for paying developers (owner, 2026-12-09)
   return (
     <div className="space-y-8">
       <FloorPlanViewTracker projectSlug={project.slug} floorPlanId={floorPlan.id} floorPlanName={floorPlan.planName} developerSlug={project.developerSlug} />
@@ -135,7 +137,7 @@ export default async function FloorPlanDetailPage({ params }: FloorPlanPageProps
 
         <PlansAndHomesSection project={project} title="Other floor plans" excludeFloorPlanId={floorPlan.id} />
 
-        <StatsContactCard project={project} developer={developer} />
+        <StatsContactCard project={contactCard.project} developer={contactCard.developer} />
 
         <SimilarListingsSection listings={similarListings} />
       </div>

@@ -8,7 +8,7 @@ import { getAllDevelopers } from "@/lib/developer-store";
 import type { Developer, Project } from "@/types";
 import type { AddOnType, Placement } from "./config";
 import { buildDemoState, FEATURED_DEMO, FEATURED_ENABLED } from "./demo";
-import { activeBookings, featuredDevelopers, selectFeatured } from "./engine";
+import { activeBookings, featuredDevelopers, hasActivePackage, onlyWhatsApp, selectFeatured } from "./engine";
 import type { AddOnBooking, FeaturedItem, FeaturedPackage, FeaturedState, SlotContext } from "./types";
 
 type PackageRow = { id: string; developer_slug: string; tier: FeaturedPackage["tier"]; start_date: string; end_date: string; slots: number; project_slugs: string[] | null; founding_partner: boolean | null };
@@ -63,4 +63,22 @@ export async function getFeaturedDeveloperList(placement: Placement, limit = 12)
 export async function getActiveBookings(type: AddOnType, now = new Date()): Promise<AddOnBooking[]> {
   const { state } = await getFeaturedData();
   return activeBookings(state, now, type);
+}
+
+/**
+ * Paid perk (owner, 2026-12-09: "if someone pays they are allowed to have social media links in their listings", then "make it hidden"):
+ * a listing shows the developer's social icons (Facebook, Instagram, TikTok, YouTube...) only while the developer has an active
+ * Featured, Premium or Elite package. Without one, only WhatsApp stays. The saved links are not touched. Listing pages pass the
+ * result to the contact card.
+ */
+export async function withPaidSocialLinks<P extends { socialLinks?: { whatsapp?: string }; developerSlug?: string }, D extends { slug: string; socialLinks?: { whatsapp?: string } }>(
+  project: P,
+  developer: D | undefined,
+): Promise<{ project: P; developer: D | undefined }> {
+  const { state } = await getFeaturedData();
+  if (hasActivePackage(state, developer?.slug ?? project.developerSlug, new Date())) return { project, developer };
+  return {
+    project: { ...project, socialLinks: onlyWhatsApp(project.socialLinks) },
+    developer: developer ? { ...developer, socialLinks: onlyWhatsApp(developer.socialLinks) } : developer,
+  };
 }

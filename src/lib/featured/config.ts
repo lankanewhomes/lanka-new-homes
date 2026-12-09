@@ -22,6 +22,7 @@ export const TIERS: Record<
       "Premium map pin (bigger, branded, always visible)",
       "Spot in Similar and Nearby projects",
       "Spot on the thank-you page after an enquiry",
+      "Your social media links (Facebook, Instagram, TikTok, YouTube) shown on your listings", // owner, 2026-12-09: unpaid listings show WhatsApp only
       "Monthly performance report",
     ],
   },

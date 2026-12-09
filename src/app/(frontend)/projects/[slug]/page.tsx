@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPaidSocialLinks } from "@/lib/featured/store";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -180,6 +181,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     { label: project.name },
   ]);
 
+  const contactCard = await withPaidSocialLinks(project, developer); // social icons only for paying developers (owner, 2026-12-09)
   return (
     <div className="space-y-8">
       <script
@@ -246,7 +248,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           neighborhood={neighborhood ? { name: neighborhood.name, slug: neighborhood.slug, heroImage: neighborhood.heroImage, description: neighborhood.description, highlights: neighborhood.highlights } : undefined}
         />
 
-        <StatsContactCard project={project} developer={developer} />
+        <StatsContactCard project={contactCard.project} developer={contactCard.developer} />
 
         {/* Paid placements: featured projects first in Similar and Nearby. An Elite developer's own pages show no other developer's featured projects. */}
         <FeaturedSlot
