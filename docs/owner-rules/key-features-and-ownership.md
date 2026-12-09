@@ -14,4 +14,5 @@
 | Never invent | If nothing is published, leave Key Features empty and say why |
 | Backend links | Save the developer page and spec source as backend-only reference links on the project (admin "Links" tab) so the owner can re-check later |
 | Re-running scripts | Scripts must replace their own groups, not append (a re-run once duplicated Interior tabs) |
+| Building services vs amenities (owner 2026-12-09: "lets be consistent throughout the website") | Elevators, power backup, hot water, waste disposal, fire detection, 24/7 security and CCTV monitoring are building services: Key Features (Utilities & Services, Building Services, Safety & Security), as a titled box. Amenities stay shared facilities (parking, pool, gym...); plain Security and CCTV may also appear there. UDA listings 191-195 follow this |
 | Code | `KeyFeaturesSection`, `OwnershipServicesSection`, `featureFieldIcon`, `KEY_FEATURE_CATEGORY_LABELS` in `src/components/marketplace/components.tsx` and `src/collections/shared-fields.ts` |
