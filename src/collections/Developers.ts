@@ -198,7 +198,7 @@ export const Developers: CollectionConfig = {
         { name: 'completed', type: 'text', label: 'Completed projects' },
         { name: 'ongoing', type: 'text', label: 'Ongoing projects' },
         { name: 'soldOut', type: 'text', label: 'Sold-out projects' },
-        { name: 'years', type: 'text', label: 'Years in business' },
+        { name: 'years', type: 'text', label: 'Years of experience' },
       ],
     },
     {

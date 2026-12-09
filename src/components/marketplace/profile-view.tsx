@@ -96,7 +96,7 @@ export function ProfileView({
     { label: "Completed projects", value: siteStats?.completed },
     { label: "Ongoing projects", value: siteStats?.ongoing },
     { label: "Sold-out projects", value: siteStats?.soldOut },
-    { label: "Years in business", value: siteStats?.years },
+    { label: "Years of experience", value: siteStats?.years },
     // The year the company says it was founded (already on its profile), when it publishes no "years" counter.
     { label: "Established", value: !siteStats?.years && "establishedYear" in entity && entity.establishedYear ? String(entity.establishedYear) : undefined },
   ].filter((row): row is { label: string; value: string } => Boolean(row.value && String(row.value).trim()));
