@@ -7525,7 +7525,7 @@ export interface SocialPost {
    * When the post was deleted on Instagram or Facebook. Leave empty while it is live.
    */
   removedAt?: string | null;
-  platform: 'facebook' | 'instagram' | 'tiktok';
+  platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin';
   kind: 'carousel' | 'reel' | 'photo' | 'video' | 'story';
   status: 'published' | 'processing' | 'failed' | 'dry_run' | 'scheduled';
   /**

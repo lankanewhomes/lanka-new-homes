@@ -69,7 +69,7 @@ export function TodayPanel({ day }: { day?: string } = {}) {
         }
         for (const m of mails.docs) if (m.sentAt) list.push({ at: String(m.sentAt), icon: Send, title: `Email sent to ${String(m.developerName ?? m.toEmail ?? "")}`, detail: String(m.subject ?? ""), href: m.developer ? `/dashboard/developers/${String(idOf(m.developer))}` : undefined });
         for (const t of todos.docs) if (t.doneAt) list.push({ at: String(t.doneAt), icon: CheckCircle2, title: `To-do done: ${String(t.title ?? "")}`, detail: t.listingName ? String(t.listingName) : undefined, href: "/dashboard/listing-todos" });
-        for (const p of posts.docs) if (p.postedAt) list.push({ at: String(p.postedAt), icon: Send, title: `${String(p.platform) === "instagram" ? "Instagram" : "Facebook"} post ${String(p.status) === "processing" ? "processing" : "published"}`, detail: p.permalink ? String(p.permalink) : undefined, href: "/dashboard/social" });
+        for (const p of posts.docs) if (p.postedAt) list.push({ at: String(p.postedAt), icon: Send, title: `${({ instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn" } as Record<string, string>)[String(p.platform)] ?? "Facebook"} post ${String(p.status) === "processing" ? "processing" : "published"}`, detail: p.permalink ? String(p.permalink) : undefined, href: "/dashboard/social" });
         for (const v of devs.docs) if (v.createdAt) list.push({ at: String(v.createdAt), icon: UserPlus, title: `New developer: ${String(v.name ?? "")}`, href: `/dashboard/developers/${String(v.id)}` });
         list.sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
         setHappenings(list);

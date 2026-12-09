@@ -20,6 +20,7 @@ const TABS: Tab[] = [
   { key: "instagram", label: "Instagram", where: { platform: { equals: "instagram" } } },
   { key: "facebook", label: "Facebook", where: { platform: { equals: "facebook" } } },
   { key: "tiktok", label: "TikTok", where: { platform: { equals: "tiktok" } } },
+  { key: "linkedin", label: "LinkedIn", where: { platform: { equals: "linkedin" } } },
   { key: "reels", label: "Reels and videos", where: { kind: { in: ["reel", "video"] } } },
   { key: "stories", label: "Stories", where: { kind: { equals: "story" } } },
   { key: "land", label: "Land", where: { land: { exists: true } } },
@@ -32,6 +33,7 @@ const PLATFORM: Record<string, { name: string; color: string }> = {
   facebook: { name: "Facebook", color: "#1877F2" },
   instagram: { name: "Instagram", color: "#E1306C" },
   tiktok: { name: "TikTok", color: "#FE2C55" },
+  linkedin: { name: "LinkedIn", color: "#0A66C2" },
 };
 const PAGE = 24;
 const idOf = (v: unknown) => (v && typeof v === "object" ? (v as { id?: unknown }).id : v);
@@ -265,8 +267,8 @@ function AddByLink({ onAdded }: { onAdded: () => void }) {
     e.preventDefault();
     let host = "";
     try { host = new URL(url.trim()).hostname; } catch { d.toast("That does not look like a link.", "warn"); return; }
-    const platform = /instagram\.com/.test(host) ? "instagram" : /facebook\.com|fb\.watch|fb\.com/.test(host) ? "facebook" : /tiktok\.com/.test(host) ? "tiktok" : null;
-    if (!platform) { d.toast("Only Instagram, Facebook and TikTok links can be added.", "warn"); return; }
+    const platform = /instagram\.com/.test(host) ? "instagram" : /facebook\.com|fb\.watch|fb\.com/.test(host) ? "facebook" : /tiktok\.com/.test(host) ? "tiktok" : /linkedin\.com/.test(host) ? "linkedin" : null;
+    if (!platform) { d.toast("Only Instagram, Facebook, TikTok and LinkedIn links can be added.", "warn"); return; }
     if (project === null) { d.toast("Choose the listing this post is about.", "warn"); return; }
     setBusy(true);
     try {

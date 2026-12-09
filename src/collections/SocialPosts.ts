@@ -10,6 +10,7 @@ export const SOCIAL_PLATFORMS = [
   { label: 'Facebook Page', value: 'facebook' },
   { label: 'Instagram', value: 'instagram' },
   { label: 'TikTok', value: 'tiktok' },
+  { label: 'LinkedIn', value: 'linkedin' },
 ] as const
 export const SOCIAL_KINDS = [
   { label: 'Photo carousel', value: 'carousel' },
