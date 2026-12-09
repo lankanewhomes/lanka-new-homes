@@ -265,6 +265,10 @@ export const AMENITY_NAME_OPTIONS = [
   'Hot Water System',
   'Power Backup',
   'Fire Detection & Safety',
+  'Centralized Gas Supply',
+  'Sewage Treatment Plant',
+  'Rainwater Harvesting',
+  'Uninterrupted Water Supply',
 ]
 
 export const amenitiesField: Field = {

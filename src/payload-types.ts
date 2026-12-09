@@ -3417,7 +3417,11 @@ export interface Project {
           | 'Elevators'
           | 'Hot Water System'
           | 'Power Backup'
-          | 'Fire Detection & Safety';
+          | 'Fire Detection & Safety'
+          | 'Centralized Gas Supply'
+          | 'Sewage Treatment Plant'
+          | 'Rainwater Harvesting'
+          | 'Uninterrupted Water Supply';
         /**
          * The developer's own one- or two-sentence description of this amenity, as published. Blank = the standard line is shown.
          */
@@ -7058,7 +7062,11 @@ export interface Land {
           | 'Elevators'
           | 'Hot Water System'
           | 'Power Backup'
-          | 'Fire Detection & Safety';
+          | 'Fire Detection & Safety'
+          | 'Centralized Gas Supply'
+          | 'Sewage Treatment Plant'
+          | 'Rainwater Harvesting'
+          | 'Uninterrupted Water Supply';
         /**
          * The developer's own one- or two-sentence description of this amenity, as published. Blank = the standard line is shown.
          */
