@@ -3412,7 +3412,12 @@ export interface Project {
           | 'Ambalama Gathering Space'
           | 'Shared Office'
           | 'Reception & Lobby'
-          | 'Boutique Shops';
+          | 'Boutique Shops'
+          | 'Waste Disposal'
+          | 'Elevators'
+          | 'Hot Water System'
+          | 'Power Backup'
+          | 'Fire Detection & Safety';
         /**
          * The developer's own one- or two-sentence description of this amenity, as published. Blank = the standard line is shown.
          */
@@ -7048,7 +7053,12 @@ export interface Land {
           | 'Ambalama Gathering Space'
           | 'Shared Office'
           | 'Reception & Lobby'
-          | 'Boutique Shops';
+          | 'Boutique Shops'
+          | 'Waste Disposal'
+          | 'Elevators'
+          | 'Hot Water System'
+          | 'Power Backup'
+          | 'Fire Detection & Safety';
         /**
          * The developer's own one- or two-sentence description of this amenity, as published. Blank = the standard line is shown.
          */

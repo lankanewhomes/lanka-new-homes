@@ -260,6 +260,11 @@ export const AMENITY_NAME_OPTIONS = [
   'Shared Office',
   'Reception & Lobby',
   'Boutique Shops',
+  'Waste Disposal',
+  'Elevators',
+  'Hot Water System',
+  'Power Backup',
+  'Fire Detection & Safety',
 ]
 
 export const amenitiesField: Field = {
