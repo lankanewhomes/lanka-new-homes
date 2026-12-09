@@ -13,6 +13,7 @@ these files are the short rules.
 | `ui-design-rules.md` | Any new or changed page, section, box, icon, badge or button |
 | `email-design.md` | Any email the site sends: shared layout, numbered-steps box, stacked buttons, notes then dark footer last, Gmail dark mode, the 24 designs, the weekly newsletter (draft Thursday, owner approves, then sent), the daily 9 am Toronto report and test sends |
 | `key-features-and-ownership.md` | Key Features, Ownership & Services, amenities, categories |
+| `amenities-list.md` | Owner's example amenity list, grouped (2026-12-09); reference only, not built yet |
 | `listing-data-rules.md` | Adding or editing projects, lands, developers, neighbourhoods |
 | `social-media-rules.md` | Instagram, TikTok, Facebook posts, carousels, reels, covers |
 | `seo/README.md` | ANY SEO task: keywords, titles, pages, technical SEO, blog, backlinks (10 files; start with `seo/seo-todo.md`) |
