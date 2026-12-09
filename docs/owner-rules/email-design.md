@@ -14,7 +14,7 @@ something a helper already draws. Long history is in `docs/design.md`; this file
 | Body | Built only from the helpers in the next table, each one a full table row with 32px side padding |
 | Sign-off | "Warm regards, LankaNewHomes Team" (`emailSignoff` / `emailTeamSignoff`). No mailbox, no phone number (2026-11-19) |
 | Notes | White rows, divider line, 12px grey centred text (`emailNoteRow`). Order: "why you got this", then the help line, then `lastRow` (unsubscribe or "turn alerts off"). All notes sit ABOVE the dark footer |
-| Dark footer | ALWAYS the last section of every email (owner, 2026-11-23): site blurb, `www.lankanewhomes.com`, "Follow us: Instagram · Facebook · TikTok". No phone, no mailing address (removed 2026-11-19). Nothing may be placed under it |
+| Dark footer | ALWAYS the last section of every email (owner, 2026-11-23): site blurb, `www.lankanewhomes.com`, "Follow us: Instagram · Facebook · TikTok · LinkedIn". No phone, no mailing address (removed 2026-11-19). Nothing may be placed under it |
 
 ## Building blocks (use these, in this order of preference)
 

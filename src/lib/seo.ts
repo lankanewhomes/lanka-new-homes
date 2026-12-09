@@ -72,7 +72,7 @@ export function buildOrganizationJsonLd() {
     name: "LankaNewHomes",
     url: getSiteUrl(),
     logo: toAbsoluteUrl("/brand/lankanewhomes-logo.png"),
-    sameAs: ["https://www.facebook.com/lankanewhomes", "https://www.instagram.com/lankanewhomes/", "https://www.tiktok.com/@lankanewhomes"],
+    sameAs: ["https://www.facebook.com/lankanewhomes", "https://www.instagram.com/lankanewhomes/", "https://www.tiktok.com/@lankanewhomes", "https://www.linkedin.com/company/144207855/"],
   };
 }
 

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { AccountMenu } from "@/components/auth/account-menu";
-import { IconBrandFacebook, IconBrandInstagram, IconBrandTiktok, IconChevronRight as TablerChevronRight, IconMenu2, IconSearch, IconX as TablerX } from "@tabler/icons-react";
+import { IconBrandFacebook, IconBrandInstagram, IconBrandLinkedin, IconBrandTiktok, IconChevronRight as TablerChevronRight, IconMenu2, IconSearch, IconX as TablerX } from "@tabler/icons-react";
 import { useSavedListing } from "@/lib/use-saved-listing";
 import { useSavedDeveloper } from "@/lib/use-saved-developer";
 import { parseNaturalSearch } from "@/lib/natural-search";
@@ -4549,6 +4549,9 @@ export function Footer() {
             </a>
             <a href="https://www.facebook.com/lankanewhomes" target="_blank" rel="noopener noreferrer" className="footer-follow-button" aria-label="Follow LankaNewHomes on Facebook">
               <IconBrandFacebook size={16} stroke={1.75} aria-hidden="true" /> Facebook
+            </a>
+            <a href="https://www.linkedin.com/company/144207855/" target="_blank" rel="noopener noreferrer" className="footer-follow-button" aria-label="Follow LankaNewHomes on LinkedIn">
+              <IconBrandLinkedin size={16} stroke={1.75} aria-hidden="true" /> LinkedIn
             </a>
           </div>
         </div>

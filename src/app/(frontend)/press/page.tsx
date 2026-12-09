@@ -45,6 +45,7 @@ const OFFICIAL_LINKS = [
   { label: "Instagram @lankanewhomes", href: "https://www.instagram.com/lankanewhomes/" },
   { label: "TikTok @lankanewhomes", href: "https://www.tiktok.com/@lankanewhomes" },
   { label: "facebook.com/lankanewhomes", href: "https://www.facebook.com/lankanewhomes" },
+  { label: "LinkedIn LankaNewHomes", href: "https://www.linkedin.com/company/144207855/" },
 ] as const;
 
 export default async function PressPage() {
