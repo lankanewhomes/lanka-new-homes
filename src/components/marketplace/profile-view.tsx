@@ -8,6 +8,7 @@ import { Check, ChevronDown, Heart, MessageCircle, Star, X, Zap } from "lucide-r
 import { FEATURED_LABEL, FEATURED_TOOLTIP, VERIFIED_DEVELOPER_LABEL, VERIFIED_DEVELOPER_TOOLTIP } from "@/lib/developer-badges";
 import type { CoDeveloperEntry, CompanyProfile, Developer, ProfileEntityType, Project, Review } from "@/types";
 import { formatOfficeHours } from "@/lib/format";
+import { whatsappChatHref } from "@/lib/whatsapp";
 import { getPackage, isPaidPackageTier } from "@/lib/packages";
 import { RequestInfoDialog, SOCIAL_ICON } from "@/components/marketplace/components";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
@@ -86,6 +87,7 @@ export function ProfileView({
   const [shown, setShown] = useState(LIST_PAGE_SIZE);
   const [reviewDialogOpen, setReviewDialogOpen] = useState(false);
   const [spotlightContactOpen, setSpotlightContactOpen] = useState(false);
+  const [requestInfoOpen, setRequestInfoOpen] = useState(false);
   const formattedOfficeHours = formatOfficeHours(entity.officeHours);
   // Counters the company prints on its own site, shown exactly as printed ("100+"); blank ones drop out.
   const siteStats = "siteStats" in entity ? entity.siteStats : undefined;
@@ -100,7 +102,9 @@ export function ProfileView({
   // Owner (2026-10-16): developer profiles do not link to the developer's own site, except Maison Ceylon.
   const websiteLink = entityType === "developer" && entity.slug !== "maison-ceylon" ? undefined : entity.website;
   const coDevelopers = ((entity as ProfileEntity).coDevelopers ?? []).filter((entry) => entry.name);
-  const socialEntries = Object.entries(entity.socialLinks ?? {}).filter(([, url]) => Boolean(url)) as [string, string][];
+  // WhatsApp is a button (a lead), never an icon; the icons are the other social links (paid developers only, see the developer page).
+  const socialEntries = Object.entries(entity.socialLinks ?? {}).filter(([platform, url]) => platform !== "whatsapp" && Boolean(url)) as [string, string][];
+  const whatsappHref = whatsappChatHref(entity.socialLinks?.whatsapp, `Hi, I found ${entity.name} on LankaNewHomes. Could you send me more details?`);
   const followLabel = entityType === "developer" ? "Follow developer" : "Follow";
 
   // Built projects and land parcels are listed on separate tabs when a developer has both (owner, 2026-10-01).
@@ -143,6 +147,7 @@ export function ProfileView({
   // see the banner live (2026-09-26) — no developer is on Developer Pro/
   // Campaign yet. Remove it once a real paid developer exists.
   const isSpotlightDeveloper = entity.slug === "prime-lands" || (entityType === "developer" && "plan" in entity && getPackage((entity as Developer).plan).developerSpotlight);
+  const contactProject = projects.find((project) => project.isFeatured) ?? projects[0]; // the dialog files the lead under one of this company's listings
   const spotlightProject = isSpotlightDeveloper ? projects.find((project) => project.isFeatured) ?? projects[0] : undefined;
 
   return (
@@ -212,6 +217,28 @@ export function ProfileView({
           <Heart size={16} className={following ? "text-[#d94f4f]" : undefined} fill={following ? "#d94f4f" : "none"} />
           {following ? "Following" : followLabel}
         </button>
+
+        {contactProject || whatsappHref ? (
+          <div className="stats-contact-card-ctas developer-profile-ctas">
+        {whatsappHref ? (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="stats-contact-card-btn stats-contact-card-btn-whatsapp"
+            onClick={() => logProfileWhatsAppClick(entity.slug, entityType)}
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp
+          </a>
+        ) : null}
+        {contactProject ? (
+          <button type="button" className="stats-contact-card-btn" onClick={() => setRequestInfoOpen(true)}>Request info</button>
+        ) : null}
+          </div>
+        ) : null}
+        {contactProject ? (
+          <RequestInfoDialog open={requestInfoOpen} onClose={() => setRequestInfoOpen(false)} project={contactProject} variant="standard" defaultMessage={`Hi, I found ${entity.name} on LankaNewHomes. Please send me more details about ${contactProject.name}.`} />
+        ) : null}
 
         {entity.location || websiteLink ? (
           <div className="developer-profile-contact">

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SeoAboutBlock } from "@/components/marketplace/seo-about-block";
 import { notFound } from "next/navigation";
 import { DeveloperProfileView } from "@/components/marketplace/developer-profile-view";
+import { getFeaturedData } from "@/lib/featured/store";
+import { hasActivePackage, onlyWhatsApp } from "@/lib/featured/engine";
 import { getAllDevelopers, getDeveloperBySlug } from "@/lib/developer-store";
 import { landToProjectShape } from "@/lib/land-to-project";
 import { getAllLands } from "@/lib/land-store";
@@ -111,13 +113,17 @@ export default async function DeveloperProfilePage({ params }: DeveloperProfileP
     sameAs: [developer.website],
   };
 
+  // Social icons are a paid perk (owner, 2026-12-09); without a package only the WhatsApp button stays.
+  const { state: featuredState } = await getFeaturedData();
+  const shownDeveloper = hasActivePackage(featuredState, developer.slug, new Date()) ? developer : { ...developer, socialLinks: onlyWhatsApp(developer.socialLinks) };
+
   return (
     <div className="developer-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <DeveloperProfileView developer={developer} projects={developerProjects} reviews={reviews} />
+      <DeveloperProfileView developer={shownDeveloper} projects={developerProjects} reviews={reviews} />
       <SeoAboutBlock
         title={`About ${developer.name} on LankaNewHomes`}
         paragraphs={[
