@@ -893,6 +893,10 @@ the site changes on the next save, which is intended. The per-plan checks
 (price, floor area, image, view + handover condition, units available) are
 how the 2026-09-08 floor-plan fields get filled without chasing anyone.
 
+## Floor plan preview pages (owner 2026-12-10)
+
+The floor plan pages of a DRAFT listing 404 on the public site. `/listing-preview/<slug>/floor-plans/<plan-slug>` shows them with the same components (no view tracking, noindex, no similar-listings strip) so a draft can be reviewed plan by plan. The listing preview header now shows the same badge row as the live page.
+
 ## WhatsApp click-to-chat
 
 Developers' Social Links → WhatsApp (a number in any format, or a wa.me
