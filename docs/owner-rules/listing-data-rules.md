@@ -26,3 +26,4 @@
 - Build as UNPUBLISHED drafts, one whole developer at a time when possible, owner reviews the preview link, then says "publish".
 - No price on the developer's site = "Contact for pricing" (0). Add a badge only from a fact the developer states.
 - Cross-check a developer's own site list against ours first: Home Lands Skyline and Prime Lands (apartments and houses) are already complete.
+- Exception (owner 2026-12-10): Aquaria by Access Residencies is fully sold out but was published on the owner's word ("it's ok if it's sold out for this listing"). The rule still stands for every other listing.
