@@ -897,6 +897,10 @@ how the 2026-09-08 floor-plan fields get filled without chasing anyone.
 
 The floor plan pages of a DRAFT listing 404 on the public site. `/listing-preview/<slug>/floor-plans/<plan-slug>` shows them with the same components (no view tracking, noindex, no similar-listings strip) so a draft can be reviewed plan by plan. The listing preview header now shows the same badge row as the live page.
 
+## Key Features lines that only some floor plans have (owner 2026-12-10)
+
+Stored on the project with the types in the value ("Type C only", "Types B to G", "Types A, D and G"). The project page shows the text as written. A floor plan page (`src/lib/plan-scoped-features.ts`) shows "Yes" on a plan that has the feature and hides the line on a plan that does not (no "No"). Plans without a type letter in the name are unaffected.
+
 ## WhatsApp click-to-chat
 
 Developers' Social Links → WhatsApp (a number in any format, or a wa.me

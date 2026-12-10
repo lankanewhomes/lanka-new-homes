@@ -2,7 +2,8 @@ import type { KeyFeatureCategory } from "@/types";
 
 // A Key Features line that only some floor plans have is stored with the types in its value ("Type C only", "Types B to G", "Types A, D and G"),
 // e.g. Zion's "Drying Yard: Types B to G". On a project page it stays as written. On a floor plan page it answers for THAT plan: "Yes" or "No"
-// (owner, 2026-12-10: "this is floor plan detail page, it needs to say yes or no").
+// (owner, 2026-12-10: "this is floor plan detail page, it needs to say yes or no"; then "if it doesn't have study room don't add study room"):
+// a plan that has the feature shows "Yes"; a plan that does not have it does not show the line at all.
 const TYPE_SCOPE = /^types?\s+([A-Z](?:\s*(?:,|and|&|to|–|-)\s*[A-Z])*)(?:\s+only)?$/i;
 
 /** The set of type letters named in a scoped value, or null when the value is not a type scope. */
@@ -36,9 +37,10 @@ export function scopeKeyFeaturesToPlan(unitFeatures: unknown, planName: string):
   if (!letter || !Array.isArray(unitFeatures)) return unitFeatures;
   return (unitFeatures as KeyFeatureCategory[]).map((group) => ({
     ...group,
-    items: (group.items ?? []).map((item) => {
+    items: (group.items ?? []).flatMap((item) => {
       const scope = typeScopeLetters(String(item.value ?? ""));
-      return scope ? { ...item, value: scope.has(letter) ? "Yes" : "No" } : item;
+      if (!scope) return [item];
+      return scope.has(letter) ? [{ ...item, value: "Yes" }] : [];
     }),
   }));
 }
