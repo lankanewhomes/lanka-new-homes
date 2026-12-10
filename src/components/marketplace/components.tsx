@@ -683,7 +683,7 @@ export function ProjectHero({
   // Plain strings render with the generic .badge-extra color; pass an
   // object with `kind` to get a per-category color (availability /
   // marketing / location) so the badge groups are visually distinct.
-  extraBadges?: (string | { label: string; kind?: "availability" | "marketing" | "location" | "responder" | "verified" | "featured" | "contact-pricing"; title?: string })[];
+  extraBadges?: (string | { label: string; kind?: "availability" | "marketing" | "location" | "responder" | "verified" | "featured" | "contact-pricing" | "sold-out"; title?: string })[];
   /** Land-only media that doesn't fit the Project shape: multiple road map
    * images, multiple block plan images, and a list of video links (rather
    * than the single gallery-label-matched road map image / single embed

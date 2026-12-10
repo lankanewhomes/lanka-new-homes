@@ -55,6 +55,7 @@ export function ListingPreviewPage({
           extraBadges={[
             ...(project.startingPriceLkr === 0 ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
             ...(project.availabilityBadge === "Now Selling" ? [{ label: "Now Selling", kind: "availability" as const }] : []),
+          ...(project.availabilityBadge === "Sold Out" ? [{ label: "Sold Out", kind: "sold-out" as const }] : []),
             ...(project.locationBadges ?? []).map((label) => ({ label, kind: "location" as const })),
             ...shownMarketingBadges(project.marketingBadges).map((label) => ({ label, kind: "marketing" as const })),
           ]}

@@ -2390,6 +2390,14 @@ h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
   color: #9a3412;
 }
 
+/* "Sold Out" pill on a listing whose units are all sold (owner 2026-12-10, Aquaria). */
+.badge-sold-out {
+  background: #fdecec;
+  border: 1px solid #f1b4b4;
+  color: #a61b1b;
+  font-weight: 700;
+}
+
 .listing-hero-save-pill {
   display: none;
   margin-left: auto;

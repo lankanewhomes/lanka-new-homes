@@ -901,6 +901,10 @@ The floor plan pages of a DRAFT listing 404 on the public site. `/listing-previe
 
 Stored on the project with the types in the value ("Type C only", "Types B to G", "Types A, D and G"). The project page shows the text as written. A floor plan page (`src/lib/plan-scoped-features.ts`) shows "Yes" on a plan that has the feature and hides the line on a plan that does not (no "No"). Plans without a type letter in the name are unaffected.
 
+## Sold Out badge (owner 2026-12-10)
+
+A listing whose availability badge is "Sold Out" (set as the free-text Other on the Availability Badge, e.g. Aquaria) shows a red `.badge-sold-out` pill in the hero badge row, beside Contact for pricing and the location badge. Listing page and preview only.
+
 ## WhatsApp click-to-chat
 
 Developers' Social Links → WhatsApp (a number in any format, or a wa.me
