@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planTypeLetter, scopeKeyFeaturesToPlan, typeScopeLetters } from "./plan-scoped-features";
+import { planTypeLetter, scopeKeyFeaturesToPlan, scopedValuesToYes, typeScopeLetters } from "./plan-scoped-features";
 
 describe("typeScopeLetters", () => {
   it("reads single types, lists and ranges", () => {
@@ -24,5 +24,12 @@ describe("scopeKeyFeaturesToPlan", () => {
   it("leaves plans without a type letter alone", () => {
     expect(scopeKeyFeaturesToPlan(features, "2BR - Unit 02")).toBe(features);
     expect(planTypeLetter("Type A - 3 Bedroom")).toBe("A");
+  });
+});
+
+describe("scopedValuesToYes", () => {
+  it("says just Yes on the listing page, never which types", () => {
+    const out = (scopedValuesToYes([{ key: "x", label: "L", items: [{ field: "Study Room", value: "Type C only" }, { field: "Drying Yard", value: "Types B to G" }, { field: "Balcony", value: "Private balconies" }] }]) as { items: { value: string }[] }[])[0].items.map((i) => i.value);
+    expect(out).toEqual(["Yes", "Yes", "Private balconies"]);
   });
 });

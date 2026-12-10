@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { scopedValuesToYes } from "@/lib/plan-scoped-features";
 import { withPaidSocialLinks } from "@/lib/featured/store";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
@@ -231,7 +232,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <PricingInformationLayout project={project} />
         </section>
 
-        <KeyFeaturesSection unitFeatures={project.unitFeatures} />
+        <KeyFeaturesSection unitFeatures={scopedValuesToYes(project.unitFeatures)} />
         <OwnershipServicesSection ownershipServices={project.ownershipServices} />
 
         <AmenitiesShowcaseSection amenities={project.amenities} gallery={project.gallery} heroImage={project.heroImage} />

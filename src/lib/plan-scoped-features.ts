@@ -44,3 +44,12 @@ export function scopeKeyFeaturesToPlan(unitFeatures: unknown, planName: string):
     }),
   }));
 }
+
+/** On the project (listing) page a plan-only line says plainly "Yes" — never which types ("Type C only", "Types B to G"); owner 2026-12-10. */
+export function scopedValuesToYes(unitFeatures: unknown): unknown {
+  if (!Array.isArray(unitFeatures)) return unitFeatures;
+  return (unitFeatures as KeyFeatureCategory[]).map((group) => ({
+    ...group,
+    items: (group.items ?? []).map((item) => (typeScopeLetters(String(item.value ?? "")) ? { ...item, value: "Yes" } : item)),
+  }));
+}

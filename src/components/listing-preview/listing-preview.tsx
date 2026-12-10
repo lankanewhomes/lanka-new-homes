@@ -13,6 +13,7 @@ import {
   StatsContactCard,
 } from "@/components/marketplace/components";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
+import { scopedValuesToYes } from "@/lib/plan-scoped-features";
 import type { Developer, Project } from "@/types";
 
 // Renders with the exact same components as the real /projects/[slug] page,
@@ -70,7 +71,7 @@ export function ListingPreviewPage({
             <PricingInformationLayout project={project} />
           </section>
 
-          <KeyFeaturesSection unitFeatures={project.unitFeatures} />
+          <KeyFeaturesSection unitFeatures={scopedValuesToYes(project.unitFeatures)} />
           <OwnershipServicesSection ownershipServices={project.ownershipServices} />
 
           <AmenitiesShowcaseSection amenities={project.amenities} gallery={project.gallery} heroImage={project.heroImage} />
