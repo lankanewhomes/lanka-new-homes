@@ -12,6 +12,7 @@ import {
   ProjectStatsChips,
   StatsContactCard,
 } from "@/components/marketplace/components";
+import { shownMarketingBadges } from "@/lib/marketing-badges";
 import type { Developer, Project } from "@/types";
 
 // Renders with the exact same components as the real /projects/[slug] page,
@@ -49,6 +50,13 @@ export function ListingPreviewPage({
           backLabel="New Projects"
           roadMapImages={project.roadMapImages ?? []}
           blockPlanImages={project.blockPlanImages ?? []}
+          // The same badge row as the live page (owner 2026-12-10: "add a badge waterfront" must be visible when reviewing a draft).
+          extraBadges={[
+            ...(project.startingPriceLkr === 0 ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
+            ...(project.availabilityBadge === "Now Selling" ? [{ label: "Now Selling", kind: "availability" as const }] : []),
+            ...(project.locationBadges ?? []).map((label) => ({ label, kind: "location" as const })),
+            ...shownMarketingBadges(project.marketingBadges).map((label) => ({ label, kind: "marketing" as const })),
+          ]}
         />
 
         <div className="project-page-content">
