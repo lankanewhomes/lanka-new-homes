@@ -6,6 +6,7 @@ import { listingWhatsAppHref } from "@/lib/whatsapp";
 import { hasPremiumStyleBadge, isPaidPackageTier } from "@/lib/packages";
 import { FEATURED_TOOLTIP, VERIFIED_DEVELOPER_TOOLTIP } from "@/lib/developer-badges";
 import { splitBalconyFeature } from "@/lib/balcony-features";
+import { scopeKeyFeaturesToPlan } from "@/lib/plan-scoped-features";
 import { planTitleWithFloor } from "@/lib/floor-plan-title";
 import { FloorPlanFactSheet, FloorPlanStatsChips } from "@/components/marketplace/floor-plan-facts";
 import { withProjectParking } from "@/lib/floor-plan-parking";
@@ -85,7 +86,7 @@ export default async function FloorPlanDetailPage({ params }: FloorPlanPageProps
         {/* No per-plan "This floor plan" group here (owner, 2026-09-21) — its facts (beds, baths,
             parking, ensuite baths, maid's room…) already sit in the chips and fact sheet above;
             repeating them as an accordion group just duplicated that. Project-level groups only. */}
-        <KeyFeaturesSection unitFeatures={keyFeatures} />
+        <KeyFeaturesSection unitFeatures={scopeKeyFeaturesToPlan(keyFeatures, floorPlan.planName)} />
         <OwnershipServicesSection ownershipServices={project.ownershipServices} />
 
         <AmenitiesShowcaseSection amenities={project.amenities} gallery={project.gallery} heroImage={project.heroImage} />
