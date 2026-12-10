@@ -32,13 +32,13 @@ type FactRow = { label: string; value: React.ReactNode };
 const FLOOR_PLAN_FACTS_DESKTOP = [
   "Plan type", "Beds", "Baths", "Units in plan", "Units available", "Availability", "Ensuite baths", "Powder room", "Total SqFt", "Interior SqFt", "Balcony", "Balcony SqFt", "Terraces", "Terrace SqFt", "Land extent",
   "Ceiling height", "Floor range", "Aspect", "View", "Price LKR", "Per SqFt", "Maintenance / mo", "Parking", "Parking type", "Visitor parking", "EV charging", "Carpark levels",
-  "Storage", "Utility area", "Maid's room", "Handover condition", "Furnishing", "AC provision", "Hot water",
+  "Storage", "Utility area", "Maid's room", "Study room", "Handover condition", "Furnishing", "AC provision", "Hot water",
   "Available floors",
 ];
 
 const FLOOR_PLAN_FACTS_MOBILE = [
   "Units in plan", "Units available", "Availability", "Total SqFt", "Interior SqFt", "Balcony", "Balcony SqFt", "Terraces", "Land extent", "Per SqFt", "Maintenance / mo", "Floor range", "View", "Ceiling height", "Parking", "Visitor parking", "EV charging", "Carpark levels",
-  "Storage", "Utility area", "Maid's room", "Handover condition", "Furnishing", "Available floors",
+  "Storage", "Utility area", "Maid's room", "Study room", "Handover condition", "Furnishing", "Available floors",
 ];
 
 // Developer's per-floor tracker (FloorPlan.floorAvailability) → "2, 28 of 28
@@ -95,6 +95,7 @@ function floorPlanFactRows(plan: FloorPlan, balcony?: string, building?: Project
   add("Storage", yesNoValue(plan.storage));
   add("Utility area", yesNoValue(plan.utilityArea));
   add("Maid's room", yesNoValue(plan.maidsRoom));
+  add("Study room", yesNoValue(plan.studyRoom));
   add("Handover condition", hasText(plan.handoverCondition) ? plan.handoverCondition : undefined);
   add("Furnishing", hasText(plan.furnishing) ? plan.furnishing : undefined);
   add("AC provision", hasText(plan.acProvision) ? plan.acProvision : undefined);

@@ -618,6 +618,7 @@ export const Projects: CollectionConfig = {
                 ...selectWithOther('storage', 'Storage', YES_NO_OPTIONS),
                 ...selectWithOther('utilityArea', 'Utility Area', YES_NO_OPTIONS),
                 ...selectWithOther('maidsRoom', "Maid's Room", YES_NO_OPTIONS),
+                ...selectWithOther('studyRoom', 'Study Room', YES_NO_OPTIONS),
                 ...selectWithOther('pantry', 'Pantry', YES_NO_OPTIONS),
                 ...selectWithOther('handoverCondition', 'Handover Condition', HANDOVER_CONDITION_OPTIONS),
                 ...selectWithOther('furnishing', 'Furnishing', FURNISHING_OPTIONS),

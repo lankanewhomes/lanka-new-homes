@@ -3268,6 +3268,7 @@ function floorPlanFeatureGroup(plan: FloorPlan, label: string): { key: string; l
   add("Ensuite bathrooms", count(plan.ensuiteBaths));
   add("Powder rooms", count(plan.powderRooms));
   add("Maid's room", positive(plan.maidsRoom));
+  add("Study room", positive(plan.studyRoom));
   add("Pantry", positive(plan.pantry));
   add("Storage", positive(plan.storage));
   add("Utility area", positive(plan.utilityArea));

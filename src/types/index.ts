@@ -158,6 +158,7 @@ export type FloorPlan = {
   storage?: string;
   utilityArea?: string;
   maidsRoom?: string;
+  studyRoom?: string;
   pantry?: string;
   handoverCondition?: string;
   furnishing?: string;

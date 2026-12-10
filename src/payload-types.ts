@@ -3749,6 +3749,11 @@ export interface Project {
          */
         utilityArea_other?: string | null;
         maidsRoom?: ('Yes' | 'No') | null;
+        studyRoom?: ('Yes' | 'No') | null;
+        /**
+         * Custom value, used when Study Room above doesn't have the right option.
+         */
+        studyRoom_other?: string | null;
         /**
          * Custom value, used when Maid's Room above doesn't have the right option.
          */
@@ -9154,6 +9159,8 @@ export interface ProjectsSelect<T extends boolean = true> {
         utilityArea_other?: T;
         maidsRoom?: T;
         maidsRoom_other?: T;
+        studyRoom?: T;
+        studyRoom_other?: T;
         pantry?: T;
         pantry_other?: T;
         handoverCondition?: T;

@@ -86,7 +86,7 @@ type AnyDoc = Record<string, unknown>
 // Every selectWithOther pair on a floor plan collapses to one value.
 const FLOOR_PLAN_SELECT_WITH_OTHER = [
   'planType', 'basement', 'garage', 'parkingType',
-  'aspect', 'view', 'storage', 'utilityArea', 'maidsRoom', 'pantry',
+  'aspect', 'view', 'storage', 'utilityArea', 'maidsRoom', 'studyRoom', 'pantry',
   'handoverCondition', 'furnishing', 'acProvision', 'hotWater',
 ]
 
