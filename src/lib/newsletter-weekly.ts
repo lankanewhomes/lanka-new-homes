@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 import type { Land, Project } from '@/types'
 import { blogPosts, type BlogPost } from './blog'
+import { formatLkr } from './format'
 import { formatLkrShort } from './natural-search'
 import { renderNewsletter, type NewsletterItem } from './newsletter-email'
 import { loadSendableRecipients } from './subscribers'
@@ -67,26 +68,58 @@ const inLastDays = (iso: string | undefined, now: Date, days: number) => {
 const newestFirst = (a?: string, b?: string) => (b ?? '').localeCompare(a ?? '')
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-export type ProjectLite = Pick<Project, 'slug' | 'name' | 'city' | 'developerName' | 'startingPriceLkr' | 'createdAt' | 'publishedAt' | 'updatedAt'>
-export type LandLite = Pick<Land, 'slug' | 'title' | 'city' | 'sellerName' | 'priceLkr' | 'createdAt'>
-export type PostLite = Pick<BlogPost, 'title' | 'excerpt' | 'path' | 'publishDate' | 'draft'>
+export type ProjectLite = Pick<Project, 'slug' | 'name' | 'city' | 'developerName' | 'startingPriceLkr' | 'createdAt' | 'publishedAt' | 'updatedAt'> & { heroImage?: string; location?: string; status?: string; isMoveInNow?: boolean; completionYear?: number; bedrooms?: string; floorAreaRange?: string; paymentPlanBadge?: string }
+export type LandLite = Pick<Land, 'slug' | 'title' | 'city' | 'sellerName' | 'priceLkr' | 'createdAt'> & { heroImage?: string; location?: string; landSizePerches?: number; landSizePerchesMax?: number; landUse?: string[]; plotCount?: number }
+export type PostLite = Pick<BlogPost, 'title' | 'excerpt' | 'path' | 'publishDate' | 'draft'> & { heroImage?: string }
 
+/** Absolute https URL for an email image, or undefined. */
+const emailImage = (src?: string) => (src ? (src.startsWith('https://') || src.startsWith('http://') ? src : src.startsWith('/') ? `${SITE}${src}` : undefined) : undefined)
+
+/** The pill on the website card's photo (same rules as statusPillLabel in listing-page.tsx). */
+function statusLabel(p: ProjectLite, now = new Date()): string | undefined {
+  if (p.status === 'Sold Out') return 'Sold Out'
+  if (p.status === 'Coming Soon' || p.status === 'Launching Soon') return 'Preconstruction'
+  if (p.isMoveInNow) return 'Move In Now'
+  if (p.completionYear && p.completionYear >= now.getFullYear()) return `Move In ${p.completionYear}`
+  return p.status
+}
+const withUnit = (range: string) => (/sq\.?\s*ft/i.test(range) ? range : `${range} SqFt`)
 const projectItem = (p: ProjectLite): NewsletterItem => ({
   title: p.name,
-  text: [p.city, p.developerName, p.startingPriceLkr > 0 ? `from ${formatLkrShort(p.startingPriceLkr)}` : ''].filter(Boolean).join(' · '),
+  text: [p.city, p.developerName].filter(Boolean).join(' · '),
+  price: p.startingPriceLkr > 0 ? `From ${formatLkr(p.startingPriceLkr)}` : 'Contact for pricing',
+  shortPrice: p.startingPriceLkr > 0 ? `from ${formatLkrShort(p.startingPriceLkr)}` : undefined,
+  developer: p.developerName || undefined,
+  location: p.city || undefined,
+  facts: p.floorAreaRange && p.floorAreaRange !== '-' ? [{ icon: 'area', text: withUnit(p.floorAreaRange) }] : [],
+  kind: 'project',
+  badge: statusLabel(p),
+  badge2: p.paymentPlanBadge || undefined,
   href: `${SITE}/projects/${p.slug}`,
+  image: emailImage(p.heroImage),
   cta: 'View listing',
 })
 const landItem = (l: LandLite): NewsletterItem => ({
   title: l.title,
-  text: [l.city, l.sellerName, l.priceLkr > 0 ? formatLkrShort(l.priceLkr) : ''].filter(Boolean).join(' · '),
+  text: [l.city, l.sellerName].filter(Boolean).join(' · '),
+  price: l.landSizePerches ? `From ${l.landSizePerches}${l.landSizePerchesMax && l.landSizePerchesMax !== l.landSizePerches ? ` to ${l.landSizePerchesMax}` : ''} perches` : l.priceLkr > 0 ? formatLkr(l.priceLkr) : 'Contact for pricing',
+  shortPrice: l.priceLkr > 0 ? formatLkrShort(l.priceLkr) : undefined,
+  developer: l.sellerName || undefined,
+  location: l.city || undefined,
+  facts: [...(l.plotCount ? [{ icon: 'plots' as const, text: `${l.plotCount} plots` }] : []), ...((l.landUse ?? []).length ? [{ icon: 'home' as const, text: (l.landUse ?? []).join(' / ') }] : [])],
+  kind: 'land',
+  badge: 'Now Selling',
   href: `${SITE}/land/${l.slug}`,
+  image: emailImage(l.heroImage),
   cta: 'View land',
 })
 const postItem = (a: PostLite): NewsletterItem => ({
   title: a.title,
   text: a.excerpt.length > 150 ? `${a.excerpt.slice(0, 147).trimEnd()}...` : a.excerpt,
   href: `${SITE}${a.path}`,
+  kind: 'article',
+  badge: 'Guide',
+  image: emailImage(a.heroImage),
   cta: 'Read more',
 })
 

@@ -14,7 +14,9 @@ const LINE = '#e4e2db'
 const PAPER = '#f3efe8'
 const ORANGE = '#f47b36'
 const SITE = 'https://www.lankanewhomes.com'
-const FONT = "Arial,Helvetica,sans-serif"
+const FONT = "'Avenir Next',Avenir,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" // the website's own stack (--font-ref-sans), owner 2026-12-09: "for the email use the same font as the website"
+/** The website's own stack (--font-ref-sans: Avenir, then the system fonts); used on the listing and article cards so they read like the site. Mail apps without Avenir fall back to the system font. */
+const CARD_FONT = "'Avenir Next',Avenir,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 
 /** Background for a dark box that must stay dark in the Gmail app's dark mode (owner, 2026-11-22: every dark container stays black). Dark mode
  *  flips background colours but not background images, so the colour is also painted as a one-colour gradient. */
@@ -27,18 +29,34 @@ export const lightOnDark = (html: string) => `<div class="gm-screen"><div class=
 /** One style for every note (questions, why you got this, unsubscribe): white, divider line, small grey centred text. Notes sit ABOVE the dark footer; the dark footer is always the last thing in the email (owner, 2026-11-23). */
 export const emailNoteRow = (html: string, bg = '#ffffff') => `  <tr><td style="padding:18px 32px;background:${bg};border-top:1px solid ${LINE};font-size:12px;line-height:1.6;color:#8a8a8a;text-align:center;">${html}</td></tr>`
 
-export function emailShell(opts: { preheader: string; title: string; body: string; footerNote?: string; /** Second note: how to get help (after "why you got this"). */ helpNote?: string; /** Full table row placed after the notes, just above the dark footer (the unsubscribe line of a newsletter). */ lastRow?: string }): string {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(opts.title)}</title><style>u + .body .gm-screen{background:#000;mix-blend-mode:screen;}u + .body .gm-diff{background:#000;mix-blend-mode:difference;}</style></head>
+const FOLLOW_LINKS = `Follow us:&nbsp; <a href="https://www.instagram.com/lankanewhomes/" style="color:#ffffff;text-decoration:underline;">Instagram</a>&nbsp; ·&nbsp; <a href="https://www.facebook.com/lankanewhomes" style="color:#ffffff;text-decoration:underline;">Facebook</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@lankanewhomes" style="color:#ffffff;text-decoration:underline;">TikTok</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/company/144207855/" style="color:#ffffff;text-decoration:underline;">LinkedIn</a>`
+
+/** The pill from the Branding artifact (dark 85% black, white site mark, "lankanewhomes.com", 6px corners). Inline, for the right end of the footer's follow line. */
+const footerPillHtml = () =>
+  `<table class="ft-pill" role="presentation" cellpadding="0" cellspacing="0" align="right"><tr><td bgcolor="#373737" style="${darkBg('#373737')}padding:7px 13px 7px 9px;border-radius:6px;"><a href="${SITE}" style="text-decoration:none;color:#ffffff;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="padding:0 9px 0 0;line-height:0;"><img src="${SITE}/brand/lankanewhomes-mark-on-white.png" width="20" height="20" alt="" style="display:block;border:0;width:20px;height:20px;"></td><td valign="middle" style="font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:20px;letter-spacing:0.14px;color:#ffffff;">${lightOnDark('lankanewhomes.com')}</td></tr></table></a></td></tr></table>`
+
+/** The dark footer, always the last row. With `pill`, the follow links sit on the left and the site pill on the same line at the far right. */
+function darkFooter(pill?: boolean): string {
+  const top = `Discover new homes and land for sale across Sri Lanka, all in one place.<br><a href="${SITE}" style="color:#ffffff;text-decoration:underline;">www.lankanewhomes.com</a>`
+  if (!pill) return `  <tr><td bgcolor="${INK}" style="${darkBg()}padding:22px 32px;font-size:12px;line-height:1.7;color:#b9b8b2;">${lightOnDark(`${top}<br>${FOLLOW_LINKS}`)}</td></tr>`
+  // Order (owner, 2026-12-10): the tagline and site address on top, then the "Follow us" links on ONE line (never wrapping) with the site pill at the end of that line; on a phone the pill drops under the links.
+  return `  <tr><td class="ft-pad" bgcolor="${INK}" style="${darkBg()}padding:22px 32px;font-size:12px;line-height:1.7;color:#b9b8b2;">${lightOnDark(top)}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px;"><tr><td class="ft-col" valign="middle" style="font-size:12px;line-height:1.7;color:#b9b8b2;white-space:nowrap;">${lightOnDark(FOLLOW_LINKS)}</td><td class="ft-col" align="right" valign="middle" style="white-space:nowrap;">${footerPillHtml()}</td></tr></table></td></tr>`
+}
+
+export function emailShell(opts: { preheader: string; title: string; body: string; footerNote?: string; /** Second note: how to get help (after "why you got this"). */ helpNote?: string; /** Full table row placed after the notes, just above the dark footer (the unsubscribe line of a newsletter). */ lastRow?: string; /** A full table row placed above the logo header (the newsletter's small grey line). */ topRow?: string; /** A full table row that replaces the notes and the dark footer (only the newsletter, which has its own light footer with the unsubscribe link). */ ownFooter?: string; /** Put the dark "lankanewhomes.com" pill on the "Follow us" line of the dark footer, all the way to the right (owner, 2026-12-10, developer invite). */ footerPill?: boolean }): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(opts.title)}</title><style>u + .body .gm-screen{background:#000;mix-blend-mode:screen;}u + .body .gm-diff{background:#000;mix-blend-mode:difference;}@media only screen and (max-width:520px){.ft-pad{padding:20px 20px 24px!important;}.ft-col{display:block!important;width:100%!important;text-align:left!important;}.ft-pill{margin:14px 0 0 0!important;float:none!important;}.ft-pill td{text-align:left!important;}}</style></head>
 <body class="body" style="margin:0;background:${PAPER};font-family:${FONT};color:${TEXT};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(opts.preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER};padding:28px 12px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border:1px solid ${LINE};">
+${opts.topRow ?? ''}
   <tr><td bgcolor="${INK}" style="${darkBg()}border-top:4px solid ${ORANGE};padding:26px 32px;"><a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/brand/lankanewhomes-logo-white-on-dark.png" width="124" alt="LankaNewHomes" style="display:block;border:0;width:124px;height:auto;background:${INK};font-size:20px;font-weight:700;color:#ffffff;"></a></td></tr>
 ${opts.body}
-${opts.footerNote === '' ? '' : (opts.footerNote === undefined ? emailNoteRow('You are receiving this because your company or project is listed on LankaNewHomes.', PAPER) : emailNoteRow(opts.footerNote))}
+${opts.ownFooter ?? `${opts.footerNote === '' ? '' : (opts.footerNote === undefined ? emailNoteRow('You are receiving this because your company or project is listed on LankaNewHomes.', PAPER) : emailNoteRow(opts.footerNote))}
 ${opts.helpNote ? emailNoteRow(opts.helpNote) : ''}
 ${opts.lastRow ?? ''}
-  <tr><td bgcolor="${INK}" style="${darkBg()}padding:22px 32px;font-size:12px;line-height:1.7;color:#b9b8b2;">${lightOnDark(`Sri Lanka's new homes marketplace: apartments, houses and land, with prices, floor plans and developer details in one place.<br><a href="${SITE}" style="color:#ffffff;text-decoration:underline;">www.lankanewhomes.com</a><br>Follow us: <a href="https://www.instagram.com/lankanewhomes/" style="color:#ffffff;text-decoration:underline;">Instagram</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/lankanewhomes" style="color:#ffffff;text-decoration:underline;">Facebook</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@lankanewhomes" style="color:#ffffff;text-decoration:underline;">TikTok</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/company/144207855/" style="color:#ffffff;text-decoration:underline;">LinkedIn</a>`)}</td></tr>
+  ${darkFooter(opts.footerPill)}
+`}
 </table></td></tr></table></body></html>`
 }
 
@@ -107,14 +125,75 @@ export const emailSectionLabel = (label: string) =>
   `  <tr><td style="padding:26px 32px 8px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:${ORANGE};">${label}</td></tr>`
 
 /** One listing as a bordered card: bold name, a muted line (city · price, or update lines), and a "View listing" link. `sponsored` tints it and adds a Sponsored tag. */
-export function emailListingCard(opts: { name: string; href?: string | null; meta?: string; cta?: string; lines?: string[]; sponsored?: boolean }): string {
+export function emailListingCard(opts: { name: string; href?: string | null; meta?: string; cta?: string; lines?: string[]; sponsored?: boolean; /** Small listing photo (116x90) at the left of the card (absolute https URL), linked to `href`. */ image?: string | null; imageAlt?: string; /** A bold price line under the muted line. */ price?: string; /** No orange rule on the left (newsletter cards, owner 2026-12-09). */ noAccent?: boolean; /** HTML shown under the text of the card, e.g. the Verified Developer badge. */ extra?: string }): string {
   const bg = opts.sponsored ? '#fef1e8' : '#ffffff'
   const tag = opts.sponsored ? `<div style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c65a1e;">Featured</div>` : ''
   const lines = (opts.lines ?? []).map((l) => `<div style="margin:3px 0 0;font-size:13px;line-height:1.55;color:${TEXT};">&bull;&nbsp; ${l}</div>`).join('')
-  return `  <tr><td style="padding:0 32px 10px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};border-left:4px solid ${ORANGE};background:${bg};"><tr>
-    <td style="padding:16px 18px;">${tag}${opts.href ? `<a href="${esc(opts.href)}" style="font-size:17px;font-weight:700;line-height:1.3;color:${INK};text-decoration:none;">${opts.name}</a>` : `<span style="font-size:17px;font-weight:700;line-height:1.3;color:${INK};">${opts.name}</span>`}${opts.meta ? `<div style="margin:5px 0 0;font-size:14px;color:${MUTED};">${opts.meta}</div>` : ''}${lines}${opts.href ? `<div style="margin:10px 0 0;"><a href="${esc(opts.href)}" style="font-size:13px;font-weight:700;color:${INK};text-decoration:underline;">${opts.cta ?? 'View listing'} &rarr;</a></div>` : ''}</td>
+  return `  <tr><td style="padding:0 32px 10px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};${opts.noAccent ? '' : `border-left:4px solid ${ORANGE};`}background:${bg};"><tr>${opts.image ? `
+    <td width="130" valign="top" style="width:130px;padding:14px 0 14px 14px;line-height:0;font-size:0;">${opts.href ? `<a href="${esc(opts.href)}" style="text-decoration:none;">` : ''}<img src="${esc(opts.image)}" alt="${esc(opts.imageAlt ?? '')}" width="116" height="90" style="display:block;width:116px;height:90px;object-fit:cover;border:0;background:${LINE};">${opts.href ? '</a>' : ''}</td>` : ''}
+    <td valign="top" style="padding:16px 18px;">${tag}${opts.href ? `<a href="${esc(opts.href)}" style="font-size:17px;font-weight:700;line-height:1.3;color:${INK};text-decoration:none;">${opts.name}</a>` : `<span style="font-size:17px;font-weight:700;line-height:1.3;color:${INK};">${opts.name}</span>`}${opts.meta ? `<div style="margin:5px 0 0;font-size:14px;color:${MUTED};">${opts.meta}</div>` : ''}${opts.price ? `<div style="margin:6px 0 0;font-size:15px;font-weight:700;color:${INK};">${opts.price}</div>` : ''}${opts.extra ? `<div style="margin:10px 0 0;">${opts.extra}</div>` : ''}${lines}${opts.href ? `<div style="margin:10px 0 0;"><a href="${esc(opts.href)}" style="font-size:13px;font-weight:700;color:${INK};text-decoration:underline;">${opts.cta ?? 'View listing'} &rarr;</a></div>` : ''}</td>
   </tr></table></td></tr>`
 }
+
+/** Listing card laid out like the website's grid card (`.listing-grid-card`): photo on top (4:3, square corners), a small dark status pill on the photo,
+ *  then name, price, and one muted line. Cards come two to a row, like the website's grid on a phone (owner, 2026-12-09: "show the cards just like you
+ *  have on the website"). `name`, `price`, `line` and `badge` are already-escaped HTML. */
+export type EmailSiteCard = { name: string; href?: string | null; image?: string | null; imageAlt?: string; badge?: string; price?: string; /** Developer, then location, then a facts row (e.g. "2-3 bd", "850 SqFt"), as on the website card. */ developer?: string; location?: string; facts?: string[]; line?: string }
+
+/** The website's status badge for a label, colours and sizes as in globals.css ("Brand-sheet badges": .badge-st-*): 11px bold caps, 3px corners; Now selling green, Available (land) teal,
+ *  Preconstruction lilac, Under construction pale, Move In soft green, Sold out grey, outlined for nearly sold out / completed, dark ink otherwise (owner, 2026-12-09: "i need the same badge"). */
+export function emailStatusBadge(label: string): string {
+  const s = label.trim().toLowerCase()
+  let bg = '#1c1c20'
+  let fg = '#ffffff'
+  let border = ''
+  if (s === 'sold out' || s === 'sold') { bg = '#5f6876' }
+  else if (s === 'nearly sold out' || s === 'limited units' || s === 'last few units' || s === 'reserved') { bg = '#ffffff'; fg = '#1c1c20'; border = '1.5px solid #1c1c20' }
+  else if (s === 'now selling') { bg = '#2e7d4f' }
+  else if (s === 'available') { bg = '#0f766e' }
+  else if (s === 'coming soon' || s === 'launching soon' || s === 'preconstruction' || s === 'pre-construction') { bg = '#f1ecf3'; fg = '#1c1c20' }
+  else if (s === 'under construction' || s === 'nearly complete') { bg = '#f4efcf'; fg = '#1c1c20' }
+  else if (s === 'completed' || s === 'complete' || s === 'ready') { bg = '#ffffff'; fg = '#1c1c20'; border = '1.5px solid #b9b6ae' }
+  else if (s.startsWith('move in') || s.startsWith('move-in') || s === 'quick move-in') { bg = '#dfeae8'; fg = '#1c1c20' }
+  const pad = border ? '5px 8px' : '6px 9px'
+  return `<span style="display:inline-block;background:${bg};color:${fg};${border ? `border:${border};` : ''}font-size:11px;font-weight:700;letter-spacing:0.05em;line-height:13px;text-transform:uppercase;padding:${pad};border-radius:3px;">${label}</span>`
+}
+
+const siteCardCell = (c: EmailSiteCard | null): string => {
+  if (!c) return '<td width="50%" style="width:50%;"></td>'
+  const link = (inner: string, style = '') => (c.href ? `<a href="${esc(c.href)}" style="text-decoration:none;${style}">${inner}</a>` : inner)
+  // Photo as the cell's background with the status pill on it, top left, like the website card; the cell keeps a grey fill if a mail app drops the picture.
+  const pill = c.badge ? emailStatusBadge(c.badge) : '&nbsp;'
+  const photo = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr><td${c.image ? ` background="${esc(c.image)}"` : ''} bgcolor="#ececea" valign="top" height="156" style="height:156px;background-color:#ececea;${c.image ? `background-image:url('${esc(c.image)}');background-size:cover;background-position:center;background-repeat:no-repeat;` : ''}">${link(`<div style="padding:8px;height:140px;line-height:14px;">${pill}</div>`)}</td></tr></table>`
+  const facts = (c.facts ?? []).filter(Boolean).join(' <span style="color:#b9b8b2;">&nbsp;|&nbsp;</span> ')
+  return `<td width="50%" valign="top" style="width:50%;padding:0 6px 12px;font-family:${CARD_FONT};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;border:1px solid ${LINE};table-layout:fixed;"><tr><td style="padding:0;">${photo}<div style="padding:0 12px 12px;">
+    <div style="padding-top:10px;font-size:16px;line-height:20px;color:#1a1a1a;">${link(c.name, 'color:#1a1a1a;')}</div>
+    ${c.price ? `<div style="margin-top:8px;font-size:13px;line-height:18px;color:#303030;">${c.price}</div>` : ''}
+    ${c.developer ? `<div style="margin-top:6px;font-size:12px;line-height:20px;color:#303030;">${c.developer}</div>` : ''}
+    ${c.location ? `<div style="margin-top:-2px;font-size:12px;line-height:20px;color:#303030;">${c.location}</div>` : ''}
+    ${c.line ? `<div style="margin-top:2px;font-size:12px;line-height:18px;color:#303030;">${c.line}</div>` : ''}
+    ${facts ? `<div style="margin-top:8px;font-size:12px;line-height:20px;color:#303030;">${facts}</div>` : ''}</div></td></tr></table></td>`
+}
+
+/** Two website-style cards per row; an odd last card leaves an empty half. One full table row (the caller adds the container padding). */
+export function emailSiteCardGrid(cards: EmailSiteCard[]): string {
+  const rows: string[] = []
+  for (let i = 0; i < cards.length; i += 2) rows.push(`<tr>${siteCardCell(cards[i])}${siteCardCell(cards[i + 1] ?? null)}</tr>`)
+  return `  <tr><td style="padding:0 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;">${rows.join('\n')}</table></td></tr>`
+}
+
+/** Article / guide card: wide photo on top, a small dark tag, a larger headline, the opening lines and a "Read" link. White card with a thin border and no orange rule,
+ *  one per row (owner, 2026-12-09: "design it better for these Guides & articles"). `title`, `text`, `badge` and `cta` are already-escaped HTML. */
+export function emailArticleCard(opts: { title: string; text?: string; href?: string | null; image?: string | null; imageAlt?: string; badge?: string; cta?: string }): string {
+  const link = (inner: string, style = '') => (opts.href ? `<a href="${esc(opts.href)}" style="text-decoration:none;${style}">${inner}</a>` : inner)
+  const photo = opts.image ? `<tr><td style="padding:0;line-height:0;font-size:0;">${link(`<img src="${esc(opts.image)}" alt="${esc(opts.imageAlt ?? '')}" width="520" style="display:block;width:100%;height:auto;border:0;background:#ececea;">`)}</td></tr>` : ''
+  const badge = opts.badge ? `<div style="margin:0 0 10px;"><span style="display:inline-block;background:#141414;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 8px;">${opts.badge}</span></div>` : ''
+  return `  <tr><td style="padding:0 14px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid ${LINE};font-family:${CARD_FONT};">${photo}<tr><td style="padding:16px 18px 18px;">${badge}<div style="font-size:20px;font-weight:700;line-height:1.3;color:${INK};">${link(opts.title, `color:${INK};`)}</div>${opts.text ? `<div style="margin:8px 0 0;font-size:14px;line-height:1.6;color:${MUTED};">${opts.text}</div>` : ''}${opts.href ? `<div style="margin:12px 0 0;"><a href="${esc(opts.href)}" style="font-size:14px;font-weight:700;color:${INK};text-decoration:underline;">${opts.cta ?? 'Read more'} &rarr;</a></div>` : ''}</td></tr></table></td></tr>`
+}
+
+/** The small dark pill with the logo mark and the site address (from the Branding artifact's link tag), linked to the site. Dark box, so darkBg + lightOnDark. */
+export const emailUrlPill = () =>
+  `  <tr><td align="center" style="padding:6px 32px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td bgcolor="#373737" style="${darkBg('#373737')}padding:7px 13px 7px 9px;border-radius:6px;"><a href="${SITE}" style="text-decoration:none;color:#ffffff;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle" style="padding:0 9px 0 0;line-height:0;"><img src="${SITE}/brand/lankanewhomes-mark-on-white.png" width="20" height="20" alt="" style="display:block;border:0;width:20px;height:20px;"></td><td valign="middle" style="font-family:Archivo,Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:20px;letter-spacing:0.14px;color:#ffffff;">${lightOnDark('lankanewhomes.com')}</td></tr></table></a></td></tr></table></td></tr>`
 
 /** Plain team sign-off for buyer emails (no mailbox shown). */
 export const emailTeamSignoff = () =>

@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import { memoizeAsync, retryQuery } from "@/lib/retry";
+import { withPrivateContact } from "@/lib/private-contact-developers";
 import type { CoDeveloperEntry, Developer, OfficeHoursEntry } from "@/types";
 
 type CreateDeveloperInput = {
@@ -34,6 +35,11 @@ function toSlug(value: string) {
 }
 
 function rowToDeveloper(row: DeveloperRow): Developer {
+  return withPrivateContact({ ...row.data, slug: row.slug });
+}
+
+/** The stored developer, untouched (the update path must never write the public, blanked values back). */
+function rowToStoredDeveloper(row: DeveloperRow): Developer {
   return { ...row.data, slug: row.slug };
 }
 
@@ -103,7 +109,8 @@ export async function createDeveloper(input: CreateDeveloperInput): Promise<Deve
 }
 
 export async function updateDeveloper(slug: string, changes: Partial<Omit<Developer, "slug">>): Promise<Developer | undefined> {
-  const current = await getDeveloperBySlug(slug);
+  const { data: stored } = await supabaseAdmin.from("developers").select("slug, data").eq("slug", slug).maybeSingle();
+  const current = stored ? rowToStoredDeveloper(stored as DeveloperRow) : undefined;
   if (!current) return undefined;
 
   const updated: Developer = { ...current, ...changes, slug };

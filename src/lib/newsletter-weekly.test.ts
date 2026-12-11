@@ -29,9 +29,9 @@ describe('pickWeeklyContent', () => {
     expect(c.subject).toBe('New on LankaNewHomes this week: 3 new listings')
     expect(c.intro).toBe('2 new projects and 1 new land listing went live on LankaNewHomes in the last 7 days. Here is what is new.')
     expect(c.items.map((i) => i.title)).toEqual(['new-a', 'new-b', 'plot'])
-    expect(c.items[0]).toEqual({ title: 'new-a', text: 'Colombo 5 · Sample Developer · from Rs. 48.5M', href: 'https://www.lankanewhomes.com/projects/new-a', cta: 'View listing' })
+    expect(c.items[0]).toMatchObject({ title: 'new-a', text: 'Colombo 5 · Sample Developer', price: 'From Rs. 48,500,000', kind: 'project', href: 'https://www.lankanewhomes.com/projects/new-a', cta: 'View listing' })
     expect(c.items[1].text).toBe('Colombo 5 · Sample Developer') // no price, no "from"
-    expect(c.items[2]).toEqual({ title: 'plot', text: 'Negombo · Sample Seller · Rs. 12M', href: 'https://www.lankanewhomes.com/land/plot', cta: 'View land' })
+    expect(c.items[2]).toMatchObject({ title: 'plot', text: 'Negombo · Sample Seller', price: 'Rs. 12,000,000', kind: 'land', href: 'https://www.lankanewhomes.com/land/plot', cta: 'View land' })
   })
 
   it('caps the lists and adds a fresh article at the end, never a draft one', () => {

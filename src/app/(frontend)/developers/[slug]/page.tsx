@@ -105,12 +105,12 @@ export default async function DeveloperProfilePage({ params }: DeveloperProfileP
     },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: developer.phone,
+      telephone: developer.phone || undefined,
       email: developer.email,
       contactType: "sales",
       areaServed: "LK",
     },
-    sameAs: [developer.website],
+    sameAs: developer.website ? [developer.website] : undefined,
   };
 
   // Social icons are a paid perk (owner, 2026-12-09); without a package only the WhatsApp button stays.

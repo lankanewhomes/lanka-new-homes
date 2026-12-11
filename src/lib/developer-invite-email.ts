@@ -1,4 +1,4 @@
-import { emailButton, emailHero, emailNumbered, emailPanel, emailPara, emailShell, emailSignoff, verifiedPill } from './email-layout'
+import { emailButton, emailHero, emailListingCard, emailNumbered, emailPanel, emailPara, emailShell, emailSignoff, verifiedPill } from './email-layout'
 // "Your page is live: register and get Verified" email for developers (owner, 2026-10-05). Pure rendering only:
 // nothing here sends mail. scripts/generate-developer-invite-emails.ts builds one per developer into local files.
 export type DeveloperInviteInput = {
@@ -18,6 +18,8 @@ export type DeveloperInviteInput = {
   leadsEmail?: string | null
   /** Details we still need per listing (from the CMS to-do list), shown as "We are missing some details". */
   missing?: { listing: string; items: string[] }[]
+  /** The company's live listings as cards (name, city / price line, link, photo). Without it the names are listed in a box. */
+  listings?: { name: string; meta?: string; href: string; image?: string }[]
   siteUrl?: string
 }
 
@@ -56,21 +58,32 @@ export function renderDeveloperInviteHTML(input: DeveloperInviteInput): string {
         { title: 'Add your company email', body: 'In your company profile, open "Verified Developer" and enter an email on your company website domain.' },
         { title: 'Confirm', body: 'Open the link we send you and press Confirm. Your page then shows the Verified Developer badge.' },
       ]
+  // Sections (owner, 2026-12-10: "redesign the test email, make it better, have it into sections"): your listings, your enquiries, get Verified, details we still need.
+  // Section heading as in the Branding artifact: 24px grey title with a one-line subtitle under it, on the section's own tinted, ruled background.
+  const plainHead = (t: string) => `  <tr><td style="padding:30px 32px 6px;font-size:20px;font-weight:700;line-height:1.3;color:#1c1c20;">${t}</td></tr>`
+  const head = (t: string, sub: string) => `  <tr><td style="padding:34px 32px 14px;font-family:'Avenir Next',Avenir,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><div style="font-size:24px;line-height:1.25;color:#5f6876;">${t}</div><div style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#5f6876;">${sub}</div></td></tr>`
+  // Only the Get Verified section sits on a light background (owner, 2026-12-10: "do it like [TEST 3, sections] ... only this section needs a light color bg"); the others stay on white.
+  const grid = (rgb: string, alpha: number, step: number) => `background-image:repeating-linear-gradient(0deg,rgba(${rgb},0) 0px,rgba(${rgb},0) ${step - 1}px,rgba(${rgb},${alpha}) ${step - 1}px,rgba(${rgb},${alpha}) ${step}px),repeating-linear-gradient(90deg,rgba(${rgb},0) 0px,rgba(${rgb},0) ${step - 1}px,rgba(${rgb},${alpha}) ${step - 1}px,rgba(${rgb},${alpha}) ${step}px);`
+  const band = (bg: string, lines: string, rows: string[]) => (rows.length ? [`  <tr><td bgcolor="${bg}" style="background-color:${bg};${lines}padding:0 0 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.join('\n')}</table></td></tr>\n  <tr><td style="height:12px;font-size:0;line-height:0;">&nbsp;</td></tr>`] : [])
+  const listingsSection = input.listings?.length
+    ? [plainHead('Your listings on LankaNewHomes'), ...input.listings.map((l) => emailListingCard({ name: esc(l.name), meta: l.meta ? esc(l.meta) : undefined, href: l.href, image: l.image, imageAlt: l.name, cta: 'View listing' }))]
+    : listed.length ? [plainHead('Your listings on LankaNewHomes'), box('What we have listed for you', listed)] : []
+  const enquiriesSection = input.leadsEmail
+    ? [plainHead('Your enquiries'), emailPanel({ heading: 'Buyer enquiries go to your inbox', bodyHtml: `When a buyer fills in the form on one of your listings, the enquiry goes to <strong style="color:#1c1c20;">${esc(input.leadsEmail)}</strong>. Register below to see each buyer's phone number and email in your dashboard.` })]
+    : []
+  const contactSection = contact.length > (input.email ? 1 : 0) ? [box('Contact details we show', contact, `Something wrong? Reply to this email or write to <a href="mailto:developers@lankanewhomes.com" style="color:#1c1c20;">developers@lankanewhomes.com</a>.`)] : []
+  const missingSection = missingLines.length ? [plainHead('A few details we still need'), box('', missingLines, 'Reply to this email with whatever you can and we will update your listings straight away.')] : []
   const body = [
-    `  <tr><td style="padding:30px 32px 0;">${verifiedPill()}</td></tr>`,
-    emailHero(`Your ${esc(input.name)} page is live. Register and get Verified.`),
+    emailHero(`Your ${esc(input.name)} page is live.`, 'Register to see your leads and get the Verified Developer badge.'),
     emailPara(`Hello ${esc(input.name)} team, we created a free developer page for your company so buyers can find your projects.`),
     emailPara('LankaNewHomes is a free website where buyers in Sri Lanka and abroad browse new homes, apartments and land, with real prices, floor plans and photos, and send enquiries straight to developers.', true),
     emailButton('View your page', `${site}/developers/${input.slug}?${utm}`, undefined, { bg: '#1c1c20', fg: '#ffffff' }),
-    box('What we have listed for you', listed),
-    input.leadsEmail ? box('Enquiries', [`Buyer enquiries from the LankaNewHomes website go directly to ${esc(input.leadsEmail)}.`]) : '',
-    box('Contact details we show', contact, `Something wrong? Reply to this email or write to <a href="mailto:developers@lankanewhomes.com" style="color:#1c1c20;">developers@lankanewhomes.com</a>.`),
-    box('We are missing some details', missingLines, 'Reply to this email with whatever you can and we will update your listings straight away.'),
-    emailPara('<strong style="font-size:16px;">Take control of your page (free)</strong>'),
-    emailNumbered(steps),
-    emailButton('Register my developer account', `${site}/developers/register?${utm}`),
-    emailPara('Buyers see that your company identity is confirmed, and you can edit your listings and see enquiries and views.', true),
+    ...listingsSection,
+    ...enquiriesSection,
+    ...contactSection,
+    ...[head('Get Verified (free)', 'Register to see your leads and show the Verified Developer badge on your page and every listing.'), `  <tr><td style="padding:0 32px 6px;">${verifiedPill()}</td></tr>`, emailNumbered(steps), emailButton('Register my developer account', `${site}/developers/register?${utm}`), emailPara('Buyers see that your company identity is confirmed, and you can edit your listings and see enquiries and views.', true)],
+    ...missingSection,
     emailSignoff(),
   ].join('\n')
-  return emailShell({ preheader: `Your ${input.name} page is live on LankaNewHomes. Register and get Verified.`, title: developerInviteSubject(input.name), body })
+  return emailShell({ preheader: `Your ${input.name} page is live on LankaNewHomes. Register and get Verified.`, title: developerInviteSubject(input.name), body, footerPill: true })
 }

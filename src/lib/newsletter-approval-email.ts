@@ -14,7 +14,7 @@ export function renderNewsletterApprovalHTML(i: NewsletterApprovalInput): string
   const body = [
     emailHero(`This week's newsletter is ready to approve.`, `${esc(i.weekLabel)}. Nothing is sent until you approve it. It would go to ${who}.`),
     emailPara(`<strong style="color:#1c1c20;">Subject:</strong> ${esc(i.subject)}<br><strong style="color:#1c1c20;">Opening line:</strong> ${esc(i.intro)}`),
-    ...i.items.map((it) => emailListingCard({ name: esc(it.title), meta: esc(it.text), href: it.href, cta: it.cta ? esc(it.cta) : 'Read more' })),
+    ...i.items.map((it) => emailListingCard({ name: esc(it.title), meta: esc(it.text), price: it.price ? esc(it.price) : undefined, href: it.href, image: it.image, imageAlt: it.title, noAccent: true, cta: it.cta ? esc(it.cta) : 'Read more' })),
     emailPara(i.items.length ? `${i.items.length} item${i.items.length === 1 ? '' : 's'}, shown here exactly as subscribers would see them.` : 'Nothing went live this week, so this draft has no items.', true),
     emailButton('Review and approve', i.dashboardUrl),
     emailPara('On the same page you can send yourself a test copy first, rebuild the draft with the latest listings, or skip this week.', true),
