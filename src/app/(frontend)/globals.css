@@ -21890,3 +21890,102 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 :root .project-popup-status { background: #1c1c20; color: #fff; }
 /* Video badge on Featured listing cards: ink with white text and the play triangle (brand sheet "Price, beds & media", 2026-12-08). */
 :root .listing-grid-card-builder b { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.2; padding: 6px 9px; border: 0; border-radius: 3px; background: #1c1c20; color: #fff; }
+
+/* Phone search bar: three plain labelled buttons, Map on the left, Filters in the middle,
+   Sort on the right (owner, 2026-12-11, from a reference screenshot). Icon + bold label, no
+   borders. The List button is dropped here: tapping Map again returns to the list. Desktop
+   keeps its own filter bar. */
+.listing-filter-pill-more-label {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .listing-filter-sticky .listing-filter-sticky-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .listing-filter-sticky .listing-filter-sticky-left {
+    display: contents;
+  }
+
+  .listing-filter-sticky .listing-view-toggle {
+    order: 1;
+    justify-self: start;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .listing-filter-sticky .listing-view-toggle button:first-child {
+    display: none;
+  }
+
+  .listing-filter-sticky .listing-filter-more-wrap--mobile {
+    order: 2;
+    justify-self: center;
+  }
+
+  .listing-filter-sticky .listing-sort-pill.listing-sort-pill--mobile {
+    order: 3;
+    justify-self: end;
+  }
+
+  .listing-filter-sticky .listing-view-toggle button:last-child,
+  .listing-filter-sticky .listing-view-toggle button:last-child.active,
+  .listing-filter-sticky .listing-filter-more-wrap--mobile .listing-filter-pill-more,
+  .listing-filter-sticky .listing-sort-pill.listing-sort-pill--mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    height: 48px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #111;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .listing-filter-sticky .listing-view-toggle button:last-child svg,
+  .listing-filter-sticky .listing-filter-more-wrap--mobile .listing-filter-pill-more svg,
+  .listing-filter-sticky .listing-sort-pill--mobile > svg:first-child {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+  }
+
+  .listing-filter-sticky .listing-sort-pill--mobile > svg:last-of-type:not(:first-child) {
+    display: none;
+  }
+
+  .listing-filter-sticky .listing-view-toggle .listing-view-toggle-label,
+  .listing-filter-sticky .listing-filter-pill-more-label,
+  .listing-filter-sticky .listing-sort-pill--mobile .listing-sort-pill-label {
+    display: inline;
+  }
+
+  /* Map view on: underline the Map label so it reads as "on". */
+  .listing-filter-sticky .listing-view-toggle button.active .listing-view-toggle-label {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+/* The filter panel hangs off the centred Filters button: centre it on 521-760px phones/tablets
+   (at 520px and below it is already a full-width bottom sheet). */
+@media (min-width: 521px) and (max-width: 760px) {
+  .listing-filter-sticky .listing-filter-more-panel {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}

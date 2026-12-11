@@ -322,6 +322,14 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   in globals.css) — there's no list to sort or label, so the map fills that
   space instead. The mobile Map/Filters icon buttons live in the same row
   and stay visible in map view; only the sort pill and H1 are dropped.
+- **Phone search bar** (owner 2026-12-11, from a reference screenshot): one
+  row of three plain labelled buttons, no borders, 17px bold, 24px icons:
+  `Map` (left), `Filters` (centre), `Sort` (right, `ArrowUpDown` icon, the
+  current sort value is hidden). The List button is hidden on phones (tapping
+  Map again returns to the list; the active Map label is underlined). CSS is
+  the last block in globals.css (`.listing-filter-sticky-top` grid, max-width
+  760px); `Filters` opens the same panel (bottom sheet up to 520px, centred
+  dropdown 521-760px). Desktop is unchanged.
 - **Header**: H1 uses `var(--font-ref-sans)` (Archivo) — not serif. Default
   page H1 (e.g. "New projects in Sri Lanka") is `32px` / `400` weight /
   `40px` line-height / `#202022`. When a map cluster or the search box

@@ -739,7 +739,8 @@ export function ListingPageBody({
               <div className="listing-filter-sticky-left">
                 <div className="listing-filter-more-wrap listing-filter-more-wrap--mobile">
                   <button type="button" className="listing-filter-pill-more" onClick={() => setMoreFiltersOpen((v) => !v)} aria-label="More filters" aria-expanded={moreFiltersOpen}>
-                    <SlidersHorizontal className="h-4 w-4" />
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                    <span className="listing-filter-pill-more-label">Filters</span>
                   </button>
                   {filterPanel}
                 </div>
