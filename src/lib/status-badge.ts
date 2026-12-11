@@ -13,3 +13,9 @@ export function statusBadgeClass(label: string | null | undefined): string {
   if (s.startsWith("move in") || s.startsWith("move-in") || s === "quick move-in") return "badge-st-move-in";
   return "";
 }
+
+// A listing counts as sold out when its status says so or its Availability Badge is "Sold Out" (the way Aquaria is marked; the status list
+// has no "Sold Out" option). Used by the listing cards and the map popup so they show the red Sold Out pill too (owner, 2026-12-11).
+export function isSoldOutProject(project: { status?: string | null; availabilityBadge?: string | null }): boolean {
+  return project.status === "Sold Out" || project.availabilityBadge === "Sold Out";
+}
