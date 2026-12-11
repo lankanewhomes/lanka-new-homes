@@ -204,7 +204,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           ...(developer?.domainVerified ? [{ label: "✓ Verified Developer", kind: "verified" as const, title: VERIFIED_DEVELOPER_TOOLTIP }] : []),
           // Paid pill: only when the hero isn't already showing its own Featured/Premium pill for this project.
           ...(isPaidPackageTier(project.package) && !project.isFeatured && !hasPremiumStyleBadge(project.package) ? [{ label: "★ Featured", kind: "featured" as const, title: FEATURED_TOOLTIP }] : []),
-          ...(project.startingPriceLkr === 0 ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
+          ...(project.startingPriceLkr === 0 && project.availabilityBadge !== "Sold Out" ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
           // availabilityBadge/marketingBadges (Limited Units, Popular, BOI
           // Approved Project, etc.) are deliberately NOT rendered here
           // (2026-09-18) — kept as editable /cms fields for internal

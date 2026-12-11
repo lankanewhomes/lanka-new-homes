@@ -65,7 +65,8 @@ export default async function FloorPlanDetailPage({ params }: FloorPlanPageProps
           // Paid pill: only when the hero isn't already showing its own Featured/Premium pill for this project.
           ...(isPaidPackageTier(project.package) && !project.isFeatured && !hasPremiumStyleBadge(project.package) ? [{ label: "★ Featured", kind: "featured" as const, title: FEATURED_TOOLTIP }] : []),
           ...(floorPlan.planType === "ADD ON" ? [{ label: "ADD ON", kind: "availability" as const }] : []),
-          ...(floorPlan.startingPriceLkr === 0 ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
+          ...(floorPlan.availability === "Sold Out" && !floorPlan.availabilityUnknown ? [{ label: "Sold Out", kind: "sold-out" as const }] : []),
+          ...(floorPlan.startingPriceLkr === 0 && !(floorPlan.availability === "Sold Out" && !floorPlan.availabilityUnknown) ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
         ]}
       />
 

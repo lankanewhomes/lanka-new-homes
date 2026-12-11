@@ -53,7 +53,7 @@ export function ListingPreviewPage({
           blockPlanImages={project.blockPlanImages ?? []}
           // The same badge row as the live page (owner 2026-12-10: "add a badge waterfront" must be visible when reviewing a draft).
           extraBadges={[
-            ...(project.startingPriceLkr === 0 ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
+            ...(project.startingPriceLkr === 0 && project.availabilityBadge !== "Sold Out" ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
             ...(project.availabilityBadge === "Now Selling" ? [{ label: "Now Selling", kind: "availability" as const }] : []),
           ...(project.availabilityBadge === "Sold Out" ? [{ label: "Sold Out", kind: "sold-out" as const }] : []),
             ...(project.locationBadges ?? []).map((label) => ({ label, kind: "location" as const })),
