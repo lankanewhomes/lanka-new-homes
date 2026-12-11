@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hidesContactPricing } from "@/lib/status-badge";
 import { withPaidSocialLinks } from "@/lib/featured/store";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
@@ -56,7 +57,7 @@ export default async function FloorPlansPage({ params }: FloorPlansPageProps) {
           ...(developer?.domainVerified ? [{ label: "✓ Verified Developer", kind: "verified" as const, title: VERIFIED_DEVELOPER_TOOLTIP }] : []),
           // Paid pill: only when the hero isn't already showing its own Featured/Premium pill for this project.
           ...(isPaidPackageTier(project.package) && !project.isFeatured && !hasPremiumStyleBadge(project.package) ? [{ label: "★ Featured", kind: "featured" as const, title: FEATURED_TOOLTIP }] : []),
-          ...(project.startingPriceLkr === 0 && project.availabilityBadge !== "Sold Out" ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
+          ...(project.startingPriceLkr === 0 && !hidesContactPricing(project) ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
         ]}
       />
 

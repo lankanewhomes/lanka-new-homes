@@ -2,7 +2,7 @@
 
 import { bedroomsMatch, cityMatches, parseNaturalSearch, typeMatches } from "@/lib/natural-search";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
-import { isSoldOutProject, statusBadgeClass } from "@/lib/status-badge";
+import { hidesContactPricing, isSoldOutProject, statusBadgeClass } from "@/lib/status-badge";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -314,7 +314,7 @@ export function ListingGridCard({ project, basePath = "/projects", featured }: {
         <p className="listing-grid-card-price">
           {isLand
             ? (hasLandSize ? tPrice(`From ${project.floorAreaRange}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)
-            : (hasPrice ? tPrice(`From ${formatLkr(project.startingPriceLkr)}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)}
+            : (hasPrice ? tPrice(`From ${formatLkr(project.startingPriceLkr)}`) : hidesContactPricing(project) ? null : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)}
         </p>
         {featured?.line ? <p className="listing-grid-card-hook">{featured.line}</p> : null}
         <p className="listing-grid-card-agency">{project.developerName}</p>

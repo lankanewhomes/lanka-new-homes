@@ -12,6 +12,7 @@ import {
   ProjectStatsChips,
   StatsContactCard,
 } from "@/components/marketplace/components";
+import { hidesContactPricing } from "@/lib/status-badge";
 import { shownMarketingBadges } from "@/lib/marketing-badges";
 import { scopedValuesToYes } from "@/lib/plan-scoped-features";
 import type { Developer, Project } from "@/types";
@@ -53,7 +54,7 @@ export function ListingPreviewPage({
           blockPlanImages={project.blockPlanImages ?? []}
           // The same badge row as the live page (owner 2026-12-10: "add a badge waterfront" must be visible when reviewing a draft).
           extraBadges={[
-            ...(project.startingPriceLkr === 0 && project.availabilityBadge !== "Sold Out" ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
+            ...(project.startingPriceLkr === 0 && !hidesContactPricing(project) ? [{ label: "Contact for pricing", kind: "contact-pricing" as const }] : []),
             ...(project.availabilityBadge === "Now Selling" ? [{ label: "Now Selling", kind: "availability" as const }] : []),
           ...(project.availabilityBadge === "Sold Out" ? [{ label: "Sold Out", kind: "sold-out" as const }] : []),
             ...(project.locationBadges ?? []).map((label) => ({ label, kind: "location" as const })),

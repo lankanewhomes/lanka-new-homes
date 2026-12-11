@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AlsoLike } from "@/components/featured/also-like";
-import { statusBadgeClass } from "@/lib/status-badge";
+import { isPlanSoldOut, statusBadgeClass } from "@/lib/status-badge";
 import { recordFeaturedLead, trackFeatured } from "@/components/featured/featured-track";
 import { isInternalBrowser } from "@/lib/internal-traffic";
 import Link from "next/link";
@@ -3137,7 +3137,7 @@ export function PlansAndHomesSection({ project, title = "Floor Plans", excludeFl
                 </div>
               ) : null}
               <h4>{planTitleWithFloor(plan.planName, plan.floorRange)}</h4>
-              <p className="plans-home-price">{plan.startingPriceLkr > 0 ? tPrice(`From ${formatMoney(plan.startingPriceLkr, project)}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>}</p>
+              {plan.startingPriceLkr === 0 && isPlanSoldOut(plan) ? null : <p className="plans-home-price">{plan.startingPriceLkr > 0 ? tPrice(`From ${formatMoney(plan.startingPriceLkr, project)}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>}</p>}
               <p className="plans-home-type">{plan.planType || project.type}</p>
               <div className="plans-home-facts">
                 {showBedBath ? (
