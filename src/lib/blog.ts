@@ -488,7 +488,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "gray",
         body: "Five mistakes cause most of the damage.",
         image: { src: "https://media.lankanewhomes.com/blog/before-buying-land-in-sri-lanka/land-mistakes-t.png", alt: "Five costly mistakes when buying land" },
-        callout: "Ask your lawyer for the full cost: stamp duty, legal and notary fees, and registration. If someone sells for the owner under a power of attorney, check their authority. Not a Sri Lankan citizen? Special rules apply, so read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) and get legal advice first. Living abroad and planning to return? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad).",
+        callout: "Ask your lawyer for the full cost: stamp duty, legal and notary fees, and registration. If someone sells for the owner under a power of attorney, check their authority. Not a Sri Lankan citizen? Special rules apply, so read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) and get legal advice first. Living abroad and planning to return? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad), and see the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka).",
       },
     ],
     cta: {
@@ -963,7 +963,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Plan to rent the home out while you are still abroad? Read our [investment property guide](/guides/investment-property).",
           "Coming back to retire? Read our [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad) for healthcare, money and what to check in a home.",
           "Not ready to move yet? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
-          "Buying before you move? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas).",
+          "Buying before you move? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas) and the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka).",
         ],
       },
     ],
@@ -1440,7 +1440,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Registration: the deed or lease must be registered at the Land Registry.",
           "Payment: by bank transfer to the account named in the agreement, never in cash.",
         ],
-        callout: "Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) before you choose. Buying while you live abroad? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas).",
+        callout: "Compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka) before you choose. Buying while you live abroad? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas) and the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka).",
       },
       {
         heading: "What should you do next?",
@@ -1614,7 +1614,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "The bank account in the agreement, and a record of every payment.",
           "The list of every cost, in writing.",
         ],
-        callout: "If a seller or agent asks for money before your attorney has seen the papers, stop and ask your attorney first.",
+        callout: "If a seller or agent asks for money before your attorney has seen the papers, stop and ask your attorney first. See the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka).",
       },
       {
         heading: "What should you do next?",
@@ -1659,7 +1659,6 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-11",
     readMinutes: 8,
-    draft: true, // Hidden draft (article 3 on the owner's list, 2026-12-11): noindex, not in /blog, sitemap or llms.txt until the owner says publish.
     heroImage: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-03.jpg",
     heroImageAlt: "Red and white marker posts on newly cleared plots beside a rubber plantation at a land project near Homagama",
     intro:

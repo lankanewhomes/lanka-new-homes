@@ -62,7 +62,7 @@ export const guides: Record<string, Guide> = {
       { question: "Can a foreigner buy land in Sri Lanka?", answer: "Not by a transfer: the Act bars transfers of land to foreigners. A foreigner can lease land for up to 99 years, receive land from a relative by gift or inheritance, or buy land after becoming a dual citizen." },
       { question: "Can a foreigner buy through a Sri Lankan company?", answer: "Not if the company is 50% or more foreign-owned, which the Act treats as a foreigner. A company under 50% foreign-owned must keep it that way for 20 years or the transfer becomes void. Take your attorney's written advice first." },
     ],
-    relatedPaths: ["/guides/investment-property", "/guides/golden-visa", "/projects/luxury", "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad", "/blog/buying-land-in-sri-lanka-with-a-foreign-passport", "/blog/buy-property-in-sri-lanka-from-overseas"],
+    relatedPaths: ["/guides/investment-property", "/guides/golden-visa", "/projects/luxury", "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad", "/blog/buying-land-in-sri-lanka-with-a-foreign-passport", "/blog/buy-property-in-sri-lanka-from-overseas", "/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka"],
   },
   "investment-property": {
     slug: "investment-property",

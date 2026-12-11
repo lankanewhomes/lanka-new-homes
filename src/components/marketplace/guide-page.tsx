@@ -28,6 +28,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/blog/buying-land-in-sri-lanka-with-a-foreign-passport": "Land with a Foreign Passport",
   "/blog/best-places-to-buy-a-holiday-home-in-sri-lanka": "Holiday Home in Sri Lanka",
   "/blog/buy-property-in-sri-lanka-from-overseas": "Buying from Overseas",
+  "/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka": "10 Mistakes Buyers Abroad Make",
   "/projects/houses-for-sale-in-colombo": "Houses in Colombo",
   "/projects/cheap-apartments-for-sale-in-colombo": "Cheap Apartments in Colombo",
   "/projects/luxury-apartments-for-sale-in-colombo": "Luxury Apartments in Colombo",
