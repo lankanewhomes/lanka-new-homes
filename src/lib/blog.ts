@@ -1646,6 +1646,143 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Know your status", "Check it with your attorney", "Pay with a record"],
     },
   },
+  "mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka": {
+    slug: "mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka",
+    path: "/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka",
+    metaTitle: "10 Mistakes Sri Lankans Abroad Make Buying Property",
+    metaDescription:
+      "Buying a home in Sri Lanka from abroad? Ten mistakes to avoid: land and your passport, the seller's lawyer, renders, power of attorney, payments, approvals and tax.",
+    title: "10 Mistakes Sri Lankans Abroad Make When Buying Property Back Home",
+    excerpt:
+      "Most problems start before the money moves. Ten mistakes buyers make from a distance, why each one hurts, and what to do instead.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-11",
+    readMinutes: 8,
+    draft: true, // Hidden draft (article 3 on the owner's list, 2026-12-11): noindex, not in /blog, sitemap or llms.txt until the owner says publish.
+    heroImage: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-03.jpg",
+    heroImageAlt: "Red and white marker posts on newly cleared plots beside a rubber plantation at a land project near Homagama",
+    intro:
+      "Buying a home in Sri Lanka while you live abroad goes wrong in a small number of ways, and almost all of them are about order: money sent before the papers are checked, a lawyer the seller chose, a decision made from a render. This article lists ten mistakes, explains why each one hurts and says what to do instead. The rules quoted come from the Land (Restrictions on Alienation) Act, the Powers of Attorney Ordinance and the official Registrar General and Inland Revenue pages listed under Sources. It is general information, not legal advice. Listings are as shown on LankaNewHomes on 11 December 2026.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "These are the ten mistakes. Each one is explained below, with the fix.",
+        bullets: [
+          "1. Assuming a foreign passport lets you buy land.",
+          "2. Guessing your status instead of getting it in writing.",
+          "3. Using the seller's lawyer.",
+          "4. Paying a deposit on photos and renders alone.",
+          "5. Giving a power of attorney that does not follow the Ordinance.",
+          "6. Buying from someone who signs under a power of attorney, without checking it.",
+          "7. Paying in cash, or to an account the agreement does not name.",
+          "8. Signing without reading the agreement, the payment schedule and the deed date.",
+          "9. Buying land without checking what you may build on it.",
+          "10. Forgetting the costs, the tax and who looks after the home.",
+        ],
+      },
+      {
+        heading: "Do you know what your passport allows you to buy?",
+        tone: "gray",
+        body: "The first two mistakes happen before you look at a single listing, and they are the most expensive ones to find out late.",
+        bullets: [
+          "Mistake 1: assuming a foreign passport lets you buy land. The Land (Restrictions on Alienation) Act bars the transfer of land to a foreigner. The Act lists exceptions, among them a condominium unit paid for by inward foreign remittance before the deed, land passed by inheritance or gift to a foreign next of kin, and land transferred to a dual citizen. Do this instead: read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) and pick a route the Act allows.",
+          "Mistake 2: guessing your status. Being born in Sri Lanka, or holding an old passport, does not by itself settle whether you count as a citizen today. Do this instead: ask an attorney-at-law for your status in writing before you pay a deposit, and read our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) if you are applying.",
+        ],
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/flag.jpg", alt: "The Sri Lankan flag, with its golden lion, flying against a pale sky", credit: "Photo: Pexels" },
+        callout: "Not sure which group you are in? The [foreign buyer guide](/guides/foreigners-buying-property) lists what each passport can buy.",
+      },
+      {
+        heading: "Who is checking the title, and what can you really see?",
+        tone: "sage",
+        body: "Two mistakes come from trusting someone else's checking, and from trusting a picture.",
+        bullets: [
+          "Mistake 3: using the seller's lawyer. They work for the seller. Do this instead: hire your own attorney-at-law, one the seller did not choose, to trace the title and report to you in writing. The Registrar General's Department explains that under the Registration of Title Act, No. 21 of 1998, ownership is registered under a unique number and the title certificate confirms the location of the land.",
+          "Mistake 4: paying a deposit because of photos and renders. A render shows the plan, not what is built. Do this instead: ask for a live video call from the unit or plot, dated photos of the building as it stands this month, and a visit by someone you trust. Read [how to see it from abroad](/blog/buy-property-in-sri-lanka-from-overseas).",
+        ],
+        examples: [
+          { name: "The Palace, Gampaha", href: "/projects/the-palace-gampaha", src: "https://media.lankanewhomes.com/projects/the-palace-gampaha/gallery/the-palace-gampaha_apartment-blocks-and-pool.jpg", alt: "Apartment blocks behind a swimming pool and large trees at The Palace in Gampaha", note: "A completed apartment complex, from Rs. 25 million: easy to check on a video call" },
+          { name: "Ocean Breeze Negombo, Phase 2", href: "/projects/ocean-breeze-negombo-phase-two", src: "https://media.lankanewhomes.com/projects/ocean-breeze-negombo-phase-two/gallery/ocean-breeze-negombo-phase-two_tower-beachfront-render.jpg", alt: "The developer's render of the Ocean Breeze tower on the Negombo beachfront", note: "Under construction, from Rs. 39.4 million: this image is a render, so ask for dated site photos" },
+          { name: "Velasis, Homagama", href: "/land/velasis-homagama", src: "https://media.lankanewhomes.com/lands/velasis-homagama/gallery/velasis-homagama_photo-03.jpg", alt: "A newly tarred internal road with marker posts between palm trees at the Velasis land project in Homagama", note: "Land from Rs. 495,000 a perch: have your attorney trace the title first" },
+        ],
+      },
+      {
+        heading: "Is the power of attorney valid, and is it yours?",
+        tone: "cream",
+        body: "A power of attorney is the usual way to act from abroad. It is also where the biggest errors happen, on both sides of a sale.",
+        bullets: [
+          "Mistake 5: giving a power of attorney that does not follow the Ordinance. One signed abroad must be executed before an Ambassador, High Commissioner, Diplomatic or Consular Officer, or a person authorised to attest it under the law of that country (section 2). For land, it must describe the land by its metes and bounds and extent, and come with a copy of your passport bio page signed by you (section 3A(3)). It must be registered with the Registrar General, within three months if it was signed outside Sri Lanka (section 3(1)(b)). Unless it says otherwise, it lasts five years (section 3C). Do this instead: ask the nearest Sri Lankan embassy for its checklist, and choose the person with care, because they get real authority over your money and property.",
+          "Mistake 6: buying from someone who signs for the owner under a power of attorney, without checking it. Do this instead: ask your attorney to see the registered power of attorney and confirm it covers this land. The notary who attests the deed must check the Registrar General's records and confirm in the attestation that it has not been revoked (section 3B). Do not accept a promise that the owner will confirm later.",
+        ],
+        callout: "The Registrar General's page says a power of attorney signed abroad needs two witnesses, while the 2024 consolidated Ordinance does not mention witnesses for one signed abroad. Ask the embassy which it requires.",
+      },
+      {
+        heading: "How and when do you pay?",
+        tone: "gray",
+        body: "Money sent from abroad is hard to bring back, so the record you keep matters as much as the transfer.",
+        bullets: [
+          "Mistake 7: paying in cash, or to an account the agreement does not name. Do this instead: pay by bank transfer to the account named in the signed agreement, and keep the transfer slip, the bank advice and the receipt for every payment, matched to the agreement.",
+          "Mistake 8: signing without reading. For a home still being built, the questions are when the deed is signed, what each stage payment covers and what happens if handover is late. Do this instead: ask for the agreement, the payment schedule and a sample deed in writing, read them in your own time and have your own attorney read them. See [questions to ask a developer](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka).",
+        ],
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/market.jpg", alt: "Workers moving sacks of goods on a hand cart in a busy Colombo street market", credit: "Photo: Pexels" },
+      },
+      {
+        heading: "What can you build, and what does it all really cost?",
+        tone: "sage",
+        body: "The last two mistakes show up after the purchase, when it is harder to fix them.",
+        bullets: [
+          "Mistake 9: buying land without checking what you may build on it. A plot is worth what you can legally do on it. Do this instead: ask the local authority which approvals your building needs, ask for a right of way in the deed for any plot behind other plots, and walk the boundaries against the survey plan. Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka).",
+          "Mistake 10: forgetting the costs, the tax and who looks after the home. Do this instead: ask for every cost in writing, including stamp duty, legal fees, registration and handover charges, and agree who checks the home while you are away. On selling later, the Inland Revenue Department shows capital gains tax of 10% for individuals until 2 June 2026 and 15% from 3 June 2026, and does not say how it applies to people living abroad, so ask an accountant.",
+        ],
+        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/house.jpg", alt: "A white Sri Lankan house with a red tiled roof, wooden windows and potted plants", credit: "Photo: Unsplash" },
+        callout: "Planning to rent the home out while you are away? Read the [investment property guide](/guides/investment-property). Choosing between a plot, an apartment and a house? Read [land, apartment or house](/blog/land-apartment-or-house-in-sri-lanka).",
+      },
+      {
+        heading: "What should you do before you send any money?",
+        tone: "cream",
+        body: "Go through this list in order. If any line is missing, wait.",
+        bullets: [
+          "Your status in writing from your own attorney.",
+          "A route the Land Act allows, if you hold a foreign passport.",
+          "Your own attorney's written report on the title and the plan.",
+          "A live video walkthrough, or a visit by someone you trust.",
+          "A registered power of attorney that follows the Ordinance, held by someone you chose.",
+          "The agreement, payment schedule and sample deed, read in full.",
+          "The bank account named in the agreement, and a record of every payment.",
+          "A written list of every cost, and an answer on the tax.",
+        ],
+        callout: "If anyone asks for money before your attorney has seen the papers, stop and ask your attorney first.",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "gray",
+        body: "Start with the step that costs nothing.",
+        bullets: [
+          "Settle your status, then read the [seven steps for buying from overseas](/blog/buy-property-in-sri-lanka-from-overseas).",
+          "Browse [new homes](/projects) and [land](/land), and message the developer from wherever you are.",
+          "Thinking of a second home for family visits? Read [the best places for a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
+          "Planning to come back for good? Read [moving back to Sri Lanka](/blog/moving-back-to-sri-lanka-after-years-abroad).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy)", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
+      { label: "Powers of Attorney Ordinance (consolidated 2024): sections 2, 3, 3A to 3D and 4", href: "https://lankalaw.net/wp-content/uploads/2025/03/Powers-of-Attorney-Consolidated-2024.pdf" },
+      { label: "Registrar General's Department: registration of power of attorney", href: "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/power-of-attorney/registration-of-power-of-attorney" },
+      { label: "Registrar General's Department: title registration (Bim Saviya)", href: "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/title/title-registration" },
+      { label: "Inland Revenue Department: capital gain tax", href: "https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Capital%20Gain%20Tax%20(CGT).aspx?menuid=1208" },
+    ],
+    cta: {
+      heading: "Find a home you can check from abroad.",
+      body: "Browse new homes and land across Sri Lanka, and message us from wherever you are.",
+      links: [
+        { label: "Browse new homes", href: "/projects" },
+        { label: "Browse land", href: "/land" },
+      ],
+      steps: ["Check your status", "Use your own attorney", "Pay with a record"],
+    },
+  },
 };
 
 export function buildBlogMetadata(post: BlogPost): Metadata {
