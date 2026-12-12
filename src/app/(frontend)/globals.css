@@ -22098,3 +22098,19 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     display: none;
   }
 }
+
+/* Phone: the "N results for: ..." line collapses once the visitor reaches the second listing and returns when they scroll back up (owner 2026-12-12). */
+@media (max-width: 760px) {
+  .listing-mobile-results {
+    max-height: 160px;
+    overflow: hidden;
+    transition: max-height 0.2s ease, padding 0.2s ease, opacity 0.15s ease, border-width 0.2s ease;
+  }
+  .listing-page.is-results-hidden .listing-mobile-results {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 0;
+    opacity: 0;
+  }
+}

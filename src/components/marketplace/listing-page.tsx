@@ -440,6 +440,40 @@ export function ListingPageBody({
   // wobble at the very top doesn't flicker it) and brings it back the moment
   // the user scrolls up, so the title/listings get more room while browsing.
   const [searchBarHidden, setSearchBarHidden] = useState(false);
+  // Phones: the "N results for: ..." line goes away once the visitor scrolls down to the second listing, leaving only the
+  // Map / Filters / Sort bar, and comes back as soon as they scroll back up (owner 2026-12-12). The list can scroll inside
+  // its own pane or with the page, so both are watched (scroll events from the pane are caught on the way down, in capture).
+  const [resultsHidden, setResultsHidden] = useState(false);
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 760px)");
+    let last = 0;
+    let hidden = false;
+    let ignoreUntil = 0;
+    const position = () => window.scrollY + (document.querySelector<HTMLElement>(".listing-list-pane")?.scrollTop ?? 0);
+    const set = (next: boolean) => {
+      if (next === hidden) return;
+      hidden = next;
+      // The line collapsing moves everything below it, which the browser can report as a scroll; ignore that for a moment.
+      ignoreUntil = Date.now() + 350;
+      setResultsHidden(next);
+    };
+    const onScroll = () => {
+      if (!phone.matches) { set(false); return; }
+      const current = position();
+      if (Date.now() >= ignoreUntil) {
+        if (current < 8 || last - current > 3) {
+          set(false);
+        } else if (current > last && !hidden) {
+          const second = document.querySelectorAll<HTMLElement>(".listing-grid .listing-grid-card")[1];
+          const bar = document.querySelector<HTMLElement>(".listing-filter-sticky");
+          if (second && bar && second.getBoundingClientRect().top <= bar.getBoundingClientRect().bottom) set(true);
+        }
+      }
+      last = current;
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", onScroll, { capture: true });
+  }, []);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -717,7 +751,7 @@ export function ListingPageBody({
   return (
     <>
       <MapSidebar basePath={basePath} />
-      <div className={`listing-page${searchPage || searchDone ? " is-search-done" : ""}`}>
+      <div className={`listing-page${searchPage || searchDone ? " is-search-done" : ""}${resultsHidden ? " is-results-hidden" : ""}`}>
         <div className="listing-content-shade" data-view={viewMode}>
           <div className={`listing-search-bar${searchBarHidden ? " is-hidden" : ""}`}>
             <div className="listing-search-input-wrap">
