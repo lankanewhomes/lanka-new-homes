@@ -348,6 +348,13 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   cap, a land's price is per perch or per plot), and the weekly alert
   (`saved-search-alerts.ts`) then matches land plots only and links to
   `/land/<slug>`. A home search never matches land.
+  After a search is done (the `/search` page, or any listing page opened with
+  `?q=` / `?city=`) the phone view drops the search box, city picker and
+  search button at the top: `.listing-page.is-search-done .listing-search-bar
+  { display: none }` at 760px and under. `/search` sets it from the server
+  (`searchPage` prop, no flash); `?q=` / `?city=` set it on load. Only the
+  "N results for: ..." line and the Map / Filters / Sort bar remain; to search
+  again use the header search icon (owner 2026-12-12).
 - **Header**: H1 uses `var(--font-ref-sans)` (Archivo) — not serif. Default
   page H1 (e.g. "New projects in Sri Lanka") is `32px` / `400` weight /
   `40px` line-height / `#202022`. When a map cluster or the search box

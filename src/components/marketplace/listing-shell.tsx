@@ -38,7 +38,10 @@ export async function ProjectListingShell({
   about,
   featuredContext,
   topSlot,
+  searchPage,
 }: {
+  /** The /search results page: on phones the search box is hidden and only the results line and Map / Filters / Sort bar show. */
+  searchPage?: boolean;
   breadcrumbs: BreadcrumbEntry[];
   h1: string;
   intro: string;
@@ -90,7 +93,7 @@ export async function ProjectListingShell({
       <script {...jsonLdScriptProps(itemListJsonLd)} />
       <script {...jsonLdScriptProps(breadcrumbJsonLd)} />
       {banner}
-      <ListingPageBody projects={organic.map(slimForHome)} h1={h1} eyebrow={eyebrow} singularEyebrow={singularEyebrow} intro={intro} basePath={basePath} filterGroups={filterGroups} emptyStateText={emptyStateText} citySectionHeading={citySectionHeading} sponsored={sponsored} premiumPinSlugs={premiumPinSlugs} topSlot={pinned ?? topSlot} />
+      <ListingPageBody projects={organic.map(slimForHome)} h1={h1} eyebrow={eyebrow} singularEyebrow={singularEyebrow} intro={intro} basePath={basePath} filterGroups={filterGroups} emptyStateText={emptyStateText} citySectionHeading={citySectionHeading} sponsored={sponsored} premiumPinSlugs={premiumPinSlugs} topSlot={pinned ?? topSlot} searchPage={searchPage} />
       {empty}
       {about ? <SeoLinkButtons links={linksFromParagraphs(about.paragraphs)} /> : null}
     </div>

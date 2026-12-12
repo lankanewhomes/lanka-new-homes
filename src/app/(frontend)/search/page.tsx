@@ -35,6 +35,7 @@ export default async function SearchPage() {
       intro="Search new condominium, apartment, and housing projects in Sri Lanka by location, price, and availability — use the search bar and filters below to narrow the results."
       projects={projects}
       basePath="/projects"
+      searchPage
       relatedPaths={["/projects/pre-construction", "/projects/colombo", "/projects/villas", "/projects/beachfront"]}
     />
   );

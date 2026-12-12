@@ -384,7 +384,10 @@ export function ListingPageBody({
   sponsored = [],
   premiumPinSlugs = [],
   topSlot,
+  searchPage = false,
 }: {
+  /** True on the /search results page (set by the server, so there is no flash): phones hide the search box. */
+  searchPage?: boolean;
   /** Server-rendered Featured block shown above the results (the pinned top 3). */
   topSlot?: React.ReactNode;
   /** Featured projects for the sponsored card after every 6th result (already matched to this page by the server). */
@@ -418,6 +421,7 @@ export function ListingPageBody({
   const [pickedSlug, setPickedSlug] = useState<string | null>(null);
   const [areaCity, setAreaCity] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchDone, setSearchDone] = useState(false);
   const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
   // "Save search" button (phones): idle, saving, saved or error; the key is the filters it applies to.
   const [saveState, setSaveState] = useState<{ status: "idle" | "saving" | "saved" | "error"; key: string }>({ status: "idle", key: "" });
@@ -474,6 +478,9 @@ export function ListingPageBody({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSearchQuery(query);
     const city = params.get("city")?.trim();
+    // A search that was already done (opened with ?q= or ?city=): phones drop the search box and show the results line instead.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (query || city) setSearchDone(true);
     if (city) {
       // The homepage "Explore by city" tiles open this page with ?city=. They filter by the homepage's own rule
       // (src/lib/city-match.ts), so the results are exactly the count shown on the tile.
@@ -710,7 +717,7 @@ export function ListingPageBody({
   return (
     <>
       <MapSidebar basePath={basePath} />
-      <div className="listing-page">
+      <div className={`listing-page${searchPage || searchDone ? " is-search-done" : ""}`}>
         <div className="listing-content-shade" data-view={viewMode}>
           <div className={`listing-search-bar${searchBarHidden ? " is-hidden" : ""}`}>
             <div className="listing-search-input-wrap">

@@ -22083,3 +22083,11 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     display: none;
   }
 }
+
+/* Phone, after a search is done (/search, or any listing page opened with ?q= / ?city=): no search box, region picker or search button at the top.
+   Only the "N results for: ..." line and the Map / Filters / Sort bar show (owner 2026-12-12). */
+@media (max-width: 760px) {
+  .listing-page.is-search-done .listing-search-bar {
+    display: none;
+  }
+}
