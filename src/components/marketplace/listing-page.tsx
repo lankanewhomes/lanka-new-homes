@@ -734,6 +734,18 @@ export function ListingPageBody({
             </div>
           </div>
 
+          {/* Phone only (hidden by CSS from 761px up): short "N results for: ..." line above the Map / Filters / Sort bar. The real H1 below stays in the page for search engines and screen readers. */}
+          <p className="listing-mobile-results" aria-hidden="true">
+            {sortedProjects.length.toLocaleString()} {sortedProjects.length === 1 ? "result" : "results"} for:{" "}
+            {!activeSelection && !trimmedQuery && regionFilter !== "All of Sri Lanka"
+              ? `New developments in ${regionFilter}`
+              : !activeSelection && parsedSearch.chips.length > 0
+                ? searchQuery.trim()
+                : activeSelection || searchPlaceLabel
+                  ? `${eyebrow} for sale in ${activeSelection ? activeSelection.label : searchPlaceLabel}`
+                  : h1}
+          </p>
+
           <div className="listing-filter-sticky">
             <div className="listing-filter-sticky-top">
               <div className="listing-filter-sticky-left">

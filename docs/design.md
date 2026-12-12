@@ -329,7 +329,11 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   Map again returns to the list; the active Map label is underlined). CSS is
   the last block in globals.css (`.listing-filter-sticky-top` grid, max-width
   760px); `Filters` opens the same panel (bottom sheet up to 520px, centred
-  dropdown 521-760px). Desktop is unchanged.
+  dropdown 521-760px). Desktop is unchanged. Above the bar sits a short
+  results line, `.listing-mobile-results` ("136 results for: <search or page
+  title>", 20px/500, thin grey divider underneath; owner 2026-12-11). On
+  phones the real H1 and the "1-136 of 136" count are visually hidden (clip,
+  not `display:none`) so SEO and screen readers keep them.
 - **Header**: H1 uses `var(--font-ref-sans)` (Archivo) — not serif. Default
   page H1 (e.g. "New projects in Sri Lanka") is `32px` / `400` weight /
   `40px` line-height / `#202022`. When a map cluster or the search box
