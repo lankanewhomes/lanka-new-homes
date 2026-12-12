@@ -354,7 +354,7 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   { display: none }` at 760px and under. `/search` sets it from the server
   (`searchPage` prop, no flash); `?q=` / `?city=` set it on load. Only the
   "N results for: ..." line and the Map / Filters / Sort bar remain; to search
-  again use the header search icon (owner 2026-12-12).
+  again use the header search icon. The "Home / Search" breadcrumb strip is hidden too (`body:has(.listing-page.is-search-done) .site-breadcrumb`); its structured data stays (owner 2026-12-12).
 - **Header**: H1 uses `var(--font-ref-sans)` (Archivo) — not serif. Default
   page H1 (e.g. "New projects in Sri Lanka") is `32px` / `400` weight /
   `40px` line-height / `#202022`. When a map cluster or the search box

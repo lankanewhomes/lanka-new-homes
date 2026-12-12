@@ -22091,3 +22091,10 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     display: none;
   }
 }
+
+/* Phone, after a search is done: the "Home / Search" breadcrumb strip is hidden too (owner 2026-12-12: "for the search, we don't need the breadcrumbs"). Its structured data stays in the page. */
+@media (max-width: 760px) {
+  body:has(.listing-page.is-search-done) .site-breadcrumb {
+    display: none;
+  }
+}
