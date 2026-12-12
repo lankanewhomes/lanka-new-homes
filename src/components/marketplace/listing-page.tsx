@@ -7,12 +7,14 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BedDouble, Check, Layers, ChevronDown, ChevronLeft, ChevronRight, Heart, List, Map as MapIcon, Ruler, Scale, Search, MapPin, SlidersHorizontal, X, ArrowUpDown } from "lucide-react";
+import { Bell, BedDouble, Check, Layers, ChevronDown, ChevronLeft, ChevronRight, Heart, List, Map as MapIcon, Ruler, Scale, Search, MapPin, SlidersHorizontal, X, ArrowUpDown } from "lucide-react";
 import { formatLkr, withSqFt } from "@/lib/format";
 import { hasPremiumStyleBadge, planRotationWeight } from "@/lib/packages";
 import { useListingT } from "@/lib/i18n/use-listing-t";
 import { useSavedListing } from "@/lib/use-saved-listing";
 import { trackEvent } from "@/lib/ga4";
+import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
+import { useAuthModal } from "@/components/auth/auth-modal-provider";
 import { useCompareListings, MAX_COMPARE } from "@/lib/use-compare-listings";
 import { MapSidebar } from "@/components/marketplace/map-sidebar";
 import { searchablePages } from "@/lib/listing-categories";
@@ -417,6 +419,9 @@ export function ListingPageBody({
   const [areaCity, setAreaCity] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
+  // "Save search" button (phones): idle, saving, saved or error; the key is the filters it applies to.
+  const [saveState, setSaveState] = useState<{ status: "idle" | "saving" | "saved" | "error"; key: string }>({ status: "idle", key: "" });
+  const { openAuthModal } = useAuthModal();
   // What visitors type into the listing search, once they pause (shows what buyers want that may not be listed).
   useEffect(() => {
     const term = searchQuery.trim();
@@ -544,6 +549,44 @@ export function ListingPageBody({
   }, [projects, regionFilter, areaCity, trimmedQuery, filterSelections, parsedSearch]);
   const baseProjects = activeSelection ? activeSelection.projects : regionFilteredProjects;
   const searchPlaceLabel = trimmedQuery ? searchQuery.trim() : regionFilter !== "All of Sri Lanka" ? regionFilter : areaCity || null;
+
+  // What "Save search" stores, in the shape the weekly alert email reads (propertyType, bedrooms, city, maxPriceLkr).
+  const savePriceCaps: Record<string, number> = { "Under Rs. 10M": 10_000_000, "Rs. 10M - 30M": 30_000_000, "Under Rs. 30M": 30_000_000, "Rs. 30M - 60M": 60_000_000 };
+  const saveBeds = filterSelections["0+ beds"] && filterSelections["0+ beds"] !== "0+ beds" ? parseInt(filterSelections["0+ beds"], 10) : parsedSearch.minBeds;
+  const saveFilters = {
+    propertyType: filterSelections["Home type"] && filterSelections["Home type"] !== "Any" ? filterSelections["Home type"] : undefined,
+    bedrooms: saveBeds && saveBeds > 0 ? String(saveBeds) : undefined,
+    city: regionFilter !== "All of Sri Lanka" ? regionFilter : parsedSearch.city || areaCity || undefined,
+    maxPriceLkr: savePriceCaps[filterSelections["Any price"] ?? ""] ?? parsedSearch.maxPriceLkr,
+  };
+  const saveKey = JSON.stringify(saveFilters);
+  const saveName = (() => {
+    const parts: string[] = [];
+    if (saveFilters.bedrooms) parts.push(`${saveFilters.bedrooms}+ bedroom`);
+    parts.push(saveFilters.propertyType ?? "properties");
+    parts.push(`in ${saveFilters.city ?? "Sri Lanka"}`);
+    if (saveFilters.maxPriceLkr) parts.push(`under Rs. ${(saveFilters.maxPriceLkr / 1_000_000).toLocaleString()}M`);
+    const text = parts.join(" ");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  })();
+  const saveThisSearch = async () => {
+    setSaveState({ status: "saving", key: saveKey });
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        setSaveState({ status: "idle", key: "" });
+        openAuthModal({ mode: "login" });
+        return;
+      }
+      const { error } = await supabase.from("saved_searches").insert({ user_id: user.id, name: saveName, filters: saveFilters, is_active: true });
+      if (error) throw error;
+      trackEvent("save_search", { page_path: window.location.pathname });
+      setSaveState({ status: "saved", key: saveKey });
+    } catch {
+      setSaveState({ status: "error", key: saveKey });
+    }
+  };
 
   const sortedProjects = useMemo(() => {
     const list = [...baseProjects];
@@ -868,6 +911,18 @@ export function ListingPageBody({
           </div>
         </div>
       </div>
+      {basePath !== "/land" ? (
+        saveState.status === "saved" && saveState.key === saveKey ? (
+          <Link href="/account/alerts" className="listing-save-search is-saved">
+            <Check className="h-5 w-5" aria-hidden="true" /> Search saved. View alerts
+          </Link>
+        ) : (
+          <button type="button" className="listing-save-search" onClick={saveThisSearch} disabled={saveState.status === "saving"}>
+            <Bell className="h-5 w-5" aria-hidden="true" />
+            {saveState.status === "saving" ? "Saving..." : saveState.status === "error" && saveState.key === saveKey ? "Could not save. Try again" : "Save search"}
+          </button>
+        )
+      ) : null}
     </>
   );
 }

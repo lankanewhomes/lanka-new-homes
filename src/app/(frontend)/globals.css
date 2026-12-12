@@ -22028,3 +22028,58 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     border: 0;
   }
 }
+
+/* Phones: keep the site header (logo, search, menu) on screen while browsing the search page, with the
+   Map / Filters / Sort bar pinned right under it, plus a floating "Save search" button at the bottom
+   (owner, 2026-12-11). Header is 76px tall on phones. */
+.listing-save-search {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body:has(.listing-filter-sticky) .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  body:has(.listing-filter-sticky) .listing-filter-sticky {
+    top: 76px;
+  }
+
+  .listing-save-search {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #1f1f1f;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .listing-save-search:disabled {
+    opacity: 0.7;
+  }
+
+  .listing-save-search.is-saved {
+    background: #1f6b3a;
+  }
+
+  /* The compare bar is also pinned to the bottom: let it have the space. */
+  body:has(.compare-bar) .listing-save-search {
+    display: none;
+  }
+}

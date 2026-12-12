@@ -334,6 +334,16 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   title>", 20px/500, thin grey divider underneath; owner 2026-12-11). On
   phones the real H1 and the "1-136 of 136" count are visually hidden (clip,
   not `display:none`) so SEO and screen readers keep them.
+  On phones the site header stays pinned (`body:has(.listing-filter-sticky)
+  .site-header { position: sticky }`, 76px) with the Map / Filters / Sort bar
+  pinned under it (`top: 76px`) (owner 2026-12-11). A floating dark pill
+  `.listing-save-search` ("Save search", bell icon) sits at the bottom centre
+  on phones: logged out it opens the login window, logged in it inserts a
+  `saved_searches` row (name + `propertyType`, `bedrooms`, `city`,
+  `maxPriceLkr` from the current filters, the shape the weekly alert email
+  reads) and turns into a green "Search saved. View alerts" link to
+  `/account/alerts`. Not shown on `/land` (alerts only match homes) and hidden
+  while the compare bar is up.
 - **Header**: H1 uses `var(--font-ref-sans)` (Archivo) — not serif. Default
   page H1 (e.g. "New projects in Sri Lanka") is `32px` / `400` weight /
   `40px` line-height / `#202022`. When a map cluster or the search box
