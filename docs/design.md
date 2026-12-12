@@ -323,7 +323,7 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   space instead. The mobile Map/Filters icon buttons live in the same row
   and stay visible in map view; only the sort pill and H1 are dropped.
 - **Phone search bar** (owner 2026-12-11, from a reference screenshot): one
-  row of three plain labelled buttons, no borders, 17px bold, 24px icons:
+  row of three plain labelled buttons, no borders, Archivo 15px / weight 600 in Ink `#1C1C20`, 22px icons (brand guide: buttons and labels 14-15px / 600, no 700):
   `Map` (left), `Filters` (centre), `Sort` (right, `ArrowUpDown` icon, the
   current sort value is hidden). The List button is hidden on phones (tapping
   Map again returns to the list; the active Map label is underlined). CSS is
@@ -331,12 +331,14 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   760px); `Filters` opens the same panel (bottom sheet up to 520px, centred
   dropdown 521-760px). Desktop is unchanged. Above the bar sits a short
   results line, `.listing-mobile-results` ("136 results for: <search or page
-  title>", 20px/500, thin grey divider underneath; owner 2026-12-11). On
+  title>", Archivo Regular 20px / weight 400, -0.03em tracking, Ink `#1C1C20` like the brand-guide headlines, thin `#D8D8D8` divider underneath; owner 2026-12-11). On
   phones the real H1 and the "1-136 of 136" count are visually hidden (clip,
   not `display:none`) so SEO and screen readers keep them.
   On phones the site header stays pinned (`body:has(.listing-filter-sticky)
   .site-header { position: sticky }`, 76px) with the Map / Filters / Sort bar
-  pinned under it (`top: 76px`) (owner 2026-12-11). A floating dark pill
+  pinned under it (`top: 76px`) (owner 2026-12-11). A floating dark button (Ink `#1C1C20`, square corners, 14px / 600,
+  like the brand-guide primary button; the saved state is brand green
+  `#2E7D4F`)
   `.listing-save-search` ("Save search", bell icon) sits at the bottom centre
   on phones: logged out it opens the login window, logged in it inserts a
   `saved_searches` row (name + `propertyType`, `bedrooms`, `city`,

@@ -21947,9 +21947,9 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     border: 0;
     border-radius: 0;
     background: transparent;
-    color: #111;
-    font-size: 17px;
-    font-weight: 700;
+    color: #1c1c20;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1;
     text-transform: none;
     letter-spacing: 0;
@@ -21958,8 +21958,8 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
   .listing-filter-sticky .listing-view-toggle button:last-child svg,
   .listing-filter-sticky .listing-filter-more-wrap--mobile .listing-filter-pill-more svg,
   .listing-filter-sticky .listing-sort-pill--mobile > svg:first-child {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     stroke-width: 2;
   }
 
@@ -22003,11 +22003,12 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     display: block;
     margin: 0;
     padding: 18px 4px 14px;
-    border-bottom: 1px solid #d9d9d9;
+    border-bottom: 1px solid #d8d8d8;
     font-size: 20px;
     line-height: 28px;
-    font-weight: 500;
-    color: #222;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: #1c1c20;
   }
 
   .listing-list-pane .listing-header-title {
@@ -22055,14 +22056,14 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    height: 52px;
-    padding: 0 24px;
+    height: 48px;
+    padding: 0 22px;
     border: 0;
-    border-radius: 999px;
-    background: #1f1f1f;
+    border-radius: 0;
+    background: #1c1c20;
     color: #fff;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1;
     white-space: nowrap;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
@@ -22075,7 +22076,7 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
   }
 
   .listing-save-search.is-saved {
-    background: #1f6b3a;
+    background: #2e7d4f;
   }
 
   /* The compare bar is also pinned to the bottom: let it have the space. */
