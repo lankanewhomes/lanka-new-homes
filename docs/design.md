@@ -329,7 +329,7 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   Map again returns to the list; the active Map label is underlined). CSS is
   the last block in globals.css (`.listing-filter-sticky-top` grid, max-width
   760px); `Filters` opens the same panel (bottom sheet up to 520px, centred
-  dropdown 521-760px). Desktop is unchanged. Above the bar sits a short
+  dropdown 521-760px). The bar has a very light grey background, brand Stone `#F1F0EC`, flat (owner 2026-12-12). Desktop is unchanged. Above the bar sits a short
   results line, `.listing-mobile-results` ("136 results for: <search or page
   title>", Archivo Regular 20px / weight 400, -0.03em tracking, Ink `#1C1C20` like the brand-guide headlines, thin `#D8D8D8` divider underneath; owner 2026-12-11). On
   phones the real H1 and the "1-136 of 136" count are visually hidden (clip,

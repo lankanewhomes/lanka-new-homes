@@ -22128,3 +22128,10 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     padding-top: 12px;
   }
 }
+
+/* Phone: the Map / Filters / Sort bar gets a very light grey background, the brand Stone #F1F0EC, flat (owner 2026-12-12). */
+@media (max-width: 760px) {
+  .listing-filter-sticky {
+    background: #f1f0ec;
+  }
+}
