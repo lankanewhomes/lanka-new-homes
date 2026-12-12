@@ -22114,3 +22114,16 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     opacity: 0;
   }
 }
+
+/* Phone, after a search: less space between the header and the "N results for: ..." line (owner 2026-12-12: "too much space on top"). */
+@media (max-width: 760px) {
+  body:has(.listing-page.is-search-done) .listing-page-shell {
+    margin-top: 0;
+  }
+  .listing-page.is-search-done .listing-content-shade {
+    padding-top: 0;
+  }
+  .listing-page.is-search-done .listing-mobile-results {
+    padding-top: 12px;
+  }
+}
