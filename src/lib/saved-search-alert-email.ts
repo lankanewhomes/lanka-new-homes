@@ -9,6 +9,8 @@ export type SavedSearchAlertFeaturedListing = { slug: string; name: string; city
 
 export type SavedSearchAlertGroup = {
   searchName: string
+  /** Where this search's listings live: "/projects" (default) or "/land". */
+  basePath?: "/projects" | "/land"
   matches: SavedSearchAlertListing[]
   featured: SavedSearchAlertFeaturedListing[]
 }
@@ -36,8 +38,8 @@ export function renderSavedSearchAlertEmailHTML(input: SavedSearchAlertEmailInpu
     .map((group) =>
       [
         emailSectionLabel(escapeHtml(group.searchName)),
-        ...group.matches.map((listing) => emailListingCard({ name: escapeHtml(listing.name), href: `${input.serverURL}/projects/${listing.slug}`, meta: `${escapeHtml(listing.city)} &middot; ${escapeHtml(formatLkrShort(listing.startingPriceLkr))}` })),
-        ...group.featured.map((listing) => emailListingCard({ name: escapeHtml(listing.name), href: `${input.serverURL}/projects/${listing.slug}`, meta: escapeHtml(listing.city), sponsored: true })),
+        ...group.matches.map((listing) => emailListingCard({ name: escapeHtml(listing.name), href: `${input.serverURL}${group.basePath ?? "/projects"}/${listing.slug}`, meta: `${escapeHtml(listing.city)} &middot; ${escapeHtml(formatLkrShort(listing.startingPriceLkr))}` })),
+        ...group.featured.map((listing) => emailListingCard({ name: escapeHtml(listing.name), href: `${input.serverURL}${group.basePath ?? "/projects"}/${listing.slug}`, meta: escapeHtml(listing.city), sponsored: true })),
       ].join("\n"),
     )
     .join("\n")

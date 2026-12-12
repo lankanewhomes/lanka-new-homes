@@ -27,6 +27,8 @@
 import { createMailTransport } from "@/lib/mailer"
 import { supabaseAdmin } from "@/lib/supabase"
 import { getAllProjects } from "@/lib/project-store"
+import { getAllLands } from "@/lib/land-store"
+import { landToProjectShape } from "@/lib/land-to-project"
 import { hasPremiumStyleBadge, isPaidPackageTier, planRotationWeight } from "@/lib/packages"
 import { renderSavedSearchAlertEmailHTML } from "@/lib/saved-search-alert-email"
 import { isProductionDeployment, DEFAULT_TEST_INBOX } from "@/lib/lead-alerts"
@@ -36,6 +38,8 @@ const NEW_MATCHES_CAP = 5
 const FEATURED_BLOCK_CAP = 3
 
 type SavedSearchFilters = {
+  /** "land" for a search saved from /land (matches land plots only); absent for homes, as before. */
+  kind?: "land"
   propertyType?: string
   bedrooms?: string
   city?: string
@@ -58,7 +62,14 @@ type SavedSearchRow = {
 // listing-page.tsx) rather than the fancier similarity ranking
 // similar-listings.ts uses for "you might also like."
 export function matchesSavedSearch(project: Project, filters: SavedSearchFilters): boolean {
-  if (filters.propertyType && project.type !== filters.propertyType) return false
+  // A land search only matches land plots, and a home search never matches land.
+  if ((filters.kind === "land") !== Boolean(project.isLand)) return false
+  // A land's `type` is its land uses joined with " & " (landToProjectShape), so "Residential" also matches "Residential & Commercial".
+  if (filters.propertyType) {
+    if (filters.kind === "land") {
+      if (!project.type.split(" & ").includes(filters.propertyType)) return false
+    } else if (project.type !== filters.propertyType) return false
+  }
   if (filters.city && project.city?.toLowerCase() !== filters.city.toLowerCase()) return false
   if (filters.bedrooms) {
     const minBedrooms = filters.bedrooms === "4+" ? 4 : parseInt(filters.bedrooms, 10)
@@ -91,11 +102,14 @@ async function resolveBuyerEmails(userIds: string[]): Promise<Map<string, string
 }
 
 export async function sendSavedSearchAlerts(): Promise<{ sent: number; skipped: number; failed: number }> {
-  const [projects, searchesResult] = await Promise.all([
+  const [homes, lands, searchesResult] = await Promise.all([
     getAllProjects(),
+    getAllLands(),
     supabaseAdmin.from("saved_searches").select("id, user_id, name, filters, is_active, created_at, last_notified_at").eq("is_active", true),
   ])
   const searches = (searchesResult.data ?? []) as SavedSearchRow[]
+  // Land plots in the Project shape the matcher reads (same adapter the /land page uses).
+  const projects = [...homes, ...lands.map(landToProjectShape)]
 
   let sent = 0
   let skipped = 0
@@ -147,6 +161,7 @@ export async function sendSavedSearchAlerts(): Promise<{ sent: number; skipped: 
         notifiedSearchIds.push(search.id)
         return {
           searchName: search.name,
+          basePath: search.filters.kind === "land" ? ("/land" as const) : ("/projects" as const),
           matches: newMatches.map((project) => ({ slug: project.slug, name: project.name, city: project.city, startingPriceLkr: project.startingPriceLkr })),
           featured: featured.map((project) => ({ slug: project.slug, name: project.name, city: project.city, isPremium: hasPremiumStyleBadge(project.package) })),
         }

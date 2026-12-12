@@ -342,8 +342,12 @@ sort, list/map toggle) + `map-pane.tsx` (lazy-loaded map visual).
   `saved_searches` row (name + `propertyType`, `bedrooms`, `city`,
   `maxPriceLkr` from the current filters, the shape the weekly alert email
   reads) and turns into a green "Search saved. View alerts" link to
-  `/account/alerts`. Not shown on `/land` (alerts only match homes) and hidden
-  while the compare bar is up.
+  `/account/alerts`. Hidden while the compare bar is up. `/land` has the same
+  bar, results line, pinned header and Save search (owner 2026-12-12); there
+  the row is saved with `kind: "land"` plus land use and city only (no price
+  cap, a land's price is per perch or per plot), and the weekly alert
+  (`saved-search-alerts.ts`) then matches land plots only and links to
+  `/land/<slug>`. A home search never matches land.
 - **Header**: H1 uses `var(--font-ref-sans)` (Archivo) — not serif. Default
   page H1 (e.g. "New projects in Sri Lanka") is `32px` / `400` weight /
   `40px` line-height / `#202022`. When a map cluster or the search box

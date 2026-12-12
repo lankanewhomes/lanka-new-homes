@@ -108,7 +108,7 @@ export default function AlertsPage() {
                   <div key={search.id} className="account-panel account-search-row">
                     <div>
                       <h2>{search.name}</h2>
-                      <Link href={`/search?q=${encodeURIComponent((search.filters as { city?: string }).city ?? "")}`} className="account-link">
+                      <Link href={(search.filters as { kind?: string }).kind === "land" ? `/land?location=${encodeURIComponent((search.filters as { city?: string }).city ?? "")}` : `/search?q=${encodeURIComponent((search.filters as { city?: string }).city ?? "")}`} className="account-link">
                         View matching listings
                       </Link>
                     </div>
