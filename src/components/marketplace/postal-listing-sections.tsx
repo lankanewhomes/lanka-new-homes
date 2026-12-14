@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
 import type { TownListings } from "@/lib/postal-listings";
+import { buildItemListJsonLd, jsonLdScriptProps } from "@/lib/seo";
 
 // Listing sections for the postal code pages (2026-12-14): new homes and land are two separate sections, one after the other,
 // so neither is buried under the other. Shared by the town page and the district page.
 export function PostalListingSections({ name, listings }: { name: string; listings: TownListings }) {
   const where = encodeURIComponent(name);
+  // Structured data (2026-12-14): the listings shown here as a schema.org ItemList, so search engines read them as a list of listings.
+  const itemList = buildItemListJsonLd([
+    ...listings.projects.map((project) => ({ name: project.name, url: `/projects/${project.slug}` })),
+    ...listings.lands.map((plot) => ({ name: plot.name, url: `/land/${plot.slug}` })),
+  ]);
   return (
     <>
+      {listings.projects.length + listings.lands.length > 0 ? <script {...jsonLdScriptProps(itemList)} /> : null}
       {listings.projects.length > 0 ? (
         <section className="fdv-box fdv-box--home-new" id="new-homes" aria-label={`New homes for sale in ${name}`}>
           <div className="wdx-section-head" data-reveal>

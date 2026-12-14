@@ -100,7 +100,7 @@ export default async function PostalTownPage({ params }: Props) {
       <PostalListingSections name={town.name} listings={listings} />
       <PostalQuickjump page="town" hasHomes={listings.projects.length > 0} hasLand={listings.lands.length > 0} />
       {hasListings ? null : (
-        <section className="fdv-box" aria-label={`Homes and land in ${town.name}`}>
+        <section className="fdv-box fdv-box--home-new" aria-label={`Homes and land in ${town.name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Homes and land for sale in {town.name}.</h2>
             <p>Nothing is listed in {town.name} yet. Here is what is for sale close by.</p>
