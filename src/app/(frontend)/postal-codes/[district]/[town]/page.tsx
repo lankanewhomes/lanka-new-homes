@@ -133,7 +133,7 @@ export default async function PostalTownPage({ params }: Props) {
         </div>
         {listings.projects.length > 0 ? (
           <div data-reveal>
-            <h3>New homes in {town.name} ({listings.projectTotal})</h3>
+            <h3 style={{ fontWeight: 400, margin: "0 0 20px" }}>New homes in {town.name} ({listings.projectTotal})</h3>
             <div className="home-card-grid developer-projects-grid listing-carousel">
               {listings.projects.map((project) => (
                 <ListingGridCard key={project.slug} project={project} />
@@ -146,7 +146,7 @@ export default async function PostalTownPage({ params }: Props) {
         ) : null}
         {listings.lands.length > 0 ? (
           <div data-reveal style={{ marginTop: listings.projects.length > 0 ? 32 : 0 }}>
-            <h3>Land for sale in {town.name} ({listings.landTotal})</h3>
+            <h3 style={{ fontWeight: 400, margin: "0 0 20px" }}>Land for sale in {town.name} ({listings.landTotal})</h3>
             <div className="home-card-grid developer-projects-grid listing-carousel">
               {listings.lands.map((plot) => (
                 <ListingGridCard key={plot.slug} project={plot} basePath="/land" />
