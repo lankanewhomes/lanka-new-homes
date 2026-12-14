@@ -42,6 +42,8 @@ export default async function PostalDistrictPage({ params }: Props) {
     getDistrictListings(district.name).catch(() => empty),
     getTownListingCounts(district.towns.map((town) => town.name)).catch(() => new Map<string, number>()),
   ]);
+  // Towns with listings come first (most listings first), then the rest A to Z (owner 2026-12-14).
+  const sortedTowns = [...district.towns].sort((a, b) => (townCounts.get(b.name) ?? 0) - (townCounts.get(a.name) ?? 0) || a.name.localeCompare(b.name));
   const hasListings = listings.projects.length + listings.lands.length > 0;
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: "/postal-codes" }, { label: `${district.name} district`, href: postalDistrictPath(district.slug) }]);
 
@@ -66,11 +68,11 @@ export default async function PostalDistrictPage({ params }: Props) {
 
       <section className="fdv-box fdv-box--gray" aria-label={`Towns in ${district.name} district`}>
         <div className="wdx-section-head" data-reveal>
-          <h2>Towns in {district.name} district, A to Z.</h2>
+          <h2>Towns in {district.name} district{townCounts.size > 0 ? ", with listings first" : ", A to Z"}.</h2>
           <p>{district.towns.length} towns</p>
         </div>
         <div className="fdv-box-grid fdv-box-grid--3">
-          {district.towns.map((town) => (
+          {sortedTowns.map((town) => (
             <Link key={town.slug} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
               <h3>{town.name}</h3>
               <p>Postal code {formatCodes(town)}</p>
