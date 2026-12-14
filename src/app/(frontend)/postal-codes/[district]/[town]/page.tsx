@@ -40,11 +40,13 @@ export default async function PostalTownPage({ params }: Props) {
 
   const codes = formatCodes(town);
   const plural = town.codes.length > 1;
-  const nearby = nearestTowns(town, 12);
+  const nearestTwelve = nearestTowns(town, 12);
   // Listings in this town (2026-12-13). A failed read must never break a postal code page, so it falls back to "none".
   const listings: TownListings = await getTownListings(town.name).catch(() => ({ projects: [], lands: [], projectTotal: 0, landTotal: 0 }));
   // Listing counts for the nearby towns, shown on their cards (owner 2026-12-14). A failed read falls back to no counts.
-  const nearbyCounts = await getTownListingCounts(nearby.map(({ town: other }) => other.name)).catch(() => new Map<string, TownCount>());
+  const nearbyCounts = await getTownListingCounts(nearestTwelve.map(({ town: other }) => other.name)).catch(() => new Map<string, TownCount>());
+  // Nearby towns with listings first (most listings first), then the rest nearest first (owner 2026-12-14).
+  const nearby = [...nearestTwelve].sort((a, b) => (nearbyCounts.get(b.town.name)?.total ?? 0) - (nearbyCounts.get(a.town.name)?.total ?? 0) || a.km - b.km);
   const hasListings = listings.projects.length + listings.lands.length > 0;
   const hasMap = Boolean(town.latitude && town.longitude);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${town.latitude},${town.longitude}`;
@@ -111,7 +113,7 @@ export default async function PostalTownPage({ params }: Props) {
         <section className="fdv-box fdv-box--sage" id="nearby" aria-label={`Postal codes near ${town.name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Postal codes near {town.name}.</h2>
-            <p>The closest towns, nearest first</p>
+            <p>The closest towns. Towns with homes or land for sale come first, then the rest nearest first.</p>
           </div>
           <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
             {nearby.map(({ town: other, km }) => (
