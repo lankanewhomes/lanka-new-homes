@@ -3015,3 +3015,9 @@ the header instead of the old small dropdown.
   listings are never shown.
 - The page behind the open panel is dimmed. Clicking a link closes the panel.
 - Phones keep the slide-down accordion menu, unchanged.
+
+### Postal code pages: listing sections, counts and floating menu (owner 2026-12-14)
+
+- Town and district pages show new homes and land as two separate sections right after the hero (`PostalListingSections`), with the home page's own backgrounds so they stay constant: New homes #dfeae8 (the home page's "New listings"), Land #e8ede2 (its "Land for sale"), flat, no dot or grid pattern. Headings are `h2` with a one-line description under them; the "See all N" link has 28px of space above it.
+- Cards on the hub and district pages show the count on its own green line (#2E7D4F) under the postal code, split like "13 listings (5 projects, 8 land)"; districts and towns with listings come first, most listings first, then A to Z.
+- Floating bottom menu (`PostalQuickjump`, the shared QuickjumpBar): hub = Districts / Most searched / Colombo 1 to 15; district = New homes / Land / Towns; town = New homes / Land / At a glance / Nearby codes. New homes and Land use the nav menu's own icons (MobileHomeIcon / MobileLandIcon paths). No "About" tab.

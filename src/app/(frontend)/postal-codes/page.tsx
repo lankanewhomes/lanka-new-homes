@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { POPULAR_POSTAL_TOWNS, formatCodes, getPostalTown, postalDistrictPath, postalDistricts, postalTownPath, postalTowns, type PostalTown } from "@/lib/postal-codes";
-import { getDistrictListingCounts } from "@/lib/postal-listings";
+import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
+import { describeCount, getDistrictListingCounts, type TownCount } from "@/lib/postal-listings";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Hub for the postal code pages (2026-11-24). Static data, see src/lib/postal-codes.ts.
@@ -15,7 +16,9 @@ export const revalidate = 3600;
 
 export default async function PostalCodesHubPage() {
   // Listings per district (2026-12-14). A failed read must never break the hub, so it falls back to "none".
-  const districtCounts = await getDistrictListingCounts(postalDistricts.map((district) => district.name)).catch(() => new Map<string, number>());
+  const districtCounts = await getDistrictListingCounts(postalDistricts.map((district) => district.name)).catch(() => new Map<string, TownCount>());
+  // Districts with listings first (most listings first), then the rest A to Z (owner 2026-12-14).
+  const sortedDistricts = [...postalDistricts].sort((a, b) => (districtCounts.get(b.name)?.total ?? 0) - (districtCounts.get(a.name)?.total ?? 0) || a.name.localeCompare(b.name));
   const popular = POPULAR_POSTAL_TOWNS.map(([district, town]) => getPostalTown(district, town)).filter((town): town is PostalTown => Boolean(town));
   const colombo = postalDistricts.find((district) => district.slug === "colombo");
   const colomboCity = (colombo?.towns ?? []).filter((town) => /^Colombo \d+$/.test(town.name));
@@ -23,6 +26,7 @@ export default async function PostalCodesHubPage() {
 
   return (
     <div className="fdv-page">
+      <PostalQuickjump page="hub" />
       <script {...jsonLdScriptProps(breadcrumb)} />
       <section className="fdv-hero fdv-hero--split" aria-label="Sri Lanka postal codes">
         <div className="fdv-hero-split-inner">
@@ -40,26 +44,26 @@ export default async function PostalCodesHubPage() {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--gray" aria-label="Postal codes by district">
+      <section className="fdv-box fdv-box--gray" id="districts" aria-label="Postal codes by district">
         <div className="wdx-section-head" data-reveal>
           <h2>Postal codes by district.</h2>
-          <p>All {postalDistricts.length} districts</p>
+          <p>All {postalDistricts.length} districts. Pick one to see the postal code of every town in it.{districtCounts.size > 0 ? " Districts with homes and land for sale come first, with the number of listings." : ""}</p>
         </div>
         <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-          {postalDistricts.map((district) => (
+          {sortedDistricts.map((district) => (
             <Link key={district.slug} href={postalDistrictPath(district.slug)} className="fdv-box-card fdv-box-card-link">
               <h3>{district.name} district</h3>
               <p>{district.towns.length} towns · {district.province} Province</p>
-              {districtCounts.get(district.name) ? <p style={{ color: "#2e7d4f" }}>{districtCounts.get(district.name)} {districtCounts.get(district.name) === 1 ? "listing" : "listings"}</p> : null}
+              {districtCounts.get(district.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(districtCounts.get(district.name)!)}</p> : null}
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--sage" aria-label="Most searched postal codes">
+      <section className="fdv-box fdv-box--sage" id="popular" aria-label="Most searched postal codes">
         <div className="wdx-section-head" data-reveal>
           <h2>Most searched postal codes.</h2>
-          <p>The towns people look up most</p>
+          <p>The towns people look up most, with their postal codes. Open a town to see the nearby codes and any homes and land for sale there.</p>
         </div>
         <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
           {popular.map((town) => (
@@ -72,7 +76,7 @@ export default async function PostalCodesHubPage() {
       </section>
 
       {colomboCity.length > 0 ? (
-        <section className="fdv-box fdv-box--cream" aria-label="Colombo 1 to 15 postal codes">
+        <section className="fdv-box fdv-box--cream" id="colombo-zones" aria-label="Colombo 1 to 15 postal codes">
           <div className="wdx-section-head" data-reveal>
             <h2>Colombo 1 to 15 postal codes.</h2>
             <p>The postal code of each Colombo city zone</p>

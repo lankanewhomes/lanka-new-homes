@@ -57,13 +57,15 @@ export async function getTownListings(townName: string, limit = 6): Promise<Town
   return { projects, lands: lands.map(landToProjectShape), projectTotal: projectSlugs.length, landTotal: landSlugs.length };
 }
 
-/** How many listings each town has, for the "N listed" note on the district page's town cards. Towns with none are left out. */
-export async function getTownListingCounts(townNames: string[]): Promise<Map<string, number>> {
+/** How many homes and land listings each town has, for the note on the district page's town cards. Towns with none are left out. */
+export type TownCount = { projects: number; lands: number; total: number };
+export async function getTownListingCounts(townNames: string[]): Promise<Map<string, TownCount>> {
   const index = await sharedIndex();
-  const counts = new Map<string, number>();
+  const counts = new Map<string, TownCount>();
   for (const name of townNames) {
-    const total = matchingSlugs(index.projects, name).length + matchingSlugs(index.lands, name).length;
-    if (total > 0) counts.set(name, total);
+    const projects = matchingSlugs(index.projects, name).length;
+    const lands = matchingSlugs(index.lands, name).length;
+    if (projects + lands > 0) counts.set(name, { projects, lands, total: projects + lands });
   }
   return counts;
 }
@@ -80,14 +82,21 @@ export async function getDistrictListings(districtName: string, limit = 6): Prom
 }
 
 
-/** Homes plus land in each district (its own district column), for the district cards on the /postal-codes hub. Districts with none are left out. */
-export async function getDistrictListingCounts(districtNames: string[]): Promise<Map<string, number>> {
+/** Homes and land in each district (its own district column), for the district cards on the /postal-codes hub. Districts with none are left out. */
+export async function getDistrictListingCounts(districtNames: string[]): Promise<Map<string, TownCount>> {
   const index = await sharedIndex();
-  const counts = new Map<string, number>();
+  const counts = new Map<string, TownCount>();
   for (const name of districtNames) {
     const key = norm(name);
-    const total = [...index.projects, ...index.lands].filter((row) => norm(row.district) === key).length;
-    if (total > 0) counts.set(name, total);
+    const projects = index.projects.filter((row) => norm(row.district) === key).length;
+    const lands = index.lands.filter((row) => norm(row.district) === key).length;
+    if (projects + lands > 0) counts.set(name, { projects, lands, total: projects + lands });
   }
   return counts;
+}
+
+/** "13 listings (5 projects, 8 land)" for a card. */
+export function describeCount(count: TownCount): string {
+  const parts = [count.projects > 0 ? `${count.projects} ${count.projects === 1 ? "project" : "projects"}` : "", count.lands > 0 ? `${count.lands} land` : ""].filter(Boolean);
+  return `${count.total} ${count.total === 1 ? "listing" : "listings"} (${parts.join(", ")})`;
 }

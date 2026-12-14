@@ -22135,3 +22135,11 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     background: #f1f0ec;
   }
 }
+
+/* Postal code pages: the new homes and land listing sections use the same flat backgrounds as the home page's "New listings"
+   (#dfeae8) and "Land for sale" (#e8ede2) sections, no dot or grid pattern (owner 2026-12-14). */
+.fdv-page .fdv-box--home-new { background: #dfeae8; }
+.fdv-page .fdv-box--home-land { background: #e8ede2; }
+.fdv-page .fdv-box--home-new::before,
+.fdv-page .fdv-box--home-land::before { content: none; }
+.fdv-page .postal-see-all { margin: 28px 0 0; }

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTownPath } from "@/lib/postal-codes";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 import { getTownListings, type TownListings } from "@/lib/postal-listings";
-import { ListingGridCard } from "@/components/marketplace/listing-page";
+import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
+import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 
 // "<Town> postal code" (2026-11-24). Everything on the page comes from the static Sri Lanka Post town list
 // (src/lib/postal-codes.ts). The page itself reads NOTHING from the database, on purpose: there are about 2,000 of these, and a
@@ -89,45 +90,22 @@ export default async function PostalTownPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--cream" aria-label={`Homes and land in ${town.name}`}>
-        <div className="wdx-section-head" data-reveal>
-          <h2>Homes and land for sale in {town.name}.</h2>
-          {hasListings ? <p>{listings.projectTotal + listings.landTotal} listed in {town.name}</p> : null}
-        </div>
-        {listings.projects.length > 0 ? (
-          <div data-reveal>
-            <h3 style={{ fontWeight: 400, margin: "0 0 20px" }}>New homes in {town.name} ({listings.projectTotal})</h3>
-            <div className="home-card-grid developer-projects-grid listing-carousel">
-              {listings.projects.map((project) => (
-                <ListingGridCard key={project.slug} project={project} />
-              ))}
-            </div>
-            {listings.projectTotal > listings.projects.length ? (
-              <p><Link href={`/projects?location=${encodeURIComponent(town.name)}`}>See all {listings.projectTotal} new homes in {town.name}</Link></p>
-            ) : null}
+      <PostalListingSections name={town.name} listings={listings} />
+      <PostalQuickjump page="town" hasHomes={listings.projects.length > 0} hasLand={listings.lands.length > 0} />
+      {hasListings ? null : (
+        <section className="fdv-box fdv-box--cream" aria-label={`Homes and land in ${town.name}`}>
+          <div className="wdx-section-head" data-reveal>
+            <h2>Homes and land for sale in {town.name}.</h2>
           </div>
-        ) : null}
-        {listings.lands.length > 0 ? (
-          <div data-reveal style={{ marginTop: listings.projects.length > 0 ? 32 : 0 }}>
-            <h3 style={{ fontWeight: 400, margin: "0 0 20px" }}>Land for sale in {town.name} ({listings.landTotal})</h3>
-            <div className="home-card-grid developer-projects-grid listing-carousel">
-              {listings.lands.map((plot) => (
-                <ListingGridCard key={plot.slug} project={plot} basePath="/land" />
-              ))}
-            </div>
-            {listings.landTotal > listings.lands.length ? (
-              <p><Link href={`/land?location=${encodeURIComponent(town.name)}`}>See all {listings.landTotal} land listings in {town.name}</Link></p>
-            ) : null}
-          </div>
-        ) : null}
-        <p data-reveal style={{ marginTop: hasListings ? 24 : 0 }}>
-          {hasListings ? "More" : "LankaNewHomes lists new homes and land for sale across Sri Lanka, direct from developers and builders. Browse"}{" "}
-          <Link href="/projects">new homes for sale</Link>, <Link href="/land">land for sale</Link> or the{" "}
-          <Link href="/neighborhoods">area guides</Link>{hasListings ? ` around ${town.name}, in ${town.district} district.` : ` to see what is listed in and around ${town.name}, in ${town.district} district.`}
-        </p>
-      </section>
+          <p data-reveal>
+            LankaNewHomes lists new homes and land for sale across Sri Lanka, direct from developers and builders. Browse{" "}
+            <Link href="/projects">new homes for sale</Link>, <Link href="/land">land for sale</Link> or the{" "}
+            <Link href="/neighborhoods">area guides</Link> to see what is listed in and around {town.name}, in {town.district} district.
+          </p>
+        </section>
+      )}
 
-      <section className="fdv-box fdv-box--gray" aria-label={`${town.name} at a glance`}>
+      <section className="fdv-box fdv-box--gray" id="at-a-glance" aria-label={`${town.name} at a glance`}>
         <div className="wdx-section-head" data-reveal>
           <h2>{town.name} at a glance.</h2>
         </div>
@@ -148,7 +126,7 @@ export default async function PostalTownPage({ params }: Props) {
       </section>
 
       {nearby.length > 0 ? (
-        <section className="fdv-box fdv-box--sage" aria-label={`Postal codes near ${town.name}`}>
+        <section className="fdv-box fdv-box--sage" id="nearby" aria-label={`Postal codes near ${town.name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Postal codes near {town.name}.</h2>
             <p>The closest towns, nearest first</p>

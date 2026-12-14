@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalDistrict, postalDistrictPath, postalDistricts, postalTownPath } from "@/lib/postal-codes";
-import { getDistrictListings, getTownListingCounts, type TownListings } from "@/lib/postal-listings";
-import { ListingGridCard } from "@/components/marketplace/listing-page";
+import { getDistrictListings, getTownListingCounts, describeCount, type TownCount, type TownListings } from "@/lib/postal-listings";
+import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
+import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Every town's postal code in one district (2026-11-24). Static data, see src/lib/postal-codes.ts.
@@ -40,11 +41,10 @@ export default async function PostalDistrictPage({ params }: Props) {
   const empty: TownListings = { projects: [], lands: [], projectTotal: 0, landTotal: 0 };
   const [listings, townCounts] = await Promise.all([
     getDistrictListings(district.name).catch(() => empty),
-    getTownListingCounts(district.towns.map((town) => town.name)).catch(() => new Map<string, number>()),
+    getTownListingCounts(district.towns.map((town) => town.name)).catch(() => new Map<string, TownCount>()),
   ]);
   // Towns with listings come first (most listings first), then the rest A to Z (owner 2026-12-14).
-  const sortedTowns = [...district.towns].sort((a, b) => (townCounts.get(b.name) ?? 0) - (townCounts.get(a.name) ?? 0) || a.name.localeCompare(b.name));
-  const hasListings = listings.projects.length + listings.lands.length > 0;
+  const sortedTowns = [...district.towns].sort((a, b) => (townCounts.get(b.name)?.total ?? 0) - (townCounts.get(a.name)?.total ?? 0) || a.name.localeCompare(b.name));
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: "/postal-codes" }, { label: `${district.name} district`, href: postalDistrictPath(district.slug) }]);
 
   return (
@@ -66,54 +66,26 @@ export default async function PostalDistrictPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--gray" aria-label={`Towns in ${district.name} district`}>
+      <PostalListingSections name={district.name} listings={listings} />
+      <PostalQuickjump page="district" hasHomes={listings.projects.length > 0} hasLand={listings.lands.length > 0} />
+
+      <section className="fdv-box fdv-box--gray" id="towns" aria-label={`Towns in ${district.name} district`}>
         <div className="wdx-section-head" data-reveal>
           <h2>Towns in {district.name} district{townCounts.size > 0 ? ", with listings first" : ", A to Z"}.</h2>
-          <p>{district.towns.length} towns</p>
+          <p>{district.towns.length} towns, each with its own postal code.{townCounts.size > 0 ? " Towns with homes and land for sale come first, with the number of listings." : ""}</p>
         </div>
         <div className="fdv-box-grid fdv-box-grid--3">
           {sortedTowns.map((town) => (
             <Link key={town.slug} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
               <h3>{town.name}</h3>
               <p>Postal code {formatCodes(town)}</p>
-              {townCounts.get(town.name) ? <p style={{ color: "#2e7d4f" }}>{townCounts.get(town.name)} {townCounts.get(town.name) === 1 ? "listing" : "listings"}</p> : null}
+              {townCounts.get(town.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(townCounts.get(town.name)!)}</p> : null}
             </Link>
           ))}
         </div>
       </section>
 
-      {hasListings ? (
-        <section className="fdv-box fdv-box--cream" aria-label={`Homes and land for sale in ${district.name} district`}>
-          <div className="wdx-section-head" data-reveal>
-            <h2>Homes and land for sale in {district.name} district.</h2>
-            <p>{listings.projectTotal + listings.landTotal} listed. Towns with listings show the count above.</p>
-          </div>
-          {listings.projects.length > 0 ? (
-            <div data-reveal>
-              <h3 style={{ fontWeight: 400, margin: "0 0 20px" }}>New homes ({listings.projectTotal})</h3>
-              <div className="home-card-grid developer-projects-grid listing-carousel">
-                {listings.projects.map((project) => (
-                  <ListingGridCard key={project.slug} project={project} />
-                ))}
-              </div>
-              {listings.projectTotal > listings.projects.length ? <p><Link href={`/projects?location=${encodeURIComponent(district.name)}`}>See all {listings.projectTotal} new homes in {district.name}</Link></p> : null}
-            </div>
-          ) : null}
-          {listings.lands.length > 0 ? (
-            <div data-reveal style={{ marginTop: listings.projects.length > 0 ? 32 : 0 }}>
-              <h3 style={{ fontWeight: 400, margin: "0 0 20px" }}>Land for sale ({listings.landTotal})</h3>
-              <div className="home-card-grid developer-projects-grid listing-carousel">
-                {listings.lands.map((plot) => (
-                  <ListingGridCard key={plot.slug} project={plot} basePath="/land" />
-                ))}
-              </div>
-              {listings.landTotal > listings.lands.length ? <p><Link href={`/land?location=${encodeURIComponent(district.name)}`}>See all {listings.landTotal} land listings in {district.name}</Link></p> : null}
-            </div>
-          ) : null}
-        </section>
-      ) : null}
-
-      <section className="fdv-box fdv-box--cream" aria-label={`About ${district.name} postal codes`}>
+      <section className="fdv-box fdv-box--cream" id="about" aria-label={`About ${district.name} postal codes`}>
         <div className="wdx-section-head" data-reveal>
           <h2>About postal codes in {district.name} district.</h2>
         </div>
