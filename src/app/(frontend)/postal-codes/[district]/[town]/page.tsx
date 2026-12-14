@@ -100,6 +100,7 @@ export default async function PostalTownPage({ params }: Props) {
         <section className="fdv-box fdv-box--cream" aria-label={`Homes and land in ${town.name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Homes and land for sale in {town.name}.</h2>
+            <p>Browse the homes and land listed across Sri Lanka, direct from developers and builders.</p>
           </div>
           <p data-reveal>
             LankaNewHomes lists new homes and land for sale across Sri Lanka, direct from developers and builders. Browse{" "}
@@ -130,6 +131,7 @@ export default async function PostalTownPage({ params }: Props) {
       <section className="fdv-box fdv-box--gray" id="at-a-glance" aria-label={`${town.name} at a glance`}>
         <div className="wdx-section-head" data-reveal>
           <h2>{town.name} at a glance.</h2>
+          <p>The postal code of {town.name}, its district and province, and how to address post to it.</p>
         </div>
         <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
           {facts.map((fact) => (

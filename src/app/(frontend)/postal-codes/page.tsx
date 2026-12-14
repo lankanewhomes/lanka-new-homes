@@ -82,7 +82,7 @@ export default async function PostalCodesHubPage() {
         <section className="fdv-box fdv-box--cream" id="colombo-zones" aria-label="Colombo 1 to 15 postal codes">
           <div className="wdx-section-head" data-reveal>
             <h2>Colombo 1 to 15 postal codes.</h2>
-            <p>The postal code of each Colombo city zone</p>
+            <p>The postal code of each Colombo city zone. Open a zone to see its nearby codes and any homes and land for sale there.</p>
           </div>
           <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
             {colomboCity.map((town) => (
@@ -99,6 +99,7 @@ export default async function PostalCodesHubPage() {
       <section className="fdv-box fdv-box--lilac" aria-label="About Sri Lanka postal codes">
         <div className="wdx-section-head" data-reveal>
           <h2>How postal codes work in Sri Lanka.</h2>
+          <p>Every town has its own five-digit code, and the first digits show the area it belongs to.</p>
         </div>
         <p data-reveal>
           A Sri Lankan postal code has five digits and belongs to the post office that delivers to a town. The first digit shows the
