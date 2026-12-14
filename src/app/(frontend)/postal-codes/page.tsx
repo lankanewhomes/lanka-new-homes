@@ -27,7 +27,7 @@ export default async function PostalCodesHubPage() {
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: PATH }]);
 
   return (
-    <div className="fdv-page">
+    <div className="fdv-page postal-page">
       <PostalQuickjump page="hub" />
       <script {...jsonLdScriptProps(breadcrumb)} />
       <section className="fdv-hero fdv-hero--split" aria-label="Sri Lanka postal codes">

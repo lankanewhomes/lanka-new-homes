@@ -22136,20 +22136,27 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
   }
 }
 
-/* Postal code district and town pages (not the hub, which keeps its own gray/sage/cream/lilac boxes): every box under the hero uses the home page's lined boxes, so the background is the same
-   everywhere (owner 2026-12-14: "lets be constant with the bg for all postal codes"). They alternate like the home page: mint #dfeae8 with
-   teal box lines ("New listings"), then sage #e8ede2 with green box lines ("Land for sale"). The grid is sized so 5 squares span the box
-   width; the fade-out mask comes from .fdv-box::before. Boxes are the 2nd, 3rd, 4th... section, the hero being the 1st. */
-.fdv-page.postal-page > .fdv-box { --nl-cell: calc(min(1280px, 100vw - 32px) / 5); }
-.fdv-page.postal-page > .fdv-box:nth-of-type(even) { background: #dfeae8; }
-.fdv-page.postal-page > .fdv-box:nth-of-type(odd) { background: #e8ede2; }
-.fdv-page.postal-page > .fdv-box:nth-of-type(even)::before {
+/* All postal code pages (hub, districts, towns): every box under the hero uses ONE background, the hub's "Postal codes by district" box:
+   gray #f1f0ec with the dot texture (owner 2026-12-14: "i like this bg ... for all content on all postal codes pages apply the same bg.
+   be constant"). The fade-out mask comes from .fdv-box::before. */
+.fdv-page.postal-page > .fdv-box { background: #f1f0ec; }
+.fdv-page.postal-page > .fdv-box::before {
+  background-image: radial-gradient(rgba(21, 20, 26, 0.18) 1.5px, transparent 0);
+  background-size: 18px 18px;
+}
+/* ...except the two listing boxes, which keep the home page's own "New listings" (mint #dfeae8, teal box lines) and "Land for sale"
+   (sage #e8ede2, green box lines) backgrounds, 5 squares across the box (owner 2026-12-14: "need to match the same bg as home page"). */
+.fdv-page.postal-page > .fdv-box.fdv-box--home-new,
+.fdv-page.postal-page > .fdv-box.fdv-box--home-land { --nl-cell: calc(min(1280px, 100vw - 32px) / 5); }
+.fdv-page.postal-page > .fdv-box.fdv-box--home-new { background: #dfeae8; }
+.fdv-page.postal-page > .fdv-box.fdv-box--home-land { background: #e8ede2; }
+.fdv-page.postal-page > .fdv-box.fdv-box--home-new::before {
   background-image:
     repeating-linear-gradient(0deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(40, 100, 96, 0.22) calc(var(--nl-cell) - 1px) var(--nl-cell)),
     repeating-linear-gradient(90deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(40, 100, 96, 0.22) calc(var(--nl-cell) - 1px) var(--nl-cell));
   background-size: auto;
 }
-.fdv-page.postal-page > .fdv-box:nth-of-type(odd)::before {
+.fdv-page.postal-page > .fdv-box.fdv-box--home-land::before {
   background-image:
     repeating-linear-gradient(0deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(85, 115, 75, 0.2) calc(var(--nl-cell) - 1px) var(--nl-cell)),
     repeating-linear-gradient(90deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(85, 115, 75, 0.2) calc(var(--nl-cell) - 1px) var(--nl-cell));

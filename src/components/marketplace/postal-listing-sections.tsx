@@ -9,7 +9,7 @@ export function PostalListingSections({ name, listings }: { name: string; listin
   return (
     <>
       {listings.projects.length > 0 ? (
-        <section className="fdv-box" id="new-homes" aria-label={`New homes for sale in ${name}`}>
+        <section className="fdv-box fdv-box--home-new" id="new-homes" aria-label={`New homes for sale in ${name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>New homes for sale in {name} ({listings.projectTotal}).</h2>
             <p>The latest developments listed in {name} on Lanka New Homes.</p>
@@ -25,7 +25,7 @@ export function PostalListingSections({ name, listings }: { name: string; listin
         </section>
       ) : null}
       {listings.lands.length > 0 ? (
-        <section className="fdv-box" id="land-for-sale" aria-label={`Land for sale in ${name}`}>
+        <section className="fdv-box fdv-box--home-land" id="land-for-sale" aria-label={`Land for sale in ${name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Land for sale in {name} ({listings.landTotal}).</h2>
             <p>Residential, commercial, and agricultural land parcels for sale in {name}, listed by developers and landowners.</p>
