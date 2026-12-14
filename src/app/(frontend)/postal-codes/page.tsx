@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { POPULAR_POSTAL_TOWNS, formatCodes, getPostalTown, postalDistrictPath, postalDistricts, postalTownPath, postalTowns, type PostalTown } from "@/lib/postal-codes";
+import { getDistrictListingCounts } from "@/lib/postal-listings";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Hub for the postal code pages (2026-11-24). Static data, see src/lib/postal-codes.ts.
@@ -10,7 +11,11 @@ const DESCRIPTION = `Postal codes (zip codes) for ${postalTowns.length.toLocaleS
 
 export const metadata: Metadata = withSocial({ title: TITLE, description: DESCRIPTION, alternates: { canonical: PATH } }, { path: PATH });
 
-export default function PostalCodesHubPage() {
+export const revalidate = 3600;
+
+export default async function PostalCodesHubPage() {
+  // Listings per district (2026-12-14). A failed read must never break the hub, so it falls back to "none".
+  const districtCounts = await getDistrictListingCounts(postalDistricts.map((district) => district.name)).catch(() => new Map<string, number>());
   const popular = POPULAR_POSTAL_TOWNS.map(([district, town]) => getPostalTown(district, town)).filter((town): town is PostalTown => Boolean(town));
   const colombo = postalDistricts.find((district) => district.slug === "colombo");
   const colomboCity = (colombo?.towns ?? []).filter((town) => /^Colombo \d+$/.test(town.name));
@@ -45,6 +50,7 @@ export default function PostalCodesHubPage() {
             <Link key={district.slug} href={postalDistrictPath(district.slug)} className="fdv-box-card fdv-box-card-link">
               <h3>{district.name} district</h3>
               <p>{district.towns.length} towns · {district.province} Province</p>
+              {districtCounts.get(district.name) ? <p style={{ color: "#2e7d4f" }}>{districtCounts.get(district.name)} {districtCounts.get(district.name) === 1 ? "listing" : "listings"}</p> : null}
             </Link>
           ))}
         </div>

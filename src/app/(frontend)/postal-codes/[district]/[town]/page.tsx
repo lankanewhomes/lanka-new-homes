@@ -89,43 +89,6 @@ export default async function PostalTownPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--gray" aria-label={`${town.name} at a glance`}>
-        <div className="wdx-section-head" data-reveal>
-          <h2>{town.name} at a glance.</h2>
-        </div>
-        <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-          {facts.map((fact) => (
-            <div key={fact.label} className="fdv-box-card">
-              <h3>{fact.value}</h3>
-              <p>{fact.label}</p>
-            </div>
-          ))}
-        </div>
-        <p data-reveal style={{ marginTop: 24 }}>
-          To address post to {town.name}, write the name and street, then <strong>{town.name}</strong> and the postal code{" "}
-          <strong>{town.codes[0]}</strong> on the next line, then Sri Lanka for post from overseas. Online forms that ask for a zip code
-          or postcode want the same five digits.
-          {hasMap ? <> <a href={mapUrl} target="_blank" rel="noopener noreferrer">See {town.name} on Google Maps</a>.</> : null}
-        </p>
-      </section>
-
-      {nearby.length > 0 ? (
-        <section className="fdv-box fdv-box--sage" aria-label={`Postal codes near ${town.name}`}>
-          <div className="wdx-section-head" data-reveal>
-            <h2>Postal codes near {town.name}.</h2>
-            <p>The closest towns, nearest first</p>
-          </div>
-          <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-            {nearby.map(({ town: other, km }) => (
-              <Link key={postalTownPath(other)} href={postalTownPath(other)} className="fdv-box-card fdv-box-card-link">
-                <h3>{other.name}</h3>
-                <p>Postal code {formatCodes(other)} · about {km < 1 ? "1" : Math.round(km)} km away</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       <section className="fdv-box fdv-box--cream" aria-label={`Homes and land in ${town.name}`}>
         <div className="wdx-section-head" data-reveal>
           <h2>Homes and land for sale in {town.name}.</h2>
@@ -163,6 +126,44 @@ export default async function PostalTownPage({ params }: Props) {
           <Link href="/neighborhoods">area guides</Link>{hasListings ? ` around ${town.name}, in ${town.district} district.` : ` to see what is listed in and around ${town.name}, in ${town.district} district.`}
         </p>
       </section>
+
+      <section className="fdv-box fdv-box--gray" aria-label={`${town.name} at a glance`}>
+        <div className="wdx-section-head" data-reveal>
+          <h2>{town.name} at a glance.</h2>
+        </div>
+        <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
+          {facts.map((fact) => (
+            <div key={fact.label} className="fdv-box-card">
+              <h3>{fact.value}</h3>
+              <p>{fact.label}</p>
+            </div>
+          ))}
+        </div>
+        <p data-reveal style={{ marginTop: 24 }}>
+          To address post to {town.name}, write the name and street, then <strong>{town.name}</strong> and the postal code{" "}
+          <strong>{town.codes[0]}</strong> on the next line, then Sri Lanka for post from overseas. Online forms that ask for a zip code
+          or postcode want the same five digits.
+          {hasMap ? <> <a href={mapUrl} target="_blank" rel="noopener noreferrer">See {town.name} on Google Maps</a>.</> : null}
+        </p>
+      </section>
+
+      {nearby.length > 0 ? (
+        <section className="fdv-box fdv-box--sage" aria-label={`Postal codes near ${town.name}`}>
+          <div className="wdx-section-head" data-reveal>
+            <h2>Postal codes near {town.name}.</h2>
+            <p>The closest towns, nearest first</p>
+          </div>
+          <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
+            {nearby.map(({ town: other, km }) => (
+              <Link key={postalTownPath(other)} href={postalTownPath(other)} className="fdv-box-card fdv-box-card-link">
+                <h3>{other.name}</h3>
+                <p>Postal code {formatCodes(other)} · about {km < 1 ? "1" : Math.round(km)} km away</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
     </div>
   );
 }

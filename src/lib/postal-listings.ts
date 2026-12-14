@@ -79,3 +79,15 @@ export async function getDistrictListings(districtName: string, limit = 6): Prom
   return { projects, lands: lands.map(landToProjectShape), projectTotal: projectSlugs.length, landTotal: landSlugs.length };
 }
 
+
+/** Homes plus land in each district (its own district column), for the district cards on the /postal-codes hub. Districts with none are left out. */
+export async function getDistrictListingCounts(districtNames: string[]): Promise<Map<string, number>> {
+  const index = await sharedIndex();
+  const counts = new Map<string, number>();
+  for (const name of districtNames) {
+    const key = norm(name);
+    const total = [...index.projects, ...index.lands].filter((row) => norm(row.district) === key).length;
+    if (total > 0) counts.set(name, total);
+  }
+  return counts;
+}

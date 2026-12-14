@@ -73,7 +73,8 @@ export default async function PostalDistrictPage({ params }: Props) {
           {district.towns.map((town) => (
             <Link key={town.slug} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
               <h3>{town.name}</h3>
-              <p>Postal code {formatCodes(town)}{townCounts.get(town.name) ? ` · ${townCounts.get(town.name)} ${townCounts.get(town.name) === 1 ? "listing" : "listings"}` : ""}</p>
+              <p>Postal code {formatCodes(town)}</p>
+              {townCounts.get(town.name) ? <p style={{ color: "#2e7d4f" }}>{townCounts.get(town.name)} {townCounts.get(town.name) === 1 ? "listing" : "listings"}</p> : null}
             </Link>
           ))}
         </div>
