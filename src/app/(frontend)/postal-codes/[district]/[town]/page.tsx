@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTownPath } from "@/lib/postal-codes";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
-import { getTownListings, type TownListings } from "@/lib/postal-listings";
+import { describeCount, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 
@@ -43,6 +43,8 @@ export default async function PostalTownPage({ params }: Props) {
   const nearby = nearestTowns(town, 12);
   // Listings in this town (2026-12-13). A failed read must never break a postal code page, so it falls back to "none".
   const listings: TownListings = await getTownListings(town.name).catch(() => ({ projects: [], lands: [], projectTotal: 0, landTotal: 0 }));
+  // Listing counts for the nearby towns, shown on their cards (owner 2026-12-14). A failed read falls back to no counts.
+  const nearbyCounts = await getTownListingCounts(nearby.map(({ town: other }) => other.name)).catch(() => new Map<string, TownCount>());
   const hasListings = listings.projects.length + listings.lands.length > 0;
   const hasMap = Boolean(town.latitude && town.longitude);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${town.latitude},${town.longitude}`;
@@ -116,6 +118,7 @@ export default async function PostalTownPage({ params }: Props) {
               <Link key={postalTownPath(other)} href={postalTownPath(other)} className="fdv-box-card fdv-box-card-link">
                 <h3>{other.name}</h3>
                 <p>Postal code {formatCodes(other)} · about {km < 1 ? "1" : Math.round(km)} km away</p>
+                {nearbyCounts.get(other.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(nearbyCounts.get(other.name)!)}</p> : null}
               </Link>
             ))}
           </div>
