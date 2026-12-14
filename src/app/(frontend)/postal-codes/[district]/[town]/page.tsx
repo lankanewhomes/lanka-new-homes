@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTownPath } from "@/lib/postal-codes";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
-import { describeCount, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
+import { describeCount, getDistrictListingCounts, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 
@@ -47,6 +47,9 @@ export default async function PostalTownPage({ params }: Props) {
   const nearbyCounts = await getTownListingCounts(nearestTwelve.map(({ town: other }) => other.name)).catch(() => new Map<string, TownCount>());
   // Nearby towns with listings first (most listings first), then the rest nearest first (owner 2026-12-14).
   const nearby = [...nearestTwelve].sort((a, b) => (nearbyCounts.get(b.town.name)?.total ?? 0) - (nearbyCounts.get(a.town.name)?.total ?? 0) || a.km - b.km);
+  // For a town with nothing listed: what is listed in its district, and the closest town that has listings (real counts only).
+  const districtCount = (await getDistrictListingCounts([town.district]).catch(() => new Map<string, TownCount>())).get(town.district);
+  const closestWithListings = [...nearestTwelve].find(({ town: other }) => nearbyCounts.has(other.name));
   const hasListings = listings.projects.length + listings.lands.length > 0;
   const hasMap = Boolean(town.latitude && town.longitude);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${town.latitude},${town.longitude}`;
@@ -97,15 +100,23 @@ export default async function PostalTownPage({ params }: Props) {
       <PostalListingSections name={town.name} listings={listings} />
       <PostalQuickjump page="town" hasHomes={listings.projects.length > 0} hasLand={listings.lands.length > 0} />
       {hasListings ? null : (
-        <section className="fdv-box fdv-box--cream" aria-label={`Homes and land in ${town.name}`}>
+        <section className="fdv-box" aria-label={`Homes and land in ${town.name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Homes and land for sale in {town.name}.</h2>
-            <p>Browse the homes and land listed across Sri Lanka, direct from developers and builders.</p>
+            <p>Nothing is listed in {town.name} yet. Here is what is for sale close by.</p>
           </div>
           <p data-reveal>
-            LankaNewHomes lists new homes and land for sale across Sri Lanka, direct from developers and builders. Browse{" "}
-            <Link href="/projects">new homes for sale</Link>, <Link href="/land">land for sale</Link> or the{" "}
-            <Link href="/neighborhoods">area guides</Link> to see what is listed in and around {town.name}, in {town.district} district.
+            No new homes or land are listed in {town.name} at the moment.
+            {districtCount ? (
+              <> {districtCount.total} {districtCount.total === 1 ? "listing is" : "listings are"} for sale elsewhere in {town.district} district:{" "}
+                <Link href={postalDistrictPath(town.districtSlug)}>see the {town.district} district listings</Link>.</>
+            ) : null}
+            {closestWithListings ? (
+              <> The closest town with listings is{" "}
+                <Link href={postalTownPath(closestWithListings.town)}>{closestWithListings.town.name}</Link>, about {closestWithListings.km < 1 ? "1" : Math.round(closestWithListings.km)} km away, with {describeCount(nearbyCounts.get(closestWithListings.town.name)!)}.</>
+            ) : null}
+            {" "}You can also browse <Link href="/projects">all new homes for sale</Link>, <Link href="/land">all land for sale</Link> or the{" "}
+            <Link href="/neighborhoods">area guides</Link>.
           </p>
         </section>
       )}
