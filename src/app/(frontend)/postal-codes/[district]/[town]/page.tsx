@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTownPath } from "@/lib/postal-codes";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
+import { getTownListings, type TownListings } from "@/lib/postal-listings";
+import { ListingGridCard } from "@/components/marketplace/listing-page";
 
 // "<Town> postal code" (2026-11-24). Everything on the page comes from the static Sri Lanka Post town list
 // (src/lib/postal-codes.ts). The page itself reads NOTHING from the database, on purpose: there are about 2,000 of these, and a
@@ -10,6 +12,8 @@ import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo"
 // Pages are built the first time they are visited and then kept.
 
 type Props = { params: Promise<{ district: string; town: string }> };
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return [];
@@ -36,6 +40,9 @@ export default async function PostalTownPage({ params }: Props) {
   const codes = formatCodes(town);
   const plural = town.codes.length > 1;
   const nearby = nearestTowns(town, 12);
+  // Listings in this town (2026-12-13). A failed read must never break a postal code page, so it falls back to "none".
+  const listings: TownListings = await getTownListings(town.name).catch(() => ({ projects: [], lands: [], projectTotal: 0, landTotal: 0 }));
+  const hasListings = listings.projects.length + listings.lands.length > 0;
   const hasMap = Boolean(town.latitude && town.longitude);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${town.latitude},${town.longitude}`;
 
@@ -122,11 +129,38 @@ export default async function PostalTownPage({ params }: Props) {
       <section className="fdv-box fdv-box--cream" aria-label={`Homes and land in ${town.name}`}>
         <div className="wdx-section-head" data-reveal>
           <h2>Homes and land for sale in {town.name}.</h2>
+          {hasListings ? <p>{listings.projectTotal + listings.landTotal} listed in {town.name}</p> : null}
         </div>
-        <p data-reveal>
-          LankaNewHomes lists new homes and land for sale across Sri Lanka, direct from developers and builders. Browse{" "}
+        {listings.projects.length > 0 ? (
+          <div data-reveal>
+            <h3>New homes in {town.name} ({listings.projectTotal})</h3>
+            <div className="home-card-grid developer-projects-grid listing-carousel">
+              {listings.projects.map((project) => (
+                <ListingGridCard key={project.slug} project={project} />
+              ))}
+            </div>
+            {listings.projectTotal > listings.projects.length ? (
+              <p><Link href={`/projects?location=${encodeURIComponent(town.name)}`}>See all {listings.projectTotal} new homes in {town.name}</Link></p>
+            ) : null}
+          </div>
+        ) : null}
+        {listings.lands.length > 0 ? (
+          <div data-reveal style={{ marginTop: listings.projects.length > 0 ? 32 : 0 }}>
+            <h3>Land for sale in {town.name} ({listings.landTotal})</h3>
+            <div className="home-card-grid developer-projects-grid listing-carousel">
+              {listings.lands.map((plot) => (
+                <ListingGridCard key={plot.slug} project={plot} basePath="/land" />
+              ))}
+            </div>
+            {listings.landTotal > listings.lands.length ? (
+              <p><Link href={`/land?location=${encodeURIComponent(town.name)}`}>See all {listings.landTotal} land listings in {town.name}</Link></p>
+            ) : null}
+          </div>
+        ) : null}
+        <p data-reveal style={{ marginTop: hasListings ? 24 : 0 }}>
+          {hasListings ? "More" : "LankaNewHomes lists new homes and land for sale across Sri Lanka, direct from developers and builders. Browse"}{" "}
           <Link href="/projects">new homes for sale</Link>, <Link href="/land">land for sale</Link> or the{" "}
-          <Link href="/neighborhoods">area guides</Link> to see what is listed in and around {town.name}, in {town.district} district.
+          <Link href="/neighborhoods">area guides</Link>{hasListings ? ` around ${town.name}, in ${town.district} district.` : ` to see what is listed in and around ${town.name}, in ${town.district} district.`}
         </p>
       </section>
     </div>

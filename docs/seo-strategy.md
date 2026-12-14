@@ -480,7 +480,8 @@ Built: the 3 project pages and 8 land town pages marked 2026-11-24 above. Checke
 Why: with domain authority 1 the "for sale" keywords are slow to win, but these are very low difficulty and the site already showed for
 "nawala zip code" and "bokundara postal code" with no code on the page. Data: `src/data/cities.json` (Sri Lanka Post town list, the same
 one the listing forms use), read through `src/lib/postal-codes.ts`; nothing is typed by hand. Area guides now show a "Postal code" chip.
-Town pages are built on first visit and cached for an hour. All are in the sitemap. Linked from the footer and the menu.
+Town pages are built on first visit and cached for an hour. All are in the sitemap.
+2026-12-13 (owner: "add listings to postal that match to it"): town pages now show up to 6 new homes and 6 land listings that match the town (city, or one whole comma part of the location; "Colombo 05" = "Colombo 5"), with a "See all N" link; towns with none keep the plain text. District pages show up to 6 of each in the district and an "N listings" note on each town card. Code: `src/lib/postal-listings.ts` reads only a small shared index (slug, city, district, location; cached 5 min) and then just the few matching listings, so the ~2,000 pages do not load every listing. Linked from the footer and the menu.
 
 Also 2026-11-24: `/construction-companies` title is now "Construction Companies & Building Contractors in Sri Lanka" ("building contractors
 sri lanka" 1,900/mo, page was at position 10; "construction company sri lanka" 2,400).

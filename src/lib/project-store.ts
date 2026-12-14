@@ -187,3 +187,12 @@ export async function createProject(input: Partial<Project> & { name: string; de
 
   return getProjectBySlugRaw(slug);
 }
+
+// A few published projects by slug (postal code town pages show up to six): one small query instead of loading every project.
+export async function getProjectsBySlugs(slugs: string[]): Promise<Project[]> {
+  if (!slugs.length) return [];
+  const { data, error } = await retryQuery(() => supabaseAdmin.from("projects").select("slug, data, created_at").in("slug", slugs));
+  if (error) throw new Error(`Failed to load projects: ${error.message}`);
+  const bySlug = new Map((data ?? []).map((row) => [row.slug as string, rowToProject(row as ProjectRow)]));
+  return slugs.map((slug) => bySlug.get(slug)).filter((project): project is Project => Boolean(project) && isPublished(project as Project));
+}

@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalDistrict, postalDistrictPath, postalDistricts, postalTownPath } from "@/lib/postal-codes";
+import { getDistrictListings, getTownListingCounts, type TownListings } from "@/lib/postal-listings";
+import { ListingGridCard } from "@/components/marketplace/listing-page";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Every town's postal code in one district (2026-11-24). Static data, see src/lib/postal-codes.ts.
 type Props = { params: Promise<{ district: string }> };
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return postalDistricts.map((district) => ({ district: district.slug }));
@@ -32,6 +36,13 @@ export default async function PostalDistrictPage({ params }: Props) {
   const main = district.towns.find((town) => town.slug === district.slug);
   const codes = district.towns.flatMap((town) => town.codes).sort();
   const others = postalDistricts.filter((other) => other.province === district.province && other.slug !== district.slug);
+  // Listings in this district (2026-12-13). A failed read must never break the page, so it falls back to "none".
+  const empty: TownListings = { projects: [], lands: [], projectTotal: 0, landTotal: 0 };
+  const [listings, townCounts] = await Promise.all([
+    getDistrictListings(district.name).catch(() => empty),
+    getTownListingCounts(district.towns.map((town) => town.name)).catch(() => new Map<string, number>()),
+  ]);
+  const hasListings = listings.projects.length + listings.lands.length > 0;
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: "/postal-codes" }, { label: `${district.name} district`, href: postalDistrictPath(district.slug) }]);
 
   return (
@@ -62,11 +73,42 @@ export default async function PostalDistrictPage({ params }: Props) {
           {district.towns.map((town) => (
             <Link key={town.slug} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
               <h3>{town.name}</h3>
-              <p>Postal code {formatCodes(town)}</p>
+              <p>Postal code {formatCodes(town)}{townCounts.get(town.name) ? ` · ${townCounts.get(town.name)} ${townCounts.get(town.name) === 1 ? "listing" : "listings"}` : ""}</p>
             </Link>
           ))}
         </div>
       </section>
+
+      {hasListings ? (
+        <section className="fdv-box fdv-box--cream" aria-label={`Homes and land for sale in ${district.name} district`}>
+          <div className="wdx-section-head" data-reveal>
+            <h2>Homes and land for sale in {district.name} district.</h2>
+            <p>{listings.projectTotal + listings.landTotal} listed. Towns with listings show the count above.</p>
+          </div>
+          {listings.projects.length > 0 ? (
+            <div data-reveal>
+              <h3>New homes ({listings.projectTotal})</h3>
+              <div className="home-card-grid developer-projects-grid listing-carousel">
+                {listings.projects.map((project) => (
+                  <ListingGridCard key={project.slug} project={project} />
+                ))}
+              </div>
+              {listings.projectTotal > listings.projects.length ? <p><Link href={`/projects?location=${encodeURIComponent(district.name)}`}>See all {listings.projectTotal} new homes in {district.name}</Link></p> : null}
+            </div>
+          ) : null}
+          {listings.lands.length > 0 ? (
+            <div data-reveal style={{ marginTop: listings.projects.length > 0 ? 32 : 0 }}>
+              <h3>Land for sale ({listings.landTotal})</h3>
+              <div className="home-card-grid developer-projects-grid listing-carousel">
+                {listings.lands.map((plot) => (
+                  <ListingGridCard key={plot.slug} project={plot} basePath="/land" />
+                ))}
+              </div>
+              {listings.landTotal > listings.lands.length ? <p><Link href={`/land?location=${encodeURIComponent(district.name)}`}>See all {listings.landTotal} land listings in {district.name}</Link></p> : null}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="fdv-box fdv-box--cream" aria-label={`About ${district.name} postal codes`}>
         <div className="wdx-section-head" data-reveal>

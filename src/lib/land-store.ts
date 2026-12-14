@@ -135,3 +135,12 @@ export async function createLand(input: Partial<Land> & { title: string }) {
 
   return getLandBySlug(slug);
 }
+
+// A few lands by slug (postal code town pages show up to six): one small query instead of loading every land with its plots.
+export async function getLandsBySlugs(slugs: string[]): Promise<Land[]> {
+  if (!slugs.length) return [];
+  const { data, error } = await retryQuery(() => baseQuery().in("slug", slugs));
+  if (error) throw new Error(`Failed to load lands: ${error.message}`);
+  const bySlug = new Map((data ?? []).map((row) => [row.slug as string, rowToLand(row as LandRow)]));
+  return slugs.map((slug) => bySlug.get(slug)).filter((land): land is Land => Boolean(land));
+}
