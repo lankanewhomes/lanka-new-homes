@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const main = district.towns.find((town) => town.slug === district.slug);
   return withSocial({
     title: `${district.name} Postal Codes: All ${district.towns.length} Towns in ${district.name} District`,
-    description: `Postal codes (zip codes) of all ${district.towns.length} towns in ${district.name} district, ${district.province} Province, Sri Lanka${main ? `. The postal code of ${main.name} town is ${formatCodes(main)}` : ""}. Listed A to Z.`,
+    description: `Postal codes (zip codes) of all ${district.towns.length} towns in ${district.name} district, ${district.province} Province, Sri Lanka${main ? `. The postal code of ${main.name} town is ${formatCodes(main)}` : ""}. Towns with homes or land for sale are listed first, then the rest A to Z.`,
     alternates: { canonical: path },
   }, { path });
 }

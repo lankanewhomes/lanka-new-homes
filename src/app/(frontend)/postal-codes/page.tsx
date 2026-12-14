@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { POPULAR_POSTAL_TOWNS, formatCodes, getPostalTown, postalDistrictPath, postalDistricts, postalTownPath, postalTowns, type PostalTown } from "@/lib/postal-codes";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
-import { describeCount, getDistrictListingCounts, type TownCount } from "@/lib/postal-listings";
+import { describeCount, getDistrictListingCounts, getTownListingCounts, type TownCount } from "@/lib/postal-listings";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Hub for the postal code pages (2026-11-24). Static data, see src/lib/postal-codes.ts.
@@ -22,6 +22,8 @@ export default async function PostalCodesHubPage() {
   const popular = POPULAR_POSTAL_TOWNS.map(([district, town]) => getPostalTown(district, town)).filter((town): town is PostalTown => Boolean(town));
   const colombo = postalDistricts.find((district) => district.slug === "colombo");
   const colomboCity = (colombo?.towns ?? []).filter((town) => /^Colombo \d+$/.test(town.name));
+  // Listing counts on the town cards too (owner 2026-12-14). A failed read falls back to no counts.
+  const townCounts = await getTownListingCounts([...popular, ...colomboCity].map((town) => town.name)).catch(() => new Map<string, TownCount>());
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: PATH }]);
 
   return (
@@ -70,6 +72,7 @@ export default async function PostalCodesHubPage() {
             <Link key={postalTownPath(town)} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
               <h3>{town.name}</h3>
               <p>Postal code {formatCodes(town)} · {town.district} district</p>
+              {townCounts.get(town.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(townCounts.get(town.name)!)}</p> : null}
             </Link>
           ))}
         </div>
@@ -86,6 +89,7 @@ export default async function PostalCodesHubPage() {
               <Link key={town.slug} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
                 <h3>{town.name}</h3>
                 <p>Postal code {formatCodes(town)}</p>
+                {townCounts.get(town.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(townCounts.get(town.name)!)}</p> : null}
               </Link>
             ))}
           </div>
