@@ -48,7 +48,7 @@ export default async function PostalDistrictPage({ params }: Props) {
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: "/postal-codes" }, { label: `${district.name} district`, href: postalDistrictPath(district.slug) }]);
 
   return (
-    <div className="fdv-page">
+    <div className="fdv-page postal-page">
       <script {...jsonLdScriptProps(breadcrumb)} />
       <section className="fdv-hero fdv-hero--split" aria-label={`${district.name} district postal codes`}>
         <div className="fdv-hero-split-inner">

@@ -75,7 +75,7 @@ export default async function PostalTownPage({ params }: Props) {
   };
 
   return (
-    <div className="fdv-page">
+    <div className="fdv-page postal-page">
       <script {...jsonLdScriptProps(breadcrumb)} />
       <script {...jsonLdScriptProps(place)} />
       <section className="fdv-hero fdv-hero--split" aria-label={`${town.name} postal code`}>

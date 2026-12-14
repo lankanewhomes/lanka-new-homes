@@ -22136,20 +22136,20 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
   }
 }
 
-/* Postal code pages: the new homes and land listing sections copy the home page's "New listings" (mint #dfeae8, teal box lines) and
-   "Land for sale" (sage #e8ede2, green box lines) boxes, including the box grid sized so exactly 5 squares span the box width
-   (owner 2026-12-14: "you didn't add the lines like what's on the home page"). The fade-out mask comes from .fdv-box::before. */
-.fdv-page .fdv-box--home-new,
-.fdv-page .fdv-box--home-land { --nl-cell: calc(min(1280px, 100vw - 32px) / 5); }
-.fdv-page .fdv-box--home-new { background: #dfeae8; }
-.fdv-page .fdv-box--home-land { background: #e8ede2; }
-.fdv-page .fdv-box--home-new::before {
+/* Postal code district and town pages (not the hub, which keeps its own gray/sage/cream/lilac boxes): every box under the hero uses the home page's lined boxes, so the background is the same
+   everywhere (owner 2026-12-14: "lets be constant with the bg for all postal codes"). They alternate like the home page: mint #dfeae8 with
+   teal box lines ("New listings"), then sage #e8ede2 with green box lines ("Land for sale"). The grid is sized so 5 squares span the box
+   width; the fade-out mask comes from .fdv-box::before. Boxes are the 2nd, 3rd, 4th... section, the hero being the 1st. */
+.fdv-page.postal-page > .fdv-box { --nl-cell: calc(min(1280px, 100vw - 32px) / 5); }
+.fdv-page.postal-page > .fdv-box:nth-of-type(even) { background: #dfeae8; }
+.fdv-page.postal-page > .fdv-box:nth-of-type(odd) { background: #e8ede2; }
+.fdv-page.postal-page > .fdv-box:nth-of-type(even)::before {
   background-image:
     repeating-linear-gradient(0deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(40, 100, 96, 0.22) calc(var(--nl-cell) - 1px) var(--nl-cell)),
     repeating-linear-gradient(90deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(40, 100, 96, 0.22) calc(var(--nl-cell) - 1px) var(--nl-cell));
   background-size: auto;
 }
-.fdv-page .fdv-box--home-land::before {
+.fdv-page.postal-page > .fdv-box:nth-of-type(odd)::before {
   background-image:
     repeating-linear-gradient(0deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(85, 115, 75, 0.2) calc(var(--nl-cell) - 1px) var(--nl-cell)),
     repeating-linear-gradient(90deg, transparent 0 calc(var(--nl-cell) - 1px), rgba(85, 115, 75, 0.2) calc(var(--nl-cell) - 1px) var(--nl-cell));
