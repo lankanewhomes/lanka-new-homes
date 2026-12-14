@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, Info, ListOrdered, MapPin, Star, type LucideIcon } from "lucide-react";
+import { Compass, ListOrdered, MapPin, Star, type LucideIcon } from "lucide-react";
 import { QuickjumpBar, type QuickjumpItem } from "./quickjump-bar";
 
 // The New homes and Land icons are the site menu's own (MobileHomeIcon / MobileLandIcon in components.tsx, same paths), so the tabs match
@@ -34,7 +34,6 @@ export function PostalQuickjump({ page, hasHomes = false, hasLand = false }: { p
     items.push({ href: "#towns", label: "Towns", icon: MapPin });
   }
   if (page === "town") {
-    items.push({ href: "#at-a-glance", label: "At a glance", icon: Info });
     items.push({ href: "#nearby", label: "Nearby codes", icon: Compass });
   }
   return <QuickjumpBar items={items} gateSelector=".fdv-hero" />;

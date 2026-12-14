@@ -105,6 +105,23 @@ export default async function PostalTownPage({ params }: Props) {
         </section>
       )}
 
+      {nearby.length > 0 ? (
+        <section className="fdv-box fdv-box--sage" id="nearby" aria-label={`Postal codes near ${town.name}`}>
+          <div className="wdx-section-head" data-reveal>
+            <h2>Postal codes near {town.name}.</h2>
+            <p>The closest towns, nearest first</p>
+          </div>
+          <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
+            {nearby.map(({ town: other, km }) => (
+              <Link key={postalTownPath(other)} href={postalTownPath(other)} className="fdv-box-card fdv-box-card-link">
+                <h3>{other.name}</h3>
+                <p>Postal code {formatCodes(other)} · about {km < 1 ? "1" : Math.round(km)} km away</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="fdv-box fdv-box--gray" id="at-a-glance" aria-label={`${town.name} at a glance`}>
         <div className="wdx-section-head" data-reveal>
           <h2>{town.name} at a glance.</h2>
@@ -124,24 +141,6 @@ export default async function PostalTownPage({ params }: Props) {
           {hasMap ? <> <a href={mapUrl} target="_blank" rel="noopener noreferrer">See {town.name} on Google Maps</a>.</> : null}
         </p>
       </section>
-
-      {nearby.length > 0 ? (
-        <section className="fdv-box fdv-box--sage" id="nearby" aria-label={`Postal codes near ${town.name}`}>
-          <div className="wdx-section-head" data-reveal>
-            <h2>Postal codes near {town.name}.</h2>
-            <p>The closest towns, nearest first</p>
-          </div>
-          <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-            {nearby.map(({ town: other, km }) => (
-              <Link key={postalTownPath(other)} href={postalTownPath(other)} className="fdv-box-card fdv-box-card-link">
-                <h3>{other.name}</h3>
-                <p>Postal code {formatCodes(other)} · about {km < 1 ? "1" : Math.round(km)} km away</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
     </div>
   );
 }
