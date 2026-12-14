@@ -4548,7 +4548,7 @@ export function Footer() {
           </Link>
           <Link href="/for-developers" className="footer-cta">List your project</Link>
         </div>
-        <p className="footer-tagline">Find new homes, apartments and land for sale across Sri Lanka — with floor plans, pricing and developer details in one place.</p>
+        <p className="footer-tagline">Discover new homes and land for sale across Sri Lanka, all in one place.</p>
         <div className="footer-social-row" role="group" aria-label="Follow LankaNewHomes">
           <div className="footer-follow-buttons">
             <a href="https://www.instagram.com/lankanewhomes/" target="_blank" rel="noopener noreferrer" className="footer-follow-button" aria-label="Follow LankaNewHomes on Instagram">
