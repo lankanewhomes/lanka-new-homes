@@ -3041,4 +3041,4 @@ the header instead of the old small dropdown.
   | "{Town} at a glance" facts | `fdv-box--glance` | cream `#f7f1e6`, fine grid |
   | "About … postal codes" | `fdv-box--about` | lilac `#f1ecf3`, fine grid |
   "See all N …" links under the listing boxes are `.featured-listings-button` buttons. Do not use `--sage`, `--cream` or `--lilac` on a postal page; pick the row above.
-- Listing cards on postal code pages (owner 2026-12-15): the status badge (Now Selling, Sold Out, Move in now...) is NOT on the photo; it sits on top of the title, in the badge row above it (`statusAboveTitle` on `ListingGridCard`). Other pages keep the badge on the photo.
+- Listing cards on postal code pages (owner 2026-12-15): the status badge (Now Selling, Sold Out, Move in now...) is NOT on the photo; it sits under the title on the same line as the price or the "Contact for pricing" badge (`statusBelowTitle` on `ListingGridCard`, `.listing-grid-card-status-row`). Other pages keep the badge on the photo.
