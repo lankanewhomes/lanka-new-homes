@@ -3,6 +3,8 @@ import { PartnerDirectoryPage } from "@/components/marketplace/partner-directory
 import { getAllConstructionCompanies } from "@/lib/construction-company-store";
 import type { ConstructionCompany } from "@/types";
 import { withSocial } from "@/lib/seo";
+import { ConstructionDirectoryGuide } from "@/components/marketplace/construction-directory-guide";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd, jsonLdScriptProps } from "@/lib/seo";
 import { FeaturedSlot } from "@/components/featured/featured-slot";
 
 export const revalidate = 60;
@@ -10,21 +12,21 @@ export const revalidate = 60;
 // Title and text use both "construction companies" and "building contractors" (Ubersuggest, Sri Lanka, 2026-11-24: "building
 // contractors sri lanka" 1,900 a month, this page at position 10; "construction company sri lanka" 2,400).
 export const metadata: Metadata = withSocial({
-  title: "Construction Companies & Building Contractors in Sri Lanka",
-  description: "Construction companies and house building contractors in Sri Lanka: builders for new homes, pools and renovations, with profiles and contact details, listed A to Z.",
+  title: "Construction Companies & Building Contractors",
+  description: "Construction companies and building contractors in Sri Lanka: builders for new homes, pools and renovations, with profiles, FAQs and contact details.",
   alternates: {
     canonical: "/construction-companies",
   },
   openGraph: {
-    title: "Construction Companies & Building Contractors in Sri Lanka",
-    description: "Construction companies and house building contractors in Sri Lanka: builders for new homes, pools and renovations, with profiles and contact details, listed A to Z.",
+    title: "Construction Companies & Building Contractors",
+    description: "Construction companies and building contractors in Sri Lanka: builders for new homes, pools and renovations, with profiles, FAQs and contact details.",
     url: "/construction-companies",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Construction Companies & Building Contractors in Sri Lanka",
-    description: "Construction companies and house building contractors in Sri Lanka: builders for new homes, pools and renovations, with profiles and contact details, listed A to Z.",
+    title: "Construction Companies & Building Contractors",
+    description: "Construction companies and building contractors in Sri Lanka: builders for new homes, pools and renovations, with profiles, FAQs and contact details.",
   },
 }, { path: "/construction-companies" });
 
@@ -45,6 +47,10 @@ export default async function ConstructionCompaniesPage() {
     }, new Map<string, ConstructionCompany>()).values(),
   ).sort((a, b) => a.name.localeCompare(b.name));
 
+  // Same structured data as /projects: the list of companies and the breadcrumb (owner request 2026-12-15).
+  const itemListJsonLd = buildItemListJsonLd(companies.map((company) => ({ name: company.name, url: `/construction-companies/${company.slug}` })));
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Construction Companies" }]);
+
   return (
     <PartnerDirectoryPage
       title="Construction companies in Sri Lanka."
@@ -53,6 +59,13 @@ export default async function ConstructionCompaniesPage() {
       nounPlural="construction companies"
       basePath="/construction-companies"
       entries={companies}
+      afterDirectory={
+        <>
+          <script {...jsonLdScriptProps(itemListJsonLd)} />
+          <script {...jsonLdScriptProps(breadcrumbJsonLd)} />
+          <ConstructionDirectoryGuide companies={companies} />
+        </>
+      }
       featuredSlot={<FeaturedSlot placement="directory-construction" heading="Featured projects." subheading="Sponsored new-home projects." context={{ limit: 4 }} />}
       about={{
         title: "About the construction company directory.",

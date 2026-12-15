@@ -29,6 +29,7 @@ export function PartnerDirectoryPage({
   layout = "cards",
   children,
   featuredSlot,
+  afterDirectory,
 }: {
   title: string;
   intro: string;
@@ -43,6 +44,8 @@ export function PartnerDirectoryPage({
   children?: React.ReactNode;
   /** Paid Featured block pinned right under the hero (server-rendered by the page). */
   featuredSlot?: React.ReactNode;
+  /** Extra written sections under the directory grid, above the link buttons (e.g. the construction guide and FAQ). */
+  afterDirectory?: React.ReactNode;
 }) {
   const LETTER_GROUPS = [
     { label: "A – F", test: (l: string) => l >= "A" && l <= "F" },
@@ -119,6 +122,8 @@ export function PartnerDirectoryPage({
           <p data-reveal>No {nounPlural} listed yet.</p>
         )}
       </section>
+
+      {afterDirectory}
 
       <SeoLinkButtons heading="Keep exploring" links={related.map((link) => ({ label: link.label, href: link.href }))} />
     </div>
