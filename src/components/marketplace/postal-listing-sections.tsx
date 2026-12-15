@@ -24,7 +24,7 @@ export function PostalListingSections({ name, listings }: { name: string; listin
           </div>
           <div className="home-card-grid developer-projects-grid listing-carousel" data-reveal>
             {listings.projects.map((project) => (
-              <ListingGridCard key={project.slug} project={project} statusBelowTitle />
+              <ListingGridCard key={project.slug} project={project} />
             ))}
           </div>
           {listings.projectTotal > listings.projects.length ? (
@@ -45,7 +45,7 @@ export function PostalListingSections({ name, listings }: { name: string; listin
           </div>
           <div className="home-card-grid developer-projects-grid listing-carousel" data-reveal>
             {listings.lands.map((plot) => (
-              <ListingGridCard key={plot.slug} project={plot} basePath="/land" statusBelowTitle />
+              <ListingGridCard key={plot.slug} project={plot} basePath="/land" />
             ))}
           </div>
           {listings.landTotal > listings.lands.length ? (

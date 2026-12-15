@@ -207,7 +207,7 @@ function FilterPill({ label, options, value, onChange }: { label: string; option
   );
 }
 
-export function ListingGridCard({ project, basePath = "/projects", featured, statusBelowTitle }: { project: Project; basePath?: string; /** Postal code pages: the status badge (Now Selling, Sold Out...) sits under the title beside the price / Contact for pricing badge instead of on the photo (owner 2026-12-15). */ statusBelowTitle?: boolean; /** Paid Featured placement: same card, plus a "Featured" badge on the photo (and the developer logo for Premium and Elite). */ featured?: { tier: FeaturedTier; logo?: string; hasVideo?: boolean; developerName?: string; label?: string; /** One selling line under the price: the listing's own first highlight (never invented). */ line?: string } }) {
+export function ListingGridCard({ project, basePath = "/projects", featured }: { project: Project; basePath?: string; /** Paid Featured placement: same card, plus a "Featured" badge on the photo (and the developer logo for Premium and Elite). */ featured?: { tier: FeaturedTier; logo?: string; hasVideo?: boolean; developerName?: string; label?: string; /** One selling line under the price: the listing's own first highlight (never invented). */ line?: string } }) {
   const { saved, toggle } = useSavedListing(project.slug);
   const { t, tPrice } = useListingT();
   const isLand = basePath === "/land";
@@ -242,16 +242,6 @@ export function ListingGridCard({ project, basePath = "/projects", featured, sta
     setPhotoIndex((index) => (index + 1) % photos.length);
   };
 
-  const statusBadge = (
-    <span className={`listing-grid-card-status ${statusBadgeClass(statusPillLabel(project))}${isSoldOutProject(project) ? " listing-grid-card-status-sold-out" : ""}${statusBelowTitle ? " is-below-title" : ""}`}>{t(statusPillLabel(project))}</span>
-  );
-  const priceLine = (
-    <p className="listing-grid-card-price">
-      {isLand
-        ? (hasLandSize ? tPrice(`From ${project.floorAreaRange}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)
-        : (hasPrice ? tPrice(`From ${formatLkr(project.startingPriceLkr)}`) : hidesContactPricing(project) ? null : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)}
-    </p>
-  );
   return (
     <article className={`listing-grid-card${isLand ? " is-land" : ""}`}>
       <Link href={href} className="listing-grid-card-media">
@@ -268,7 +258,7 @@ export function ListingGridCard({ project, basePath = "/projects", featured, sta
         ) : (
           <div className="listing-grid-card-image listing-grid-card-image-placeholder" aria-hidden="true" />
         )}
-        {statusBelowTitle ? null : statusBadge}
+        <span className={`listing-grid-card-status ${statusBadgeClass(statusPillLabel(project))}${isSoldOutProject(project) ? " listing-grid-card-status-sold-out" : ""}`}>{t(statusPillLabel(project))}</span>
         {featured ? (
           <span className="listing-grid-card-featured fp-badge">{featured.label ?? "Featured"}</span>
         ) : null}
@@ -323,7 +313,11 @@ export function ListingGridCard({ project, basePath = "/projects", featured, sta
           </div>
         ) : null}
         <Link href={href} className="listing-grid-card-name">{project.name}</Link>
-        {statusBelowTitle ? <div className="listing-grid-card-status-row">{statusBadge}{priceLine}</div> : priceLine}
+        <p className="listing-grid-card-price">
+          {isLand
+            ? (hasLandSize ? tPrice(`From ${project.floorAreaRange}`) : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)
+            : (hasPrice ? tPrice(`From ${formatLkr(project.startingPriceLkr)}`) : hidesContactPricing(project) ? null : <span className="badge-contact-pricing">{t("Contact for pricing")}</span>)}
+        </p>
         {featured?.line ? <p className="listing-grid-card-hook">{featured.line}</p> : null}
         <p className="listing-grid-card-agency">{project.developerName}</p>
         <p className="listing-grid-card-address">{project.location}</p>
