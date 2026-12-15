@@ -22190,3 +22190,7 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* Postal directory rows (owner 2026-12-15: "the 178 towns needs a different colour, like before"): the town count / postal code is muted gray, only the "N listings" part is green. */
 .nb-dir-group li em .pc-dir-detail { color: var(--fdv-muted); }
 .nb-dir-group li em .pc-dir-count { color: #2e7d4f; }
+
+/* Postal directory card sub-lines ("3 districts · 405 towns", "48 towns") are not listing counts, so they use the same muted gray as the
+   town / district counts in the rows, not green (owner 2026-12-15: "use same colours"). Listing counts stay green. */
+.postal-page .nb-dir-group-meta { color: var(--fdv-muted); }
