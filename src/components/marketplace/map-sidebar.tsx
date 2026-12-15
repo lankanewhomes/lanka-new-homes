@@ -3,21 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  Award,
-  Bell,
-  Building2,
-  GitCompare,
-  HardHat,
-  Heart,
-  History,
-  Home,
-  LandPlot,
-  Plus,
-  Sparkles,
-  Waves,
-  X,
-} from "lucide-react";
+import { Bell, GitCompare, Heart, History, Plus, X } from "lucide-react";
+import { IconBuildingSkyscraper, IconCrane, IconHome, IconWaveSine } from "@tabler/icons-react";
+import { MobileBuildingIcon, MobileHomeIcon, MobileLandIcon } from "@/components/marketplace/nav-icons";
 import { formatLkr } from "@/lib/format";
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 import { useCurrentUser } from "@/lib/use-current-user";
@@ -29,14 +17,16 @@ import type { Project } from "@/types";
 
 type PanelId = "saved" | "recents" | "alerts" | "compare";
 
-const QUICK_FILTERS: { label: string; href: string; icon: typeof Building2 }[] = [
-  { label: "New Listings", href: "/projects", icon: Sparkles },
-  { label: "Pre-Con", href: "/projects/pre-construction", icon: HardHat },
-  { label: "Residences", href: "/projects/branded-residences", icon: Award },
-  { label: "Villas", href: "/projects/villas", icon: Home },
-  { label: "Waterfront", href: "/projects/beachfront", icon: Waves },
-  { label: "Apartments", href: "/projects?type=Apartments", icon: Building2 },
-  { label: "Lands", href: "/land", icon: LandPlot },
+// Same thin one-stroke icons as the header nav (Homes, Land, Building); the shortcuts the nav has no icon for use Tabler at stroke 1.
+type RailIcon = (props: { className?: string }) => React.ReactNode;
+const QUICK_FILTERS: { label: string; href: string; icon: RailIcon }[] = [
+  { label: "New Listings", href: "/projects", icon: () => <MobileHomeIcon size={22} /> },
+  { label: "Pre-Con", href: "/projects/pre-construction", icon: () => <IconCrane size={22} stroke={1} color="#1f1f1f" aria-hidden="true" /> },
+  { label: "Residences", href: "/projects/branded-residences", icon: () => <IconBuildingSkyscraper size={22} stroke={1} color="#1f1f1f" aria-hidden="true" /> },
+  { label: "Villas", href: "/projects/villas", icon: () => <IconHome size={22} stroke={1} color="#1f1f1f" aria-hidden="true" /> },
+  { label: "Waterfront", href: "/projects/beachfront", icon: () => <IconWaveSine size={22} stroke={1} color="#1f1f1f" aria-hidden="true" /> },
+  { label: "Apartments", href: "/projects?type=Apartments", icon: () => <MobileBuildingIcon size={22} /> },
+  { label: "Lands", href: "/land", icon: () => <MobileLandIcon size={22} /> },
 ];
 
 function ProjectRow({ project, right }: { project: Project; right?: React.ReactNode }) {
@@ -257,7 +247,7 @@ export function MapSidebar({ basePath }: { basePath: string }) {
       <div className="map-sidebar-rail">
         {QUICK_FILTERS.map((filter) => (
           <Link key={filter.href} href={filter.href} className="map-sidebar-icon-btn" title={filter.label}>
-            <filter.icon className="h-5 w-5" aria-hidden="true" />
+            <filter.icon />
             <span>{filter.label}</span>
           </Link>
         ))}
