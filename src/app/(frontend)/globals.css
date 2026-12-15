@@ -22194,3 +22194,4 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* Postal directory card sub-lines ("3 districts · 405 towns", "48 towns") are not listing counts, so they use the same muted gray as the
    town / district counts in the rows, not green (owner 2026-12-15: "use same colours"). Listing counts stay green. */
 .postal-page .nb-dir-group-meta { color: var(--fdv-muted); }
+.nb-dir-group li em .pc-dir-count.is-none { color: var(--fdv-muted); }

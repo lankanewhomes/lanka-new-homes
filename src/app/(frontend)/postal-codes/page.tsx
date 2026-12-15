@@ -37,7 +37,13 @@ export default async function PostalCodesHubPage() {
         meta: `${districts.length} ${districts.length === 1 ? "district" : "districts"} · ${districts.reduce((sum, district) => sum + district.towns.length, 0).toLocaleString("en-US")} towns`,
         badge: listings,
         listings,
-        items: districts.map((district) => ({ href: postalDistrictPath(district.slug), name: `${district.name} district`, detail: `${district.towns.length} towns`, count: shortCount(districtCounts.get(district.name)), listed: Boolean(districtCounts.get(district.name)) })),
+        items: districts.map((district) => {
+          // "94 homes · 135 land", like the /neighborhoods rows (owner 2026-12-15: drop the town count).
+          const count = districtCounts.get(district.name);
+          const homes = count?.projects ?? 0;
+          const land = count?.lands ?? 0;
+          return { href: postalDistrictPath(district.slug), name: `${district.name} district`, count: `${homes} ${homes === 1 ? "home" : "homes"} · ${land} land`, listed: homes + land > 0 };
+        }),
       };
     })
     .sort((a, b) => b.listings - a.listings || a.label.localeCompare(b.label));
