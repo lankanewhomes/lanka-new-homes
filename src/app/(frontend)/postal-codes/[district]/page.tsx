@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalDistrict, postalDistrictPath, postalDistricts, postalTownPath } from "@/lib/postal-codes";
-import { getDistrictListings, getTownListingCounts, describeCount, type TownCount, type TownListings } from "@/lib/postal-listings";
+import { getDistrictListings, getTownListingCounts, type TownCount, type TownListings } from "@/lib/postal-listings";
+import { PostalList } from "@/components/marketplace/postal-list";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial } from "@/lib/seo";
@@ -74,15 +75,14 @@ export default async function PostalDistrictPage({ params }: Props) {
           <h2>Towns in {district.name} district{townCounts.size > 0 ? ", with listings first" : ", A to Z"}.</h2>
           <p>{district.towns.length} towns, each with its own postal code.{townCounts.size > 0 ? " Towns with homes and land for sale come first, with the number of listings." : ""}</p>
         </div>
-        <div className="fdv-box-grid fdv-box-grid--3">
-          {sortedTowns.map((town) => (
-            <Link key={town.slug} href={postalTownPath(town)} className="fdv-box-card fdv-box-card-link">
-              <h3>{town.name}</h3>
-              <p>Postal code {formatCodes(town)}</p>
-              {townCounts.get(town.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(townCounts.get(town.name)!)}</p> : null}
-            </Link>
-          ))}
-        </div>
+        <PostalList
+          columns={4}
+          searchLabel={`Search a town or postal code in ${district.name}`}
+          items={sortedTowns.map((town) => {
+            const count = townCounts.get(town.name);
+            return { href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined };
+          })}
+        />
       </section>
 
       <section className="fdv-box fdv-box--about" id="about" aria-label={`About ${district.name} postal codes`}>

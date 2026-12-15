@@ -6,6 +6,7 @@ import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial }
 import { describeCount, getDistrictListingCounts, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { getNeighborhoodForPostalTown } from "@/lib/postal-neighborhoods";
+import { PostalList } from "@/components/marketplace/postal-list";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 
 // "<Town> postal code" (2026-11-24). Everything on the page comes from the static Sri Lanka Post town list
@@ -135,15 +136,13 @@ export default async function PostalTownPage({ params }: Props) {
             <h2>Postal codes near {town.name}.</h2>
             <p>The closest towns. Towns with homes or land for sale come first, then the rest nearest first.</p>
           </div>
-          <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-            {nearby.map(({ town: other, km }) => (
-              <Link key={postalTownPath(other)} href={postalTownPath(other)} className="fdv-box-card fdv-box-card-link">
-                <h3>{other.name}</h3>
-                <p>Postal code {formatCodes(other)} · about {km < 1 ? "1" : Math.round(km)} km away</p>
-                {nearbyCounts.get(other.name) ? <p style={{ color: "#2e7d4f" }}>{describeCount(nearbyCounts.get(other.name)!)}</p> : null}
-              </Link>
-            ))}
-          </div>
+          <PostalList
+            columns={3}
+            items={nearby.map(({ town: other, km }) => {
+              const count = nearbyCounts.get(other.name);
+              return { href: postalTownPath(other), name: other.name, detail: `${formatCodes(other)} · ${km < 1 ? "1" : Math.round(km)} km`, count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined };
+            })}
+          />
         </section>
       ) : null}
 
