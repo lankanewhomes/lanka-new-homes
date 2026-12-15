@@ -85,7 +85,7 @@ export default async function PostalDistrictPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--cream" id="about" aria-label={`About ${district.name} postal codes`}>
+      <section className="fdv-box fdv-box--about" id="about" aria-label={`About ${district.name} postal codes`}>
         <div className="wdx-section-head" data-reveal>
           <h2>About postal codes in {district.name} district.</h2>
           <p>How the codes in {district.name} district work, and the other districts in the {district.province} Province.</p>

@@ -96,7 +96,7 @@ export default async function PostalCodesHubPage() {
         </section>
       ) : null}
 
-      <section className="fdv-box fdv-box--lilac" aria-label="About Sri Lanka postal codes">
+      <section className="fdv-box fdv-box--about" id="about" aria-label="About Sri Lanka postal codes">
         <div className="wdx-section-head" data-reveal>
           <h2>How postal codes work in Sri Lanka.</h2>
           <p>Every town has its own five-digit code, and the first digits show the area it belongs to.</p>

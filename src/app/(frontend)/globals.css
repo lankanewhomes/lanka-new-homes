@@ -22212,3 +22212,16 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     repeating-linear-gradient(90deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px);
   background-size: auto;
 }
+
+/* "About postal codes" boxes (district page "About {District} postal codes", hub "About Sri Lanka postal codes"): ONE background on every
+   postal code page, soft lilac #f1ecf3 with the fine grid texture, different from the gray boxes and the cream "at a glance" box
+   (owner 2026-12-15: "need a new bg ... be constant throughout the postal code sites"). Beats the all-gray .postal-page rule. */
+.fdv-page .fdv-box.fdv-box--about,
+.fdv-page.postal-page > .fdv-box.fdv-box--about { background: #f1ecf3; }
+.fdv-page .fdv-box.fdv-box--about::before,
+.fdv-page.postal-page > .fdv-box.fdv-box--about::before {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px),
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px);
+  background-size: auto;
+}

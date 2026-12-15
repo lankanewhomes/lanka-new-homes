@@ -3030,3 +3030,5 @@ the header instead of the old small dropdown.
   Use `fdv-box--glance` for any new fact-sheet box so it stays the same.
 - The "See all N new homes / land listings in {Town}" links under the postal listing sections are buttons, the same `.featured-listings-button`
   as the home page "View all new listings" (Ink `#1a1a1a`, square corners, Archivo 14px / 600, 48px high, ArrowUpRight icon).
+- Every "About … postal codes" box (district page, postal hub) uses `fdv-box--about`: soft lilac `#f1ecf3` with the fine grid texture, the same on
+  all postal code pages (owner 2026-12-15: "need a new bg ... be constant throughout the postal code sites").
