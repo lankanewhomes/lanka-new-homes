@@ -568,7 +568,7 @@ export const projectCategories: Record<string, ProjectCategory> = {
     path: "/projects/pre-construction",
     breadcrumbLabel: "Pre-Construction",
     breadcrumbs: [{ label: "Home", href: "/" }, { label: "New Projects", href: "/projects" }, { label: "Pre-Construction" }],
-    metaTitle: "Pre-Construction & Off-Plan Homes in Sri Lanka",
+    metaTitle: "Pre-Construction & Off-Plan Projects in Sri Lanka",
     metaDescription: "Upcoming and pre-construction projects in Sri Lanka: off-plan apartments and homes you can reserve early, with prices, floor plans, payment plans and developer details.",
     h1: "Upcoming & Pre-Construction Condo Projects in Sri Lanka",
     intro: "Get ahead of the market with upcoming condo projects and off-plan property in Sri Lanka. These pre-construction condos let you lock in early pricing and choose your unit before launch, with new project announcements added as developers release plans.",

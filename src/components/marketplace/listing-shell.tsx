@@ -39,6 +39,7 @@ export async function ProjectListingShell({
   featuredContext,
   topSlot,
   searchPage,
+  bottomSlot,
 }: {
   /** The /search results page: on phones the search box is hidden and only the results line and Map / Filters / Sort bar show. */
   searchPage?: boolean;
@@ -58,6 +59,8 @@ export async function ProjectListingShell({
   featuredContext?: SlotContext;
   /** Featured cards pinned above the results on a non-project listing (land). Project listings work theirs out below. */
   topSlot?: React.ReactNode;
+  /** Extra written content under the results and the link buttons (e.g. the pre-construction guide). */
+  bottomSlot?: React.ReactNode;
 }) {
   const itemListJsonLd = buildItemListJsonLd(projects.map((project) => ({ name: project.name, url: `${basePath}/${project.slug}` })));
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs);
@@ -96,6 +99,7 @@ export async function ProjectListingShell({
       <ListingPageBody projects={organic.map(slimForHome)} h1={h1} eyebrow={eyebrow} singularEyebrow={singularEyebrow} intro={intro} basePath={basePath} filterGroups={filterGroups} emptyStateText={emptyStateText} citySectionHeading={citySectionHeading} sponsored={sponsored} premiumPinSlugs={premiumPinSlugs} topSlot={pinned ?? topSlot} searchPage={searchPage} />
       {empty}
       {about ? <SeoLinkButtons links={linksFromParagraphs(about.paragraphs)} /> : null}
+      {bottomSlot}
     </div>
   );
 }
