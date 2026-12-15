@@ -4,6 +4,7 @@ import { getAllNeighborhoods } from "@/lib/neighborhood-store";
 import { getAllProjects } from "@/lib/project-store";
 import { getAllLands } from "@/lib/land-store";
 import { landsInArea } from "@/lib/area-lands";
+import { NeighborhoodDirectory, type DirectoryGroup } from "@/components/marketplace/neighborhood-directory";
 import { landDistricts } from "@/lib/land-seo-pages";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
@@ -41,6 +42,14 @@ export default async function NeighborhoodsHubPage() {
   }
   const groups = [...byGroup.entries()].sort(([a], [b]) => (a === GROUPS[0].label ? -1 : b === GROUPS[0].label ? 1 : a.localeCompare(b)));
 
+  const directoryGroups: DirectoryGroup[] = groups.map(([label, items]) => ({
+    id: `d-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+    label,
+    // Areas with listings first, then the rest A to Z.
+    items: [...items]
+      .sort((x, y) => (y.homes + y.plots > 0 ? 1 : 0) - (x.homes + x.plots > 0 ? 1 : 0) || x.area.name.localeCompare(y.area.name, "en", { numeric: true }))
+      .map(({ area, homes, plots }) => ({ slug: area.slug, name: area.name, homes, plots })),
+  }));
   const districts = landDistricts(lands);
   const totalHomes = rows.reduce((sum, row) => sum + row.homes, 0);
   const totalPlots = rows.reduce((sum, row) => sum + row.plots, 0);
@@ -65,25 +74,13 @@ export default async function NeighborhoodsHubPage() {
         </div>
       </section>
 
-      {/* Every area group box is the same gray with the dot texture, like the postal code pages (owner 2026-12-15: "make it like the postal codes cards"). */}
-      {groups.map(([label, items]) => (
-        <section key={label} className="fdv-box fdv-box--gray" aria-label={label}>
-          <div className="wdx-section-head" data-reveal>
-            <h2>{label}.</h2>
-            <p>{items.length} {items.length === 1 ? "area" : "areas"}</p>
-          </div>
-          <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-            {items.map(({ area, homes, plots }) => (
-              <Link key={area.slug} href={`/neighborhoods/${area.slug}`} className="fdv-box-card fdv-box-card-link">
-                <h3>{area.name}</h3>
-                <p style={homes + plots > 0 ? { color: "#2e7d4f" } : undefined}>
-                  {homes} new {homes === 1 ? "home" : "homes"} · {plots} land {plots === 1 ? "plot" : "plots"}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+      <section className="fdv-box fdv-box--gray" id="areas" aria-label="All areas">
+        <div className="wdx-section-head" data-reveal>
+          <h2>Browse all {rows.length} areas.</h2>
+          <p>Search, or jump to a district. Areas with listings come first in the list.</p>
+        </div>
+        <NeighborhoodDirectory groups={directoryGroups} />
+      </section>
       <section className="fdv-box fdv-box--cream" aria-label="Choosing an area">
         <div className="wdx-section-head" data-reveal>
           <h2>How to choose an area.</h2>
