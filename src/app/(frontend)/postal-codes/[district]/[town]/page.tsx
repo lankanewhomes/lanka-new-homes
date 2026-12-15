@@ -57,16 +57,6 @@ export default async function PostalTownPage({ params }: Props) {
   const closestWithListings = [...nearestTwelve].find(({ town: other }) => nearbyCounts.has(other.name));
   const hasListings = listings.projects.length + listings.lands.length > 0;
   const hasMap = Boolean(town.latitude && town.longitude);
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${town.latitude},${town.longitude}`;
-
-  const facts: { label: string; value: string }[] = [
-    { label: plural ? "Postal codes" : "Postal code", value: codes },
-    { label: "District", value: town.district },
-    { label: "Province", value: `${town.province} Province` },
-    ...(town.nameSi ? [{ label: "Name in Sinhala", value: town.nameSi }] : []),
-    ...(town.nameTa ? [{ label: "Name in Tamil", value: town.nameTa }] : []),
-    { label: "Country", value: "Sri Lanka" },
-  ];
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { label: "Home", href: "/" },
@@ -145,27 +135,6 @@ export default async function PostalTownPage({ params }: Props) {
           />
         </section>
       ) : null}
-
-      <section className="fdv-box fdv-box--glance" id="at-a-glance" aria-label={`${town.name} at a glance`}>
-        <div className="wdx-section-head" data-reveal>
-          <h2>{town.name} at a glance.</h2>
-          <p>The postal code of {town.name}, its district and province, and how to address post to it.</p>
-        </div>
-        <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-          {facts.map((fact) => (
-            <div key={fact.label} className="fdv-box-card">
-              <h3>{fact.value}</h3>
-              <p>{fact.label}</p>
-            </div>
-          ))}
-        </div>
-        <p data-reveal style={{ marginTop: 24 }}>
-          To address post to {town.name}, write the name and street, then <strong>{town.name}</strong> and the postal code{" "}
-          <strong>{town.codes[0]}</strong> on the next line, then Sri Lanka for post from overseas. Online forms that ask for a zip code
-          or postcode want the same five digits.
-          {hasMap ? <> <a href={mapUrl} target="_blank" rel="noopener noreferrer">See {town.name} on Google Maps</a>.</> : null}
-        </p>
-      </section>
     </div>
   );
 }
