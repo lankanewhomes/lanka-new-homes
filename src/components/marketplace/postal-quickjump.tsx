@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, ListOrdered, MapPin, Star, type LucideIcon } from "lucide-react";
+import { Compass, MapPin, Star, type LucideIcon } from "lucide-react";
 import { QuickjumpBar, type QuickjumpItem } from "./quickjump-bar";
 
 // The New homes and Land icons are the site menu's own (MobileBuildingIcon / MobileLandIcon in components.tsx, same paths: the phone menu's "New homes" building and "Land"), so the tabs match
@@ -28,7 +28,6 @@ export function PostalQuickjump({ page, hasHomes = false, hasLand = false, homeT
   if (page === "hub") {
     items.push({ href: "#districts", label: "Districts", icon: MapPin });
     items.push({ href: "#popular", label: "Most searched", icon: Star });
-    items.push({ href: "#colombo-zones", label: "Colombo 1 to 15", icon: ListOrdered });
   }
   if (page === "district") {
     items.push({ href: "#towns", label: "Towns", icon: MapPin });

@@ -48,10 +48,8 @@ export default async function PostalCodesHubPage() {
     })
     .sort((a, b) => b.listings - a.listings || a.label.localeCompare(b.label));
   const popular = POPULAR_POSTAL_TOWNS.map(([district, town]) => getPostalTown(district, town)).filter((town): town is PostalTown => Boolean(town));
-  const colombo = postalDistricts.find((district) => district.slug === "colombo");
-  const colomboCity = (colombo?.towns ?? []).filter((town) => /^Colombo \d+$/.test(town.name));
   // Listing counts on the town cards too (owner 2026-12-14). A failed read falls back to no counts.
-  const townCounts = await getTownListingCounts([...popular, ...colomboCity].map((town) => town.name)).catch(() => new Map<string, TownCount>());
+  const townCounts = await getTownListingCounts(popular.map((town) => town.name)).catch(() => new Map<string, TownCount>());
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: PATH }]);
 
   return (
@@ -94,21 +92,6 @@ export default async function PostalCodesHubPage() {
           items={popular.map((town) => ({ href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: shortCount(townCounts.get(town.name)) }))}
         />
       </section>
-
-      {colomboCity.length > 0 ? (
-        <section className="fdv-box fdv-box--gray" id="colombo-zones" aria-label="Colombo 1 to 15 postal codes">
-          <div className="wdx-section-head" data-reveal>
-            <h2>Colombo 1 to 15 postal codes.</h2>
-            <p>The postal code of each Colombo city zone. Open a zone to see its nearby codes and any homes and land for sale there.</p>
-          </div>
-          <PostalList
-            columns={3}
-            searchLabel="Search a Colombo zone, e.g. Colombo 5"
-            listedToggle
-            items={colomboCity.map((town) => ({ href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: shortCount(townCounts.get(town.name)) }))}
-          />
-        </section>
-      ) : null}
 
       <section className="fdv-box fdv-box--about" id="about" aria-label="About Sri Lanka postal codes">
         <div className="wdx-section-head" data-reveal>
