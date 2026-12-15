@@ -10010,7 +10010,7 @@ a.developer-profile-press-title {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   width: 60px;
   min-height: 44px;
   flex-shrink: 0;
@@ -10019,6 +10019,7 @@ a.developer-profile-press-title {
   background: transparent;
   color: #1f1f1f;
   font-size: 10px;
+  line-height: 1.15;
   font-weight: 500;
   text-align: center;
   text-decoration: none;
