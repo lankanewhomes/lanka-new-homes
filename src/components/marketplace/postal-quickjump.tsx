@@ -21,10 +21,10 @@ const NavLandIcon = (({ className, strokeWidth }: { className?: string; strokeWi
  * /web-design and /for-developers use. Which tabs show depends on the page and on whether it has homes or land listed, so a tab
  * never points at a section that is not there.
  */
-export function PostalQuickjump({ page, hasHomes = false, hasLand = false }: { page: "hub" | "district" | "town"; hasHomes?: boolean; hasLand?: boolean }) {
+export function PostalQuickjump({ page, hasHomes = false, hasLand = false, homeTotal, landTotal }: { page: "hub" | "district" | "town"; hasHomes?: boolean; hasLand?: boolean; /** Listing totals, shown in the tab like the neighbourhood page's "New homes (5)" (owner 2026-12-15). */ homeTotal?: number; landTotal?: number }) {
   const items: QuickjumpItem[] = [];
-  if (page !== "hub" && hasHomes) items.push({ href: "#new-homes", label: "New homes", icon: NavHomeIcon });
-  if (page !== "hub" && hasLand) items.push({ href: "#land-for-sale", label: "Land", icon: NavLandIcon });
+  if (page !== "hub" && hasHomes) items.push({ href: "#new-homes", label: homeTotal ? `New homes (${homeTotal})` : "New homes", icon: NavHomeIcon });
+  if (page !== "hub" && hasLand) items.push({ href: "#land-for-sale", label: landTotal ? `Land (${landTotal})` : "Land", icon: NavLandIcon });
   if (page === "hub") {
     items.push({ href: "#districts", label: "Districts", icon: MapPin });
     items.push({ href: "#popular", label: "Most searched", icon: Star });
