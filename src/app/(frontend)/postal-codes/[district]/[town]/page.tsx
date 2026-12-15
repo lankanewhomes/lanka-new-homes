@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTownPath } from "@/lib/postal-codes";
 import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial } from "@/lib/seo";
-import { describeCount, getDistrictListingCounts, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
+import { describeCount, listingsLabel, getDistrictListingCounts, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { getNeighborhoodForPostalTown } from "@/lib/postal-neighborhoods";
 import { PostalList } from "@/components/marketplace/postal-list";
@@ -140,7 +140,7 @@ export default async function PostalTownPage({ params }: Props) {
             columns={3}
             items={nearby.map(({ town: other, km }) => {
               const count = nearbyCounts.get(other.name);
-              return { href: postalTownPath(other), name: other.name, detail: `${formatCodes(other)} · ${km < 1 ? "1" : Math.round(km)} km`, count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined };
+              return { href: postalTownPath(other), name: other.name, detail: `${formatCodes(other)} · ${km < 1 ? "1" : Math.round(km)} km`, count: count ? listingsLabel(count) : undefined };
             })}
           />
         </section>

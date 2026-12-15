@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalDistrict, postalDistrictPath, postalDistricts, postalTownPath } from "@/lib/postal-codes";
-import { getDistrictListings, getTownListingCounts, type TownCount, type TownListings } from "@/lib/postal-listings";
+import { getDistrictListings, getTownListingCounts, listingsLabel, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalDirectory, type PostalDirGroup } from "@/components/marketplace/postal-directory";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
@@ -49,7 +49,7 @@ export default async function PostalDistrictPage({ params }: Props) {
   // Towns as cards like /neighborhoods: first a card of towns with listings (most first), then one card per letter, A to Z.
   const townItem = (town: (typeof sortedTowns)[number]) => {
     const count = townCounts.get(town.name);
-    return { href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined, listed: Boolean(count) };
+    return { href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: count ? listingsLabel(count) : undefined, listed: Boolean(count) };
   };
   const listedTowns = sortedTowns.filter((town) => townCounts.get(town.name));
   const byLetter = new Map<string, typeof sortedTowns>();

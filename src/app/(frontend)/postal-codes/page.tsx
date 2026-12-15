@@ -4,7 +4,7 @@ import { POPULAR_POSTAL_TOWNS, formatCodes, getPostalTown, postalDistrictPath, p
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalList } from "@/components/marketplace/postal-list";
 import { PostalDirectory, type PostalDirGroup } from "@/components/marketplace/postal-directory";
-import { getDistrictListingCounts, getTownListingCounts, type TownCount } from "@/lib/postal-listings";
+import { getDistrictListingCounts, listingsLabel, getTownListingCounts, type TownCount } from "@/lib/postal-listings";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Hub for the postal code pages (2026-11-24). Static data, see src/lib/postal-codes.ts.
@@ -17,7 +17,7 @@ export const metadata: Metadata = withSocial({ title: TITLE, description: DESCRI
 export const revalidate = 3600;
 
 // Compact rows (2026-12-15): "5 listings", the split is on the town page.
-const shortCount = (count?: TownCount) => (count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined);
+const shortCount = (count?: TownCount) => (count ? listingsLabel(count) : undefined);
 
 export default async function PostalCodesHubPage() {
   // Listings per district (2026-12-14). A failed read must never break the hub, so it falls back to "none".
@@ -42,7 +42,7 @@ export default async function PostalCodesHubPage() {
           const count = districtCounts.get(district.name);
           const homes = count?.projects ?? 0;
           const land = count?.lands ?? 0;
-          return { href: postalDistrictPath(district.slug), name: `${district.name} district`, count: `${homes} ${homes === 1 ? "home" : "homes"} · ${land} land`, listed: homes + land > 0 };
+          return { href: postalDistrictPath(district.slug), name: `${district.name} district`, count: listingsLabel(count), listed: homes + land > 0 };
         }),
       };
     })

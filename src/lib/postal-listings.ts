@@ -96,6 +96,12 @@ export async function getDistrictListingCounts(districtNames: string[]): Promise
 }
 
 /** "13 listings (5 projects, 8 land)" for a card. */
+/** "229 listings": the short count shown in the postal code rows (owner 2026-12-15: "how many listings is better"). Zero shows as "0 listings". */
+export function listingsLabel(count?: Pick<TownCount, "projects" | "lands">): string {
+  const total = (count?.projects ?? 0) + (count?.lands ?? 0);
+  return `${total} ${total === 1 ? "listing" : "listings"}`;
+}
+
 export function describeCount(count: TownCount): string {
   const parts = [count.projects > 0 ? `${count.projects} ${count.projects === 1 ? "project" : "projects"}` : "", count.lands > 0 ? `${count.lands} land` : ""].filter(Boolean);
   return `${count.total} ${count.total === 1 ? "listing" : "listings"} (${parts.join(", ")})`;
