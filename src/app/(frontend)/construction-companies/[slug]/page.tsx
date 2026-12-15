@@ -6,6 +6,8 @@ import { getAllLands } from "@/lib/land-store";
 import { getAllProjects } from "@/lib/project-store";
 import { getApprovedReviewsByEntity } from "@/lib/review-store";
 import { CompanyProfileDetailView } from "@/components/marketplace/company-profile-views";
+import { ProfileSeoSections } from "@/components/marketplace/profile-seo-sections";
+import { buildProfileSeo, profileMeta } from "@/lib/profile-seo";
 import { withSocial } from "@/lib/seo";
 
 // Regenerate at most once a minute so admin edits (e.g. status changes)
@@ -24,12 +26,17 @@ export async function generateMetadata({ params }: ConstructionCompanyPageProps)
   const company = await getConstructionCompanyBySlug(slug);
   if (!company) return { title: "Construction Company Not Found", robots: { index: false, follow: false } };
 
-  const title = `${company.name} Construction Company Profile`;
+  // Title and description come from the shared profile builder (src/lib/profile-seo.ts): our own wording, not the company's own text.
+  const [allProjects, allLands] = await Promise.all([getAllProjects(), getAllLands()]);
+  const { title, description } = profileMeta("construction-company", company, {
+    projects: allProjects.filter((project) => project.additionalBuilderSlugs?.includes(slug)).length,
+    lands: allLands.filter((land) => land.sellerType === "construction_company" && land.sellerSlug === slug).length,
+  });
   return withSocial({
     title,
-    description: company.description,
+    description,
     alternates: { canonical: `/construction-companies/${company.slug}` },
-    openGraph: { title, description: company.description, url: `/construction-companies/${company.slug}`, type: "profile", images: [{ url: company.logo, alt: company.name }] },
+    openGraph: { title, description, url: `/construction-companies/${company.slug}`, type: "profile", images: [{ url: company.logo, alt: company.name }] },
   });
 }
 
@@ -48,10 +55,12 @@ export default async function ConstructionCompanyPage({ params }: ConstructionCo
     .map(landToProjectShape);
   const projects = [...allProjects.filter((project) => project.additionalBuilderSlugs?.includes(slug)), ...companyLands];
   const reviews = await getApprovedReviewsByEntity("construction-company", slug);
+  const seo = buildProfileSeo("construction-company", company, projects, await getAllConstructionCompanies());
 
   return (
     <div className="developer-page">
       <CompanyProfileDetailView company={company} entityType="construction-company" entityLabel="Construction Company" projects={projects} reviews={reviews} />
+      <ProfileSeoSections kind="construction-company" name={company.name} seo={seo} />
     </div>
   );
 }

@@ -310,6 +310,7 @@ export function ProfileView({
 
         {tab === "projects" || tab === "lands" ? (
           <section className="developer-profile-communities">
+            <h2>{tab === "lands" ? `Land by ${entity.name}` : `Projects by ${entity.name}`}</h2>
 
             {statusCounts.length > 1 || statusFilter !== "all" || locations.length > 1 ? (
               <div className="developer-profile-filter-row">

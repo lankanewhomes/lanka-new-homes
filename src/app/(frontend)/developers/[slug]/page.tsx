@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SeoAboutBlock } from "@/components/marketplace/seo-about-block";
+import { ProfileSeoSections } from "@/components/marketplace/profile-seo-sections";
+import { buildProfileSeo, profileMeta } from "@/lib/profile-seo";
 import { notFound } from "next/navigation";
 import { DeveloperProfileView } from "@/components/marketplace/developer-profile-view";
 import { getFeaturedData } from "@/lib/featured/store";
@@ -9,7 +10,7 @@ import { landToProjectShape } from "@/lib/land-to-project";
 import { getAllLands } from "@/lib/land-store";
 import { getAllProjects } from "@/lib/project-store";
 import { getApprovedReviewsByDeveloperSlug } from "@/lib/review-store";
-import { toAbsoluteUrl, withSocial } from "@/lib/seo";
+import { withSocial } from "@/lib/seo";
 
 // Regenerate at most once a minute so admin edits (e.g. status changes)
 // show up without waiting for the next deploy.
@@ -40,11 +41,10 @@ export async function generateMetadata({ params }: DeveloperProfilePageProps): P
   const [projectsOfDeveloper, landsOfDeveloper] = await Promise.all([getAllProjects(), getAllLands()]);
   const projectCount = projectsOfDeveloper.filter((project) => project.developerSlug === developer.slug).length;
   const landCount = landsOfDeveloper.filter((land) => land.sellerSlug === developer.slug).length;
-  const intro = developer.description.replace(/\s+/g, " ").trim();
-  const found = [projectCount > 0 ? `${projectCount} ${projectCount === 1 ? "project" : "projects"}` : "", landCount > 0 ? `${landCount} land ${landCount === 1 ? "listing" : "listings"}` : ""].filter(Boolean).join(" and ");
-  const countLead = found ? `${found} by ${developer.name} in Sri Lanka: prices, floor plans and contact. ` : `${developer.name}, a Sri Lanka developer: profile, projects and contact. `;
-  const title = developer.seoTitle?.trim() || `${developer.name}: Projects, Prices & Contact`;
-  const description = developer.seoDescription?.trim() || `${countLead}${intro.length > Math.max(0, 160 - countLead.length) ? `${intro.slice(0, Math.max(40, 157 - countLead.length)).replace(/\s+\S*$/, "")}…` : intro}`;
+  // Title and description come from the shared profile builder (src/lib/profile-seo.ts): our own wording with the real listing count.
+  const built = profileMeta("developer", developer, { projects: projectCount, lands: landCount });
+  const title = developer.seoTitle?.trim() || built.title;
+  const description = developer.seoDescription?.trim() || built.description;
   const canonicalPath = `/developers/${developer.slug}`;
 
   return withSocial({
@@ -91,27 +91,8 @@ export default async function DeveloperProfilePage({ params }: DeveloperProfileP
   const developerProjects = [...allProjects.filter((p) => p.developerSlug === slug), ...developerLands];
   const reviews = await getApprovedReviewsByDeveloperSlug(slug);
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: developer.name,
-    description: developer.description,
-    url: toAbsoluteUrl(`/developers/${developer.slug}`),
-    logo: developer.logo,
-    foundingDate: String(developer.establishedYear),
-    location: {
-      "@type": "Place",
-      name: developer.location,
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: developer.phone || undefined,
-      email: developer.email,
-      contactType: "sales",
-      areaServed: "LK",
-    },
-    sameAs: developer.website ? [developer.website] : undefined,
-  };
+  const allDevelopers = await getAllDevelopers();
+  const seo = buildProfileSeo("developer", developer, developerProjects, allDevelopers);
 
   // Social icons are a paid perk (owner, 2026-12-09); without a package only the WhatsApp button stays.
   const { state: featuredState } = await getFeaturedData();
@@ -119,19 +100,8 @@ export default async function DeveloperProfilePage({ params }: DeveloperProfileP
 
   return (
     <div className="developer-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
       <DeveloperProfileView developer={shownDeveloper} projects={developerProjects} reviews={reviews} />
-      <SeoAboutBlock
-        title={`About ${developer.name} on LankaNewHomes`}
-        paragraphs={[
-          `${developer.name} is a property developer${developer.location ? ` based in ${developer.location}` : ""} with ${developerProjects.length} listing${developerProjects.length === 1 ? "" : "s"} on LankaNewHomes. This page shows who they are and every project or land parcel they have listed with us.`,
-          "Open a listing to see its photos, floor plans, pricing from the developer and location on the map. Checking a developer's earlier and current work is one of the most useful steps before you reserve a home or buy a plot.",
-          `You can send an enquiry directly to ${developer.name}'s team from this page or from any of their listings. There is no agent in between, and listing on LankaNewHomes is free for developers.`,
-        ]}
-      />
+      <ProfileSeoSections kind="developer" name={developer.name} seo={seo} />
     </div>
   );
 }
