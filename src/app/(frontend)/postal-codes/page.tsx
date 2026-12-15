@@ -3,6 +3,7 @@ import Link from "next/link";
 import { POPULAR_POSTAL_TOWNS, formatCodes, getPostalTown, postalDistrictPath, postalDistricts, postalTownPath, postalTowns, type PostalTown } from "@/lib/postal-codes";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalList } from "@/components/marketplace/postal-list";
+import { PostalDirectory, type PostalDirGroup } from "@/components/marketplace/postal-directory";
 import { getDistrictListingCounts, getTownListingCounts, type TownCount } from "@/lib/postal-listings";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
@@ -23,6 +24,23 @@ export default async function PostalCodesHubPage() {
   const districtCounts = await getDistrictListingCounts(postalDistricts.map((district) => district.name)).catch(() => new Map<string, TownCount>());
   // Districts with listings first (most listings first), then the rest A to Z (owner 2026-12-14).
   const sortedDistricts = [...postalDistricts].sort((a, b) => (districtCounts.get(b.name)?.total ?? 0) - (districtCounts.get(a.name)?.total ?? 0) || a.name.localeCompare(b.name));
+  // Districts grouped by province, in the same card layout as /neighborhoods (owner 2026-12-15). Provinces with the most listings first.
+  const provinces = new Map<string, typeof sortedDistricts>();
+  for (const district of sortedDistricts) provinces.set(district.province, [...(provinces.get(district.province) ?? []), district]);
+  const provinceGroups: PostalDirGroup[] = [...provinces.entries()]
+    .map(([province, districts]) => {
+      const listings = districts.reduce((sum, district) => sum + (districtCounts.get(district.name)?.total ?? 0), 0);
+      return {
+        id: `province-${province.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        label: `${province} Province`,
+        chip: province,
+        meta: `${districts.length} ${districts.length === 1 ? "district" : "districts"} · ${districts.reduce((sum, district) => sum + district.towns.length, 0).toLocaleString("en-US")} towns`,
+        badge: listings,
+        listings,
+        items: districts.map((district) => ({ href: postalDistrictPath(district.slug), name: `${district.name} district`, detail: `${district.towns.length} towns`, count: shortCount(districtCounts.get(district.name)), listed: Boolean(districtCounts.get(district.name)) })),
+      };
+    })
+    .sort((a, b) => b.listings - a.listings || a.label.localeCompare(b.label));
   const popular = POPULAR_POSTAL_TOWNS.map(([district, town]) => getPostalTown(district, town)).filter((town): town is PostalTown => Boolean(town));
   const colombo = postalDistricts.find((district) => district.slug === "colombo");
   const colomboCity = (colombo?.towns ?? []).filter((town) => /^Colombo \d+$/.test(town.name));
@@ -55,12 +73,7 @@ export default async function PostalCodesHubPage() {
           <h2>Postal codes by district.</h2>
           <p>All {postalDistricts.length} districts. Pick one to see the postal code of every town in it.{districtCounts.size > 0 ? " Districts with homes and land for sale come first, with the number of listings." : ""}</p>
         </div>
-        <PostalList
-          columns={3}
-          searchLabel="Search a district, e.g. Kandy"
-          listedToggle
-          items={sortedDistricts.map((district) => ({ href: postalDistrictPath(district.slug), name: `${district.name} district`, detail: `${district.towns.length} towns`, count: shortCount(districtCounts.get(district.name)) }))}
-        />
+        <PostalDirectory groups={provinceGroups} searchLabel="Search a district, e.g. Kandy" chipsLabel="Jump to a province" />
       </section>
 
       <section className="fdv-box fdv-box--gray" id="popular" aria-label="Most searched postal codes">

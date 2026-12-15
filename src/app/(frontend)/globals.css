@@ -22173,16 +22173,16 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 
 /* Compact postal code lists (2026-12-15): one row per district / town in a white panel, 2 to 4 columns, replacing the big card grids. */
 .pc-list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 0 0 16px; }
-.pc-list-grid { list-style: none; margin: 0; padding: 4px 22px; background: #fff; border: 1px solid var(--fdv-line); column-gap: 36px; }
+.pc-list-grid { list-style: none; margin: 0; padding: 4px 18px; background: #fff; border: 1px solid var(--fdv-line); column-gap: 20px; }
 .pc-list-grid[class*="pc-list-cols-"] { columns: 3; }
 .pc-list-grid.pc-list-cols-2 { columns: 2; }
 .pc-list-grid.pc-list-cols-4 { columns: 4; }
 .pc-list-grid li { break-inside: avoid; border-bottom: 1px solid var(--fdv-line); }
 .pc-list-grid li[hidden] { display: none; }
-.pc-list-grid a { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; font-size: 15px; color: var(--fdv-ink); text-decoration: none; }
+.pc-list-grid a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 15px; color: var(--fdv-ink); text-decoration: none; }
 .pc-list-grid a:hover .pc-list-name { text-decoration: underline; text-underline-offset: 3px; }
 .pc-list-name { flex: 1 1 auto; min-width: 0; }
 .pc-list-detail { flex: none; font-size: 13px; color: var(--fdv-muted); }
-.pc-list-count { flex: none; font-size: 12.5px; color: #2e7d4f; }
+.pc-list-count { flex: none; font-size: 13px; color: #2e7d4f; }
 @media (max-width: 1100px) { .pc-list-grid[class*="pc-list-cols-"] { columns: 2; } }
 @media (max-width: 640px) { .pc-list-grid[class*="pc-list-cols-"] { columns: 1; } }

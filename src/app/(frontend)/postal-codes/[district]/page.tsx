@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalDistrict, postalDistrictPath, postalDistricts, postalTownPath } from "@/lib/postal-codes";
 import { getDistrictListings, getTownListingCounts, type TownCount, type TownListings } from "@/lib/postal-listings";
-import { PostalList } from "@/components/marketplace/postal-list";
+import { PostalDirectory, type PostalDirGroup } from "@/components/marketplace/postal-directory";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial } from "@/lib/seo";
@@ -46,6 +46,22 @@ export default async function PostalDistrictPage({ params }: Props) {
   ]);
   // Towns with listings come first (most listings first), then the rest A to Z (owner 2026-12-14).
   const sortedTowns = [...district.towns].sort((a, b) => (townCounts.get(b.name)?.total ?? 0) - (townCounts.get(a.name)?.total ?? 0) || a.name.localeCompare(b.name));
+  // Towns as cards like /neighborhoods: first a card of towns with listings (most first), then one card per letter, A to Z.
+  const townItem = (town: (typeof sortedTowns)[number]) => {
+    const count = townCounts.get(town.name);
+    return { href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined, listed: Boolean(count) };
+  };
+  const listedTowns = sortedTowns.filter((town) => townCounts.get(town.name));
+  const byLetter = new Map<string, typeof sortedTowns>();
+  for (const town of sortedTowns) {
+    if (townCounts.get(town.name)) continue;
+    const letter = town.name.charAt(0).toUpperCase();
+    byLetter.set(letter, [...(byLetter.get(letter) ?? []), town]);
+  }
+  const townGroups: PostalDirGroup[] = [
+    ...(listedTowns.length > 0 ? [{ id: "with-listings", label: "Towns with listings", chip: "With listings", meta: `${listedTowns.length} ${listedTowns.length === 1 ? "town" : "towns"}`, badge: listedTowns.reduce((sum, town) => sum + (townCounts.get(town.name)?.total ?? 0), 0), items: listedTowns.map(townItem) }] : []),
+    ...[...byLetter.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([letter, towns]) => ({ id: `towns-${letter.toLowerCase()}`, label: letter, meta: `${towns.length} ${towns.length === 1 ? "town" : "towns"}`, items: towns.map(townItem) })),
+  ];
   const breadcrumb = buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Postal codes", href: "/postal-codes" }, { label: `${district.name} district`, href: postalDistrictPath(district.slug) }]);
 
   return (
@@ -75,15 +91,7 @@ export default async function PostalDistrictPage({ params }: Props) {
           <h2>Towns in {district.name} district{townCounts.size > 0 ? ", with listings first" : ", A to Z"}.</h2>
           <p>{district.towns.length} towns, each with its own postal code.{townCounts.size > 0 ? " Towns with homes and land for sale come first, with the number of listings." : ""}</p>
         </div>
-        <PostalList
-          columns={4}
-          searchLabel={`Search a town or postal code in ${district.name}`}
-          listedToggle
-          items={sortedTowns.map((town) => {
-            const count = townCounts.get(town.name);
-            return { href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined };
-          })}
-        />
+        <PostalDirectory groups={townGroups} searchLabel={`Search a town or postal code in ${district.name}`} chipsLabel="Jump to a letter" />
       </section>
 
       <section className="fdv-box fdv-box--about" id="about" aria-label={`About ${district.name} postal codes`}>
