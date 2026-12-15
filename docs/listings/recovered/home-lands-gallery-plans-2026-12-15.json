@@ -1,0 +1,1486 @@
+{
+ "bayfonte-marina": {
+  "gallery": [
+   {
+    "label": "Bayfonte towers on the Negombo Lagoon at dusk",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_exterior-lagoon-dusk.jpg"
+   },
+   {
+    "label": "Bayfonte towers across the lagoon",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_exterior-lagoon-day.jpg"
+   },
+   {
+    "label": "Towers at twilight above the marina",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_exterior-twilight.jpg"
+   },
+   {
+    "label": "Towers at dusk with marina berths",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_exterior-dusk-marina.jpg"
+   },
+   {
+    "label": "Landscaped garden path from above",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_garden-aerial.jpg"
+   },
+   {
+    "label": "Outdoor dining deck from above",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_dining-deck.jpg"
+   },
+   {
+    "label": "Outdoor dining terrace",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_outdoor-dining.jpg"
+   },
+   {
+    "label": "Garden feature with kayak",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_kayak-sculpture.jpg"
+   },
+   {
+    "label": "Lounge deck",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_lounge-deck.jpg"
+   },
+   {
+    "label": "Landscaped promenade",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_promenade.jpg"
+   },
+   {
+    "label": "Play area and lounge seating",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_play-lounge.jpg"
+   },
+   {
+    "label": "Pergola and BBQ lawn",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_bbq-pergola.jpg"
+   },
+   {
+    "label": "Private boat dock",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_boat-dock.jpg"
+   },
+   {
+    "label": "Garden steps and promenade",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_promenade-steps.jpg"
+   },
+   {
+    "label": "Entrance gate",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_entrance-gate.jpg"
+   },
+   {
+    "label": "Sports court",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_sports-court.jpg"
+   },
+   {
+    "label": "Courts and pool from above",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_courts-aerial.jpg"
+   },
+   {
+    "label": "Podium and car park",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_podium-parking.jpg"
+   },
+   {
+    "label": "Swimming pool deck",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_pool-deck.jpg"
+   },
+   {
+    "label": "Swimming pool from above",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_pool-aerial.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Unit 01/04, 1,095 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1095,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_2br-01-04.jpg"
+   },
+   {
+    "planName": "2BR Unit 02/03, 1,085 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1085,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_2br-02-03.jpg"
+   },
+   {
+    "planName": "2BR Unit 05/08, 1,015 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1015,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_2br-05-08.jpg"
+   },
+   {
+    "planName": "2BR Unit 06/07, 900 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "floorAreaSqFt": 900,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_2br-06-07.jpg"
+   },
+   {
+    "planName": "3BR Unit 01/04, 1,290 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1290,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_3br-01-04.jpg"
+   },
+   {
+    "planName": "3BR Unit 02/03, 1,270 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1270,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_3br-02-03.jpg"
+   },
+   {
+    "planName": "3BR Unit 05/08, 1,375 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1375,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_3br-05-08.jpg"
+   },
+   {
+    "planName": "3BR Unit 06/07, 1,355 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1355,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina/floor-plans/bayfonte-marina_3br-06-07.jpg"
+   }
+  ]
+ },
+ "canterbury-crest": {
+  "gallery": [
+   {
+    "label": "Canterbury Crest towers and swimming pool",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_exterior-pool-towers.jpg"
+   },
+   {
+    "label": "Tower frontage and landscaped parking",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_exterior-tower-front.jpg"
+   },
+   {
+    "label": "Aerial view of the four apartment blocks",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_aerial-day.jpg"
+   },
+   {
+    "label": "Aerial view at dusk",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_aerial-dusk.jpg"
+   },
+   {
+    "label": "Aerial view of the blocks within Canterbury Golf City",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_aerial-site.jpg"
+   },
+   {
+    "label": "Aerial photo of the Canterbury Golf City site",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_aerial-photo.jpg"
+   },
+   {
+    "label": "Canterbury Crest entrance gate",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_entrance.jpg"
+   },
+   {
+    "label": "Entrance gate at dusk",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_entrance-dusk.jpg"
+   },
+   {
+    "label": "Swimming pool at dusk",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_pool-dusk.jpg"
+   },
+   {
+    "label": "Pickleball court beside the blocks",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_pickleball-court.jpg"
+   },
+   {
+    "label": "Pickleball court from above",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_pickleball-court-aerial.jpg"
+   },
+   {
+    "label": "Outdoor gym",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_outdoor-gym.jpg"
+   },
+   {
+    "label": "Outdoor gym with the towers behind",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/gallery/canterbury-crest_outdoor-gym-towers.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Unit 01, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-01.jpg"
+   },
+   {
+    "planName": "2BR Unit 02, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-02.jpg"
+   },
+   {
+    "planName": "2BR Unit 03, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-03.jpg"
+   },
+   {
+    "planName": "2BR Unit 04, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-04.jpg"
+   },
+   {
+    "planName": "2BR Unit 05, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-05.jpg"
+   },
+   {
+    "planName": "2BR Unit 06, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-06.jpg"
+   },
+   {
+    "planName": "2BR Unit 07, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-07.jpg"
+   },
+   {
+    "planName": "2BR Unit 08, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_2br-08.jpg"
+   },
+   {
+    "planName": "3BR Unit 01, 1300 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1300,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-01.jpg"
+   },
+   {
+    "planName": "3BR Unit 02, 1100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-02.jpg"
+   },
+   {
+    "planName": "3BR Unit 03, 1100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-03.jpg"
+   },
+   {
+    "planName": "3BR Unit 04, 1200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-04.jpg"
+   },
+   {
+    "planName": "3BR Unit 05, 1200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-05.jpg"
+   },
+   {
+    "planName": "3BR Unit 06, 1100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-06.jpg"
+   },
+   {
+    "planName": "3BR Unit 07, 1100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-07.jpg"
+   },
+   {
+    "planName": "3BR Unit 08, 1300 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1300,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-crest/floor-plans/canterbury-crest_3br-08.jpg"
+   }
+  ]
+ },
+ "canterbury-lexus": {
+  "gallery": [
+   {
+    "label": "Lexus apartment blocks overlooking the golf course",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_exterior-golf-view.jpg"
+   },
+   {
+    "label": "Apartment blocks among palm trees",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_exterior-palms.jpg"
+   },
+   {
+    "label": "Apartment blocks beside the fairway",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_exterior-fairway.jpg"
+   },
+   {
+    "label": "Apartment towers and fairway",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_exterior-towers.jpg"
+   },
+   {
+    "label": "Balconies and golf course at dusk",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_exterior-dusk-golf.jpg"
+   },
+   {
+    "label": "Golf greens with palm trees",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_golf-greens.jpg"
+   },
+   {
+    "label": "Swimming pool and apartment blocks",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_pool-and-towers.jpg"
+   },
+   {
+    "label": "Apartment blocks at dusk",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_exterior-dusk.jpg"
+   },
+   {
+    "label": "Apartment blocks from the street",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_street-view.jpg"
+   },
+   {
+    "label": "Balcony and garden lounge",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_garden-apartment-balcony.jpg"
+   },
+   {
+    "label": "Pergola walkway beside the blocks",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/gallery/canterbury-lexus_pergola-walkway.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Apartment Type A, 860 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "floorAreaSqFt": 860,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/floor-plans/canterbury-lexus_2br-type-a.jpg"
+   },
+   {
+    "planName": "2BR Apartment Type B, 985 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 985,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/floor-plans/canterbury-lexus_2br-type-b.jpg"
+   },
+   {
+    "planName": "2BR Apartment Type C, 1,070 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1070,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/floor-plans/canterbury-lexus_2br-type-c.jpg"
+   },
+   {
+    "planName": "3BR Apartment Type A, 1,270 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1270,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/floor-plans/canterbury-lexus_3br-type-a.jpg"
+   },
+   {
+    "planName": "Penthouse Type 01, 3BR, 1,975 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1975,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/floor-plans/canterbury-lexus_penthouse-01.jpg"
+   },
+   {
+    "planName": "Penthouse Type 02, 4BR, 2,575 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floorAreaSqFt": 2575,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-lexus/floor-plans/canterbury-lexus_penthouse-02.jpg"
+   }
+  ]
+ },
+ "central-park-boulevard-port-city-colombo": {
+  "gallery": [
+   {
+    "label": "Central Park Boulevard towers above the landscaped waterfront",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_exterior-towers-waterfront.jpg"
+   },
+   {
+    "label": "Twin towers joined by a skybridge, set in the park",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_exterior-skybridge-park.jpg"
+   },
+   {
+    "label": "Aerial view of the towers, canal and parks at dusk",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_aerial-dusk.jpg"
+   },
+   {
+    "label": "Aerial view of the courtyard, pools and tennis court",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_aerial-courtyard.jpg"
+   },
+   {
+    "label": "Courtyard between the two towers with pool and court",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_aerial-courtyard-pool.jpg"
+   },
+   {
+    "label": "Residence entrance and drop-off",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_entrance-drop-off.jpg"
+   },
+   {
+    "label": "Park with water features and fountain jets",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_park-lakeside.jpg"
+   },
+   {
+    "label": "Garden with a central fire feature and glass pavilion",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_sky-garden.jpg"
+   },
+   {
+    "label": "Walkway with large planters at dusk",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_planters-walkway.jpg"
+   },
+   {
+    "label": "Sky pool on Level 31",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_sky-pool-level-31.jpg"
+   },
+   {
+    "label": "Rooftop lounge at sunset",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_rooftop-lounge.jpg"
+   },
+   {
+    "label": "VIP lounge",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_vip-lounge.jpg"
+   },
+   {
+    "label": "Gymnasium",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_gym.jpg"
+   },
+   {
+    "label": "Spa lounge",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_spa.jpg"
+   },
+   {
+    "label": "Yoga room",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_yoga-room.jpg"
+   },
+   {
+    "label": "Tennis court in the courtyard",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_court.jpg"
+   },
+   {
+    "label": "Courtyard with oversized chess set",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_chess-courtyard.jpg"
+   },
+   {
+    "label": "Golf simulation lounge",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_golf-simulator-lounge.jpg"
+   },
+   {
+    "label": "Children's playroom",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_kids-playroom.jpg"
+   },
+   {
+    "label": "Meeting room",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_meeting-room.jpg"
+   },
+   {
+    "label": "Salon and nail bar",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_salon.jpg"
+   },
+   {
+    "label": "Supermarket",
+    "image": "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_supermarket.jpg"
+   }
+  ],
+  "floorPlans": []
+ },
+ "cressida-resort-apartments": {
+  "gallery": [
+   {
+    "label": "Cressida Resort Apartments entrance",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_exterior-entrance.jpg"
+   },
+   {
+    "label": "Entrance with coffee shop",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_exterior-coffee-shop.jpg"
+   },
+   {
+    "label": "Apartment blocks beside the sports court",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_exterior-sports-court.jpg"
+   },
+   {
+    "label": "Apartment living and dining area",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living-dining.jpg"
+   },
+   {
+    "label": "Apartment living room",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living.jpg"
+   },
+   {
+    "label": "Apartment dining area",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-dining.jpg"
+   },
+   {
+    "label": "Living room with feature wall",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living-tv-wall.jpg"
+   },
+   {
+    "label": "Living and dining area",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living-dining-lounge.jpg"
+   },
+   {
+    "label": "Living room seating",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living-sofa.jpg"
+   },
+   {
+    "label": "Living room with TV wall",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living-tv.jpg"
+   },
+   {
+    "label": "Living and dining area with feature wall",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-living-dining-feature-wall.jpg"
+   },
+   {
+    "label": "Apartment kitchen",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-kitchen.jpg"
+   },
+   {
+    "label": "Apartment bedroom",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-bedroom.jpg"
+   },
+   {
+    "label": "Master bedroom",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-master-bedroom.jpg"
+   },
+   {
+    "label": "Bedroom with lounge chair",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-bedroom-lounge-chair.jpg"
+   },
+   {
+    "label": "Bedroom with garden view",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/gallery/cressida-resort-apartments_interior-bedroom-curtains.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2 Bedroom Unit 01, 815 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 815,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/floor-plans/cressida-resort-apartments_2br-unit-01.jpg"
+   },
+   {
+    "planName": "2 Bedroom Unit 02, 815 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 815,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/floor-plans/cressida-resort-apartments_2br-unit-02.jpg"
+   },
+   {
+    "planName": "3 Bedroom Unit 01, 980 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 980,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/floor-plans/cressida-resort-apartments_3br-unit-01.jpg"
+   },
+   {
+    "planName": "3 Bedroom Unit 02, 1,060 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1060,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/cressida-resort-apartments/floor-plans/cressida-resort-apartments_3br-unit-02.jpg"
+   }
+  ]
+ },
+ "fedora-resort-apartments": {
+  "gallery": [
+   {
+    "label": "Fedora towers and pool",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_exterior-pool-view.jpg"
+   },
+   {
+    "label": "Swimming pool",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_swimming-pool.jpg"
+   },
+   {
+    "label": "Pool deck",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_pool-deck.jpg"
+   },
+   {
+    "label": "Entrance gate",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_entrance-gate.jpg"
+   },
+   {
+    "label": "Kids play area",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_kids-play-area.jpg"
+   },
+   {
+    "label": "Fully equipped gym",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_gymnasium.jpg"
+   },
+   {
+    "label": "Community hall",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/gallery/fedora-resort-apartments_community-hall.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Units 01, 04, 05 and 08, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/floor-plans/fedora-resort-apartments_2br-units-01-04-05-08.jpg"
+   },
+   {
+    "planName": "2BR Units 02 and 03, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/floor-plans/fedora-resort-apartments_2br-units-02-03.jpg"
+   },
+   {
+    "planName": "2BR Units 06 and 07, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/floor-plans/fedora-resort-apartments_2br-units-06-07.jpg"
+   },
+   {
+    "planName": "3BR Units 01, 04, 05 and 08, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/floor-plans/fedora-resort-apartments_3br-units-01-04-05-08.jpg"
+   },
+   {
+    "planName": "3BR Units 02 and 03, 1,100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/floor-plans/fedora-resort-apartments_3br-units-02-03.jpg"
+   },
+   {
+    "planName": "3BR Units 06 and 07, 1,100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/fedora-resort-apartments/floor-plans/fedora-resort-apartments_3br-units-06-07.jpg"
+   }
+  ]
+ },
+ "greendale-retirement-apartments": {
+  "gallery": [
+   {
+    "label": "Greendale apartment blocks across the lawn",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_exterior-lawn.jpg"
+   },
+   {
+    "label": "Front elevation of the apartment blocks",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_exterior-front-elevation.jpg"
+   },
+   {
+    "label": "Clubhouse dining terrace",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_clubhouse-dining-terrace.jpg"
+   },
+   {
+    "label": "Garden with giant chess set",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_garden-giant-chess.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2 Bedroom Unit 01, 815 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 815,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/floor-plans/greendale-retirement-apartments_2br-unit-01.jpg"
+   },
+   {
+    "planName": "2 Bedroom Unit 02, 780 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 780,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/floor-plans/greendale-retirement-apartments_2br-unit-02.jpg"
+   },
+   {
+    "planName": "3 Bedroom Unit 01, 980 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 980,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/floor-plans/greendale-retirement-apartments_3br-unit-01.jpg"
+   },
+   {
+    "planName": "3 Bedroom Unit 02, 1,060 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1060,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/floor-plans/greendale-retirement-apartments_3br-unit-02.jpg"
+   },
+   {
+    "planName": "Retirement 1 Bedroom Suite, 750 sq ft",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 750,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/floor-plans/greendale-retirement-apartments_retirement-1br-suite.jpg"
+   },
+   {
+    "planName": "Retirement 2 Bedroom Suite, 985 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "floorAreaSqFt": 985,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/floor-plans/greendale-retirement-apartments_retirement-2br-suite.jpg"
+   }
+  ]
+ },
+ "greendale-retirement-cottages": {
+  "gallery": [
+   {
+    "label": "Greendale retirement cottages",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-photo.jpg"
+   },
+   {
+    "label": "Cottage frontage render",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-render.jpg"
+   },
+   {
+    "label": "Row of single-storey cottages",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-street-render.jpg"
+   },
+   {
+    "label": "Two-storey commercial suite cottages",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_commercial-suite-exterior.jpg"
+   },
+   {
+    "label": "Aerial view of the village",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_village-aerial-masterplan.jpg"
+   },
+   {
+    "label": "Cottage living and dining area",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_interior-living-dining.jpg"
+   },
+   {
+    "label": "Cottage bedroom",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_interior-bedroom.jpg"
+   },
+   {
+    "label": "Cottage kitchen",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_interior-kitchen.jpg"
+   },
+   {
+    "label": "Cottage bathroom with grab bars",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_interior-bathroom.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "1 Bedroom Single Storey Cottage, 735 sq ft",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 735,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/floor-plans/greendale-retirement-cottages_1br-735.jpg"
+   },
+   {
+    "planName": "2 Bedroom Single Storey Cottage, 960 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "floorAreaSqFt": 960,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/floor-plans/greendale-retirement-cottages_2br-960.jpg"
+   },
+   {
+    "planName": "2 Bedroom Single Storey Cottage, 1,160 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1160,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/floor-plans/greendale-retirement-cottages_2br-1160.jpg"
+   },
+   {
+    "planName": "3 Bedroom Commercial Suite, 2,125 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 2125,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/floor-plans/greendale-retirement-cottages_3br-commercial-2125.jpg"
+   }
+  ]
+ },
+ "nova-resort-apartments": {
+  "gallery": [
+   {
+    "label": "Nova towers at dusk",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_exterior-dusk.jpg"
+   },
+   {
+    "label": "Nova tower at dusk, angled view",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_exterior-dusk-angle.jpg"
+   },
+   {
+    "label": "Nova apartment towers",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_exterior-towers.jpg"
+   },
+   {
+    "label": "Nova towers and car park",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_exterior-masterplan.jpg"
+   },
+   {
+    "label": "Entrance in daylight",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_entrance-day.jpg"
+   },
+   {
+    "label": "Entrance gate",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_entrance-gate.jpg"
+   },
+   {
+    "label": "Entrance at evening",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_entrance-evening.jpg"
+   },
+   {
+    "label": "Swimming pool",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_swimming-pool.jpg"
+   },
+   {
+    "label": "Pool deck at evening",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_pool-deck-evening.jpg"
+   },
+   {
+    "label": "Bar area",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_bar-area.jpg"
+   },
+   {
+    "label": "Sports lounge",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_sports-lounge.jpg"
+   },
+   {
+    "label": "Community hall",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_community-hall.jpg"
+   },
+   {
+    "label": "Private dining pods",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/gallery/nova-resort-apartments_private-dining-pods.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Units 01, 04, 05 and 08, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/floor-plans/nova-resort-apartments_2br-units-01-04-05-08.jpg"
+   },
+   {
+    "planName": "2BR Units 02, 03, 06 and 07, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/floor-plans/nova-resort-apartments_2br-units-02-03-06-07.jpg"
+   },
+   {
+    "planName": "3BR Units 01, 04, 05 and 08, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/floor-plans/nova-resort-apartments_3br-units-01-04-05-08.jpg"
+   },
+   {
+    "planName": "3BR Units 02, 03, 06 and 07, 1,100 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/nova-resort-apartments/floor-plans/nova-resort-apartments_3br-units-02-03-06-07.jpg"
+   }
+  ]
+ },
+ "serene-heights": {
+  "gallery": [
+   {
+    "label": "Serene Heights apartment towers",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_exterior-towers.jpg"
+   },
+   {
+    "label": "Towers set against paddy fields",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_exterior-paddy-view.jpg"
+   },
+   {
+    "label": "Aerial view of the towers",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_exterior-aerial.jpg"
+   },
+   {
+    "label": "Aerial view of the development layout",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_aerial-masterplan.jpg"
+   },
+   {
+    "label": "Entrance drive",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_entrance-drive.jpg"
+   },
+   {
+    "label": "Entrance gate",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_entrance-gate.jpg"
+   },
+   {
+    "label": "Tower facade",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_exterior-facade.jpg"
+   },
+   {
+    "label": "Swimming pool",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_swimming-pool.jpg"
+   },
+   {
+    "label": "Swimming pool at night",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_swimming-pool-night.jpg"
+   },
+   {
+    "label": "Garden pavilion",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_garden-pavilion.jpg"
+   },
+   {
+    "label": "Nature friendly kids zone",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_kids-play-zone.jpg"
+   },
+   {
+    "label": "Yoga and meditation deck",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_yoga-deck.jpg"
+   },
+   {
+    "label": "Artisan cafe and coffee shop",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_artisan-cafe.jpg"
+   },
+   {
+    "label": "Apartment living area",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_interior-living.jpg"
+   },
+   {
+    "label": "Apartment dining area",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_interior-dining.jpg"
+   },
+   {
+    "label": "Apartment bedroom",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/gallery/serene-heights_interior-bedroom.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Unit 01, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-01.jpg"
+   },
+   {
+    "planName": "2BR Unit 02, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-02.jpg"
+   },
+   {
+    "planName": "2BR Unit 03, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-03.jpg"
+   },
+   {
+    "planName": "2BR Unit 04, 950 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-04.jpg"
+   },
+   {
+    "planName": "2BR Unit 05, 985 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 985,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-05.jpg"
+   },
+   {
+    "planName": "2BR Unit 06, 985 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 985,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-06.jpg"
+   },
+   {
+    "planName": "2BR Unit 07, 985 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 985,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-07.jpg"
+   },
+   {
+    "planName": "2BR Unit 08, 985 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 985,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_2br-unit-08.jpg"
+   },
+   {
+    "planName": "3BR Unit 01, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-01.jpg"
+   },
+   {
+    "planName": "3BR Unit 02, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-02.jpg"
+   },
+   {
+    "planName": "3BR Unit 03, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-03.jpg"
+   },
+   {
+    "planName": "3BR Unit 04, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-04.jpg"
+   },
+   {
+    "planName": "3BR Unit 05, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-05.jpg"
+   },
+   {
+    "planName": "3BR Unit 06, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-06.jpg"
+   },
+   {
+    "planName": "3BR Unit 07, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-07.jpg"
+   },
+   {
+    "planName": "3BR Unit 08, 1,200 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/serene-heights/floor-plans/serene-heights_3br-unit-08.jpg"
+   }
+  ]
+ },
+ "waterdale-residencies-colombo-07": {
+  "gallery": [
+   {
+    "label": "Waterdale Residencies tower at dusk",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_exterior-dusk.jpg"
+   },
+   {
+    "label": "Waterdale Residencies in the Colombo cityscape",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_exterior-aerial.jpg"
+   },
+   {
+    "label": "Apartment living room opening to the terrace",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-living-terrace.jpg"
+   },
+   {
+    "label": "Apartment living room with feature wall",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-living-feature-wall.jpg"
+   },
+   {
+    "label": "Living area with media wall",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-living-tv-wall.jpg"
+   },
+   {
+    "label": "Dining area with chandelier",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-dining-chandelier.jpg"
+   },
+   {
+    "label": "Apartment dining area",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-dining.jpg"
+   },
+   {
+    "label": "Apartment bedroom",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-bedroom.jpg"
+   },
+   {
+    "label": "Bedroom with jacuzzi and city view",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/gallery/waterdale-residencies-colombo-07_interior-master-bedroom-jacuzzi.jpg"
+   }
+  ],
+  "floorPlans": [
+   {
+    "planName": "2BR Unit 02, 1,050 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1050,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-02-2br-1050.jpg"
+   },
+   {
+    "planName": "2BR Unit 03, 800 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "floorAreaSqFt": 800,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-03-2br-800.jpg"
+   },
+   {
+    "planName": "2BR Unit 04, 1,100 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-04-2br-1100.jpg"
+   },
+   {
+    "planName": "2BR Unit 05, 1,200 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1200,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-05-2br-1200.jpg"
+   },
+   {
+    "planName": "2BR Unit 08 & 09, 900 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 900,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-0809-2br-900.jpg"
+   },
+   {
+    "planName": "2BR Unit 10, 800 sq ft",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "floorAreaSqFt": 800,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-10-2br-800.jpg"
+   },
+   {
+    "planName": "3BR Unit 01, 1,550 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1550,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-01-3br-1550.jpg"
+   },
+   {
+    "planName": "3BR Unit 06, 07 & 12, 1,700 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1700,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-060712-3br-1700.jpg"
+   },
+   {
+    "planName": "3BR Unit 11, 1,300 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1300,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_unit-11-3br-1300.jpg"
+   },
+   {
+    "planName": "Penthouse Unit 02, 3BR, 1,900 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1900,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_penthouse-02-3br-1900.jpg"
+   },
+   {
+    "planName": "Penthouse Unit 03, 4BR, 2,300 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floorAreaSqFt": 2300,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_penthouse-03-4br-2300.jpg"
+   },
+   {
+    "planName": "Penthouse Unit 06, 4BR, 2,100 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floorAreaSqFt": 2100,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_penthouse-06-4br-2100.jpg"
+   },
+   {
+    "planName": "Penthouse Unit 07, 3BR, 1,800 sq ft",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1800,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_penthouse-07-3br-1800.jpg"
+   },
+   {
+    "planName": "Duplex Unit 01, Level 1, 4BR, 3,300 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floorAreaSqFt": 3300,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_duplex-01-l1-3300.jpg"
+   },
+   {
+    "planName": "Duplex Unit 01, Level 2, 4BR, 3,300 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "floorAreaSqFt": 3300,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_duplex-01-l2-3300.jpg"
+   },
+   {
+    "planName": "Duplex Unit 04 & 05, Level 1, 4BR, 3,400 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "floorAreaSqFt": 3400,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_duplex-0405-l1-3400.jpg"
+   },
+   {
+    "planName": "Duplex Unit 04 & 05, Level 2, 4BR, 3,400 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "floorAreaSqFt": 3400,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_duplex-0405-l2-3400.jpg"
+   },
+   {
+    "planName": "Duplex Unit 08, Level 1, 4BR, 3,600 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "floorAreaSqFt": 3600,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_duplex-08-l1-3600.jpg"
+   },
+   {
+    "planName": "Duplex Unit 08, Level 2, 4BR, 3,600 sq ft",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "floorAreaSqFt": 3600,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "image": "https://media.lankanewhomes.com/projects/waterdale-residencies-colombo-07/floor-plans/waterdale-residencies-colombo-07_duplex-08-l2-3600.jpg"
+   }
+  ]
+ },
+ "bayfonte-marina-villas": {
+  "gallery": [
+   {
+    "label": "BayFonte Marina Villas, row of villas",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina-villas/gallery/bayfonte-marina-villas_exterior-villa-row.jpg"
+   },
+   {
+    "label": "Villas and the BayFonte entrance and clubhouse at dusk",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina-villas/gallery/bayfonte-marina-villas_exterior-entrance-clubhouse-dusk.jpg"
+   },
+   {
+    "label": "Type C villas",
+    "image": "https://media.lankanewhomes.com/projects/bayfonte-marina-villas/gallery/bayfonte-marina-villas_exterior-type-c-villas.jpg"
+   }
+  ],
+  "floorPlans": []
+ },
+ "canterbury-golf-villas": {
+  "gallery": [
+   {
+    "label": "Canterbury Golf Villas, row of villas",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_exterior-villa-row.jpg"
+   },
+   {
+    "label": "Villas along the internal road",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_exterior-villas-street.jpg"
+   },
+   {
+    "label": "Villa frontage with timber screens",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_exterior-villas-pool-side.jpg"
+   },
+   {
+    "label": "Villa with private pool",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_villa-private-pool.jpg"
+   },
+   {
+    "label": "Villa living room",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_interior-living-room.jpg"
+   },
+   {
+    "label": "Villa dining area",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_interior-dining.jpg"
+   },
+   {
+    "label": "Villa kitchen",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_interior-kitchen.jpg"
+   },
+   {
+    "label": "Villa bedroom",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_interior-bedroom.jpg"
+   },
+   {
+    "label": "Villa bathroom",
+    "image": "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_interior-bathroom.jpg"
+   }
+  ],
+  "floorPlans": []
+ }
+}
