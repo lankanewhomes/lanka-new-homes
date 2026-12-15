@@ -10,9 +10,16 @@ import { countFloorPlans, slimForHome } from "@/lib/home-slim";
 import { popularSearchGroups } from "@/lib/popular-searches";
 import { FeaturedSlot } from "@/components/featured/featured-slot";
 import { getHeroSlides } from "@/lib/featured/hero";
+import { withSocial } from "@/lib/seo";
 
-// The homepage's own canonical, so www is the one address Google keeps.
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The homepage's own canonical (so www is the one address Google keeps) and a description with the live counts (owner request 2026-12-15:
+// the generic sitewide description was used here). Developers counted are the ones with at least one listing.
+export async function generateMetadata(): Promise<Metadata> {
+  const [projects, lands] = await Promise.all([getAllProjects(), getAllLands()]);
+  const developerSlugs = new Set([...projects.map((project) => project.developerSlug), ...lands.filter((land) => land.sellerType === "developer").map((land) => land.sellerSlug)].filter(Boolean));
+  const description = `Browse ${projects.length} new housing projects, apartments & land for sale in Sri Lanka from ${developerSlugs.size} developers. Prices, brochures & floor plans in one place.`;
+  return withSocial({ description, alternates: { canonical: "/" } }, { path: "/", socialTitle: "LankaNewHomes | New Homes in Sri Lanka" });
+}
 
 // Regenerate at most once a minute so admin edits show up without waiting for the next deploy.
 export const revalidate = 60;

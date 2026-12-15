@@ -40,7 +40,7 @@ export function FeaturedTagCard({ project, placement, developer, basePath = "/pr
         <span className="fp-tag-rule" aria-hidden="true" />
         <span className="fp-tag-foot">
           {developer?.logo ? (
-            <span className="fp-tag-logo"><Image src={developer.logo} alt="" fill sizes="40px" className="fp-tag-logo-img" /></span>
+            <span className="fp-tag-logo"><Image src={developer.logo} alt={`${developer.name} logo`} fill sizes="40px" className="fp-tag-logo-img" /></span>
           ) : null}
           <span className="fp-tag-foot-name">{project.developerName}</span>
         </span>
