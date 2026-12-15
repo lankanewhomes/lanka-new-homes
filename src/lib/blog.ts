@@ -1689,7 +1689,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Mistake 1: assuming a foreign passport lets you buy land. The Land (Restrictions on Alienation) Act bars the transfer of land to a foreigner. The Act lists exceptions, among them a condominium unit paid for by inward foreign remittance before the deed, land passed by inheritance or gift to a foreign next of kin, and land transferred to a dual citizen. Do this instead: read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) and pick a route the Act allows.",
           "Mistake 2: guessing your status. Being born in Sri Lanka, or holding an old passport, does not by itself settle whether you count as a citizen today. Do this instead: ask an attorney-at-law for your status in writing before you pay a deposit, and read our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) if you are applying.",
         ],
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/flag.jpg", alt: "The Sri Lankan flag, with its golden lion, flying against a pale sky", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-04.jpg", alt: "Marked-out plots with red and white boundary posts and a Green Life sign at the Green Life project in Homagama" },
         callout: "Not sure which group you are in? The [foreign buyer guide](/guides/foreigners-buying-property) lists what each passport can buy.",
       },
       {
@@ -1724,7 +1724,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Mistake 7: paying in cash, or to an account the agreement does not name. Do this instead: pay by bank transfer to the account named in the signed agreement, and keep the transfer slip, the bank advice and the receipt for every payment, matched to the agreement.",
           "Mistake 8: signing without reading. For a home still being built, the questions are when the deed is signed, what each stage payment covers and what happens if handover is late. Do this instead: ask for the agreement, the payment schedule and a sample deed in writing, read them in your own time and have your own attorney read them. See [questions to ask a developer](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka).",
         ],
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/market.jpg", alt: "Workers moving sacks of goods on a hand cart in a busy Colombo street market", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/lands/velasis-homagama/gallery/velasis-homagama_photo-01.jpg", alt: "The tarred entrance road and gateposts of the Velasis land project in Homagama" },
       },
       {
         heading: "What can you build, and what does it all really cost?",
@@ -1734,7 +1734,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Mistake 9: buying land without checking what you may build on it. A plot is worth what you can legally do on it. Do this instead: ask the local authority which approvals your building needs, ask for a right of way in the deed for any plot behind other plots, and walk the boundaries against the survey plan. Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka).",
           "Mistake 10: forgetting the costs, the tax and who looks after the home. Do this instead: ask for every cost in writing, including stamp duty, legal fees, registration and handover charges, and agree who checks the home while you are away. On selling later, the Inland Revenue Department shows capital gains tax of 10% for individuals until 2 June 2026 and 15% from 3 June 2026, and does not say how it applies to people living abroad, so ask an accountant.",
         ],
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/house.jpg", alt: "A white Sri Lankan house with a red tiled roof, wooden windows and potted plants", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-02.jpg", alt: "A tarred road with a kerb and marker posts beside cleared plots at the Green Life project in Homagama" },
         callout: "Planning to rent the home out while you are away? Read the [investment property guide](/guides/investment-property). Choosing between a plot, an apartment and a house? Read [land, apartment or house](/blog/land-apartment-or-house-in-sri-lanka).",
       },
       {
@@ -1910,7 +1910,7 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "How do you test a home before you buy it?",
         tone: "sage",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/house.jpg", alt: "A white Sri Lankan house with a red tiled roof, wooden windows and potted plants", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_interior-living-dining.jpg", alt: "The developer's render of a Greendale cottage living and dining room with level floors and wide doors" },
         body: "Photos and renders show the best side. Test the home in ordinary conditions.",
         bullets: [
           "Visit twice, once in the morning and once in the evening, and after rain if you can.",
