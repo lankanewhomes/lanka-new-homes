@@ -2,14 +2,15 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, Compass, Home, LandPlot, Mail, Map as MapIcon, MapPin, Route } from "lucide-react";
-import { formatCodes, postalTownForArea } from "@/lib/postal-codes";
+import { formatCodes, postalDistrictPath, postalDistricts, postalTownForArea, postalTownPath } from "@/lib/postal-codes";
+import { areaHeading } from "@/lib/area-meta";
 import { getAllNeighborhoods, getNeighborhoodBySlug, getNeighborhoodBySlugRaw } from "@/lib/neighborhood-store";
 import { getAllProjects } from "@/lib/project-store";
 import { getAllLands } from "@/lib/land-store";
 import { landToProjectShape } from "@/lib/land-to-project";
 import { landsInArea } from "@/lib/area-lands";
 import { getDeveloperBySlug } from "@/lib/developer-store";
-import { buildFaqJsonLd, jsonLdScriptProps, toAbsoluteUrl } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, jsonLdScriptProps, toAbsoluteUrl } from "@/lib/seo";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
 import { KnownLandmarksSection, NearbyPlacesAccordion, TruncatedDescription } from "@/components/marketplace/components";
 import { NeighborhoodQuickjumpBar, type NeighborhoodQuickjumpItem } from "@/components/marketplace/neighborhood-quickjump";
@@ -173,9 +174,20 @@ export async function NeighborhoodView({ slug, preview = false }: { slug: string
     ...(hasCentre ? { geo: { "@type": "GeoCoordinates", latitude: neighborhood.latitude, longitude: neighborhood.longitude } } : {}),
   };
 
+  // Home > Neighborhoods > District > Area. The district links to its postal code page, the only district page on the site.
+  const districtName = (neighborhood.district ?? "").replace(/\s+district$/i, "").trim();
+  const districtPage = districtName ? postalDistricts.find((entry) => entry.name.toLowerCase() === districtName.toLowerCase()) : undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { label: "Home", href: "/" },
+    { label: "Neighborhoods", href: "/neighborhoods" },
+    ...(districtPage ? [{ label: districtPage.name, href: postalDistrictPath(districtPage.slug) }] : []),
+    { label: neighborhood.name },
+  ]);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script {...jsonLdScriptProps(breadcrumbJsonLd)} />
       {faqs.length > 0 ? <script {...jsonLdScriptProps(buildFaqJsonLd(faqs))} /> : null}
 
       {/* Same hero/panel shell as the project and land detail pages
@@ -198,8 +210,13 @@ export async function NeighborhoodView({ slug, preview = false }: { slug: string
 
         <div className="listing-hero-panel" id="neighborhood-hero-title-panel">
           <div className="listing-hero-title-wrap">
-            <h1>{neighborhood.name}</h1>
-            <p className="listing-hero-location-line"><MapPin size={14} aria-hidden="true" />{neighborhood.city}, {neighborhood.province}</p>
+            <h1>{areaHeading(neighborhood)}</h1>
+            <div className="neighborhood-hero-lines">
+              <p className="listing-hero-location-line"><MapPin size={14} aria-hidden="true" />{neighborhood.city}, {neighborhood.province}</p>
+              {postalTown ? (
+                <p className="listing-hero-location-line"><Mail size={14} aria-hidden="true" /><Link href={postalTownPath(postalTown)}>{neighborhood.name} postal code: {formatCodes(postalTown)}</Link></p>
+              ) : null}
+            </div>
           </div>
         </div>
       </section>

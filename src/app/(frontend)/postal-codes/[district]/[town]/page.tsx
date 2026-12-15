@@ -5,6 +5,7 @@ import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTow
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
 import { describeCount, getDistrictListingCounts, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
+import { getNeighborhoodForPostalTown } from "@/lib/postal-neighborhoods";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
 
 // "<Town> postal code" (2026-11-24). Everything on the page comes from the static Sri Lanka Post town list
@@ -42,6 +43,8 @@ export default async function PostalTownPage({ params }: Props) {
   const plural = town.codes.length > 1;
   const nearestTwelve = nearestTowns(town, 12);
   // Listings in this town (2026-12-13). A failed read must never break a postal code page, so it falls back to "none".
+  // The matching area guide, for the hero link back to "Homes & land for sale in {area}" (owner request 2026-12-15).
+  const areaGuide = await getNeighborhoodForPostalTown(town);
   const listings: TownListings = await getTownListings(town.name).catch(() => ({ projects: [], lands: [], projectTotal: 0, landTotal: 0 }));
   // Listing counts for the nearby towns, shown on their cards (owner 2026-12-14). A failed read falls back to no counts.
   const nearbyCounts = await getTownListingCounts(nearestTwelve.map(({ town: other }) => other.name)).catch(() => new Map<string, TownCount>());
@@ -91,7 +94,11 @@ export default async function PostalTownPage({ params }: Props) {
             </p>
             <div className="fdv-hero-ctas">
               <Link href={postalDistrictPath(town.districtSlug)} className="fdv-cta-final-button">All {town.district} postal codes</Link>
-              <Link href="/neighborhoods" className="fdv-cta-secondary fdv-hero-explore-link">Area guides</Link>
+              {areaGuide ? (
+                <Link href={`/neighborhoods/${areaGuide.slug}`} className="fdv-cta-secondary fdv-hero-explore-link">Homes &amp; land for sale in {areaGuide.name}</Link>
+              ) : (
+                <Link href="/neighborhoods" className="fdv-cta-secondary fdv-hero-explore-link">Area guides</Link>
+              )}
             </div>
           </div>
         </div>

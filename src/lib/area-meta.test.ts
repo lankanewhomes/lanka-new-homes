@@ -1,18 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { areaDescription, areaTitle, type AreaMetaInput } from "./area-meta";
+import { areaDescription, areaHeading, areaTitle, type AreaMetaInput } from "./area-meta";
 
 const base: AreaMetaInput = { name: "Meegoda", city: "Meegoda", district: "Colombo District", homeCount: 0, plotCount: 4, lowestPerPerch: 450000, lowestHomePrice: 0, intro: "Meegoda is a town in the Homagama division. It sits on the Colombo-Awissawella road." };
 
 describe("areaTitle", () => {
-  it("names the district and the plots", () => {
-    expect(areaTitle(base)).toBe("Houses & Land for Sale in Meegoda, Colombo District: 4 Land Plots");
+  it("is the area with the number of listings and no district", () => {
+    expect(areaTitle(base)).toBe("Houses & Land for Sale in Meegoda (4)");
+    expect(areaTitle({ ...base, homeCount: 1 })).toBe("Houses & Land for Sale in Meegoda (5)");
   });
-  it("never repeats the name when the city equals it", () => {
-    expect(areaTitle({ ...base, district: undefined })).toBe("Houses & Land for Sale in Meegoda: 4 Land Plots");
+  it("has no count when nothing is listed", () => {
+    expect(areaTitle({ ...base, plotCount: 0 })).toBe("Houses & Land for Sale in Meegoda");
   });
-  it("lists homes and plots together, and falls back to a guide when there is nothing", () => {
-    expect(areaTitle({ ...base, homeCount: 1 })).toContain("1 New Home & 4 Land Plots");
-    expect(areaTitle({ ...base, plotCount: 0 })).toBe("Houses & Land for Sale in Meegoda, Colombo District: Prices & Area Guide");
+  it("shortens a very long name to stay near 65 characters with the site name", () => {
+    const title = areaTitle({ ...base, name: "Kirillawala Pahala Gonawala", plotCount: 12 });
+    expect(title.length + " | LankaNewHomes".length).toBeLessThanOrEqual(65);
+  });
+});
+
+describe("areaHeading", () => {
+  it("adds the district without the word District, and never repeats the name", () => {
+    expect(areaHeading(base)).toBe("Houses & Land for Sale in Meegoda, Colombo");
+    expect(areaHeading({ ...base, district: undefined })).toBe("Houses & Land for Sale in Meegoda");
   });
 });
 

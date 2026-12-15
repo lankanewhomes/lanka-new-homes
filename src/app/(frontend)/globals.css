@@ -22184,3 +22184,7 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 .pre-construction-guide .profile-seo-section { margin: 0; }
 .profile-seo-list-single { grid-template-columns: 1fr; max-width: 900px; margin-bottom: 12px; }
 @media (max-width: 760px) { .pre-construction-guide { width: calc(100% - 32px); } }
+
+/* Neighborhood hero: place line and the postal code link side by side, wrapping on phones (owner request 2026-12-15). */
+.neighborhood-hero-lines { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.neighborhood-hero-lines a { text-decoration: underline !important; text-underline-offset: 3px; }
