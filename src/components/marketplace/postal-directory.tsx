@@ -62,10 +62,10 @@ export function PostalDirectory({ groups, searchLabel, chipsLabel = "Jump to a g
                 <li key={item.href} hidden={!item.visible}>
                   <Link href={item.href}>
                     <span>{item.name}</span>
-                    <em className={item.listed ? "has-listings" : undefined}>
-                      {item.detail ? item.detail : null}
+                    <em>
+                      {item.detail ? <span className="pc-dir-detail">{item.detail}</span> : null}
                       {item.detail && item.count ? " · " : null}
-                      {item.count ? item.count : null}
+                      {item.count ? <span className="pc-dir-count">{item.count}</span> : null}
                     </em>
                   </Link>
                 </li>

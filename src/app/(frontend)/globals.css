@@ -22186,3 +22186,7 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 .pc-list-count { flex: none; font-size: 13px; color: #2e7d4f; }
 @media (max-width: 1100px) { .pc-list-grid[class*="pc-list-cols-"] { columns: 2; } }
 @media (max-width: 640px) { .pc-list-grid[class*="pc-list-cols-"] { columns: 1; } }
+
+/* Postal directory rows (owner 2026-12-15: "the 178 towns needs a different colour, like before"): the town count / postal code is muted gray, only the "N listings" part is green. */
+.nb-dir-group li em .pc-dir-detail { color: var(--fdv-muted); }
+.nb-dir-group li em .pc-dir-count { color: #2e7d4f; }
