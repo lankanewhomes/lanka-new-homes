@@ -3060,3 +3060,5 @@ Owner: "there is space between left and right. on this page it needs to match th
 ## Left icon rail uses the nav menu icons (2026-12-15, owner: "lets be constant with icons")
 
 The quick-filter shortcuts in the left rail (`MapSidebar`) use the same thin one-stroke icons as the header nav: New Listings = the nav "New Homes for Sale" icon, Apartments = the nav building icon, Lands = the nav Land icon. These live in `src/components/marketplace/nav-icons.tsx` (`MobileHomeIcon`, `MobileBuildingIcon`, `MobileLandIcon`, `MobileCompanyIcon`), shared by the header and the rail. Shortcuts the nav has no icon for (Pre-Con crane, Residences skyscraper, Villas house, Waterfront wave) use Tabler icons at stroke 1, 22px, `#1f1f1f`. New icons for the rail should follow this: 22px, stroke 1.
+
+Left rail background (2026-12-15, owner: "add a diff bg"): the rail is the brand cream `#f7f1e6` (same as the filter bar beside it), border and divider `#e4e0d6`, button hover `#ece3d0`. It was neutral grey `#f5f5f4`.
