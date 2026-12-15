@@ -9989,7 +9989,7 @@ a.developer-profile-press-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   padding: 16px 0;
   background: #f5f5f4;
   border-right: 1px solid #d8d8d8;
