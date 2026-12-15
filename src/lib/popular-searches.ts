@@ -41,6 +41,7 @@ export function popularSearchGroups(projects: Project[], lands: Land[]): Popular
     {
       title: "Houses",
       links: [
+        { label: "Brand new houses for sale in Sri Lanka", href: "/projects/brand-new-houses-for-sale", count: categoryCount("brand-new-houses-for-sale", projects) },
         { label: "House for sale in Kandy", href: "/projects/houses-for-sale-in-kandy", count: house("Kandy") },
         { label: "Houses for sale in Wattala", href: "/projects?location=Wattala", count: house("Wattala") },
         { label: "Houses for sale in Kottawa", href: "/projects/houses-for-sale-in-kottawa", count: house("Kottawa") },

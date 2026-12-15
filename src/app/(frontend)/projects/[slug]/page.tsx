@@ -15,6 +15,8 @@ import { hasPremiumStyleBadge, isPaidPackageTier } from "@/lib/packages";
 import { FEATURED_TOOLTIP, VERIFIED_DEVELOPER_TOOLTIP } from "@/lib/developer-badges";
 import { pickSimilarListings } from "@/lib/similar-listings";
 import { SimilarListingsSection } from "@/components/marketplace/similar-listings";
+import { SeoLinkButtons } from "@/components/marketplace/seo-about-block";
+import { relatedCategoryLinks } from "@/lib/listing-categories";
 import { FeaturedSlot } from "@/components/featured/featured-slot";
 import { getFeaturedData } from "@/lib/featured/store";
 import { activeItems, selectFeatured } from "@/lib/featured/engine";
@@ -266,6 +268,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           exclude={nearbyExclude}
         />
         <SimilarListingsSection listings={similarListings} />
+        <SeoLinkButtons links={relatedCategoryLinks(project)} heading={`More like ${project.name}`} />
 
         <ListingDisclaimer updatedAt={project.updatedAt ?? project.createdAt} />
       </div>

@@ -517,3 +517,9 @@ Construction 210.
 | Land: Wadduwa (70), Nagoda, Malwana, Habaraduwa, Dodangoda, Uhumiya, Dankotuwa | Low or unchecked volume, 2 plots each |
 | Homes: Hikkaduwa (50), Kalkudah | Low volume |
 | Homes: Dematagoda (210) | Same two listings as `/projects/colombo/colombo-9` |
+
+## Search Console round 2026-12-15
+
+- `/projects/viman-ja-ela-apartments` (743 impressions, position 9, 1.2% CTR): SEO title "VIMAN Ja-Ela Apartments: Rs. 33M, Brochure & Plans" and a 151-character description set in the project's SEO group (script `scripts/set-viman-seo-2026-12-15.ts`). The generated description for projects without one is still long (summary + price sentence), so Google cuts it; the title carries the price, so update both if the starting price changes.
+- `/projects/brand-new-houses-for-sale` and `/projects/pre-construction` (position 17): every project page now ends with "More like {name}" link buttons to the category pages the project belongs to (`relatedCategoryLinks` in `listing-categories.ts`; brand new houses and pre-construction first; pre-construction for Coming Soon, Launching Soon and Under Construction). Homepage Popular searches (Houses) now links brand new houses. Pre-construction title is "Pre-Construction & Off-Plan Homes in Sri Lanka". Ubersuggest Sri Lanka volumes are small: "brand new houses for sale" 90/mo, "new houses for sale in sri lanka" 30, "pre construction" 10. No FAQ added (owner removed FAQs 2026-10-16).
+- Architect pages: visible "About" block built only from the projects linked to the architect, developer links, related listings, BreadcrumbList, better title and a description for architects that had none.

@@ -568,8 +568,8 @@ export const projectCategories: Record<string, ProjectCategory> = {
     path: "/projects/pre-construction",
     breadcrumbLabel: "Pre-Construction",
     breadcrumbs: [{ label: "Home", href: "/" }, { label: "New Projects", href: "/projects" }, { label: "Pre-Construction" }],
-    metaTitle: "Pre-Construction & Off-Plan Property",
-    metaDescription: "Browse upcoming and pre-construction condo projects in Sri Lanka. Reserve off-plan property early, with pricing, floor plans, and developer details.",
+    metaTitle: "Pre-Construction & Off-Plan Homes in Sri Lanka",
+    metaDescription: "Upcoming and pre-construction projects in Sri Lanka: off-plan apartments and homes you can reserve early, with prices, floor plans, payment plans and developer details.",
     h1: "Upcoming & Pre-Construction Condo Projects in Sri Lanka",
     intro: "Get ahead of the market with upcoming condo projects and off-plan property in Sri Lanka. These pre-construction condos let you lock in early pricing and choose your unit before launch, with new project announcements added as developers release plans.",
     about: { title: "Buying a home before it is built", paragraphs: [
@@ -749,6 +749,21 @@ export const searchablePages: SearchablePage[] = [
   { label: "Rural Land for Sale in Sri Lanka", path: "/land/rural-land-for-sale-in-sri-lanka", keywords: "rural land for sale in sri lanka village land countryside land outside colombo" },
   { label: "Farm Land for Sale in Sri Lanka", path: "/land/farm-land-for-sale-in-sri-lanka", keywords: "farm land for sale in sri lanka agricultural land coconut land paddy land plantation" },
 ];
+
+// Crawlable links from a project page to the category pages it belongs to (Search Console 2026-12-15: /projects/brand-new-houses-for-sale and
+// /projects/pre-construction sit at position 17 and had almost no links in). A page is only linked when the project really is in it, so no link
+// goes to an empty page. Brand new houses and pre-construction come first, then the other categories, at most 6.
+const OFF_PLAN_STATUSES = ["Coming Soon", "Launching Soon", "Under Construction"];
+export function relatedCategoryLinks(project: Project, limit = 6): { label: string; href: string }[] {
+  const priority = ["brand-new-houses-for-sale", "pre-construction"];
+  const keys = Object.keys(projectCategories);
+  const matches = keys.filter((key) => {
+    if (key === "pre-construction") return OFF_PLAN_STATUSES.includes(project.status as string);
+    try { return projectCategories[key].filter(project); } catch { return false; }
+  });
+  const ordered = [...priority.filter((key) => matches.includes(key)), ...matches.filter((key) => !priority.includes(key))];
+  return ordered.slice(0, limit).map((key) => ({ label: projectCategories[key].h1, href: projectCategories[key].path }));
+}
 
 export function buildCategoryMetadata(category: ProjectCategory): Metadata {
   return withSocial({
