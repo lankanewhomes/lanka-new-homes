@@ -2,6 +2,7 @@
 // search engines and AI assistants to read (SEO audit 2026-10-01: 23 pages under ~200 words) — this adds plain,
 // factual context in the site's contained-box style. Content must be general and true; never prices or estimates.
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 // Paragraphs may contain [link text](/site-path) for an internal link.
 function withLinks(text: string) {
@@ -49,7 +50,10 @@ export function SeoLinkButtons({ links, heading = "Browse more" }: { links: SeoL
       <ul>
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="seo-link-button">{link.label}</Link>
+            <Link href={link.href} className="seo-link-tile">
+              <span>{link.label}</span>
+              <ArrowUpRight className="seo-link-tile-arrow" size={18} strokeWidth={1.5} aria-hidden="true" />
+            </Link>
           </li>
         ))}
       </ul>

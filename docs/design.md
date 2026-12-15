@@ -3062,3 +3062,7 @@ Owner: "there is space between left and right. on this page it needs to match th
 The quick-filter shortcuts in the left rail (`MapSidebar`) use the same thin one-stroke icons as the header nav: New Listings = the nav "New Homes for Sale" icon, Apartments = the nav building icon, Lands = the nav Land icon. These live in `src/components/marketplace/nav-icons.tsx` (`MobileHomeIcon`, `MobileBuildingIcon`, `MobileLandIcon`, `MobileCompanyIcon`), shared by the header and the rail. Shortcuts the nav has no icon for (Pre-Con crane, Residences skyscraper, Villas house, Waterfront wave) use Tabler icons at stroke 1, 22px, `#1f1f1f`. New icons for the rail should follow this: 22px, stroke 1.
 
 Left rail background: neutral grey `#f5f5f4`, border and divider `#d8d8d8`, hover `#ececea`. A cream version was tried and put back on 2026-12-15 (owner: "put the bg back how it was").
+
+## "Browse more" link section (2026-12-15, owner: "redesign this section Browse more")
+
+`SeoLinkButtons` (`seo-about-block.tsx`; headings "Browse more", "More like {project}", "Keep exploring") is one gray `#f1f0ec` box with a 24px weight-400 heading and the links as white tiles (`.seo-link-tile`: label 15px / 600 plus an `ArrowUpRight` icon on the right, 56px tall, `#e4e0d6` border, ink border and a small arrow nudge on hover), in a grid of 300px-minimum columns (one column on phones). It replaces the old row of outlined buttons. The 404 page still uses the old `.seo-link-button` style.

@@ -22196,3 +22196,19 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
    town / district counts in the rows, not green (owner 2026-12-15: "use same colours"). Listing counts stay green. */
 .postal-page .nb-dir-group-meta { color: var(--fdv-muted); }
 .nb-dir-group li em .pc-dir-count.is-none { color: var(--fdv-muted); }
+
+/* "Browse more" / "More like ..." / "Keep exploring" (SeoLinkButtons), redesigned 2026-12-15 (owner): one gray box with white link tiles
+   (label + arrow), same gray and heading weight as the other boxes. Same container widths as before. */
+.seo-link-buttons { background: #f1f0ec; padding: 28px 30px 30px; box-sizing: border-box; }
+.fdv-page .seo-link-buttons { padding: 28px 30px 30px; }
+.seo-link-buttons-heading { margin: 0 0 16px; font-size: 24px; font-weight: 400; line-height: 1.2; color: #1f1f1f; }
+.seo-link-buttons ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.seo-link-tile { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 0 18px; background: #fff; border: 1px solid #e4e0d6; font-size: 15px; font-weight: 600; line-height: 1.3; color: #1f1f1f; text-decoration: none; transition: border-color 0.15s ease; }
+.seo-link-tile-arrow { flex: none; transition: transform 0.15s ease; }
+.seo-link-tile:hover { border-color: #1f1f1f; }
+.seo-link-tile:hover .seo-link-tile-arrow { transform: translate(2px, -2px); }
+@media (max-width: 760px) {
+  .seo-link-buttons, .fdv-page .seo-link-buttons { padding: 20px 16px 22px; }
+  .seo-link-buttons-heading { font-size: 22px; }
+  .seo-link-buttons ul { grid-template-columns: 1fr; }
+}
