@@ -22130,3 +22130,16 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* Postal code pages (owner 2026-12-15: "the card you have on new listings on home page"): the listing cards are the home page "New listings"
    card, status badge on the photo, and like the home page the photo arrows are always visible, not hover-only. */
 .postal-page .listing-grid-card-carousel-arrow { opacity: 1; }
+
+/* /compare hero is a short band (owner 2026-12-15: "make the compare hero shorter"): the title and one line, about 150px tall. */
+.fdv-page.compare-page .fdv-hero--split { padding: 0; }
+.fdv-page.compare-page .fdv-hero-split-inner,
+.fdv-page.compare-page .fdv-hero-split-inner.legal-hero-inner { padding-top: 34px; padding-bottom: 34px; min-height: 0; }
+.fdv-page.compare-page .fdv-hero--split .fdv-hero-headline { margin: 0 0 8px; font-size: 38px; }
+.fdv-page.compare-page .fdv-hero--split .fdv-hero-sub { margin: 0; font-size: 16px; }
+@media (max-width: 760px) {
+  .fdv-page.compare-page .fdv-hero-split-inner,
+  .fdv-page.compare-page .fdv-hero-split-inner.legal-hero-inner { padding-top: 24px; padding-bottom: 24px; }
+  .fdv-page.compare-page .fdv-hero--split .fdv-hero-headline { font-size: 30px; }
+}
+.fdv-page.compare-page .fdv-hero-split-inner.legal-hero-inner { grid-template-columns: minmax(0, 1fr); }
