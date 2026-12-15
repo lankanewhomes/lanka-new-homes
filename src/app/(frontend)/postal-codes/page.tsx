@@ -62,7 +62,7 @@ export default async function PostalCodesHubPage() {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--sage" id="popular" aria-label="Most searched postal codes">
+      <section className="fdv-box fdv-box--gray" id="popular" aria-label="Most searched postal codes">
         <div className="wdx-section-head" data-reveal>
           <h2>Most searched postal codes.</h2>
           <p>The towns people look up most, with their postal codes. Open a town to see the nearby codes and any homes and land for sale there.</p>
@@ -79,7 +79,7 @@ export default async function PostalCodesHubPage() {
       </section>
 
       {colomboCity.length > 0 ? (
-        <section className="fdv-box fdv-box--cream" id="colombo-zones" aria-label="Colombo 1 to 15 postal codes">
+        <section className="fdv-box fdv-box--gray" id="colombo-zones" aria-label="Colombo 1 to 15 postal codes">
           <div className="wdx-section-head" data-reveal>
             <h2>Colombo 1 to 15 postal codes.</h2>
             <p>The postal code of each Colombo city zone. Open a zone to see its nearby codes and any homes and land for sale there.</p>

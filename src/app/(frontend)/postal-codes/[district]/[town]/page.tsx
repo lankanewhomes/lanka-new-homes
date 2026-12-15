@@ -130,7 +130,7 @@ export default async function PostalTownPage({ params }: Props) {
       )}
 
       {nearby.length > 0 ? (
-        <section className="fdv-box fdv-box--sage" id="nearby" aria-label={`Postal codes near ${town.name}`}>
+        <section className="fdv-box fdv-box--gray" id="nearby" aria-label={`Postal codes near ${town.name}`}>
           <div className="wdx-section-head" data-reveal>
             <h2>Postal codes near {town.name}.</h2>
             <p>The closest towns. Towns with homes or land for sale come first, then the rest nearest first.</p>

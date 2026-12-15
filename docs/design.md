@@ -3032,3 +3032,12 @@ the header instead of the old small dropdown.
   as the home page "View all new listings" (Ink `#1a1a1a`, square corners, Archivo 14px / 600, 48px high, ArrowUpRight icon).
 - Every "About … postal codes" box (district page, postal hub) uses `fdv-box--about`: soft lilac `#f1ecf3` with the fine grid texture, the same on
   all postal code pages (owner 2026-12-15: "need a new bg ... be constant throughout the postal code sites").
+- Postal code pages, the whole colour scheme in one place (owner 2026-12-15: "be constant ... apply these colours and styling"). One colour per kind of box, the same on the hub, district and town pages:
+  | Box | Class | Colour |
+  |---|---|---|
+  | Lists of districts / towns / nearby codes / "Most searched" / Colombo 1-15 | `fdv-box--gray` | gray `#f1f0ec`, dot texture |
+  | New homes for sale | `fdv-box--home-new` | mint `#dfeae8`, teal box lines |
+  | Land for sale | `fdv-box--home-land` | sage `#e8ede2`, green box lines |
+  | "{Town} at a glance" facts | `fdv-box--glance` | cream `#f7f1e6`, fine grid |
+  | "About … postal codes" | `fdv-box--about` | lilac `#f1ecf3`, fine grid |
+  "See all N …" links under the listing boxes are `.featured-listings-button` buttons. Do not use `--sage`, `--cream` or `--lilac` on a postal page; pick the row above.
