@@ -57,6 +57,8 @@ export default async function PostalCodesHubPage() {
         </div>
         <PostalList
           columns={3}
+          searchLabel="Search a district, e.g. Kandy"
+          listedToggle
           items={sortedDistricts.map((district) => ({ href: postalDistrictPath(district.slug), name: `${district.name} district`, detail: `${district.towns.length} towns`, count: shortCount(districtCounts.get(district.name)) }))}
         />
       </section>
@@ -68,6 +70,8 @@ export default async function PostalCodesHubPage() {
         </div>
         <PostalList
           columns={3}
+          searchLabel="Search a town or postal code"
+          listedToggle
           items={popular.map((town) => ({ href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: shortCount(townCounts.get(town.name)) }))}
         />
       </section>
@@ -80,6 +84,8 @@ export default async function PostalCodesHubPage() {
           </div>
           <PostalList
             columns={3}
+            searchLabel="Search a Colombo zone, e.g. Colombo 5"
+            listedToggle
             items={colomboCity.map((town) => ({ href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: shortCount(townCounts.get(town.name)) }))}
           />
         </section>

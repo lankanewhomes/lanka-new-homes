@@ -78,6 +78,7 @@ export default async function PostalDistrictPage({ params }: Props) {
         <PostalList
           columns={4}
           searchLabel={`Search a town or postal code in ${district.name}`}
+          listedToggle
           items={sortedTowns.map((town) => {
             const count = townCounts.get(town.name);
             return { href: postalTownPath(town), name: town.name, detail: formatCodes(town), count: count ? `${count.total} ${count.total === 1 ? "listing" : "listings"}` : undefined };
