@@ -3041,3 +3041,4 @@ the header instead of the old small dropdown.
   | "{Town} at a glance" facts | `fdv-box--glance` | cream `#f7f1e6`, fine grid |
   | "About … postal codes" | `fdv-box--about` | lilac `#f1ecf3`, fine grid |
   "See all N …" links under the listing boxes are `.featured-listings-button` buttons. Do not use `--sage`, `--cream` or `--lilac` on a postal page; pick the row above.
+- Listing cards on postal code pages are the home page "New listings" card (owner 2026-12-15): status badge ON the photo, photo arrows always visible (`.postal-page .listing-grid-card-carousel-arrow`). An attempt to move the badge above/under the title was reverted the same day.

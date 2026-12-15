@@ -22225,3 +22225,7 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     repeating-linear-gradient(90deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px);
   background-size: auto;
 }
+
+/* Postal code pages (owner 2026-12-15: "the card you have on new listings on home page"): the listing cards are the home page "New listings"
+   card, status badge on the photo, and like the home page the photo arrows are always visible, not hover-only. */
+.postal-page .listing-grid-card-carousel-arrow { opacity: 1; }
