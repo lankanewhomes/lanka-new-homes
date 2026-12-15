@@ -22225,3 +22225,26 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
     repeating-linear-gradient(90deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px);
   background-size: auto;
 }
+
+/* Postal code pages (owner 2026-12-15): the status badge (Now Selling, Sold Out, Move in now...) sits UNDER the title, on the same line as the
+   price / Contact for pricing badge, not on the photo. It wraps below the price when the card is too narrow for both. */
+.listing-grid-card-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+.listing-grid-card-status-row .listing-grid-card-price { margin: 0; min-width: 0; }
+:root .listing-grid-card-status.is-below-title {
+  position: static;
+  left: auto;
+  top: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+/* Tight enough that "Sold Out" + "Contact for pricing" fit side by side on a 4-across card. */
+.listing-grid-card-status-row { gap: 6px 6px; }
+:root .listing-grid-card-status-row .listing-grid-card-status.is-below-title,
+:root .listing-grid-card-status-row .badge-contact-pricing { padding-left: 7px; padding-right: 7px; }
