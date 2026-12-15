@@ -9991,15 +9991,15 @@ a.developer-profile-press-title {
   align-items: center;
   gap: 14px;
   padding: 16px 0;
-  background: #f7f1e6;
-  border-right: 1px solid #e4e0d6;
+  background: #f5f5f4;
+  border-right: 1px solid #d8d8d8;
   overflow: hidden;
 }
 
 .map-sidebar-divider {
   width: 40px;
   height: 1px;
-  background: #e4e0d6;
+  background: #d8d8d8;
   margin: 8px 0;
   flex-shrink: 0;
 }
@@ -10027,7 +10027,7 @@ a.developer-profile-press-title {
 }
 
 .map-sidebar-icon-btn:hover {
-  background: #ece3d0;
+  background: #ececea;
 }
 
 .map-sidebar-icon-btn[aria-pressed="true"] {
