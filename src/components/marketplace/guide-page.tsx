@@ -29,6 +29,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/blog/best-places-to-buy-a-holiday-home-in-sri-lanka": "Holiday Home in Sri Lanka",
   "/blog/buy-property-in-sri-lanka-from-overseas": "Buying from Overseas",
   "/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka": "10 Mistakes Buyers Abroad Make",
+  "/blog/what-to-look-for-in-a-retirement-home-in-sri-lanka": "Retirement Home Checklist",
   "/projects/houses-for-sale-in-colombo": "Houses in Colombo",
   "/projects/cheap-apartments-for-sale-in-colombo": "Cheap Apartments in Colombo",
   "/projects/luxury-apartments-for-sale-in-colombo": "Luxury Apartments in Colombo",

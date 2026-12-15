@@ -960,7 +960,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "In the first three months: learn two or three areas, using our [area guides](/neighborhoods), then shortlist homes or plots from our [new homes](/projects) and [land](/land).",
           "Before you pay: have your own attorney check the documents, trace the title and list every cost.",
           "Plan to rent the home out while you are still abroad? Read our [investment property guide](/guides/investment-property).",
-          "Coming back to retire? Read our [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad) for healthcare, money and what to check in a home.",
+          "Coming back to retire? Read our [retirement guide](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad) for healthcare, money and what to check in a home, and the [retirement home checklist](/blog/what-to-look-for-in-a-retirement-home-in-sri-lanka).",
           "Not ready to move yet? Read [where to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
           "Buying before you move? Read [how to buy property in Sri Lanka from overseas](/blog/buy-property-in-sri-lanka-from-overseas) and the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka).",
         ],
@@ -1095,7 +1095,7 @@ export const blogPosts: Record<string, BlogPost> = {
           { name: "Greendale Retirement Apartments, Athurugiriya", href: "/projects/greendale-retirement-apartments", src: "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_exterior-front-elevation.jpg", alt: "The front of the retirement apartment block at Greendale in Athurugiriya", note: "96 apartments at the finishing stage, from Rs. 36.1 million" },
         ],
         body: "For some people, yes. A retirement community puts care, company and security on site. On LankaNewHomes, the two Greendale listings in Athurugiriya are built for older residents. The developer lists age-friendly design (SOS buttons, grab bars, wheelchair access), a medical centre with a doctor on call, and facilities such as a pool, library and jogging track.",
-        callout: "Check what you pay each month and what the fee covers, and ask who can buy the home when you sell. Get both in writing.",
+        callout: "Check what you pay each month and what the fee covers, and ask who can buy the home when you sell. Get both in writing. Use our [retirement home checklist](/blog/what-to-look-for-in-a-retirement-home-in-sri-lanka) when you visit.",
       },
       {
         heading: "What should you check in a home before you retire?",
@@ -1425,7 +1425,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "A place to build and use for decades, without citizenship: a lease of up to 99 years, knowing it ends.",
           "Family land: a gift or inheritance.",
         ],
-        callout: "Planning to come home for good? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad) and [retiring in Sri Lanka](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad).",
+        callout: "Planning to come home for good? Read [moving back to Sri Lanka after years abroad](/blog/moving-back-to-sri-lanka-after-years-abroad) and [retiring in Sri Lanka](/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad). Buying a home for a parent? Use the [retirement home checklist](/blog/what-to-look-for-in-a-retirement-home-in-sri-lanka).",
       },
       {
         heading: "What should you check before you pay?",
@@ -1794,7 +1794,6 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-15",
     readMinutes: 7,
-    draft: true, // Hidden draft (article 10 on the owner's list, 2026-12-15): noindex, not in /blog, sitemap or llms.txt until the owner says publish.
     heroImage: "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_exterior-lawn.jpg",
     heroImageAlt: "The developer's render of the Greendale retirement apartment blocks behind a wide lawn in Athurugiriya",
     intro:
