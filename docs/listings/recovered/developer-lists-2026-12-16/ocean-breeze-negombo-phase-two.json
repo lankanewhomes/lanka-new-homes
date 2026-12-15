@@ -1,0 +1,165 @@
+{
+  "slug": "ocean-breeze-negombo-phase-two",
+  "source": "https://www.globalhousing.lk/projects/ocean-breeze-negombo-phase-two ; developer brochure PDF https://media.lankanewhomes.com/projects/ocean-breeze-negombo-phase-two/brochure/ocean-breeze-negombo-phase-two_brochure.pdf (GHR brochure, pages 17-47 and 48)",
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Negombo Beach",
+      "distanceKm": 0.08
+    },
+    {
+      "category": "Landmark",
+      "name": "Ocean Breeze Negombo Phase 1",
+      "distanceKm": 0.9
+    },
+    {
+      "category": "Landmark",
+      "name": "St. Mary's Church",
+      "distanceKm": 3
+    },
+    {
+      "category": "Landmark",
+      "name": "Negombo Fort",
+      "distanceKm": 3.5
+    },
+    {
+      "category": "Transport",
+      "name": "Bandaranaike International Airport",
+      "distanceKm": 8.5
+    },
+    {
+      "category": "Shopping",
+      "name": "Supermarket",
+      "distanceKm": 0.25
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "3BR Type A",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 700
+    },
+    {
+      "planName": "3BR Type B",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 662
+    },
+    {
+      "planName": "3BR Type C",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 653
+    },
+    {
+      "planName": "3BR Type N",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 932
+    },
+    {
+      "planName": "3BR Type O",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 916
+    },
+    {
+      "planName": "3BR Type P",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 941
+    },
+    {
+      "planName": "3BR Type S",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1049
+    },
+    {
+      "planName": "2BR Type A1",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floorAreaSqFt": 503
+    },
+    {
+      "planName": "2BR Type B1",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floorAreaSqFt": 492
+    },
+    {
+      "planName": "2BR Type C1",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floorAreaSqFt": 470
+    },
+    {
+      "planName": "2BR Type D",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 607
+    },
+    {
+      "planName": "2BR Type E",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 593
+    },
+    {
+      "planName": "2BR Type F",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 579
+    },
+    {
+      "planName": "1BR Type G",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floorAreaSqFt": 410
+    },
+    {
+      "planName": "1BR Type H",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floorAreaSqFt": 441
+    },
+    {
+      "planName": "1BR Type J",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floorAreaSqFt": 536
+    },
+    {
+      "planName": "Deluxe Studio Type A2",
+      "bedrooms": 0,
+      "floorAreaSqFt": 247
+    },
+    {
+      "planName": "Deluxe Studio Type B2",
+      "bedrooms": 0,
+      "floorAreaSqFt": 241
+    },
+    {
+      "planName": "Deluxe Studio Type C2",
+      "bedrooms": 0,
+      "floorAreaSqFt": 233
+    },
+    {
+      "planName": "Deluxe Studio Type K",
+      "bedrooms": 0,
+      "floorAreaSqFt": 293
+    },
+    {
+      "planName": "Deluxe Studio Type L",
+      "bedrooms": 0,
+      "floorAreaSqFt": 263
+    },
+    {
+      "planName": "Deluxe Studio Type M",
+      "bedrooms": 0,
+      "floorAreaSqFt": 231
+    }
+  ],
+  "notes": "Floor plans from the brochure unit-type pages (sq ft as printed, bedrooms and baths as printed; studios have no bath count published, bedrooms 0 = studio). Availability per type not published, left out. Nearby: brochure says beach 80 m, the web page says 50 m (used brochure, named); supermarket 250 m is unnamed on the web page. Web page also lists ATM & Banking 500 m (unnamed, left out, no matching category) and Expressway 10 km (unnamed, left out). Restaurants and nightlife \"within walking distance\" has no distance, left out. Brochure unit counts and web page unit counts disagree (110 vs 298), not used."
+}

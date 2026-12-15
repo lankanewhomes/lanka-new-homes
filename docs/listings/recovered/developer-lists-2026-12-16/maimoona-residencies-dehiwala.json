@@ -1,0 +1,161 @@
+{
+  "slug": "maimoona-residencies-dehiwala",
+  "source": "https://www.rushlankagroup.com/projects/maimoona-residencies-dehiwala",
+  "amenities": [
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fully equipped gymnasium"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Roof top garden"
+    },
+    {
+      "name": "Elevator",
+      "description": "One high-speed elevator"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Stand by generator backup for common areas lighting, elevator, water pump, fire pumps and apartments (limited points)"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire protection system"
+    },
+    {
+      "name": "Intercom",
+      "description": "Inter communication system from apartment to security"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Fully secured parapet wall right around"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Door to door garbage collection, eliminating the issue of odor and pests in chutes and garbage storage rooms on the floors"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground storage sump and overhead tank in rooftop with pressure system"
+    },
+    {
+      "name": "Lightning Protection",
+      "description": "Lightning conductor with surge protection"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maid's room and maid's toilet"
+        },
+        {
+          "field": "Plunge Pool",
+          "value": "A plunge pool will be available for the largest apartments (select tailor-made units)"
+        },
+        {
+          "field": "Ceiling Height",
+          "value": "Floor to floor height 11ft"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry",
+          "value": "Wooden pantry with cooker hood & hob"
+        },
+        {
+          "field": "Kitchen Sink",
+          "value": "Sink with cold water tap"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Provision for washing machine"
+        },
+        {
+          "field": "Pantry Tiles",
+          "value": "Imported tiles for pantry walls"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Hot water geyser provided for master and common bathrooms"
+        },
+        {
+          "field": "Sanitary Fittings",
+          "value": "Imported sanitary fittings; wash basin with mixer tap; shower mixer; hand bidet spray"
+        },
+        {
+          "field": "Bathroom Tiles",
+          "value": "Imported tiles for bathroom's wall"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Hall Flooring",
+          "value": "Imported porcelain tiles for hall"
+        },
+        {
+          "field": "Bedroom Flooring",
+          "value": "Artificial wooden flooring for bedrooms"
+        },
+        {
+          "field": "Doors",
+          "value": "Designed entrance engineered wooden doors; engineered wooden doors for rooms"
+        },
+        {
+          "field": "Windows",
+          "value": "Rust proof powder coated aluminium for windows and bathrooms"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "A/C provided for master bedroom and provision for other rooms"
+        },
+        {
+          "field": "Fans and Lights",
+          "value": "Hall and bedrooms are fitted with ceiling fans and light fittings"
+        },
+        {
+          "field": "TV & Telephone",
+          "value": "TV outlets in hall and master bedroom; telephone outlets in hall and master bedroom"
+        },
+        {
+          "field": "Electrical",
+          "value": "Individually metered electricity from the national grid; high quality switches and fixtures with safety panels and high grade trip switch"
+        },
+        {
+          "field": "Water Meter",
+          "value": "Water supply from the main line metered individually"
+        }
+      ]
+    }
+  ],
+  "notes": "nearby: not published (nearbyLocations is empty; only the street, Wasala Road, is named). The developer states there is NO swimming pool and only one high-speed elevator, so no pool listed. Parking, freehold, piling left out per rules. Floor plans were not empty so not filled."
+}

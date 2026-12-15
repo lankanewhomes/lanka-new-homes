@@ -1,0 +1,93 @@
+{
+  "slug": "green-arcade-residencies-kottawa",
+  "source": "https://housing.uda.lk/Clients/greenArcade.aspx (price/size badge images GA price1.png, GA price2.png and the Type A/B/C plan images on the same page)",
+  "amenities": [
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gymnasium"
+    },
+    {
+      "name": "Swimming Pool"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Playground"
+    },
+    {
+      "name": "Café / Restaurant",
+      "description": "Cafeterias"
+    },
+    {
+      "name": "Laundry Facility",
+      "description": "Laundry"
+    },
+    {
+      "name": "Mini Mart",
+      "description": "Supermarkets & grocery shops"
+    },
+    {
+      "name": "24/7 Security",
+      "description": "24-hour security system"
+    },
+    {
+      "name": "Centralized Gas Supply",
+      "description": "Central gas system"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Daily waste management"
+    },
+    {
+      "name": "Solar Power",
+      "description": "Solar system for common area lighting"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Emergency generator facilities for common area"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire detection & fire fitting system"
+    },
+    {
+      "name": "Sewage Treatment Plant",
+      "description": "Sewerage lines connected to the sewer treatment plant"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual meter for each apartment"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Individual meter for each apartment"
+        }
+      ]
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Type A, 2 Bedroom Apartment",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 750,
+      "note": "Developer badge: 2 bedroom, 750 sq ft with 2 bathrooms"
+    },
+    {
+      "planName": "Type B, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "note": "Developer badge gives a range for 3 bedroom apartments: 950-1050 sq ft with 2 bathrooms; per-type size not stated, so floorAreaSqFt left out"
+    },
+    {
+      "planName": "Type C, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "note": "Same 950-1050 sq ft range, per-type size not stated. Bathroom count left out because the plan drawing shows 3 bathrooms but the badge says 2"
+    }
+  ],
+  "notes": "Dedicated Parking Area left out. Nearby: not published (Location tab is a Google map only; text says less than 1 km from Kottawa junction, no place list). Floor plans: the page's three plan images are the same files as on the Viyathpura page (assets1/img/viyathpura/Unit 0x_01_Plan.jpg), so plan-to-type mapping is assumed from tab order Type A = Unit 03 (2BR), Type B = Unit 02, Type C = Unit 01; bedroom counts read from the drawings (2BR, 3BR, 3BR). Price on badges deliberately omitted."
+}

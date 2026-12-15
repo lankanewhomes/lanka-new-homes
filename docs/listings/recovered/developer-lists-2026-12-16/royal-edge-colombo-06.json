@@ -1,0 +1,135 @@
+{
+  "slug": "royal-edge-colombo-06",
+  "source": "https://blueoceangroup.lk/apartment-for-sale-in-colombo-06-ramakrishna-road (page data read from the site's script bundle, since the page is rendered by JavaScript)",
+  "amenities": [
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gym shown in the page gallery ('Gym View'); no written amenity list on the page"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "24-hour standby power backup"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "Two elevators"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "Intercom and CCTV-enabled security system"
+    },
+    {
+      "name": "Intercom",
+      "description": "Intercom and CCTV-enabled security system"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire extinguishers, riser system and emergency lighting"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Water from main municipality line with storage tanks"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Tiled Flooring",
+          "value": "Large glazed porcelain tile or timber wooden flooring options"
+        },
+        {
+          "field": "Teak / Timber Doors",
+          "value": "High-quality wooden doors with standard locking system"
+        },
+        {
+          "field": "Aluminium / UPVC Windows",
+          "value": "Rust-proof powder-coated aluminium windows with clear glass"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Split type air conditioning provisions"
+        },
+        {
+          "field": "Designer Lighting",
+          "value": "Imported LED light fittings and ceiling lamps"
+        },
+        {
+          "field": "Fiber Internet Ready",
+          "value": "FTTH telephone and fiber provisions with fan points"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual CEB electricity meter for every apartment"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Granite / Quartz Countertops",
+          "value": "Pantry counter tops embedded with granite"
+        },
+        {
+          "field": "Stainless Steel Sink",
+          "value": "Two bowl stainless steel sink with chrome mixer tap"
+        },
+        {
+          "field": "Built-in Hob & Hood",
+          "value": "Oven and stainless steel cooker hood"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Premium Sanitary Fittings",
+          "value": "Imported washbasins and water closets"
+        },
+        {
+          "field": "Hot Water System",
+          "value": "Hot water facility for master bathroom"
+        },
+        {
+          "field": "Bathroom Accessories",
+          "value": "Shower socket, soap holder, towel rails and toilet paper holder"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "School",
+      "name": "IIT",
+      "distanceKm": 0.05
+    },
+    {
+      "category": "Landmark",
+      "name": "Ramakrishna Mission",
+      "distanceKm": 0.05
+    },
+    {
+      "category": "Landmark",
+      "name": "Savoy Premiere",
+      "distanceKm": 0.35
+    },
+    {
+      "category": "Restaurant",
+      "name": "Shanmugas Restaurant",
+      "distanceKm": 0.3
+    },
+    {
+      "category": "Landmark",
+      "name": "All Bank (walking distance)"
+    }
+  ],
+  "notes": "The only gym evidence is the gallery caption 'Gym View'; the written features say nothing about a pool or gym, so drop Gym if you want written proof only. Page also describes sea breeze, ventilation and ocean views (opposite Ramakrishna Mission): left out of Key Features as location/view marketing, not a per-unit spec. Parking (five levels, one reserved slot per resident) left out. Floor plans were not in the empty list."
+}

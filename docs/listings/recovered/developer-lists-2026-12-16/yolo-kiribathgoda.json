@@ -1,0 +1,26 @@
+{
+  "slug": "yolo-kiribathgoda",
+  "source": "https://www.primelands.lk/apartment/yolo-kiribathgoda/en ; YOLO E-Brochure https://plcms.primelands.lk/images/250207210202YOLO_E_Brochure.pdf (pp. 5, 37-39, 43, 45 read visually)",
+  "keyFeatures": [
+    {"group": "Layout & Space", "items": [{"field": "Private Terrace", "value": "Each apartment has its own private rooftop terrace"}]}
+  ],
+  "nearby": [
+    {"category": "Transport", "name": "Katunayake Expressway (15 min)"},
+    {"category": "Landmark", "name": "Colombo City", "distanceKm": 10},
+    {"category": "Landmark", "name": "Kiribathgoda Town (10 min)"},
+    {"category": "Transport", "name": "Kadawatha Expressway", "distanceKm": 4.5},
+    {"category": "Landmark", "name": "Kiribathgoda Clock Tower"},
+    {"category": "Transport", "name": "Kiribathgoda Bus Stand"},
+    {"category": "School", "name": "Vihara Maha Devi School"},
+    {"category": "Landmark", "name": "University of Kelaniya"},
+    {"category": "Shopping", "name": "Keells Super"},
+    {"category": "Shopping", "name": "Cargills Food City"},
+    {"category": "Restaurant", "name": "Pizza Hut"}
+  ],
+  "floorPlans": [
+    {"planName": "1BR Nexus", "bedrooms": 1, "bathrooms": 1, "floorAreaSqFt": 473},
+    {"planName": "2BR Oasis", "bedrooms": 2, "bathrooms": 1, "floorAreaSqFt": 699, "note": "Developer gives a range of 699 - 850 sq ft; smallest size shown"},
+    {"planName": "3BR Suites", "bedrooms": 3, "bathrooms": 2, "floorAreaSqFt": 1108, "note": "Developer gives a range of 1108 - 1172 sq ft; smallest size shown"}
+  ],
+  "notes": "Brochure has no unit specification (kitchen, bathrooms, finishes) so only the private terrace is listed under Key Features. Nearby names come from the brochure location map (no distances on the map); distances only for the 4 figures on brochure p.5 (minutes ones kept in the name). The website floor-plan section has 14 type drawings (Types A-M) as images only; the 3 plan groups above are from the brochure. Page says Bedrooms 2-3 but brochure also shows a 1BR Nexus of 473 sq ft."
+}

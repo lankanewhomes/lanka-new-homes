@@ -1,0 +1,14 @@
+{
+  "slug": "rush-palm-grove-colombo-3",
+  "source": "https://www.rushlankagroup.com/projects/rush-palm-grove-colombo-3",
+  "floorPlans": [
+    {
+      "planName": "Rush Palm Grove (house)",
+      "bedrooms": 5,
+      "bathrooms": 6,
+      "floorAreaSqFt": 3600,
+      "note": "Developer spec tab lists 5 bedrooms, 6 toilets including servants, 2 living rooms, pantry and dining separate, approx 3600 sqft on 6.5 perches. NOTE: the page headline stat says 4 bedrooms while the spec tab says 5 Bedrooms; 5 used from the spec tab, verify if needed."
+    }
+  ],
+  "notes": "amenities: none published (1-unit house project, no shared facilities listed). floorPlans: one house type; bedroom count differs inside the developer page (4 headline vs 5 spec)."
+}

@@ -1,0 +1,244 @@
+{
+  "slug": "rush-tower-2-dehiwala",
+  "source": "https://www.rushlankagroup.com/projects/rush-tower-2-dehiwala",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Swimming pool and kids pool"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fully equipped gymnasium"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Kids play area, outdoor play area with net covering"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Roof top garden / open area for B.B.Q reception and party facilities; landscaped garden terrace with city skyline views"
+    },
+    {
+      "name": "BBQ Area"
+    },
+    {
+      "name": "Elevator",
+      "description": "Two high speed passenger elevators serving all levels"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Stand by generator backup for common areas lighting, elevator, water pump, fire pumps and apartments (limited points)"
+    },
+    {
+      "name": "Solar Power",
+      "description": "Solar power for common elements"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire protection system"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Intercom",
+      "description": "Inter communication system from apartment to security"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Fully secured parapet wall right around"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Door to door garbage collection, eliminating the issue of odor and pests in chutes and garbage storage rooms on the floors"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground storage sump and overhead tank in roof top with pressure system"
+    },
+    {
+      "name": "Lightning Protection",
+      "description": "Lightning conductor with surge protection"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maid's room & maid's toilet"
+        },
+        {
+          "field": "Ceiling Height",
+          "value": "Floor to floor height 11ft"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry",
+          "value": "Wooden pantry with cooker hood & hob"
+        },
+        {
+          "field": "Kitchen Sink",
+          "value": "Sink with cold water tap"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Provision for washing machine"
+        },
+        {
+          "field": "Pantry Tiles",
+          "value": "Imported tiles for pantry wall"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Hot water geyser provided for master and common bathrooms"
+        },
+        {
+          "field": "Sanitary Fittings",
+          "value": "Imported sanitary fittings; wash basin with mixer tap; shower mixer; hand bidet spray"
+        },
+        {
+          "field": "Bathroom Tiles",
+          "value": "Imported tiles for bathroom's wall"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Hall Flooring",
+          "value": "Imported porcelain tiles for hall"
+        },
+        {
+          "field": "Bedroom Flooring",
+          "value": "Artificial wooden flooring for bedrooms"
+        },
+        {
+          "field": "Doors",
+          "value": "Designed entrance wooden doors; engineered wooden doors for rooms"
+        },
+        {
+          "field": "Windows",
+          "value": "Rust proof powder coated aluminium for windows and bathroom"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "A/C provided for master bedroom & provision for other rooms"
+        },
+        {
+          "field": "Fans and Lights",
+          "value": "Hall & bedrooms are fitted with ceiling fans and light fittings"
+        },
+        {
+          "field": "TV & Telephone",
+          "value": "TV outlets in hall & master bedroom; telephone outlets in hall & master bedroom"
+        },
+        {
+          "field": "Electrical",
+          "value": "Individually metered electricity from the national grid; high quality switches and fixtures with safety panels and high grade trip switch"
+        },
+        {
+          "field": "Water Meter",
+          "value": "Water supply for the main line metered individually"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Dehiwala Junction",
+      "distanceKm": 2
+    },
+    {
+      "category": "Transport",
+      "name": "High Level Road, Nugegoda (10 min)"
+    },
+    {
+      "category": "School",
+      "name": "St. Thomas' College (10 min)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Kalubowila Hospital (5 min)"
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Unit A",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1250,
+      "availability": "Available",
+      "note": "Available per the developer availability chart (floor 1 shown available)."
+    },
+    {
+      "planName": "Unit B",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floorAreaSqFt": 780,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit C",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 935,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit D",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 850,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit E",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 940,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit F",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1305,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    }
+  ],
+  "notes": "Sizes are living-space sq ft as published. Availability comes from the developer availability chart flags (not words on the page). Minutes-only distances are in the name. Parking, freehold, piling, \"studio\" mention (no studio plan published) left out. Brochure PDF not read (page data was complete)."
+}

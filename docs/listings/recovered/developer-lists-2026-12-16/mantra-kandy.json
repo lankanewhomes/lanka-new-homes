@@ -1,0 +1,39 @@
+{
+  "slug": "mantra-kandy",
+  "source": "https://cpg.lk/projects/mantra/ ; https://www.diganacpg.com/ ; brochure https://media.lankanewhomes.com/projects/mantra-kandy/brochure/mantra-kandy_brochure.pdf",
+  "keyFeatures": [
+    {"group": "Views & Orientation", "items": [
+      {"field": "Lake & Mountain View", "value": "Uninterrupted lake and mountain views"}
+    ]},
+    {"group": "Layout & Space", "items": [
+      {"field": "Living & Dining Rooms", "value": "Living and dining rooms, plus additional lounges"},
+      {"field": "Terraces & Verandah", "value": "Expansive terraces with indoor/outdoor dining and lounging; private landscaped gardens and veranda"},
+      {"field": "Private Lap Pool", "value": "Available"},
+      {"field": "Service Quarters", "value": "Available"}
+    ]},
+    {"group": "Bathrooms", "items": [
+      {"field": "Attached Bathrooms", "value": "En-suite bathrooms"}
+    ]},
+    {"group": "Finishes", "items": [
+      {"field": "Fully Furnished", "value": "Fully furnished"},
+      {"field": "Sliding Doors", "value": "Floor-to-ceiling glass doors"}
+    ]},
+    {"group": "Comfort & Tech", "items": [
+      {"field": "Smart Home Ready", "value": "Smart home integration"}
+    ]}
+  ],
+  "nearby": [
+    {"category": "Landmark", "name": "Digana Town (10 min)"},
+    {"category": "Landmark", "name": "Victoria Golf Club (15 min)"},
+    {"category": "Landmark", "name": "Kandy Town (30 min)"},
+    {"category": "Landmark", "name": "Temple of the Sacred Tooth Relic (45 min)"},
+    {"category": "Transport", "name": "Seaplane landing on Victoria Reservoir (3 min)"},
+    {"category": "Transport", "name": "Colombo International Airport (3.5 hr)"},
+    {"category": "Landmark", "name": "Pallekele International Cricket Stadium"},
+    {"category": "Hospital", "name": "Divisional Hospital Manikhinna"}
+  ],
+  "floorPlans": [
+    {"planName": "Adya", "bedrooms": 3, "bathrooms": 3, "floorAreaSqFt": 6262, "availability": "Available", "note": "Ground + lower ground floor; private lap pool; page says limited availability, 1 available"}
+  ],
+  "notes": "Key Features come from the brochure's Adya 'Residence Features' and description plus the website; kitchen specifics are not published. Bedroom count, floors, size left out of Key Features per rules. Nearby: all times are minutes/hours so distanceKm omitted; Pallekele stadium and Manikhinna hospital come only from the brochure's map legend (no distance). The page also lists 'Katugastota Interchange 2 hours', which looks like an error, so I left it out. Floor plans: Adya is the only type with details; the website shows other villa types (Akasha, Aranya, Arnav) as sold with no details. The brochure's Adya ground and lower-ground floor plan drawings are images; the 3 bathrooms figure is from the cpg.lk page."
+}

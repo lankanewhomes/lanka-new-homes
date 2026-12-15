@@ -1,0 +1,48 @@
+{
+  "slug": "harbour-view-residencies-colombo-13",
+  "source": "https://housing.uda.lk/Clients/harbourView.aspx ; UDA brochure image https://housing.uda.lk/assets1/img/harbour%20view/Harbourview-English.jpg",
+  "amenities": [
+    {
+      "name": "Garbage Disposal",
+      "description": "Garbage collection point"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Living & Dining Area",
+          "value": "Combined living and dining area"
+        },
+        {
+          "field": "Pantry",
+          "value": "Pantry included"
+        },
+        {
+          "field": "Master Bedroom",
+          "value": "Available"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Bathroom",
+          "value": "Available"
+        }
+      ]
+    },
+    {
+      "group": "Views & Orientation",
+      "items": [
+        {
+          "field": "Harbour View",
+          "value": "Stunning view of the Colombo Harbour (developer headline)"
+        }
+      ]
+    }
+  ],
+  "notes": "UDA page lists 'Amenities' as Living & Dining Area, Pantry, Master Bedroom, Bedroom, Bathroom, Common Parking Facility, Garbage Collection Point: the rooms went to Key Features, only the garbage collection point is a shared facility; common parking left out (facts row). Nearby: not published (no places or distances on the page or brochure). Floor plans were not in this listing's empty list (page has a unit-plan drawing, 550 sq ft 2BR, untouched)."
+}

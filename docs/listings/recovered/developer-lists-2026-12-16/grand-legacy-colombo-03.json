@@ -1,0 +1,277 @@
+{
+  "slug": "grand-legacy-colombo-03",
+  "source": "https://grandapartments.lk/listing/grand-legacy/ ; brochure https://grandapartments.lk/wp-content/uploads/2025/12/Grand-Legacy-Deal-Place-20.12.2025.pdf_compressed.pdf",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Rooftop swimming pool"
+    },
+    {
+      "name": "Kids' Pool",
+      "description": "Separate kids pool"
+    },
+    {
+      "name": "Changing Rooms",
+      "description": "Changing rooms adjacent to the pools"
+    },
+    {
+      "name": "Party / Function Hall",
+      "description": "Multi-purpose event hall designed to host social gatherings"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Provision for gym area"
+    },
+    {
+      "name": "Sauna",
+      "description": "Wellness sauna"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Open terrace with relaxing green spaces and seating areas"
+    },
+    {
+      "name": "Lobby / Reception",
+      "description": "Visitors lobby with sitting area on the ground floor"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "3 passenger elevators"
+    },
+    {
+      "name": "Mail Boxes",
+      "description": "Letter boxes for each apartment"
+    },
+    {
+      "name": "Maintenance Staff",
+      "description": "Condominium management office"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Ventilated garbage room on the ground floor"
+    },
+    {
+      "name": "Intercom",
+      "description": "Security with intercom connectivity to each apartment"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "CCTV surveillance in designated common areas"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire detection and protection with wet riser and sprinkler system"
+    },
+    {
+      "name": "Centralized Gas Supply",
+      "description": "Piped gas system as per fire authority guidelines"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Generator for common area lighting, elevators, motor pumps and essential supply to apartments"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Sump and overhead tanks"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Living & Dining",
+          "value": "Living and dining area"
+        },
+        {
+          "field": "Master Bedroom with En-Suite",
+          "value": "Master bedroom(s) with bathroom: 1 to 3 per unit type"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maid room with bathroom and provision for washing machine (units A, C, D)"
+        },
+        {
+          "field": "Balcony",
+          "value": "Balcony area"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry Cupboards",
+          "value": "Modern pantry cupboards with gas hob, integrated hood and stainless steel sink"
+        },
+        {
+          "field": "Built-in Hob & Hood",
+          "value": "Gas hob and integrated hood"
+        },
+        {
+          "field": "Hot Water System",
+          "value": "Provision for electric geyser in kitchen"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Premium Sanitary Fittings",
+          "value": "Reputed brand fixtures and accessories (American Standard or equivalent)"
+        },
+        {
+          "field": "Glass Shower Enclosure",
+          "value": "Glass partition for shower area"
+        },
+        {
+          "field": "Hot Water System",
+          "value": "Electric geyser hot water supply"
+        },
+        {
+          "field": "Bathroom Finishes",
+          "value": "Non-slip matte finish floor tiles; vitrified porcelain wall tiles"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Tiled Flooring",
+          "value": "Elegant vitrified porcelain tiles in living, dining, kitchen and bedrooms"
+        },
+        {
+          "field": "Premium Doors & Fittings",
+          "value": "Solid flush doors with quality ironmongery (main entrance and internal)"
+        },
+        {
+          "field": "Sliding Doors",
+          "value": "Powder-coated aluminium sliding doors with powder-coated aluminium frames (balcony and windows)"
+        },
+        {
+          "field": "Textured Paint",
+          "value": "Smooth plaster skim coat with interior paint on walls and ceilings"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Provision for air conditioning units in living and bedrooms"
+        },
+        {
+          "field": "Ceiling Fans",
+          "value": "Ceiling fans and light fittings"
+        },
+        {
+          "field": "Cable / Satellite TV Points",
+          "value": "TV and telephone points in living room and master bedroom"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual metering for apartments from the national grid"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Individual metering on the rooftop"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Transport",
+      "name": "Galle Road (within 2 km)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Durdans Hospital (within 2 km)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Bank of Ceylon (within 2 km)"
+    },
+    {
+      "category": "School",
+      "name": "ANC Education (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Cargills Food City (within 2 km)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "Manhattan Fish Market (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Marino Mall (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Majestic City (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Liberty Plaza (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Crescat Boulevard (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Keells (within 2 km)"
+    },
+    {
+      "category": "School",
+      "name": "Royal College (within 2 km)"
+    },
+    {
+      "category": "School",
+      "name": "Ladies College (within 2 km)"
+    },
+    {
+      "category": "School",
+      "name": "British Council (within 2 km)"
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Unit A, 4 Bedroom Apartment",
+      "bedrooms": 4,
+      "bathrooms": 5,
+      "floorAreaSqFt": 2214,
+      "note": "Developer lists 3 master bedrooms with bathroom, 1 secondary bedroom, common bathroom, maid room with bathroom; bathrooms counted from that list"
+    },
+    {
+      "planName": "Unit B, 2 Bedroom Apartment",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 914,
+      "note": "Developer lists 2 master bedrooms with bathroom; bathrooms counted from that list"
+    },
+    {
+      "planName": "Unit C, 4 Bedroom Apartment",
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "floorAreaSqFt": 2046,
+      "note": "Developer lists 2 master bedrooms with bathroom, 2 secondary, common bathroom, maid room with bathroom; bathrooms counted from that list"
+    },
+    {
+      "planName": "Unit D, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1599,
+      "note": "Developer lists 1 master bedroom with bathroom, 2 secondary, common bathroom, maid room with bathroom; bathrooms counted from that list"
+    }
+  ],
+  "notes": "Specification from the developer brochure (Apartment and Common Specifications). Brochure's nearby list is 'within 2 km' with no individual distances, so names carry '(within 2 km)' and distanceKm is omitted; the website lists the first 7 the same way. Only a selection of the brochure's long list was added. 'Mail Boxes', 'Changing Rooms' and 'Maintenance Staff' (condominium management office) are not exact owner-vocabulary names. Bathroom counts are derived from the 'allocated spaces' lists, not stated numbers. Website says 5 unit layouts but only 4 unit plans (A-D) are published besides the typical floor plan. Parking (five car park levels, one slot per apartment, handicapped parking) left out."
+}

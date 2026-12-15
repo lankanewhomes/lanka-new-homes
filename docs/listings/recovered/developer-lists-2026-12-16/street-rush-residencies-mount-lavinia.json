@@ -1,0 +1,230 @@
+{
+  "slug": "street-rush-residencies-mount-lavinia",
+  "source": "https://www.rushlankagroup.com/projects/street-rush-residencies-mount-lavinia",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Rooftop swimming pool with children's pool"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fully equipped fitness center"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Kids' play zone"
+    },
+    {
+      "name": "Clubhouse",
+      "description": "Residents' clubhouse"
+    },
+    {
+      "name": "BBQ Area",
+      "description": "Open space in roof top for BBQ gatherings and party events"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Roof garden offering expansive panoramic views"
+    },
+    {
+      "name": "Elevator",
+      "description": "Two high-speed elevators servicing all floors"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Backup power generator for common areas, apartment unit, including lighting, elevators, water pumps, and fire pumps (excludes air conditioning)"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire extinguishers, hose reels, wet riser as per fire department standards"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Intercom",
+      "description": "Video Intercom system for communication with security"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Secure boundary with a protective parapet wall"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Direct garbage collection service to avoid odor and pest issues"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground-level storage sump and rooftop water tank with pressure system"
+    },
+    {
+      "name": "Maintenance Staff",
+      "description": "Professional maintenance services managed by a dedicated agency"
+    },
+    {
+      "name": "Lightning Protection",
+      "description": "State-of-the-art lightning protection system"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Ceiling Height",
+          "value": "10-foot floor-to-floor ceiling height"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry",
+          "value": "Contemporary pantry with granite countertop"
+        },
+        {
+          "field": "Kitchen Sink",
+          "value": "Stainless steel sink with cold water tap"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Provision for washing machine"
+        },
+        {
+          "field": "Pantry Tiles",
+          "value": "Imported tiles for pantry walls"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Water heater (geyser) installed in bathrooms"
+        },
+        {
+          "field": "Sanitary Fittings",
+          "value": "High-end imported sanitary ware; wash basin with modern mixer tap; concealed single-lever shower mixers"
+        },
+        {
+          "field": "Bathroom Tiles",
+          "value": "High-quality imported tiles in bathrooms"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Premium imported porcelain tiles in living rooms and bedrooms"
+        },
+        {
+          "field": "Doors",
+          "value": "Designer wooden entrance door; wooden doors for bedrooms and servant's room; WPC (Wood Plastic Composite) doors for bathrooms"
+        },
+        {
+          "field": "Windows",
+          "value": "Corrosion-resistant, powder-coated aluminum windows"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Smart Home",
+          "value": "Smart home automations integrated for enhanced convenience and modern living"
+        },
+        {
+          "field": "Air Conditioning",
+          "value": "Air-conditioning units in master and other bedrooms, with provisions for the living room"
+        },
+        {
+          "field": "Fans and Lights",
+          "value": "Ceiling fans and light fittings pre-installed in living and bedroom areas"
+        },
+        {
+          "field": "TV & Telephone",
+          "value": "TV connections and telephone lines in the living room and master bedroom"
+        },
+        {
+          "field": "Electrical",
+          "value": "Superior-grade switches, fixtures, and safety panels with premium circuit breakers; separate single-phase electric meters for each apartment"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Dehiwala Junction",
+      "distanceKm": 1
+    },
+    {
+      "category": "Landmark",
+      "name": "Mount Lavinia Beach",
+      "distanceKm": 0.7
+    },
+    {
+      "category": "School",
+      "name": "St. Thomas' College (3 min)"
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Unit A",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "floorAreaSqFt": 518,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit B",
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "floorAreaSqFt": 1000,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit C",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1492,
+      "availability": "Available",
+      "note": "Available per the developer availability chart (some floors shown available)."
+    },
+    {
+      "planName": "Unit D",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1290,
+      "availability": "Available",
+      "note": "Available per the developer availability chart (some floors shown available)."
+    },
+    {
+      "planName": "Unit E",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1523,
+      "availability": "Sold Out",
+      "note": "Sold Out per the developer availability chart (no floor shown available)."
+    }
+  ],
+  "notes": "Sizes are living-space sq ft as published. Availability comes from the developer availability chart (is_available flag per floor), not from words on the page; Metropolis uses the same chart and the developer news confirms that project is sold out, so the flag reads as available=true. Parking, freehold, floors/units left out per rules. Brochure PDF not read (page data was complete)."
+}

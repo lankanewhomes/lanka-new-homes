@@ -1,0 +1,193 @@
+{
+  "slug": "grand-heights-colombo-04",
+  "source": "https://grandapartments.lk/listing/grand-heights/ ; brochure https://media.lankanewhomes.com/projects/grand-heights-colombo-04/brochure/grand-heights-colombo-04_brochure.pdf (our copy of the developer's brochure)",
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Living & Dining",
+          "value": "Living and dining area"
+        },
+        {
+          "field": "Master Bedroom with En-Suite",
+          "value": "Master bedroom with bathroom (2 in the 4 bedroom units)"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maid room with bathroom and provision for washing machine"
+        },
+        {
+          "field": "Balcony",
+          "value": "Balcony area"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry Cupboards",
+          "value": "Modern pantry cupboards with counter top and sink"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water System",
+          "value": "Electric geyser in master bathroom and provision in common bathroom"
+        },
+        {
+          "field": "Premium Sanitary Fittings",
+          "value": "Modern fixtures and accessories"
+        },
+        {
+          "field": "Bathroom Finishes",
+          "value": "Non-slip matte finish floor tiles; modern polished wall tiles"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Tiled Flooring",
+          "value": "Modern polished tiles in living, kitchen and bedrooms"
+        },
+        {
+          "field": "Teak / Timber Doors",
+          "value": "Wooden doors with ironmongery (main entrance and bedrooms); wood composite doors in bathrooms"
+        },
+        {
+          "field": "Sliding Doors",
+          "value": "Aluminium doors with aluminium frames (balcony and windows)"
+        },
+        {
+          "field": "Textured Paint",
+          "value": "Smooth plaster skim coat with paint on walls and soffit"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Provision for air conditioning units in living and bedrooms"
+        },
+        {
+          "field": "Ceiling Fans",
+          "value": "Ceiling fans and light fittings"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual metering for apartments from the national grid"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Individual metering on the rooftop"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Commercial Bank",
+      "distanceKm": 0.2
+    },
+    {
+      "category": "Landmark",
+      "name": "St. Paul's Church",
+      "distanceKm": 0.25
+    },
+    {
+      "category": "Transport",
+      "name": "Galle Road",
+      "distanceKm": 0.3
+    },
+    {
+      "category": "Shopping",
+      "name": "Cargills Food City",
+      "distanceKm": 1.1
+    },
+    {
+      "category": "School",
+      "name": "St. Paul's Girls School",
+      "distanceKm": 0.25
+    },
+    {
+      "category": "Landmark",
+      "name": "Sri Manika Vinayagar Kovil",
+      "distanceKm": 0.35
+    },
+    {
+      "category": "Transport",
+      "name": "Marine Drive",
+      "distanceKm": 0.25
+    },
+    {
+      "category": "School",
+      "name": "ICBT Campus",
+      "distanceKm": 0.4
+    },
+    {
+      "category": "Landmark",
+      "name": "Majmaul Khairath Masjid",
+      "distanceKm": 0.45
+    },
+    {
+      "category": "Landmark",
+      "name": "Kathiresan Temple",
+      "distanceKm": 0.4
+    },
+    {
+      "category": "Hospital",
+      "name": "New Lanka Maternity Hospital",
+      "distanceKm": 0.5
+    },
+    {
+      "category": "Hospital",
+      "name": "Durdans Hospital",
+      "distanceKm": 2
+    },
+    {
+      "category": "Hospital",
+      "name": "New Delmon Hospital",
+      "distanceKm": 2
+    },
+    {
+      "category": "Shopping",
+      "name": "CatchMe.lk",
+      "distanceKm": 0.23
+    },
+    {
+      "category": "Shopping",
+      "name": "Majestic City",
+      "distanceKm": 1.2
+    },
+    {
+      "category": "School",
+      "name": "Ramanathan Hindu Ladies College",
+      "distanceKm": 0.55
+    },
+    {
+      "category": "School",
+      "name": "Holy Family Convent (Primary School)",
+      "distanceKm": 0.5
+    },
+    {
+      "category": "School",
+      "name": "Muslim Ladies College",
+      "distanceKm": 0.8
+    },
+    {
+      "category": "Landmark",
+      "name": "Savoy 3D Cinema",
+      "distanceKm": 0.85
+    }
+  ],
+  "notes": "Specification from the developer brochure (Apartment Specifications page). Nearby: first 8 rows use the listing page's distances; the rest are from the brochure's nearby page. The two sources disagree on a few: listing page has Cargills Food City 1.1 km, St. Paul's Church 250 m, St. Paul's Girls School 250 m; brochure has 450 m, 300 m, 350 m. I used the listing page values. Brochure 'Durdans 2K' and 'New Delmon 2K' read as 2 km. Amenities and floor plans were not in the empty list. Parking not included."
+}

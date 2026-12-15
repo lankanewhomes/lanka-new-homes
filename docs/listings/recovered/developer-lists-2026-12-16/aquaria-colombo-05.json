@@ -1,0 +1,18 @@
+{
+  "slug": "aquaria-colombo-05",
+  "source": "https://accessresidencies.com/?page_id=4588",
+  "nearby": [
+    {"category": "Transport", "name": "Elvitigala Mawatha / Narahenpita Road", "distanceKm": 0.75},
+    {"category": "Transport", "name": "Nawala / Rajagiriya Road", "distanceKm": 0.65},
+    {"category": "Hospital", "name": "Ninewells Hospital"},
+    {"category": "Hospital", "name": "Asiri Surgical Hospital"},
+    {"category": "Hospital", "name": "Oasis Hospital"},
+    {"category": "School", "name": "Asian International School"},
+    {"category": "School", "name": "The British School in Colombo"},
+    {"category": "School", "name": "Ilma International School"},
+    {"category": "Landmark", "name": "BMICH"},
+    {"category": "Landmark", "name": "Race Course"},
+    {"category": "Shopping", "name": "Arcade Independence Square"}
+  ],
+  "notes": "Developer gives metre distances (750 m, 650 m) only for the two roads. Hospitals described as within walking distance and schools as close by, no distances given. BMICH, Race Course, Arcade Independence Square are listed as easy access with no distance. Longden Place, Nawala, Rajagiriya and Thimbirigasyaya are areas/roads, left out. No travel times in minutes were published. The location map on the page is an image and could not be read."
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "canterbury-lexus",
+  "source": "https://www.homelandsskyline.lk/apartment-project/canterbury-lexus-resort-apartments ; brochure PDF read (floor plans only, no spec/feature text)",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Exclusive golf-view pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Well-equipped indoor gym"
+    },
+    {
+      "name": "Kids' Play Area"
+    },
+    {
+      "name": "Café / Restaurant",
+      "description": "Restaurant"
+    },
+    {
+      "name": "Daycare / Crèche",
+      "description": "Seven Cs by Gateway International Nursery & Daycare"
+    },
+    {
+      "name": "BBQ Area"
+    },
+    {
+      "name": "Spa"
+    },
+    {
+      "name": "24/7 Security",
+      "description": "24H Security"
+    },
+    {
+      "name": "Jogging Track",
+      "description": "Scenic jogging paths"
+    },
+    {
+      "name": "Golf Course",
+      "description": "9-hole golf course, Sri Lanka's 1st day & night golf course"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Balcony",
+          "value": "Balcony overlooking the golf course greens"
+        }
+      ]
+    },
+    {
+      "group": "Views & Orientation",
+      "items": [
+        {
+          "field": "Golf Course View",
+          "value": "Panoramic views of the pristine greens from the balcony"
+        }
+      ]
+    }
+  ],
+  "notes": "Nearby and floor plans were already filled (not in empty list). Key features: the page publishes no specification list; only the balcony and golf-course view sentence is used. Spacious interiors is mentioned but too vague to use. Brochure PDF is floor plans only."
+}

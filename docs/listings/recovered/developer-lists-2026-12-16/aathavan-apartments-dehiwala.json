@@ -1,0 +1,19 @@
+{
+  "slug": "aathavan-apartments-dehiwala",
+  "source": "https://excello.lk/projects/aathavan-dehiwala-apartment ; https://excello.lk/aathavan-availability",
+  "amenities": [
+    {"name": "Gym / Fitness Center", "description": "Rooftop gym"},
+    {"name": "Outdoor Exercise Area", "description": "Outdoor exercise areas"},
+    {"name": "Party / Function Hall", "description": "Community hall"},
+    {"name": "Solar Power", "description": "Solar infrastructure"},
+    {"name": "Rainwater Harvesting", "description": "Rainwater-management provisions"}
+  ],
+  "keyFeatures": [
+    {"group": "Layout & Space", "items": [
+      {"field": "Separate Kitchen", "value": "Each residence has a separate kitchen"},
+      {"field": "Kitchen Balcony", "value": "Each residence has a kitchen balcony"},
+      {"field": "Maid's Room", "value": "Selected three-bedroom apartments include maid's quarters"}
+    ]}
+  ],
+  "notes": "Nearby not filled: the developer page only says 'close to hospitals, schools, transport links and everyday amenities' with no place names or distances (press articles linked in backend links exist but are not the developer's own pages and were not used). No spec sheet (finishes, fittings, bathroom/kitchen specs) is published on the developer site, so Key Features are limited to what the page states. Parking left out per rules. 'Outdoor Exercise Area' and 'Rainwater Harvesting' may need to map to the amenity vocabulary (Rainwater Harvesting is in the owner list). Floor sizes, units (44 residences) and prices left out per rules. The availability page's unit list loads dynamically and could not be read as text."
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "fairway-latitude",
+  "source": "Fairway Latitude e-brochure PDF https://media.lankanewhomes.com/projects/fairway-latitude/brochure/fairway-latitude_brochure.pdf ('Unparalleled Amenities' list and 'Key specifications'); fairwayproperties.lk home page (rooftop terrace and infinity pool)",
+  "amenities": [
+    {"name": "Infinity Pool", "description": "Rooftop infinity pool with panoramic city views"},
+    {"name": "Gym / Fitness Center", "description": "Fully equipped gymnasium"},
+    {"name": "Rooftop Terrace", "description": "Landscaped rooftop terrace"},
+    {"name": "Mini Mart", "description": "On-site retail for daily essentials"},
+    {"name": "Clubhouse", "description": "Clubhouse / function hall fitting 250 pax"},
+    {"name": "Concierge Service", "description": "Concierge service"},
+    {"name": "Lobby / Reception", "description": "Luxurious reception lobby"},
+    {"name": "Elevator / Lift", "description": "High-speed lifts with access control"},
+    {"name": "24/7 Security", "description": "24/7 manned security with CCTV coverage"},
+    {"name": "CCTV Surveillance", "description": "CCTV coverage"},
+    {"name": "Backup Generator", "description": "Prime-rated backup power for homes and common areas"},
+    {"name": "Bicycle Parking", "description": "Bicycle racks and storage"}
+  ],
+  "notes": "Left out per rules: visitor parking and drop-off, EV charging provision across parking (parking is never an amenity). Also left out: on-site building management office, resident service app, after-sales / interior design consultations (services, not facilities), and the appreciation / rental-yield claims in the brochure. 'Bicycle Parking' is in the owner's amenity list under Parking & Transport but the developer lists it as bicycle racks and storage; drop it if bicycle parking counts as parking under the owner's rule."
+}

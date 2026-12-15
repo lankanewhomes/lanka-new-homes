@@ -1,0 +1,60 @@
+{
+  "slug": "park-road-colombo05",
+  "source": "https://www.globalhousing.lk/projects/park-road-colombo05 ; brochure https://media.lankanewhomes.com/projects/park-road-colombo05/brochure/park-road-colombo05_brochure.pdf (unit pages 8-13, location page 16)",
+  "nearby": [
+    {
+      "category": "Shopping",
+      "name": "Supermarket",
+      "distanceKm": 0.25
+    },
+    {
+      "category": "Landmark",
+      "name": "Shalika Ground"
+    },
+    {
+      "category": "Hospital",
+      "name": "Lanka Hospital"
+    },
+    {
+      "category": "School",
+      "name": "Isipathana College"
+    },
+    {
+      "category": "School",
+      "name": "Asian International School"
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "3BR Unit A",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1518
+    },
+    {
+      "planName": "3BR Unit B",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1440
+    },
+    {
+      "planName": "3BR Unit C",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1618
+    },
+    {
+      "planName": "3BR Unit D",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1231
+    },
+    {
+      "planName": "3BR Unit E",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1155
+    },
+    {
+      "planName": "3BR Unit F",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1330
+    }
+  ],
+  "notes": "Sizes in sq ft as printed in the brochure; bathroom counts not published; availability per type not published. Brochure location map names Shalika Ground, Lanka Hospital, Isipathana College and Asian International School without distances (so no distanceKm). Web page gives distances but unnamed: ATM & Banking 150 m, Restaurants \"50n\" (typo), three Education entries 400/700/850 m, three Hospital & Pharmacy entries 150/300/600 m, Recreational 90 m; these were not attached to any name and left out. Amenities and key features were not empty, not touched."
+}

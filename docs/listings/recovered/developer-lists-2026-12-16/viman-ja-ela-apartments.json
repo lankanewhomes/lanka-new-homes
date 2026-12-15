@@ -1,0 +1,133 @@
+{
+  "slug": "viman-ja-ela-apartments",
+  "source": "https://www.johnkeellsproperties.com/properties/newly-launched/viman-ja-ela-apartments ; developer brochure https://d348s9iu5fkczb.cloudfront.net/9ef6e420-141b-45c7-91f6-776cbd7ef475.pdf (image flyer, read visually)",
+  "amenities": [
+    {
+      "name": "Landscaped Garden",
+      "description": "Lush, landscaped areas"
+    },
+    {
+      "name": "Clubhouse",
+      "description": "Resident Clubhouse"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Children's Play Area"
+    },
+    {
+      "name": "Swimming Pool"
+    },
+    {
+      "name": "Walking Trail",
+      "description": "Walking Paths"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gymnasium"
+    },
+    {
+      "name": "Gazebo / Pavilion",
+      "description": "Ambalama (outdoor spaces) and outdoor social gathering spaces"
+    },
+    {
+      "name": "Yoga / Meditation Area",
+      "description": "Meditation Court"
+    },
+    {
+      "name": "Basketball Court",
+      "description": "Outdoor Multipurpose Court"
+    },
+    {
+      "name": "EV Charging"
+    },
+    {
+      "name": "Visitor Parking"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Solar Power",
+          "value": "Solar-powered apartments (developer sustainability claim)"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Shopping",
+      "name": "Keells (1 min)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Cargills (5 min)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Laugfs Super (5 min)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Glomark (5 min)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Spar (20 min)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Ragama Hospital (15 min)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Hemas Hospital Wattala (20 min)"
+    },
+    {
+      "category": "School",
+      "name": "Lyceum International School Wattala (20 min)"
+    },
+    {
+      "category": "School",
+      "name": "Maris Stella College (20 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "FAB (5 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "Pizza Hut (5 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "Burger King (5 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "Barista (5 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "KFC (5 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "Dinemore (20 min)"
+    },
+    {
+      "category": "Restaurant",
+      "name": "Domino's Pizza (20 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Colombo-Katunayake Expressway (10 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Bandaranaike International Airport (20 min)"
+    }
+  ],
+  "notes": "Nearby: developer publishes drive times by car only, so minutes are in the name and distanceKm omitted. Banks (People's, HNB, NDB, Commercial) and \"Cool Planet / Kandy / Spa Ceylon (20 min)\" lifestyle entries left out (no matching category / unclear). Brochure says expressway is 30 min from Colombo and airport 20 min; page says expressway 10 min (used page). The \"Outdoor Multipurpose Court\" is mapped to Basketball Court only because our vocabulary has no multipurpose court; rename if the importer allows free text. Floor plans NOT filled: the 2BR and 3BR plan tabs on the page are images that could not be read (page is JavaScript rendered) and the brochure gives no sizes or bathroom counts. Key features otherwise not published (brochure only says \"modern designs and finishes that welcome natural light\", marketing)."
+}

@@ -1,0 +1,144 @@
+{
+  "slug": "rush-broadway-grandpass",
+  "source": "https://www.rushlankagroup.com/projects/rush-broadway-grandpass (project page spec tabs, feature chips)",
+  "amenities": [
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Elevator",
+      "description": "One high speed elevator servicing all levels"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Stand by generator backup for apartment & common areas lighting"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire protection system; water pump and fire pumps"
+    },
+    {
+      "name": "Intercom",
+      "description": "Coloured inter communication system from apartment to security"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Roof top garden / open area for B.B.Q., reception and open party facilities"
+    },
+    {
+      "name": "BBQ Area"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Fully secured parapet wall right around"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Garbage collection storage system"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground storage sump with pressure system"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Pantry Cupboards",
+          "value": "2 no's built in pantry cupboard"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Kitchen Sink",
+          "value": "Sink with hot and cold water tap"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Provision for washing machine"
+        },
+        {
+          "field": "Pantry Walls",
+          "value": "Imported tiles for pantry walls"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Hot water geyser provided for both the bathrooms"
+        },
+        {
+          "field": "Shower",
+          "value": "Shower cubicles in both the bathrooms; single lever concealed shower mixer"
+        },
+        {
+          "field": "Sanitary Fittings",
+          "value": "Imported sanitary fittings; wash basin + pedestal and mixer tap; hand bidet spray"
+        },
+        {
+          "field": "Bathroom Tiles",
+          "value": "Imported tiles for bathrooms"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Imported porcelain tiles for rooms and hall"
+        },
+        {
+          "field": "Doors",
+          "value": "Designed entrance mahogany doors; mahogany wooden doors for bedrooms and bathrooms; PVC doors for bathrooms / toilets"
+        },
+        {
+          "field": "Windows",
+          "value": "Rust proof powder coated aluminum"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "A/C provided for all 3 bedrooms"
+        },
+        {
+          "field": "Fans and Lights",
+          "value": "Hall & bedrooms are fitted with ceiling fans and light fittings"
+        },
+        {
+          "field": "TV & Telephone",
+          "value": "TV and telephone outlets in hall & master bedroom"
+        },
+        {
+          "field": "Electrical",
+          "value": "Individual electricity supply meter for every unit; premium quality plugs and switches"
+        },
+        {
+          "field": "Water Meter",
+          "value": "Water supply from the main line metered individually"
+        }
+      ]
+    }
+  ],
+  "notes": "nearby: not published (page has nearbyLocations null and no named places). Parking, freehold/COC/CMA and bedroom counts left out per rules. \"Imported tiles for bathrooms and pantry\" shown under Bathrooms and Kitchen."
+}

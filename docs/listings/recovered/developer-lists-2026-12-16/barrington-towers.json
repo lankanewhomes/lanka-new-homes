@@ -1,0 +1,11 @@
+{
+  "slug": "barrington-towers",
+  "source": "https://www.barringtonglobal.co.uk/ (home page); /apartment-plans/ and /property-listing/ also read",
+  "amenities": [
+    {"name": "Daycare / Crèche", "description": "Kindergarten in the complex"},
+    {"name": "Mini Mart", "description": "Eco market in the complex"},
+    {"name": "Landscaped Garden", "description": "Park in the complex"},
+    {"name": "Gym / Fitness Center", "description": "Fitness center"}
+  ],
+  "notes": "The developer page says only: 'The complex has a kindergarten, charging for electric vehicles, eco market, park, fitness center, and much more.' EV charging left out (parking-related). Key Features NOT published: the site has no spec sheet (only partner logos for Contractor, Piling, Elevator, Bathroom Fittings with no names/specs); the 2018 brochure link on the page points to a dead demo.ko2labs.com URL (returns an HTML error page), so it could not be read. 'Park' and 'Eco market' wording is the developer's; the mapping to Landscaped Garden / Mini Mart is my best fit, the exact words are 'park' and 'eco market'."
+}

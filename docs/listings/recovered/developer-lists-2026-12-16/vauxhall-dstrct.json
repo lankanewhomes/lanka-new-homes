@@ -1,0 +1,70 @@
+{
+  "slug": "vauxhall-dstrct",
+  "source": "https://www.johnkeellsproperties.com/properties/newly-launched/vauxhall-dstrct ; developer brochure https://d348s9iu5fkczb.cloudfront.net/504f032a-182a-48f4-a4a3-18295ee0712d.pdf (image flyer, read visually)",
+  "amenities": [
+    {
+      "name": "Walking Trail",
+      "description": "11th Floor Landscaped Walking Track"
+    },
+    {
+      "name": "Panoramic / Sea View Deck",
+      "description": "Viewing Lookout Point"
+    },
+    {
+      "name": "Gazebo / Pavilion",
+      "description": "Pavilions"
+    },
+    {
+      "name": "Sun Deck",
+      "description": "Leisure Deck"
+    },
+    {
+      "name": "Yoga / Meditation Area",
+      "description": "Rejuvenation Deck"
+    },
+    {
+      "name": "Walking Trail",
+      "description": "Pebble Walk"
+    },
+    {
+      "name": "Jogging Track"
+    },
+    {
+      "name": "Landscaped Garden",
+      "description": "Garden Spaces"
+    },
+    {
+      "name": "Infinity Pool",
+      "description": "Infinity Pool (Sky Pool)"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Party / Function Hall",
+      "description": "Function Room"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Sky Gym"
+    },
+    {
+      "name": "Cinema / Media Room",
+      "description": "Flexi Cinema"
+    },
+    {
+      "name": "Games Room",
+      "description": "Karaoke Room, Hangout Area"
+    },
+    {
+      "name": "BBQ Area"
+    },
+    {
+      "name": "Pickle Ball Court"
+    },
+    {
+      "name": "Kids' Play Area"
+    }
+  ],
+  "notes": "Amenity list from the brochure \"World-Class Amenities\" and the web page (page adds Games Room). Pebble Walk is a duplicate of Walking Trail in our vocabulary; drop it if the importer rejects duplicates. Hangout Area and Karaoke Room merged into Games Room wording. No unit-level specs (kitchen, bathroom, finishes, smart features) published, so keyFeatures left out. Nearby and floor plans were not empty, not touched."
+}

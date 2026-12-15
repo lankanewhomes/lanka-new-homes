@@ -1,0 +1,22 @@
+{
+  "slug": "skyhaus-colombo-07",
+  "source": "https://cpg.lk/projects/skyhaus/ ; brochure https://media.lankanewhomes.com/projects/skyhaus-colombo-07/brochure/skyhaus-colombo-07_brochure.pdf",
+  "nearby": [
+    {"category": "Hospital", "name": "Nawaloka Hospital (5 min)"},
+    {"category": "Hospital", "name": "National Hospital (7 min)"},
+    {"category": "Hospital", "name": "Asiri Central Hospital (10 min)"},
+    {"category": "School", "name": "Bishop's College (3 min)"},
+    {"category": "School", "name": "Colombo International School (5 min)"},
+    {"category": "School", "name": "St. Joseph's College (10 min)"},
+    {"category": "Shopping", "name": "Keells Supermarket (5 min)"},
+    {"category": "Shopping", "name": "Park Street Mews (3 min)"},
+    {"category": "Shopping", "name": "Colombo City Centre (3 min)"},
+    {"category": "Transport", "name": "Colombo International Airport (37 min)"},
+    {"category": "Transport", "name": "Peliyagoda Highway Exit (20 min)"},
+    {"category": "Landmark", "name": "Town Hall (5 min)"},
+    {"category": "Landmark", "name": "Port City Colombo (4 min)"},
+    {"category": "Landmark", "name": "Public Library (3 min)"},
+    {"category": "Landmark", "name": "Galle Face Green (10 min)"}
+  ],
+  "notes": "All travel times (minutes), no km distances, so distanceKm omitted. Website and brochure disagree on Colombo International School (website 5 min, brochure 10 min); I used the website. St. Joseph's College, Asiri Central, National Hospital, Public Library and Galle Face Green times come from the brochure location page only. Brochure also lists Kolpetty, Nelum Pokuna Theatre and Nelum Kuluna but the times are garbled in the text layer, so left out."
+}

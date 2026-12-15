@@ -1,0 +1,90 @@
+{
+  "slug": "lakefront-residencies",
+  "source": "https://www.globalhousing.lk/projects/lakefront-residencies ; brochure https://media.lankanewhomes.com/projects/lakefront-residencies/brochure/lakefront-residencies_brochure.pdf (location map page 15, unit pages 7-13)",
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Lake Gregory",
+      "distanceKm": 0.15
+    },
+    {
+      "category": "Landmark",
+      "name": "Pedro Tea Estate",
+      "distanceKm": 0.4
+    },
+    {
+      "category": "Landmark",
+      "name": "Race Course Ground",
+      "distanceKm": 0.8
+    },
+    {
+      "category": "Landmark",
+      "name": "Galway National Park",
+      "distanceKm": 0.8
+    },
+    {
+      "category": "Landmark",
+      "name": "Victoria Park",
+      "distanceKm": 1.8
+    },
+    {
+      "category": "Landmark",
+      "name": "Nuwara Eliya Golf Club",
+      "distanceKm": 2
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Studio Type A",
+      "bedrooms": 0,
+      "floorAreaSqFt": 472
+    },
+    {
+      "planName": "1BR Type B",
+      "bedrooms": 1,
+      "floorAreaSqFt": 721
+    },
+    {
+      "planName": "2BR Type C",
+      "bedrooms": 2,
+      "floorAreaSqFt": 815
+    },
+    {
+      "planName": "2BR Type D",
+      "bedrooms": 2,
+      "floorAreaSqFt": 903
+    },
+    {
+      "planName": "2BR Type E",
+      "bedrooms": 2,
+      "floorAreaSqFt": 936
+    },
+    {
+      "planName": "2BR Type F",
+      "bedrooms": 2,
+      "floorAreaSqFt": 953
+    },
+    {
+      "planName": "2BR Duplex Type G",
+      "bedrooms": 2,
+      "floorAreaSqFt": 968
+    },
+    {
+      "planName": "3BR Type H",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1081
+    },
+    {
+      "planName": "3BR Duplex Type J",
+      "bedrooms": 3,
+      "floorAreaSqFt": 1184,
+      "note": "Brochure heading says three bedroom duplex but its classification line says \"Four Bed - Type J\"; developer web page lists J as Three Bedroom Duplex"
+    },
+    {
+      "planName": "4BR Duplex Type K",
+      "bedrooms": 4,
+      "floorAreaSqFt": 1600
+    }
+  ],
+  "notes": "Sizes in sq ft as printed in the brochure. Bathroom counts not published; availability per type not published (web page says 9 units available overall). Studio bedrooms 0. Web page also lists ATM & Banking 2 km (unnamed, left out). Amenities and key features were not empty, not touched."
+}

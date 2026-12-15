@@ -1,0 +1,238 @@
+{
+  "slug": "rush-metropolis-dehiwala",
+  "source": "https://www.rushlankagroup.com/projects/rush-metropolis-dehiwala ; https://www.rushlankagroup.com/news/rush-metropolis-out-first-high-rise-development-in-dehiwala-is-now-completely-sold-out-in-record-time (title only)",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Swimming pool with kids pool (rooftop)"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fully equipped gymnasium"
+    },
+    {
+      "name": "Kids' Play Area"
+    },
+    {
+      "name": "Clubhouse",
+      "description": "Open area for B.B.Q reception, club house and party facilities"
+    },
+    {
+      "name": "BBQ Area"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Roof terrace garden with panoramic views"
+    },
+    {
+      "name": "Elevator",
+      "description": "Three high speed passenger elevators serving all levels"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Stand by generator back up for common areas lighting, elevators, water pumps and fire pumps"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire extinguisher, hose reels and wet riser as per fire department requirements"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Intercom",
+      "description": "Inter communication system from apartment to security"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Fully secured parapet wall right around"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Door to door garbage collection, eliminating the issue of odor and pest in chutes"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground storage sump and overhead tank on rooftop with pressure system"
+    },
+    {
+      "name": "Maintenance Staff",
+      "description": "Maintenance agency to provide professional maintenance services"
+    },
+    {
+      "name": "Lightning Protection",
+      "description": "Advanced lightning safety measures"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Ceiling Height",
+          "value": "Floor to floor height 10ft"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry",
+          "value": "Modern pantry with counter top"
+        },
+        {
+          "field": "Kitchen Sink",
+          "value": "Sink with cold water tap"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Provision for washing machine"
+        },
+        {
+          "field": "Pantry Tiles",
+          "value": "Imported tiles for pantry walls & floors"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Hot water geyser provided for bathrooms"
+        },
+        {
+          "field": "Sanitary Fittings",
+          "value": "Imported sanitary fittings; wash basin + pedestal with mixer tap; hand bidet spray; single lever concealed shower mixer"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Imported porcelain tiles for rooms and hall; imported tile for bathroom and pantry"
+        },
+        {
+          "field": "Doors",
+          "value": "Designed entrance hard wooden doors; hard wooden doors for rooms and bathrooms / toilets"
+        },
+        {
+          "field": "Windows",
+          "value": "Rust proof powder coated aluminum windows"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "A/C provided for master bedroom and provision for other rooms"
+        },
+        {
+          "field": "Fans and Lights",
+          "value": "Hall and bedroom are fitted with ceiling fans and light fittings"
+        },
+        {
+          "field": "TV & Telephone",
+          "value": "TV and telephone outlets in hall and master bedroom"
+        },
+        {
+          "field": "Electrical",
+          "value": "High quality switches and fixtures with safety panels and high grade trip switch; separate meters"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Hospital",
+      "name": "Kalubowila Hospital (5 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Wellawatta (8 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Dehiwala Zoological Gardens (4 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Mount Lavinia Beach (8 min)"
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Unit A",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1310,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    },
+    {
+      "planName": "Unit B",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 985,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    },
+    {
+      "planName": "Unit C",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 985,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    },
+    {
+      "planName": "Unit D",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1430,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    },
+    {
+      "planName": "Unit E",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1580,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    },
+    {
+      "planName": "Unit F",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 930,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    },
+    {
+      "planName": "Unit G",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1480,
+      "availability": "Sold Out",
+      "note": "Sizes as published by the developer (sq ft, living space). Sold Out because every floor shows unavailable in the developer availability chart and the developer news says the project is completely sold out."
+    }
+  ],
+  "notes": "Distances are minutes only, so no distanceKm. Parking, freehold, piling, floors/units left out per rules. Brochure PDF not read (page data was complete)."
+}

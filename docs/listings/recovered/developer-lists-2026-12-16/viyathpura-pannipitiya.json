@@ -1,0 +1,93 @@
+{
+  "slug": "viyathpura-pannipitiya",
+  "source": "https://housing.uda.lk/Clients/viyathpura.aspx (price/size badge images price1.PNG, price2.PNG and Type A/B/C plan images on the same page)",
+  "amenities": [
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gymnasium"
+    },
+    {
+      "name": "Swimming Pool"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Playground"
+    },
+    {
+      "name": "Shopping Mall",
+      "description": "Shopping mall listed under Amenities"
+    },
+    {
+      "name": "Café / Restaurant",
+      "description": "Cafeterias"
+    },
+    {
+      "name": "Laundry Facility",
+      "description": "Laundry"
+    },
+    {
+      "name": "24/7 Security",
+      "description": "24-hour security system"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "CCTV coverage"
+    },
+    {
+      "name": "Centralized Gas Supply",
+      "description": "Central gas system"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Daily waste management"
+    },
+    {
+      "name": "Solar Power",
+      "description": "Solar system for common area lighting"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Emergency generator facilities for common area"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire detection & fire fitting system"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual meter for each apartment"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Individual meter for each apartment"
+        }
+      ]
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Type A, 2 Bedroom Apartment",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 750,
+      "note": "Developer badge: 2 bedroom, 750 sq ft with 2 bathrooms"
+    },
+    {
+      "planName": "Type B, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "note": "Developer badge gives a range for 3 bedroom apartments: 950-1270 sq ft with 2 bathrooms; per-type size not stated, so floorAreaSqFt left out"
+    },
+    {
+      "planName": "Type C, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "note": "Same 950-1270 sq ft range, per-type size not stated. Bathroom count left out because the plan drawing shows 3 bathrooms but the badge says 2"
+    }
+  ],
+  "notes": "Dedicated Parking Area left out. 'Shopping Mall' is listed by the developer under Amenities (name as written; may need a vocabulary mapping). Nearby: not published (Location tab is a Google map only; text says less than 2.8 km from Thalawathugoda junction, already in the location line). Plan-to-type mapping from tab order Type A = Unit 03 (2BR), Type B = Unit 02, Type C = Unit 01. Price omitted."
+}

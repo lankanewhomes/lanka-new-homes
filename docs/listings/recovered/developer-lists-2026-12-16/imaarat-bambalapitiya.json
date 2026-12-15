@@ -1,0 +1,89 @@
+{
+  "slug": "imaarat-bambalapitiya",
+  "source": "https://www.rushlankagroup.com/projects/imaarat-bambalapitiya",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Rooftop swimming pool"
+    },
+    {
+      "name": "Kids' Pool",
+      "description": "Dedicated children's pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fully equipped fitness center"
+    },
+    {
+      "name": "Clubhouse",
+      "description": "Club House"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Children's play area"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Rooftop garden with panoramic sea and city views; heat and water-resistant rooftop"
+    },
+    {
+      "name": "Elevator",
+      "description": "Two high-speed passenger elevators with globally trusted technology"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Backup power for common areas and apartment unit, including lighting, elevators, water pumps, and fire pumps (excludes air conditioning)"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire extinguishers, hose reels, wet riser installation as per fire department standards"
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Shopping",
+      "name": "Majestic City",
+      "distanceKm": 1
+    },
+    {
+      "category": "Transport",
+      "name": "Galle Road (3 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Marine Drive (1 min)"
+    },
+    {
+      "category": "School",
+      "name": "St. Peter's College",
+      "distanceKm": 1
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Unit A",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1300,
+      "availability": "Available",
+      "note": "2 bathrooms (1 attached, 1 common); servant room and washroom; Marine Drive facing orientation. Available per the developer availability chart (floor 15 shown available)."
+    },
+    {
+      "planName": "Unit B",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1700,
+      "availability": "Available",
+      "note": "3 bathrooms (2 attached, 1 common); servant room and washroom; Marine Drive facing orientation. Available per the developer availability chart (several floors)."
+    },
+    {
+      "planName": "Unit C",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1500,
+      "availability": "Available",
+      "note": "3 bathrooms (2 attached, 1 common); servant room and washroom; Marine Drive facing orientation. Available per the developer availability chart (floors 1 and 10)."
+    }
+  ],
+  "notes": "Sizes sq ft as published. Availability from the developer availability chart flags. EV charging provision, large parking bays left out (parking). keyFeatures was not empty so not filled. Brochure PDF not read (page data was complete)."
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "j-adore-negombo",
+  "source": "https://www.primelands.lk/apartment/J-ADORE-NEGOMBO/en ; J'Adore Negombo brochure (pp. 5, 6, 8, 17, 18 read visually)",
+  "nearby": [
+    {"category": "Landmark", "name": "Negombo Beach (right outside)"},
+    {"category": "Landmark", "name": "Poruthota Beach", "distanceKm": 0.5},
+    {"category": "Landmark", "name": "Morawala Beach", "distanceKm": 8},
+    {"category": "Landmark", "name": "Negombo Fort", "distanceKm": 2},
+    {"category": "Landmark", "name": "Hamilton Canal", "distanceKm": 2},
+    {"category": "Landmark", "name": "St. Mary's Church", "distanceKm": 5},
+    {"category": "Landmark", "name": "Muthurajawela Wetlands", "distanceKm": 20},
+    {"category": "Landmark", "name": "Negombo Fish Market"},
+    {"category": "Transport", "name": "Bandaranaike International Airport (10 min)"},
+    {"category": "Transport", "name": "Expressways (10 min)"},
+    {"category": "Landmark", "name": "Colombo (40 min)"},
+    {"category": "Transport", "name": "Waikkal Railway Station"},
+    {"category": "Transport", "name": "Katunayake Railway Station"}
+  ],
+  "floorPlans": [
+    {"planName": "White Presidential Suite (White Tower)", "bedrooms": 3, "floorAreaSqFt": 2119, "note": "Developer range 2119 - 2189 sq ft; smallest shown. Bathrooms not stated in text"},
+    {"planName": "White Suite 1 Bedroom (White Tower)", "bedrooms": 1, "floorAreaSqFt": 900},
+    {"planName": "White Suite 2 Bedroom (White Tower)", "bedrooms": 2, "floorAreaSqFt": 1094, "note": "Developer range 1094 - 1220 sq ft; smallest shown"},
+    {"planName": "Garden Suite 1 Bedroom (White Tower)", "bedrooms": 1, "floorAreaSqFt": 900},
+    {"planName": "Garden Suite 2 Bedroom (White Tower)", "bedrooms": 2, "floorAreaSqFt": 1175},
+    {"planName": "Emerald Suite 1 Bedroom (Emerald Tower)", "bedrooms": 1, "floorAreaSqFt": 535, "note": "Developer range 535 - 721 sq ft; smallest shown"},
+    {"planName": "Emerald Suite 2 Bedroom (Emerald Tower)", "bedrooms": 2, "floorAreaSqFt": 975}
+  ],
+  "notes": "Sizes are the developer's brochure p.18 'The Suites' list; bathroom counts not given there so left out. Negombo Fish Market is shown as '5M' on the brochure (unit unclear), so no distance given. Only nearby and floorPlans were empty."
+}

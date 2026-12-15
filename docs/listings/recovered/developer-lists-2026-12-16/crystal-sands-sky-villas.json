@@ -1,0 +1,21 @@
+{
+  "slug": "crystal-sands-sky-villas",
+  "source": "https://cpg.lk/projects/crystal-sands/ ; brochure https://media.lankanewhomes.com/projects/crystal-sands-sky-villas/brochure/crystal-sands-sky-villas_brochure.pdf",
+  "nearby": [
+    {"category": "Landmark", "name": "Hikkaduwa Beach (10 min)"},
+    {"category": "Landmark", "name": "Galle Fort (15 min)"},
+    {"category": "Landmark", "name": "Bentota (40 min)"},
+    {"category": "Transport", "name": "Hikkaduwa Station (10 min)"},
+    {"category": "Transport", "name": "Baddegama expressway exit (Southern Expressway Exit 7)", "distanceKm": 12.8},
+    {"category": "Landmark", "name": "Hikkaduwa Marine Sanctuary"},
+    {"category": "Landmark", "name": "Seenigama Vihara (10 min)"},
+    {"category": "Landmark", "name": "Rathgama Lake (5 min)"}
+  ],
+  "floorPlans": [
+    {"planName": "Palm Suite", "bedrooms": 2, "bathrooms": 2, "floorAreaSqFt": 855, "note": "Private balcony plunge pool; kitchenette"},
+    {"planName": "Sands Suite", "bedrooms": 2, "bathrooms": 2, "floorAreaSqFt": 1050, "note": "Private balcony plunge pool; kitchenette"},
+    {"planName": "Surf Suite", "bedrooms": 3, "bathrooms": 3, "floorAreaSqFt": 1456, "note": "Private balcony plunge pool; sleeps up to six"},
+    {"planName": "Presidential Suite", "bedrooms": 4, "bathrooms": 4, "floorAreaSqFt": 3696, "note": "Entire ninth floor; gourmet kitchen; brochure gives 3,983 sq ft"}
+  ],
+  "notes": "Floor plans from the developer's website (all four marked 'Completed'). I left availability out: the page says 'Available Units: 1' without saying which type and also calls the development 'Sold out'. The brochure has older figures (Sands Suite 1,050 in detail but 1,060 in the summary; Presidential 3,983 sq ft; brochure counts 26 sky villas against 24 suites on the site), and no bathroom counts, so the website was used. Brochure unit availability (2/3/1/1 units) is out of date. Nearby: website gives minutes only; the km figure is from the brochure (Baddegama Exit 12.8 km). Seenigama Vihara and Rathgama Lake are brochure-only. The brochure also says 'Crystal Sands is 8.4km from Galle' next to Exit 8, which is ambiguous, so not added. Floor plan drawings are images only. The website calls the project Crystal Sands; the brochure confirms it is the same Sky Villas development at Rathgama, Hikkaduwa."
+}

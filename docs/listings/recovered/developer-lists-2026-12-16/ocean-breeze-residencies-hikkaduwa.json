@@ -1,0 +1,70 @@
+{
+  "slug": "ocean-breeze-residencies-hikkaduwa",
+  "source": "https://www.globalhousing.lk/projects/ocean-breeze-residencies-hikkaduwa ; brochure https://media.lankanewhomes.com/projects/ocean-breeze-residencies-hikkaduwa/brochure/ocean-breeze-residencies-hikkaduwa_brochure.pdf",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Beachfront swimming pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fitness Center"
+    },
+    {
+      "name": "Lobby / Reception",
+      "description": "Reception"
+    },
+    {
+      "name": "Café / Restaurant",
+      "description": "Restaurant, Bar Lounge and Coffee Shop"
+    },
+    {
+      "name": "Party / Function Hall",
+      "description": "Banquet Hall"
+    },
+    {
+      "name": "Spa",
+      "description": "Spa Lounge"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "Elevator"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Standby Generator"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Views & Orientation",
+      "items": [
+        {
+          "field": "Ocean View",
+          "value": "Ocean view units on the beachfront"
+        },
+        {
+          "field": "River View",
+          "value": "Hikkaduwa river view on the opposite side (per brochure unit location guide)"
+        }
+      ]
+    },
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Duplex Layout",
+          "value": "One, two and three bedroom duplex units on the upper residential floors"
+        },
+        {
+          "field": "Dual Key Units",
+          "value": "Two bedroom and three bedroom dual key units"
+        }
+      ]
+    }
+  ],
+  "notes": "Developer page and brochure publish no kitchen, bathroom or finish specifications, so Key Features is only views and layout types. Indoor Parking and unit counts left out on purpose. Banquet hall / spa lounge named as on the developer page. Nearby and floor plans were not empty, not touched."
+}

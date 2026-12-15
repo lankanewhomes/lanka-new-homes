@@ -1,0 +1,70 @@
+{
+  "slug": "dynasty-residence-kandy",
+  "source": "https://www.dynastyresidence.com/ (Common Facilities, Unique Features sections); e-brochure PDF https://www.dynastyresidence.com/pdf/dynasty-residence-e-brochure.pdf (Finishes of Typical Units + facilities list, page 37)",
+  "amenities": [
+    {"name": "Infinity Pool", "description": "Infinity swimming pool overlooking the river (Level 4)"},
+    {"name": "Kids' Pool", "description": "Safe water play area for children"},
+    {"name": "Gym / Fitness Center", "description": "Large gymnasium overlooking the river (Level 4)"},
+    {"name": "Jogging Track", "description": "170-metre rooftop jogging track with viewing decks"},
+    {"name": "Rooftop Open Gymnasium", "description": "Open gymnasium on the roof"},
+    {"name": "Yoga / Meditation Area", "description": "Rooftop meditation garden"},
+    {"name": "Rooftop Reading Garden", "description": "Rooftop viewing deck and reading garden"},
+    {"name": "Party / Function Hall", "description": "Multi-function room overlooking the river (Level 2)"},
+    {"name": "BBQ Area", "description": "BBQ pavilion with water feature (Level 2)"},
+    {"name": "Kids' Play Area", "description": "Children's play area (Level 2)"},
+    {"name": "Lobby / Reception", "description": "Reception area with lobby and guest check-in facility; covered drop-off and grand entrance lobby"},
+    {"name": "Concierge Service", "description": "Concierge service"},
+    {"name": "24/7 Security", "description": "24x7 CCTV security camera system"},
+    {"name": "CCTV Surveillance", "description": "24/7 CCTV security camera system; lifts monitored with CCTV"},
+    {"name": "Intercom", "description": "AV interphone system"},
+    {"name": "Fire Safety System", "description": "Fire detection and protection system"},
+    {"name": "Elevator / Lift", "description": "2 Hyundai passenger elevators"},
+    {"name": "Service Elevator", "description": "1 Hyundai fireman / service lift"},
+    {"name": "Backup Generator", "description": "Standby power with 640 kVA prime-rated generator"},
+    {"name": "Sewage Treatment Plant", "description": "In-house sewage treatment plant system"},
+    {"name": "Centralized Gas Supply", "description": "Central LP gas supply system"},
+    {"name": "Rainwater Harvesting", "description": "Rainwater harvesting system"},
+    {"name": "Garbage Disposal", "description": "Solid waste management"},
+    {"name": "High-Speed Internet", "description": "SLT fibre connection"},
+    {"name": "Wheelchair Access", "description": "Handicap access to all units and facilities"},
+    {"name": "Driver's Rest Room", "description": "Drivers' dayroom quarters with shower and dining facilities"}
+  ],
+  "keyFeatures": [
+    {"group": "Layout & Space", "items": [
+      {"field": "Open-Plan Living", "value": "Column-free layouts for adaptable open living areas"},
+      {"field": "Balcony", "value": "Large balconies with big windows (3 bedroom units); landscaped balcony / outdoor terrace in other types"},
+      {"field": "Master Bedroom with En-Suite", "value": "En-suite bathroom in the master bedroom"},
+      {"field": "Double-Height Ceiling", "value": "Duplex Sky Villas with double-height ceilings"},
+      {"field": "Private Sky Garden", "value": "Penthouses only: private rooftop sky garden with golf putting and entertainment area"},
+      {"field": "Large Windows", "value": "Large windows for abundant natural light"}
+    ]},
+    {"group": "Kitchen", "items": [
+      {"field": "Wet Kitchen", "value": "Wet kitchen with hob, hood, sink and oven (all units)"},
+      {"field": "Dry Kitchen", "value": "Dry kitchen with hob, hood and sink (3 and 4 bedroom units, Sky Villas, Penthouses)"}
+    ]},
+    {"group": "Bathrooms", "items": [
+      {"field": "Bathroom Finishes", "value": "Tiled walls and floors, porcelain sanitary ware, chrome-plated taps and toilet accessories"},
+      {"field": "Vanity Unit", "value": "Vanity tables with granite counter tops"},
+      {"field": "Hot Water", "value": "Hot and cold water supply"}
+    ]},
+    {"group": "Finishes", "items": [
+      {"field": "Flooring", "value": "Porcelain tiled floors"},
+      {"field": "Walls & Ceilings", "value": "Plastered and painted walls; painted slab soffits and/or ceilings"},
+      {"field": "Windows", "value": "Glazed aluminium windows"},
+      {"field": "Doors", "value": "Engineered timber doors"}
+    ]},
+    {"group": "Comfort & Tech", "items": [
+      {"field": "Air Conditioning", "value": "Split A/C supplied as an optional extra: living, dining and master bedroom (2, 3, 4 bedroom units); living, dining and all bedrooms (1 bedroom, Sky Villas, Penthouses)"},
+      {"field": "3-Phase Electricity", "value": "Available"},
+      {"field": "Broadband & TV", "value": "Broadband phone connection and MATV system"},
+      {"field": "Soundproofing", "value": "Acoustic sound barriers in each apartment"},
+      {"field": "Cross Ventilation", "value": "Cross-ventilation and expansive windows in each unit"},
+      {"field": "Thermal Insulation", "value": "Energy-efficient thermal insulation (LEED Gold certified, 2017)"}
+    ]},
+    {"group": "Views & Orientation", "items": [
+      {"field": "River View", "value": "Overlooking the Mahaweli River"},
+      {"field": "Mountain View", "value": "Hanthana, Knuckles and Hunnasgiriya ranges; 180-degree panoramic views in 3 bedroom units"}
+    ]}
+  ],
+  "notes": "Parking, bicycle/motorcycle parking, handicap parking left out per rules. Left out because the site says 'to be commenced soon' or 'proposed': in-house doctor facility with nurse station, restaurant (60 pax) and mini mart, rooftop al-fresco dining. Also left out: luggage storage area, drip irrigation, window/facade cleaning gondola, seaplane landing (marketing/non-amenity). Penthouse Jacuzzi (brochure) not added. Rental guarantee, freehold, COC claims not added (Ownership section). 'Rooftop Open Gymnasium' and 'Rooftop Reading Garden' are not in the standard amenity vocabulary and may need new enum values or mapping to Gym / Library. Developer wording for all of the above is taken from the site and brochure; the A/C line is the developer's 'optional at a very minimum cost' spec."
+}

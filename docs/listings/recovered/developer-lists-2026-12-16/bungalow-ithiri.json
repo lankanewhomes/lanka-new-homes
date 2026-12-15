@@ -1,0 +1,64 @@
+{
+  "slug": "bungalow-ithiri",
+  "source": "https://www.maisonceylon.com/villas/off-plan-bungalow-sri-lanka",
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Open Studio",
+          "value": "Open studio with sleeping and living area"
+        },
+        {
+          "field": "Private Terrace",
+          "value": "Available"
+        },
+        {
+          "field": "Separate Entrance",
+          "value": "Own entrance, can be let independently"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Fitted Kitchenette",
+          "value": "Available"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Private Shower Room",
+          "value": "1 private shower room"
+        },
+        {
+          "field": "Hot Water",
+          "value": "Included"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Included"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Furnishing",
+          "value": "Designer furniture and finishes, delivered turnkey and furnished"
+        }
+      ]
+    }
+  ],
+  "notes": "Amenities not published (a private 30 m2 studio add-on, no shared facilities). Nearby not published (no named places or distances). Prices, yields and the \"cannot be bought alone\" terms left out."
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "springfield-residencies",
+  "source": "https://www.globalhousing.lk/projects/springfield-residencies ; brochure https://media.lankanewhomes.com/projects/springfield-residencies/brochure/springfield-residencies_brochure.pdf (unit floor plan page 6)",
+  "amenities": [
+    {
+      "name": "Swimming Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gym / Fitness Center"
+    },
+    {
+      "name": "Clubhouse"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Kids Play Area"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Standby Generator"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Balcony",
+          "value": "Balcony off the first-floor bedrooms"
+        },
+        {
+          "field": "Private Terrace",
+          "value": "Rooftop terrace"
+        },
+        {
+          "field": "Separate Dining Area",
+          "value": "Dining space on the ground floor"
+        },
+        {
+          "field": "Utility / Laundry Area",
+          "value": "Utility room off the kitchen"
+        }
+      ]
+    }
+  ],
+  "notes": "Key Features taken from the labelled unit floor plan in the brochure only; the developer publishes no kitchen, bathroom or finish specs. Parking, 2,190 sq ft size and 2.5 baths left out of Key Features by rule. Nearby and floor plans were not empty, not touched."
+}

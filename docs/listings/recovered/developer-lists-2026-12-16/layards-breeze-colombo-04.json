@@ -1,0 +1,43 @@
+{
+  "slug": "layards-breeze-colombo-04",
+  "source": "https://blueoceangroup.lk/apartment-for-sale-in-colombo-04-layards-road (page data read from the site's script bundle, since the page is rendered by JavaScript)",
+  "amenities": [
+    {
+      "name": "Infinity Pool",
+      "description": "Infinity-edge swimming pool"
+    },
+    {
+      "name": "BBQ Area",
+      "description": "Stylish BBQ pavilion"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fully equipped modern gymnasium"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "24-hour standby power backup"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "Two elevators"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "Intercom and CCTV-enabled security system"
+    },
+    {
+      "name": "Intercom",
+      "description": "Intercom and CCTV-enabled security system"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire extinguishers, riser system and emergency lighting"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground floor sump and overhead tanks, supplied from the main municipality line"
+    }
+  ],
+  "notes": "Parking (three levels, individual reserved parking) left out. Individual CEB meter per apartment belongs to Key Features, which was not empty on this listing."
+}

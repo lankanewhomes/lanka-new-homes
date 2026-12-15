@@ -1,0 +1,20 @@
+{
+  "slug": "viva-la-vida",
+  "source": "https://www.primelands.lk/house/VIVA-LA-VIDA-KOTTAWA/en (Location Highlights); Viva La Vida brochure https://media.lankanewhomes.com/projects/viva-la-vida/brochure/viva-la-vida_brochure.pdf (location map p.7 read visually)",
+  "nearby": [
+    {"category": "School", "name": "Dharmapala College (5 min)"},
+    {"category": "Hospital", "name": "Pannipitiya Nursing Home (5 min)"},
+    {"category": "Transport", "name": "Highway Interchange (10 min)"},
+    {"category": "Landmark", "name": "Maharagama Town (10 min)"},
+    {"category": "Transport", "name": "Makumbura Highway Entrance"},
+    {"category": "Transport", "name": "Makumbura Multimodal Center"},
+    {"category": "Transport", "name": "Kottawa Railway Station"},
+    {"category": "Shopping", "name": "Keells Kottawa"},
+    {"category": "Shopping", "name": "Arpico Superstore - Makumbura"},
+    {"category": "Shopping", "name": "Softlogic Glomark - Makumbura"},
+    {"category": "Shopping", "name": "Sarasavi Bookshop"},
+    {"category": "Restaurant", "name": "KFC Kottawa"},
+    {"category": "Restaurant", "name": "Pizza Hut"}
+  ],
+  "notes": "Only nearby was empty. Minutes are from the developer's page (not kilometres, so no distanceKm). Shops and restaurants are names on the brochure location map (no distances). The map also shows a 'Pannipitiya Private Hospital' and banks (NTB, BOC, Commercial Bank); the page calls the 5-minute hospital 'Pannipitiya Nursing Home', so the map hospital was not added separately in case it is the same place."
+}

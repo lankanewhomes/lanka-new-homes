@@ -1,0 +1,18 @@
+{
+  "slug": "prime-villas-dalugama",
+  "source": "Prime Villas Dalugama brochure https://media.lankanewhomes.com/projects/prime-villas-dalugama/brochure/prime-villas-dalugama_brochure.pdf (location map p.21 read visually); https://www.primelands.lk/house/prime-villas-dalugama/en",
+  "nearby": [
+    {"category": "Transport", "name": "Ceylon Tyre Corporation Road", "distanceKm": 0.6},
+    {"category": "Transport", "name": "Kandy Road", "distanceKm": 0.8},
+    {"category": "Transport", "name": "Katunayake Highway"},
+    {"category": "Transport", "name": "Dalugama Tyre Junction"},
+    {"category": "Transport", "name": "Tyre Corporation Junction"},
+    {"category": "Transport", "name": "Thorana Junction"},
+    {"category": "Transport", "name": "Pattiya Junction"},
+    {"category": "School", "name": "Kelaniya Campus (Kalaniya Campus on map)"},
+    {"category": "Shopping", "name": "Cargills Food City"},
+    {"category": "Shopping", "name": "Keells"},
+    {"category": "Shopping", "name": "Sarasavi Book Shop"}
+  ],
+  "notes": "Only nearby was empty. All names come from the brochure's schematic location map; only the 600 m and 800 m lines have distances (600 m to Ceylon Tyre Corporation Road, 800 m to Kandy Road as drawn on the map, reading of which road the 800 m line ends at is from the drawing). Other map labels (Chanaka Brass, Biyagama Kaduwela, Ceat Tyre Corporation, Waragoda Road) left out as not useful nearby places. The website page itself lists no nearby places."
+}

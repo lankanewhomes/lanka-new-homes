@@ -1,0 +1,35 @@
+{
+  "slug": "mon-vie-colombo-05",
+  "source": "https://www.primeresidencies.lk/residencies/mon-vie-colombo-05/ (Featured Amenities list); https://www.primelands.lk/apartment/MON-VIE-COLOMBO-05/en",
+  "amenities": [
+    {"name": "Gymnasium"},
+    {"name": "Swimming Pool"},
+    {"name": "Kids' Pool", "description": "Kiddies Pool"},
+    {"name": "Rooftop Terrace", "description": "Roof Top Terrace; the developer also describes a floating rooftop restaurant"},
+    {"name": "Kids' Play Area"},
+    {"name": "Cafe"},
+    {"name": "Library"},
+    {"name": "Business Centre"},
+    {"name": "Meeting Rooms"},
+    {"name": "Multi-function Hall", "description": "Multifunction Room"},
+    {"name": "Visitor's Lounge"},
+    {"name": "Lobby / Reception", "description": "Reception Desk"},
+    {"name": "24/7 Security", "description": "24 Hours Security"},
+    {"name": "CCTV Surveillance", "description": "CCTV Camera"},
+    {"name": "Elevator / Lift", "description": "Access control lifts"},
+    {"name": "Backup Generator", "description": "Back-up Generators"},
+    {"name": "Centralized Gas Supply", "description": "Centralized Gas System"}
+  ],
+  "keyFeatures": [
+    {"group": "Comfort & Tech", "items": [
+      {"field": "Air Conditioning", "value": "Fully air-conditioned apartment units"}
+    ]},
+    {"group": "Kitchen", "items": [
+      {"field": "Refrigerator", "value": "Provided for all apartments"}
+    ]},
+    {"group": "Layout & Space", "items": [
+      {"field": "Washing Machine", "value": "Provided for all units"}
+    ]}
+  ],
+  "notes": "Car Parking is in the developer's amenity list but left out (parking is a facts row, not an amenity). Developer does not publish a finishes/specification list on these pages, so Key Features only holds the three in-unit items (A/C, refrigerator, washing machine) from the Featured Amenities list. Washing machine could alternatively be filed under Comfort & Tech. Floor plans and nearby were not empty so not touched."
+}

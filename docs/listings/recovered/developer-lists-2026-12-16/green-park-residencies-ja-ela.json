@@ -1,0 +1,23 @@
+{
+  "slug": "green-park-residencies-ja-ela",
+  "source": "https://kelsey.lk/green-park-residencies-jaela/ (Nearby locations section; Floor Plan Explorer image '3 Bedroom 4 Perch Houses 1525 sqft Improved', read visually)",
+  "keyFeatures": [
+    {"group": "Layout & Space", "items": [
+      {"field": "Living & Dining", "value": "Combined living and dining area on the ground floor"},
+      {"field": "Pantry", "value": "Pantry on the ground floor"},
+      {"field": "Maid's Room", "value": "Maid's room with toilet on the ground floor"},
+      {"field": "Store Room", "value": "Store room beside the staircase"},
+      {"field": "TV Lounge", "value": "TV lobby on the first floor"},
+      {"field": "Master Bedroom with En-Suite", "value": "Master bedroom with attached bathroom on the first floor"},
+      {"field": "Terrace", "value": "First-floor terrace and a second-floor roof terrace"},
+      {"field": "Private Garden", "value": "Rear garden"}
+    ]}
+  ],
+  "nearby": [
+    {"category": "Landmark", "name": "Guruge Nature Park", "distanceKm": 1.7},
+    {"category": "Transport", "name": "Bandaranaike International Airport", "distanceKm": 13},
+    {"category": "Shopping", "name": "K-Zone, Ja-Ela", "distanceKm": 1.9},
+    {"category": "Transport", "name": "Ja-Ela Railway Station", "distanceKm": 1.8}
+  ],
+  "notes": "Key Features come only from the developer's published 3-bedroom 4-perch Kelsey House floor plan image (rooms drawn on it); no written spec sheet (finishes, kitchen fittings, bathroom fittings) is published on the page, and the brochure PDF is image-only (no text layer; the same plan image). Other collections (Kelsey Villa, Family Villa, Harmony Park) show no readable details, so they were not used. Bathroom count, parking and built-up area ('On request') left out. Distances are the developer's own figures."
+}

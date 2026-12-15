@@ -1,0 +1,148 @@
+{
+  "slug": "rush-court-4-mount-lavinia",
+  "source": "https://www.rushlankagroup.com/projects/rush-court-4-mount-lavinia",
+  "amenities": [
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Elevator",
+      "description": "High speed passenger elevator serving all levels"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Stand by generator backup for common areas lighting, elevator, water pump and fire pumps"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire protection system"
+    },
+    {
+      "name": "Intercom",
+      "description": "Inter communication system from apartment to security"
+    },
+    {
+      "name": "Rooftop Terrace",
+      "description": "Roof top garden / open area for B.B.Q reception and party facilities"
+    },
+    {
+      "name": "BBQ Area"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Fully secured parapet wall right around"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Door to door garbage collection, eliminating the issue of odor and pests in chutes and garbage storage rooms on the floors"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground storage sump and overhead tank in roof top"
+    },
+    {
+      "name": "Lightning Protection",
+      "description": "Lightning conductor with surge protection"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maids room & maids toilet"
+        },
+        {
+          "field": "Ceiling Height",
+          "value": "Floor to floor height 10ft"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry",
+          "value": "Wooden pantry with tile top / wall"
+        },
+        {
+          "field": "Kitchen Sink",
+          "value": "Sink with cold water tap"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Provision for washing machine"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Hot water geyser provided for master and common bathrooms"
+        },
+        {
+          "field": "Sanitary Fittings",
+          "value": "Imported sanitary fittings; wash basin with mixer tap; shower mixer; hand bidet spray"
+        },
+        {
+          "field": "Bathroom Tiles",
+          "value": "Imported tiles for bathrooms"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Imported tiles for rooms and hall"
+        },
+        {
+          "field": "Doors",
+          "value": "Designed entrance engineered wooden doors; engineered wooden doors for rooms"
+        },
+        {
+          "field": "Windows",
+          "value": "Rust proof powder coated aluminium for windows and bathrooms"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "A/C provision for master bedroom"
+        },
+        {
+          "field": "Fans and Lights",
+          "value": "Hall & bedrooms are fitted with ceiling fans and light fittings"
+        },
+        {
+          "field": "TV & Telephone",
+          "value": "TV and telephone outlets in hall"
+        },
+        {
+          "field": "Electrical",
+          "value": "Individually metered electricity from the national grid; high quality switches and fixtures with safety panels and high grade trip switch"
+        },
+        {
+          "field": "Water Meter",
+          "value": "Water supply for the main line metered individually"
+        }
+      ]
+    }
+  ],
+  "notes": "nearby: not published as named places (text only says easy access to supermarkets, schools, public transport on Abeysekera Road). Parking, freehold, COC, brochure link left out per rules. Floor plans were not empty so not filled."
+}

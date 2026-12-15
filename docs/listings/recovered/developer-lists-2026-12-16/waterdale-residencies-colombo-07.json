@@ -1,0 +1,63 @@
+{
+  "slug": "waterdale-residencies-colombo-07",
+  "source": "https://www.homelandsskyline.lk/apartment-project/waterdale-residencies-for-sale-in-colombo-7-border",
+  "nearby": [
+    {
+      "category": "School",
+      "name": "Ananda College"
+    },
+    {
+      "category": "School",
+      "name": "Musaeus College"
+    },
+    {
+      "category": "School",
+      "name": "Visakha Vidyalaya"
+    },
+    {
+      "category": "School",
+      "name": "Royal College"
+    },
+    {
+      "category": "School",
+      "name": "British School in Colombo"
+    },
+    {
+      "category": "Hospital",
+      "name": "Asiri Central Hospital"
+    },
+    {
+      "category": "Hospital",
+      "name": "Lanka Hospital"
+    },
+    {
+      "category": "Hospital",
+      "name": "Castle Street Hospital for Women"
+    },
+    {
+      "category": "Hospital",
+      "name": "National Hospital"
+    },
+    {
+      "category": "Shopping",
+      "name": "Arcade Independence Square"
+    },
+    {
+      "category": "Shopping",
+      "name": "House of Fashion"
+    },
+    {
+      "category": "Landmark",
+      "name": "Viharamahadevi Park"
+    },
+    {
+      "category": "Landmark",
+      "name": "Nelum Pokuna Theatre"
+    },
+    {
+      "category": "Landmark",
+      "name": "Lotus Tower"
+    }
+  ],
+  "notes": "Developer publishes names only, no distances, so none given. Page also mentions connectivity to business hubs, Port City Colombo and highway interchanges (no names/distances), left out. Only nearby was empty."
+}

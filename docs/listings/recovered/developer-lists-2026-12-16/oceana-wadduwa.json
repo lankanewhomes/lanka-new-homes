@@ -1,0 +1,237 @@
+{
+  "slug": "oceana-wadduwa",
+  "source": "https://www.homelandsskyline.lk/apartment-project/oceana-beach-resort-apartments ; developer brochure PDF (media.lankanewhomes.com/projects/oceana-wadduwa/brochure/..._brochure.pdf)",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "3 main swimming pools"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gymnasium"
+    },
+    {
+      "name": "Spa"
+    },
+    {
+      "name": "Sauna"
+    },
+    {
+      "name": "Steam Room"
+    },
+    {
+      "name": "Salon"
+    },
+    {
+      "name": "Yoga / Meditation Area",
+      "description": "Yoga & meditation deck"
+    },
+    {
+      "name": "Panoramic / Sea View Deck",
+      "description": "Viewing deck"
+    },
+    {
+      "name": "BBQ Area",
+      "description": "BBQ pavilion"
+    },
+    {
+      "name": "Outdoor Dining Area",
+      "description": "Al fresco dining"
+    },
+    {
+      "name": "Gazebo / Pavilion",
+      "description": "Gazebo"
+    },
+    {
+      "name": "Party / Function Hall",
+      "description": "Multipurpose hall and community hall"
+    },
+    {
+      "name": "Café / Restaurant",
+      "description": "Restaurants and coffee shop"
+    },
+    {
+      "name": "Beach Club",
+      "description": "Beach club, beach bar and pool bar"
+    },
+    {
+      "name": "Kids' Play Area",
+      "description": "Kids play area, kids club and kids water play area"
+    },
+    {
+      "name": "Tennis Court"
+    },
+    {
+      "name": "Games Room",
+      "description": "Table tennis, pool table, darts, carom, pickle ball"
+    },
+    {
+      "name": "Jogging Track",
+      "description": "Jogging"
+    },
+    {
+      "name": "Private Beach Access",
+      "description": "Direct beach access, beachfront resort"
+    },
+    {
+      "name": "24/7 Security",
+      "description": "24H Security"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Generator facility for common areas"
+    },
+    {
+      "name": "Lobby / Reception",
+      "description": "Exclusive reception area"
+    },
+    {
+      "name": "Concierge Service",
+      "description": "Landlord service and butler service"
+    },
+    {
+      "name": "Housekeeping Service"
+    },
+    {
+      "name": "ATM"
+    },
+    {
+      "name": "Car Wash Bay",
+      "description": "Car washing bay"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Balcony / Veranda",
+          "value": "Deeply shaded verandah balconies"
+        },
+        {
+          "field": "Pantry",
+          "value": "Pantry unit in all layouts"
+        },
+        {
+          "field": "Service Yard & Maid's Washroom",
+          "value": "Shown in 2 and 3 bedroom layouts"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry Unit",
+          "value": "Quartz / granite top with top and bottom cupboards, single bowl single drain sink"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Fully Fitted Bathrooms",
+          "value": "Provided, except maid's toilet"
+        },
+        {
+          "field": "Hot Water",
+          "value": "Geyser to the master bathroom shower"
+        },
+        {
+          "field": "Waterproofing",
+          "value": "All bathroom floors, shower area walls and balconies"
+        },
+        {
+          "field": "Bathtub",
+          "value": "Provided in specific units only"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Wooden laminate timber in living and dining; glazed porcelain tiles in bedrooms and other internal areas; non-slip rustic ceramic tiles in veranda and balconies; non-slip tiles in toilets"
+        },
+        {
+          "field": "Walls",
+          "value": "Internal walls plastered smooth with wall putty, filler and two coats of emulsion paint; external walls five-coat system"
+        },
+        {
+          "field": "Doors",
+          "value": "Engineered timber front and rear doors; plywood and timber internal doors"
+        },
+        {
+          "field": "Windows",
+          "value": "Powder-coated aluminium, floor-to-ceiling windows"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Units provided in bedrooms and living area (no fans)"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Available"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Fixed for each unit"
+        },
+        {
+          "field": "Power & Data Points",
+          "value": "13 amp socket outlets, 1 TV and telephone point"
+        }
+      ]
+    },
+    {
+      "group": "Views & Orientation",
+      "items": [
+        {
+          "field": "Sea View",
+          "value": "Panoramic sea views, ocean-facing apartments"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Colombo via Galle Road (40 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Colombo via Highway (40 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Colombo by Train (30 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Blue Water Hotel and Spa"
+    },
+    {
+      "category": "Landmark",
+      "name": "Laya Beach Resort"
+    },
+    {
+      "category": "Shopping",
+      "name": "Cargills Food City"
+    },
+    {
+      "category": "Landmark",
+      "name": "Sri Pujarama Viharaya"
+    }
+  ],
+  "notes": "Floor plans already filled (not in empty list). The web page only lists 8 facility headings (Beach Activities, Resort Activities, BBQ Pavilion, Pool Bar, 24H Security, Gymnasium, Generator Facility, Jogging); the fuller list is from the developer brochure facilities pages (55 items). Left out activities and marketing items (Fly to Hotel, Flyover, golf club discount, limousine service, water sports). The brochure covers the whole resort (apartments and villas); amenities may be shared with villas. Key features from the brochure \"Apartments Specification\" page; the web page unit cards for Oceana appear copied from Lexus (10th floor, 860 sq ft) and were not used. Pantry appears in both Layout and Kitchen; drop one if duplicate. Nearby: Colombo times from page and brochure; the four named places are labels read from the brochure map (no distances). Parking not included."
+}

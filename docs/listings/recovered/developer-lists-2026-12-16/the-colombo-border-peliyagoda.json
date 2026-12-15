@@ -1,0 +1,24 @@
+{
+  "slug": "the-colombo-border-peliyagoda",
+  "source": "https://www.primeresidencies.lk/residencies/the-colombo-border/ ; https://www.primelands.lk/apartment/THE-COLOMBO-BORDER-PELIYAGODA/en ; The Colombo Border e-brochure https://plcms.primelands.lk/images/250615200600TCB_ebrochure_31032025.pdf (pp. 4, 6 read visually)",
+  "nearby": [
+    {"category": "Transport", "name": "Katunayake Expressway (4 min)"},
+    {"category": "Transport", "name": "Bandaranaike International Airport (15 min)"},
+    {"category": "Landmark", "name": "Port City Colombo (20 min)"},
+    {"category": "Landmark", "name": "Lotus Tower (15 min)"},
+    {"category": "Transport", "name": "Kelaniya Railway Station"},
+    {"category": "Transport", "name": "Thorana Junction Bus Stop"},
+    {"category": "Transport", "name": "Highway Entrance"},
+    {"category": "Landmark", "name": "Kelaniya University Junction"},
+    {"category": "Shopping", "name": "New Manning Fish Market"}
+  ],
+  "floorPlans": [
+    {"planName": "Type B (1-4), Tower Brielle", "bedrooms": 2, "floorAreaSqFt": 961},
+    {"planName": "Type A/B/G/H, Tower Cosmos/Amari", "bedrooms": 2, "floorAreaSqFt": 789},
+    {"planName": "Type C/D/E/F, Tower Cosmos/Amari", "bedrooms": 2, "floorAreaSqFt": 974},
+    {"planName": "Type A (1-4), Tower Brielle", "bedrooms": 3, "floorAreaSqFt": 1478},
+    {"planName": "Penthouse Type B (Upper/Lower Floor), Tower Brielle", "bedrooms": 3, "floorAreaSqFt": 2146, "note": "Developer lists upper and lower floor plans, each 2146 sq ft"},
+    {"planName": "Penthouse Type A (Upper/Lower Floor), Tower Brielle", "bedrooms": 4, "floorAreaSqFt": 2988, "note": "Developer lists upper and lower floor plans, each 2988 sq ft"}
+  ],
+  "notes": "Floor plans are the developer's Prime Residencies project page list (bedrooms + area); bathroom counts not stated so left out. primelands.lk page itself only has plan images. Nearby from brochure pp.4 and 6 (map names have no distances). The Prime Residencies page spells the third tower AMAA/Amaa; primelands.lk says Amari. Only nearby and floorPlans were empty."
+}

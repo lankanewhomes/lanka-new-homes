@@ -1,0 +1,154 @@
+{
+  "slug": "canterbury-crest",
+  "source": "https://www.homelandsskyline.lk/apartment-project/canterbury-crest-resort-apartments-piliyandala ; developer brochure PDF (media.lankanewhomes.com/projects/canterbury-crest/brochure/..._brochure.pdf)",
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Private balconies with impressive views"
+        },
+        {
+          "field": "Separate Maid Access",
+          "value": "Available"
+        },
+        {
+          "field": "Maid's Facility",
+          "value": "Maid's facility in 2 and 3 bedroom plans"
+        },
+        {
+          "field": "Living & Dining",
+          "value": "Living + dining area with pantry"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry",
+          "value": "Fully equipped pantry unit with granite / quartz worktop, kitchen cabinets, hob, hood and sink with tap"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Fully Fitted Bathrooms",
+          "value": "International standard bathroom with water closet, wash basin and accessories"
+        },
+        {
+          "field": "Hot Water",
+          "value": "Geyser for master bathroom and common bathrooms"
+        },
+        {
+          "field": "Washing Machine Point",
+          "value": "Water inlet, drain point and power point"
+        },
+        {
+          "field": "Tiling",
+          "value": "Non-slip floor tiles; wall tiles up to soffit"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Floor tiles in living, dining, bedrooms and other internal areas; non-slip tiles in veranda, balconies and terrace"
+        },
+        {
+          "field": "Walls",
+          "value": "Internal walls plastered smooth with two coats of putty, filler coat and two coats of emulsion paint; external five-coat paint system with 10-year warranty"
+        },
+        {
+          "field": "Doors",
+          "value": "Fire-rated front and rear doors; engineered composite bedroom and bathroom doors"
+        },
+        {
+          "field": "Windows",
+          "value": "Powder-coated aluminium"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Unit provided for the master bedroom"
+        },
+        {
+          "field": "Ceiling Fans",
+          "value": "All bedrooms"
+        },
+        {
+          "field": "Smart Key Access",
+          "value": "Available"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "230V supply with separate meter"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Fixed for each unit"
+        },
+        {
+          "field": "TV, Telephone & Data Points",
+          "value": "As required"
+        },
+        {
+          "field": "Waterproofing",
+          "value": "Bathroom floors, shower walls, balconies and terrace, 10-year warranty"
+        },
+        {
+          "field": "Termite Treatment",
+          "value": "Ground floor treated, 10-year warranty"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Transport",
+      "name": "Kahathuduwa Highway Interchange (5 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Southern Expressway (5 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Proposed Ruwanpura Expressway (5 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Kottawa-Makumbura Transport Hub (10 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Kottawa (10 min)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Super Markets (5 min)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Medical Centre (5 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Pearl Bay (10 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Colombo city limits (20 min)"
+    }
+  ],
+  "notes": "Amenities and floor plans already filled (not in empty list). Key features from the \"Apartment Specification\" pages of the developer brochure; parts of that page have garbled text (font encoding), only legible lines used. Conflict: the brochure feature list says \"Fully Air-Conditioned\" but the spec says an AC unit for the master bedroom only; used the spec. Maid's facility and 2 bath layout seen in the 2BR plans. Parking, lift, generator, CCTV, fire system left out (parking never a feature; others are building amenities). Nearby distances are minutes only, so in the name."
+}

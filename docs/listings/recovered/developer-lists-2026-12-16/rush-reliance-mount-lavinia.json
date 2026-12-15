@@ -1,0 +1,128 @@
+{
+  "slug": "rush-reliance-mount-lavinia",
+  "source": "https://www.rushlankagroup.com/projects/rush-reliance-mount-lavinia",
+  "amenities": [
+    {
+      "name": "Swimming Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Fitness Center"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire Protection"
+    },
+    {
+      "name": "Maintenance Staff",
+      "description": "Maintenance agency to provide professional maintenance services"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Private Balcony",
+          "value": "Available"
+        },
+        {
+          "field": "Natural Light",
+          "value": "Available"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maids room and toilet"
+        },
+        {
+          "field": "Ceiling Height",
+          "value": "Floor to floor height of 11ft"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Cooker Hob & Hood",
+          "value": "Cooker hob with cooker hood"
+        },
+        {
+          "field": "Pantry",
+          "value": "Mahogany pantry with granite top"
+        },
+        {
+          "field": "Kitchen Sink",
+          "value": "Stainless steel sink with double bowl; imported sink tap"
+        },
+        {
+          "field": "Hot Water",
+          "value": "Hot water geyser"
+        },
+        {
+          "field": "Washing Machine",
+          "value": "Washing machine provision"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Sanitary Fittings",
+          "value": "Imported sanitary fittings; wash basin + pedestal with mixer tap; shower mixer tap; hand bidet spray"
+        },
+        {
+          "field": "Hot Water",
+          "value": "Hot water geysers for bathrooms"
+        },
+        {
+          "field": "Shower",
+          "value": "Toilets and shower cubicle"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Living & Dining Flooring",
+          "value": "Premium quality porcelain flooring"
+        },
+        {
+          "field": "Bedroom Flooring",
+          "value": "Wooden flooring for bedrooms"
+        },
+        {
+          "field": "Toilet Flooring",
+          "value": "Premium quality ceramic / vitrified tiles for all toilets / utility area and domestic staff room"
+        },
+        {
+          "field": "Windows",
+          "value": "UPVC / rust proof powder coated aluminium"
+        },
+        {
+          "field": "Doors",
+          "value": "Internal doors in mahogany; designed entrance mahogany door; servant toilet door in aluminium"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Air Condition (developer feature chip)"
+        },
+        {
+          "field": "Electrical",
+          "value": "High quality switches and fixtures with safety panels and high grade trip switch; individually metered electricity from the national grid"
+        }
+      ]
+    }
+  ],
+  "notes": "Shared amenities in the developer spec are only what the feature chips and spec tab list (no elevator/generator/rooftop details published on the page). Brochure PDF link exists on the developer page but was not read. Parking, piling foundation, proximity text, COC/CMA left out per rules."
+}

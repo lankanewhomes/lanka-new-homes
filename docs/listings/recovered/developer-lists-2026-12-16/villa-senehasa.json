@@ -1,0 +1,82 @@
+{
+  "slug": "villa-senehasa",
+  "source": "https://www.maisonceylon.com/villas/off-plan-2-bedroom-villa-sri-lanka",
+  "amenities": [
+    {
+      "name": "Swimming Pool",
+      "description": "Private pool"
+    },
+    {
+      "name": "Sun Deck",
+      "description": "Private timber sun deck"
+    },
+    {
+      "name": "Landscaped Garden",
+      "description": "Landscaped tropical garden with native planting and coconut palms"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "En-Suite Bedrooms",
+          "value": "Two bedrooms, each with its own bathroom"
+        },
+        {
+          "field": "Living Area",
+          "value": "Generous light-filled living space opening to the timber deck, pool and garden"
+        },
+        {
+          "field": "Floor-to-Ceiling Glazing",
+          "value": "Full-height glass between lounge and garden"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Fitted Kitchen",
+          "value": "Fitted kitchen and appliances included"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Included"
+        },
+        {
+          "field": "Hot Water",
+          "value": "Included"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Furnishing",
+          "value": "Designer furniture, linens and full styling; delivered turnkey and fully furnished"
+        },
+        {
+          "field": "Finishes",
+          "value": "Premium finishes"
+        }
+      ]
+    },
+    {
+      "group": "Views & Orientation",
+      "items": [
+        {
+          "field": "Garden View",
+          "value": "Living space opens to the pool, deck and tropical garden"
+        }
+      ]
+    }
+  ],
+  "notes": "Amenities: villa has no shared facilities; private pool, deck and garden are listed as the villa's own, so reviewer may prefer them as key features instead. Nearby not published (only town names Ahangama, Weligama, Mirissa and \"beaches, cafes, surf breaks within minutes\"). Prices, ROI, rental income and payment plan left out."
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "elemint-suites-gampaha",
+  "source": "https://www.primelands.lk/house/ELEMINT-SUITES-GAMPAHA/en ; developer floor plan images https://plcms.primelands.lk/images/1714147221Elemint_Plans_Web-01.jpg to ...-13.jpg (Types A-G, read visually); road map image https://plcms.primelands.lk/images/230718160714web-03.jpg",
+  "nearby": [
+    {"category": "Transport", "name": "Colombo-Kandy Main Road", "distanceKm": 1.5},
+    {"category": "Landmark", "name": "Gampaha Town", "distanceKm": 1.5},
+    {"category": "Transport", "name": "Proposed Gampaha Interchange (Central Expressway)"},
+    {"category": "Hospital", "name": "Gampaha General Hospital"},
+    {"category": "Transport", "name": "Gampaha Railway Station"},
+    {"category": "Transport", "name": "Gampaha Bus Station"},
+    {"category": "Landmark", "name": "Gampaha District Secretariat Office"},
+    {"category": "Transport", "name": "Yakkala Junction"},
+    {"category": "Transport", "name": "Miriswaththa Junction"}
+  ],
+  "floorPlans": [
+    {"planName": "Type A", "bedrooms": 3, "floorAreaSqFt": 1728, "note": "Two storeys: ground 899 + first 829 sq ft, plus 64 sq ft balcony. Bedrooms counted from the labelled plan"},
+    {"planName": "Type B", "bedrooms": 3, "floorAreaSqFt": 1644, "note": "Ground 849 + first 795 sq ft, plus 65 sq ft balcony. Bedrooms counted from the labelled plan"},
+    {"planName": "Type C", "bedrooms": 3, "floorAreaSqFt": 1565, "note": "Ground 793 + first 772 sq ft, plus 97 sq ft balcony. Bedrooms counted from the labelled plan"},
+    {"planName": "Type D", "bedrooms": 3, "floorAreaSqFt": 1861, "note": "Ground 996 + first 865 sq ft, plus 40 sq ft balcony. Bedrooms counted from the labelled plan"},
+    {"planName": "Type E", "bedrooms": 3, "floorAreaSqFt": 1832, "note": "Ground 949 + first 883 sq ft, plus 105 sq ft balcony. Bedrooms counted from the labelled plan"},
+    {"planName": "Type F", "bedrooms": 3, "floorAreaSqFt": 1908, "note": "Ground 978 + first 930 sq ft, plus 66 sq ft balcony. Bedrooms counted from the labelled plan"},
+    {"planName": "Type G", "bedrooms": 2, "floorAreaSqFt": 855, "note": "Single floor, total floor area 855 sq ft. Bedrooms counted from the labelled plan"}
+  ],
+  "notes": "Key Features NOT published: the website text lists only location and amenities and the plans carry room labels, not a finishes or fittings specification; no brochure/spec file exists for this project. Floor plans: the developer prints floor area per floor on each plan image; total = ground + first (balcony excluded). Bedroom counts are counted from the BED ROOM / MASTER BED ROOM labels on the drawings; the developer does not state bathroom counts, so bathrooms are left out. Nearby: 1.5 km figures are from the page text; hospital, station, bus station, district secretariat and junction names are from the developer's road map image (no distances). The page says 'close to leading schools in Gampaha' without naming any, so no school entry."
+}

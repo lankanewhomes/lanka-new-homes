@@ -1,0 +1,26 @@
+{
+  "slug": "scottish-island-digana",
+  "source": "Scottish Island E-Brochure https://plcms.primelands.lk/images/210721150742Scottish_Island_E-Brochure.pdf (pp. 8-13, 19-20, 24 read visually); developer floor plan image https://plcms.primelands.lk/images/241015101042digana-ground-floor-plan.jpg (Type A); https://www.primelands.lk/house/SCOTTISH-ISLAND-DIGANA/en",
+  "amenities": [
+    {"name": "Clubhouse", "description": "Club house of 3000 sq ft"},
+    {"name": "Swimming Pool", "description": "Pool with pool deck, per the clubhouse plan"},
+    {"name": "Kids' Pool", "description": "Kids pool area on the clubhouse plan"},
+    {"name": "Gym / Fitness Center", "description": "Gymnasium on the clubhouse plan"},
+    {"name": "Party / Function Hall", "description": "Function room on the clubhouse plan"},
+    {"name": "Sun Deck", "description": "Outdoor open-to-sky deck on the clubhouse plan"}
+  ],
+  "nearby": [
+    {"category": "Landmark", "name": "Victoria Reservoir (project overlooks it)"},
+    {"category": "Landmark", "name": "Kandy Town (6 km from Tennekumbura Junction on route map)"},
+    {"category": "Landmark", "name": "Digana Town (11 km from Tennekumbura Junction on route map)"},
+    {"category": "Shopping", "name": "Food City (3 km from Aluthwatta Junction on route map)"},
+    {"category": "Transport", "name": "Tennekumbura Junction"},
+    {"category": "Transport", "name": "Aluthwatta Junction"}
+  ],
+  "floorPlans": [
+    {"planName": "Type A", "bedrooms": 3, "bathrooms": 2, "floorAreaSqFt": 1856, "note": "Also has maid's room and maid's toilet"},
+    {"planName": "Type B", "bedrooms": 3, "bathrooms": 3, "floorAreaSqFt": 1844, "note": "Also has maid's room and maid's toilet"},
+    {"planName": "Type C", "bedrooms": 4, "bathrooms": 3, "floorAreaSqFt": 2004, "note": "Also has maid's room and maid's toilet"}
+  ],
+  "notes": "Brochure intro says 28 standalone villas with 2, 3 or 4 bedrooms; only the three plan types above (3, 3 and 4 bedrooms) are published. Amenities taken from the brochure clubhouse plans (labels GYMNASIUM, POOL, KIDS POOL AREA, FUNCTION ROOM, OUTDOOR OPEN TO SKY DECK); the developer text does not list amenities. The route map distances (6 km, 11 km, 3 km) are measured between junctions on a schematic, not from the villas, so no distanceKm is set. Brochure dates (completion Nov 2023) are old and not used. Key Features were not empty so not touched."
+}

@@ -1,0 +1,186 @@
+{
+  "slug": "grand-sky-colombo-06",
+  "source": "https://grandapartments.lk/listing/grand-sky/ ; Specifications image https://grandapartments.lk/wp-content/uploads/2026/09/Grand-Sky-Specifications.webp ; brochure https://grandapartments.lk/wp-content/uploads/2025/11/W-.-A-SILVA-MAWATHA-Grand-Sky-2025.10.01.pdf_compressed.pdf",
+  "amenities": [
+    {
+      "name": "Rooftop Terrace",
+      "description": "Open rooftop terrace with relaxing spaces, usable for social gatherings"
+    },
+    {
+      "name": "Swimming Pool",
+      "description": "Swimming pool and separate kids pool"
+    },
+    {
+      "name": "Kids' Pool",
+      "description": "Separate kids pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Provision for gym area"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "4 passenger elevators"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Generator for common area lighting, elevators and motor pumps"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "CCTV surveillance in designated common areas"
+    },
+    {
+      "name": "Intercom",
+      "description": "Security room with intercom connectivity to each apartment"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Firefighting system"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Ventilated garbage room on the ground floor"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Sump and overhead tanks"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Living & Dining",
+          "value": "Living and dining area"
+        },
+        {
+          "field": "Master Bedroom with En-Suite",
+          "value": "Master bedroom with bathroom (two master bedrooms in the 4 bedroom units A1, A2, B1)"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maid's room with bathroom and provision for washing machine"
+        },
+        {
+          "field": "Balcony",
+          "value": "Balcony area"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry Cupboards",
+          "value": "Modern pantry cupboards with counter top and sink"
+        },
+        {
+          "field": "Kitchen Finishes",
+          "value": "Modern polished tile flooring; smooth plaster skim coat with paint walls"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water System",
+          "value": "Electric geyser in master bathroom and provision in common bathroom"
+        },
+        {
+          "field": "Premium Sanitary Fittings",
+          "value": "Modern fixtures and accessories"
+        },
+        {
+          "field": "Bathroom Finishes",
+          "value": "Non-slip matte finish floor tiles; modern polished wall tiles"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Tiled Flooring",
+          "value": "Modern polished tiles in living, dining, kitchen and bedrooms"
+        },
+        {
+          "field": "Teak / Timber Doors",
+          "value": "Wooden doors with ironmongery (main entrance and bedrooms); wood composite doors in bathrooms"
+        },
+        {
+          "field": "Sliding Doors",
+          "value": "Aluminium sliding doors with aluminium frames (balcony and windows)"
+        },
+        {
+          "field": "Textured Paint",
+          "value": "Smooth plaster skim coat with paint on walls and soffit"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Provision for air conditioning units in living and bedrooms"
+        },
+        {
+          "field": "Ceiling Fans",
+          "value": "Ceiling fans and light fittings"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual metering from the national grid"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Individual metering on the rooftop"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Hospital",
+      "name": "Royal Hospital",
+      "distanceKm": 0.45
+    },
+    {
+      "category": "Hospital",
+      "name": "New Delmon Hospital",
+      "distanceKm": 0.95
+    },
+    {
+      "category": "School",
+      "name": "St. Clare's College",
+      "distanceKm": 0.65
+    },
+    {
+      "category": "Landmark",
+      "name": "Masjid Al Maqbool",
+      "distanceKm": 0.05
+    },
+    {
+      "category": "Landmark",
+      "name": "St Anthony's Church, Mayura Place",
+      "distanceKm": 0.5
+    },
+    {
+      "category": "Landmark",
+      "name": "Commercial Bank, Wellawatte Second Branch",
+      "distanceKm": 0.25
+    },
+    {
+      "category": "Shopping",
+      "name": "Laugfs Super Market, Wellawatte",
+      "distanceKm": 0.9
+    }
+  ],
+  "notes": "Specification read from the developer's Specifications image; 'Teak / Timber Doors' and 'Textured Paint' are our closest vocabulary labels for 'wooden doors' and 'skim coat with paint' (values carry the developer's wording). Views shown on the brochure unit pages (Havelock, Galle Road, W.A. Silva Mawatha, City View) are not tied to specific units, so left out. Nearby distances are from the listing page (metres converted to km). Brochure also lists more places within 2 km without distances (Cargills Square Pamankada, Havelock City Mall, Wesley College, Lanka Hospital, etc.); not added. Parking not included. Floor plans were not in the empty list."
+}

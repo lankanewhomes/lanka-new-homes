@@ -1,0 +1,251 @@
+{
+  "slug": "grand-edge-colombo-06",
+  "source": "https://grandapartments.lk/listing/grand-edge/ ; Specifications image https://grandapartments.lk/wp-content/uploads/2026/09/Grand-Edge-Specifications.webp ; brochure https://grandapartments.lk/wp-content/uploads/2026/06/Grand-Edge-47th-Lane-Colobmo-06.pdf",
+  "amenities": [
+    {
+      "name": "Rooftop Terrace",
+      "description": "Open rooftop terrace with relaxing spaces, usable for social gatherings"
+    },
+    {
+      "name": "Swimming Pool",
+      "description": "Rooftop swimming pool and separate kids pool"
+    },
+    {
+      "name": "Kids' Pool",
+      "description": "Separate kids pool"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "2 passenger elevators"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Generator for common area lighting, elevators and motor pumps"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "CCTV surveillance in designated common areas"
+    },
+    {
+      "name": "Intercom",
+      "description": "Security with intercom connectivity to each apartment"
+    },
+    {
+      "name": "24/7 Security"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Firefighting system"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Ventilated garbage room on the ground floor"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Sump and overhead tanks"
+    },
+    {
+      "name": "Mail Boxes",
+      "description": "Letter boxes for each apartment"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Living & Dining",
+          "value": "Living and dining area"
+        },
+        {
+          "field": "Master Bedroom with En-Suite",
+          "value": "Master bedroom with bathroom"
+        },
+        {
+          "field": "Pantry",
+          "value": "Separate pantry with modern pantry cupboards"
+        },
+        {
+          "field": "Maid's Room",
+          "value": "Maid room with bathroom in units A, B and C"
+        },
+        {
+          "field": "Balcony",
+          "value": "Balcony area"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Pantry Cupboards",
+          "value": "Modern pantry cupboards with granite top and sink"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water System",
+          "value": "Electric geyser in master bathroom and provision in common bathroom"
+        },
+        {
+          "field": "Premium Sanitary Fittings",
+          "value": "Modern fixtures and accessories"
+        },
+        {
+          "field": "Bathroom Finishes",
+          "value": "Non-slip matte finish floor tiles; modern polished wall tiles"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Tiled Flooring",
+          "value": "Modern polished tiles in living, dining, pantry and bedrooms"
+        },
+        {
+          "field": "Teak / Timber Doors",
+          "value": "Wooden doors with ironmongery (main entrance and bedrooms); wood composite doors in bathrooms"
+        },
+        {
+          "field": "Sliding Doors",
+          "value": "Aluminium sliding doors with aluminium frames (balcony and windows)"
+        },
+        {
+          "field": "Textured Paint",
+          "value": "Smooth plaster skim coat with paint on walls and ceilings"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Provision for air conditioning units in living and bedrooms"
+        },
+        {
+          "field": "Ceiling Fans",
+          "value": "Ceiling fans and light fittings"
+        },
+        {
+          "field": "Cable / Satellite TV Points",
+          "value": "TV and telephone points in living room and master bedroom"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual metering from the national grid"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Hospital",
+      "name": "New Delmon Hospital",
+      "distanceKm": 0.75
+    },
+    {
+      "category": "School",
+      "name": "Hejaaz International School, Pre-School & Lower Primary",
+      "distanceKm": 0.55
+    },
+    {
+      "category": "Landmark",
+      "name": "Union Bank",
+      "distanceKm": 0.15
+    },
+    {
+      "category": "Landmark",
+      "name": "Dehiwala Muhiyadeen Grand Jummah Masjid",
+      "distanceKm": 0.35
+    },
+    {
+      "category": "Landmark",
+      "name": "Sri Aanjaneyar Temple",
+      "distanceKm": 0.55
+    },
+    {
+      "category": "Landmark",
+      "name": "Dharma Shanthi Viharaya Temple",
+      "distanceKm": 0.5
+    },
+    {
+      "category": "Transport",
+      "name": "Galle Road (100 m from the lane)",
+      "distanceKm": 0.1
+    },
+    {
+      "category": "Hospital",
+      "name": "Royal Hospital (within 2 km)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Colombo South Teaching Hospital, Kalubowila (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Cargills Food City, Wellawatta (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Arpico Super Store, Wellawatta (within 2 km)"
+    },
+    {
+      "category": "Shopping",
+      "name": "Hyper City (within 2 km)"
+    },
+    {
+      "category": "School",
+      "name": "BMS Campus (within 2 km)"
+    },
+    {
+      "category": "School",
+      "name": "Informatics Institute of Technology (within 2 km)"
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Unit A, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1522,
+      "note": "Bathrooms counted from the developer's allocated spaces: master bathroom, common bathroom, maid room bathroom"
+    },
+    {
+      "planName": "Unit B, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1532,
+      "note": "Bathrooms counted from allocated spaces: master, common, maid room"
+    },
+    {
+      "planName": "Unit C, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "floorAreaSqFt": 1570,
+      "note": "Bathrooms counted from allocated spaces: master, common, maid room"
+    },
+    {
+      "planName": "Unit D, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1167,
+      "note": "Bathrooms counted from allocated spaces: master and common (no maid room)"
+    },
+    {
+      "planName": "Unit E, 3 Bedroom Apartment",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1165,
+      "note": "Bathrooms counted from allocated spaces: master and common (no maid room)"
+    }
+  ],
+  "notes": "Specification read from the developer's Specifications image and brochure. 'Mail Boxes' is not in the owner's amenity vocabulary (letter boxes for each apartment): use or drop. Bathroom counts are derived from the developer's 'allocated spaces' lists, not a stated number. Distances for the first 7 nearby rows are from the listing page; 'within 2 km' rows come from the brochure's radius list (no individual distances). Parking left out."
+}

@@ -1,0 +1,156 @@
+{
+  "slug": "greendale-retirement-cottages",
+  "source": "https://www.homelandsskyline.lk/housing-project/greendale-retirement-cottage-for-sale-in-athurugiriya ; developer brochure PDF (media.lankanewhomes.com/projects/greendale-retirement-cottages/brochure/..._brochure.pdf)",
+  "keyFeatures": [
+    {
+      "group": "Layout & Space",
+      "items": [
+        {
+          "field": "Fully Furnished",
+          "value": "Fully furnished Californian-style cottages"
+        },
+        {
+          "field": "Leisure Verandah",
+          "value": "Leisure verandah areas"
+        },
+        {
+          "field": "Personal Drying Area",
+          "value": "Available"
+        },
+        {
+          "field": "Maid / Caretaker",
+          "value": "Caretaker facility and maid's room shown in 2 BR cottage layouts"
+        },
+        {
+          "field": "Pantry",
+          "value": "Available (shown in cottage layouts)"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Hot Water",
+          "value": "Hot water for all taps"
+        },
+        {
+          "field": "Wheelchair Bathing",
+          "value": "Provision to bathe in a wheelchair"
+        },
+        {
+          "field": "Raised Toilet Seats",
+          "value": "Raised toilet seats with additional grab bars"
+        },
+        {
+          "field": "Grab Bars",
+          "value": "Installed to help prevent falls"
+        }
+      ]
+    },
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Flooring",
+          "value": "Floor tiles in living, dining, bedrooms and other internal areas; non-slippery tiles in bathrooms, balconies and terrace"
+        },
+        {
+          "field": "Walls",
+          "value": "Internal walls plastered smooth with two coats of putty, filler coat and two coats of emulsion paint; external walls plastered with primer and two coats of weather shield paint"
+        },
+        {
+          "field": "Safety Railings",
+          "value": "Installed in necessary locations"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "SOS Emergency Bell",
+          "value": "SOS emergency bell buttons in the bedroom"
+        },
+        {
+          "field": "Two-Way Camera System",
+          "value": "Specially designed two-way live audio camera system"
+        }
+      ]
+    },
+    {
+      "group": "Accessibility",
+      "items": [
+        {
+          "field": "Wheelchair Access",
+          "value": "Wheelchair accessibility in and around the cottage"
+        }
+      ]
+    },
+    {
+      "group": "Building & Structure",
+      "items": [
+        {
+          "field": "Foundation",
+          "value": "Individual footing foundation with R.C.C. columns, plinth beam, random rubble masonry"
+        },
+        {
+          "field": "Structure",
+          "value": "R.C.C. columns, beams, slabs and cement block walls"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Transport",
+      "name": "Athurugiriya Expressway Interchange",
+      "distanceKm": 0.9
+    },
+    {
+      "category": "Landmark",
+      "name": "Athurugiriya town (2 min)"
+    },
+    {
+      "category": "Landmark",
+      "name": "Colombo city limits (15 min)"
+    },
+    {
+      "category": "Hospital",
+      "name": "Dr. Neville Fernando Hospital"
+    },
+    {
+      "category": "School",
+      "name": "SLIIT Campus"
+    },
+    {
+      "category": "School",
+      "name": "CINEC Campus"
+    },
+    {
+      "category": "School",
+      "name": "SAITM Campus"
+    },
+    {
+      "category": "School",
+      "name": "Horizon College International"
+    },
+    {
+      "category": "School",
+      "name": "Colombo Academy of Hospitality Management (CAHM)"
+    },
+    {
+      "category": "Landmark",
+      "name": "MillenniumIT Software"
+    },
+    {
+      "category": "Landmark",
+      "name": "Ministry of Defence"
+    },
+    {
+      "category": "Landmark",
+      "name": "ITN"
+    }
+  ],
+  "notes": "Amenities, floor plans already filled on our site (not in empty list). Nearby: web page says 5 min to the interchange; the developer brochure map says 900 m, used 0.9 km (conflict, 5 min is on the page). Campus/hospital/other places come from the lettered map in the developer brochure (no distances given). Key features come from the brochure \"Exclusive age-friendly architectural designs\" list and the page spec tabs (finishes/structure). \"Building & Structure\" group is construction spec (foundation/structure); drop it if you want strictly per-unit. Solar power facility and hot water for all taps are in the same brochure list; solar left out (unclear if unit or shared). Parking not included."
+}

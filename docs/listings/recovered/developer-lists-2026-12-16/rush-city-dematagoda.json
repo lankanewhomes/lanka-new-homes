@@ -1,0 +1,148 @@
+{
+  "slug": "rush-city-dematagoda",
+  "source": "https://www.rushlankagroup.com/projects/rush-city-dematagoda",
+  "amenities": [
+    {
+      "name": "Jogging Track"
+    },
+    {
+      "name": "Kids' Play Area"
+    },
+    {
+      "name": "Party / Function Hall",
+      "description": "Functional Hall"
+    },
+    {
+      "name": "Swimming Pool",
+      "description": "Swimming Pool + Kids Pool"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gym (His & Hers)"
+    },
+    {
+      "name": "Mini Mart"
+    },
+    {
+      "name": "Elevator",
+      "description": "Seven high-speed passenger elevators (North City Tower: 4, South City Tower: 3)"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Standby generator for common area lighting, elevators, water pumps, and fire pumps"
+    },
+    {
+      "name": "Centralized Gas Supply",
+      "description": "Centralized gas system"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire extinguishers, hose reels, wet riser installation as per fire department standards"
+    },
+    {
+      "name": "Intercom",
+      "description": "Intercom facility connecting apartments with security"
+    },
+    {
+      "name": "Perimeter Wall",
+      "description": "Fully secured parapet wall surrounding the entire property"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "General area for garbage collection"
+    },
+    {
+      "name": "Water Storage Tank",
+      "description": "Ground storage sump and rooftop overhead tank with pressure system"
+    },
+    {
+      "name": "Maintenance Staff",
+      "description": "Professional maintenance services by a dedicated management agency"
+    },
+    {
+      "name": "Lightning Protection",
+      "description": "Lightning protection system with surge protection"
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Transport",
+      "name": "Baseline Road (1 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Kolonnawa Road (1 min)"
+    },
+    {
+      "category": "School",
+      "name": "Nalanda College (4 min)"
+    },
+    {
+      "category": "Transport",
+      "name": "Dematagoda Station",
+      "distanceKm": 1
+    }
+  ],
+  "floorPlans": [
+    {
+      "planName": "Aqua Crest (South City Tower, 1st floor)",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "floorAreaSqFt": 2181,
+      "availability": "Sold Out",
+      "note": "3 bathrooms (2 attached, 1 common); maid's room and washroom; 1 dedicated parking. Sold Out per the developer availability chart."
+    },
+    {
+      "planName": "South Crest (South City Tower, 1st floor)",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1304,
+      "availability": "Sold Out",
+      "note": "2 bathrooms (1 attached, 1 common); maid's washroom. Sold Out per the developer availability chart."
+    },
+    {
+      "planName": "Urban Crest (South City Tower, 1st floor)",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1273,
+      "availability": "Available",
+      "note": "2 bathrooms (1 attached, 1 common); maid's room and washroom. Available per the developer availability chart."
+    },
+    {
+      "planName": "Unit A (South City Tower, 2nd-28th floor)",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1243,
+      "availability": "Available",
+      "note": "2 bathrooms (1 attached, 1 common); maid's room and washroom. Available per the developer availability chart (some floors)."
+    },
+    {
+      "planName": "Unit B (South City Tower, 2nd-28th floor)",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "floorAreaSqFt": 906,
+      "availability": "Sold Out",
+      "note": "2 bathrooms (1 attached, 1 common). Sold Out per the developer availability chart (no floor shown available)."
+    },
+    {
+      "planName": "Unit C (South City Tower, 2nd-28th floor)",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1188,
+      "availability": "Available",
+      "note": "2 bathrooms (1 attached, 1 common); maid's room and washroom. Available per the developer availability chart (some floors)."
+    },
+    {
+      "planName": "Unit D (South City Tower, 2nd-28th floor)",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "floorAreaSqFt": 1243,
+      "availability": "Available",
+      "note": "2 bathrooms (1 attached, 1 common); maid's room and washroom. Available per the developer availability chart (some floors)."
+    }
+  ],
+  "notes": "North City Tower plans are not published (page says \"Stay tuned. The new phase is taking shape.\"). Sizes are sq ft as published. Availability from the developer availability chart flags, not words. Minutes-only distances are in the name. Parking, freehold, piling left out per rules. keyFeatures was not empty so not filled. The three brochure PDFs (Lifestyle, South City Tower, North City Tower) were not read; page data was complete."
+}

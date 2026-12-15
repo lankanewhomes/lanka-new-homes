@@ -1,0 +1,35 @@
+{
+ "slug": "mira-weligama",
+ "source": "https://cpg.lk/projects/mira/ ; brochure https://media.lankanewhomes.com/projects/mira-weligama/brochure/mira-weligama_brochure.pdf",
+ "nearby": [
+  {
+   "category": "Landmark",
+   "name": "Weligama Beach (2 min walk)"
+  },
+  {
+   "category": "Transport",
+   "name": "Weligama station (6 min drive)"
+  },
+  {
+   "category": "Landmark",
+   "name": "Mirissa Harbour (10 min drive)"
+  },
+  {
+   "category": "Landmark",
+   "name": "Galle Fort (35 min drive)"
+  },
+  {
+   "category": "Landmark",
+   "name": "Bentota (1 hr 15 min)"
+  },
+  {
+   "category": "Transport",
+   "name": "E01 expressway, Godagama exit"
+  },
+  {
+   "category": "Transport",
+   "name": "Bandaranaike International Airport (approx. 2 hr via expressway)"
+  }
+ ],
+ "notes": "Floor plans taken from the developer's website page (sizes already in sq ft). The hosted 2026 brochure shows a different layout (42 suites described as 1.5 bedroom / 2 bathroom, about 1,200 sq ft; suites 1,248-1,334 sq ft; penthouses 1,607 / 2,785 / 3,780 sq ft). The two sources disagree, so I used the website only; owner may want to check which is current. Website also shows inconsistent unit counts (44 vs 45 residences). Galle Fort is 35 min on the website but 30 min in the brochure; website used. Brochure also gives Mirissa beach and whale watching 20 min, Colombo via southern expressway 2 hr 15 min, airport 2 hr 30 min; not added. Ocean Suite floor plan drawings are images only. [Owner-safe: floor plans left out because website and brochure disagree.]"
+}

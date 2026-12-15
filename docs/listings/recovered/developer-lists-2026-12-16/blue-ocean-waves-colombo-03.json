@@ -1,0 +1,106 @@
+{
+  "slug": "blue-ocean-waves-colombo-03",
+  "source": "https://blueoceangroup.lk/apartment-for-sale-in-colombo-03-19th-lane (page data read from the site's script bundle, since the page is rendered by JavaScript); unit images https://images.blueoceangroup.lk/images/unit-a-19th-lane.jpeg ... unit-f",
+  "keyFeatures": [
+    {
+      "group": "Finishes",
+      "items": [
+        {
+          "field": "Tiled Flooring",
+          "value": "Large glazed porcelain tile or timber wooden flooring options"
+        },
+        {
+          "field": "Teak / Timber Doors",
+          "value": "High-quality wooden doors with standard locking system"
+        },
+        {
+          "field": "Aluminium / UPVC Windows",
+          "value": "Rust-proof powder-coated aluminium windows with clear glass"
+        }
+      ]
+    },
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Air Conditioning",
+          "value": "Split type air conditioning provisions"
+        },
+        {
+          "field": "Designer Lighting",
+          "value": "Imported LED light fittings and ceiling lamps"
+        },
+        {
+          "field": "Fiber Internet Ready",
+          "value": "Fiber telephone and broadband provisions"
+        },
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual CEB electricity meter for every apartment"
+        }
+      ]
+    },
+    {
+      "group": "Kitchen",
+      "items": [
+        {
+          "field": "Granite / Quartz Countertops",
+          "value": "Granite pantry counter tops with stainless steel sink"
+        },
+        {
+          "field": "Built-in Hob & Hood",
+          "value": "Integrated oven and stainless steel cooker hood"
+        },
+        {
+          "field": "Washing Machine Provision",
+          "value": "Imported washing machine provision in kitchen"
+        }
+      ]
+    },
+    {
+      "group": "Bathrooms",
+      "items": [
+        {
+          "field": "Premium Sanitary Fittings",
+          "value": "Imported wall cabinets and water closets"
+        },
+        {
+          "field": "Hot Water System",
+          "value": "Hot water facility for kitchen appliances and showers"
+        },
+        {
+          "field": "Bathroom Accessories",
+          "value": "Shower socket, soap holder, towel rails and toilet paper holder"
+        }
+      ]
+    }
+  ],
+  "nearby": [
+    {
+      "category": "Landmark",
+      "name": "Sheraton Colombo Hotel",
+      "distanceKm": 0.1
+    },
+    {
+      "category": "Landmark",
+      "name": "Granbell Hotel Colombo",
+      "distanceKm": 0.15
+    },
+    {
+      "category": "School",
+      "name": "Methodist College",
+      "distanceKm": 0.3
+    },
+    {
+      "category": "School",
+      "name": "Bishop College",
+      "distanceKm": 1
+    },
+    {
+      "category": "Landmark",
+      "name": "NSB Head Office",
+      "distanceKm": 0.15
+    }
+  ],
+  "notes": "Floor plans NOT filled: the page has six 3D unit images (Unit A-F, 2 and 3 bedroom layouts) but no bedroom/bathroom counts or sizes in text or printed on the images, and the page's floorPlans list is empty. The developer's blog gives size only as 'about 1,125 to 1,190 sq ft', not per unit, so not used. Amenities were not in the empty list."
+}

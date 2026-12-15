@@ -1,0 +1,22 @@
+{
+  "slug": "cest-la-vie",
+  "source": "https://www.primelands.lk/house/CEST-LA-VIE-THALAWATHUGODA/en (Location Highlights); developer floor plan images on that page, e.g. https://plcms.primelands.lk/images/250203140222HOKANDARA1.jpg (Type A), ...HOKANDARA-_type-B_.jpg, ...type-C_.jpg, ...typeD_.jpg, ...typeE_.jpg, ...typeG-_.jpg (read visually)",
+  "nearby": [
+    {"category": "Transport", "name": "Athurugiriya Road (190/170 bus route) (5 min)"},
+    {"category": "Transport", "name": "Athurugiriya Interchange (5 min)"},
+    {"category": "Transport", "name": "Kottawa Interchange", "distanceKm": 3},
+    {"category": "Transport", "name": "Hokandara Junction (5 min)"},
+    {"category": "Landmark", "name": "Athurugiriya Town", "distanceKm": 3},
+    {"category": "Landmark", "name": "Kottawa Town", "distanceKm": 3},
+    {"category": "Transport", "name": "Five Way Junction", "distanceKm": 0.7}
+  ],
+  "floorPlans": [
+    {"planName": "House Type A", "bedrooms": 2, "floorAreaSqFt": 1159, "note": "Total floor area as printed on the plan (ground 634 + first 439 + balcony 86). Bedrooms counted from the labelled plan"},
+    {"planName": "House Type B", "bedrooms": 2, "floorAreaSqFt": 1353, "note": "Total as printed (ground 718 + first 524 + balcony 111). Bedrooms counted from the plan"},
+    {"planName": "House Type C", "bedrooms": 2, "floorAreaSqFt": 1385, "note": "Total as printed (ground 751 + first 535 + balcony 99). Bedrooms counted from the plan"},
+    {"planName": "House Type D", "bedrooms": 3, "floorAreaSqFt": 1867, "note": "Total as printed (ground 960 + first 759 + balcony 148). Bedrooms counted from the plan"},
+    {"planName": "House Type E", "bedrooms": 3, "floorAreaSqFt": 1883, "note": "Total as printed (ground 991 + first 758 + balcony 134). Bedrooms counted from the plan"},
+    {"planName": "House Type G", "bedrooms": 3, "floorAreaSqFt": 2059, "note": "Total as printed (ground 1012 + first 839 + balcony 208). Bedrooms counted from the plan"}
+  ],
+  "notes": "CHECK BEFORE USING FLOOR PLANS: the plan image files on the developer's page are named 'HOKANDARA...' and show 2-3 bedroom houses with no clubhouse, while the page text describes 91 villas and does not state bedrooms. The page's 'Type F' slot shows the same drawing as Type E (identical file), so Type F is NOT listed. Bedroom counts come from the BED ROOM labels on the drawings (bathrooms not stated, left out). Nearby: all distances/minutes are from the page's Location Highlights; the page also says supermarkets, fashion outlets, hospitals, banks and schools are nearby but names none, so none added."
+}

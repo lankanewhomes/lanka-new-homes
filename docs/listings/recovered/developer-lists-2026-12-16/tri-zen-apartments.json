@@ -1,0 +1,68 @@
+{
+  "slug": "tri-zen-apartments",
+  "source": "https://www.johnkeellsproperties.com/properties/ready-to-move-in/tri-zen-apartments ; developer brochure https://media.lankanewhomes.com/projects/tri-zen-apartments/brochure/tri-zen-apartments_brochure.pdf",
+  "amenities": [
+    {
+      "name": "Rooftop Terrace",
+      "description": "Rooftop terraces"
+    },
+    {
+      "name": "Cinema / Media Room",
+      "description": "Rooftop Mini Cinema, open-air private screenings"
+    },
+    {
+      "name": "Badminton Court",
+      "description": "Rooftop badminton court (brochure calls it indoor badminton court)"
+    },
+    {
+      "name": "Games Room"
+    },
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gymnasium and Rooftop Gym (brochure: 2 gymnasiums)"
+    },
+    {
+      "name": "Swimming Pool",
+      "description": "Swimming pools (brochure: 2 swimming pools)"
+    },
+    {
+      "name": "Kids' Pool"
+    },
+    {
+      "name": "Jogging Track",
+      "description": "500 m jogging track"
+    },
+    {
+      "name": "Kids' Play Area"
+    },
+    {
+      "name": "Yoga / Meditation Area",
+      "description": "Meditation & Yoga Deck and Wellness Terrace"
+    },
+    {
+      "name": "Outdoor Dining Area",
+      "description": "Pool-side Lounge, Deck & Grill"
+    },
+    {
+      "name": "Party / Function Hall",
+      "description": "Social Rooms and Multi-purpose rooms"
+    },
+    {
+      "name": "Café / Restaurant",
+      "description": "Cafe"
+    },
+    {
+      "name": "EV Charging",
+      "description": "Smart parking with EV charging stations"
+    },
+    {
+      "name": "Laundry Facility",
+      "description": "Laundroplus, in-house laundry service"
+    },
+    {
+      "name": "Storage Units",
+      "description": "Self & Store partnership: storage boxes at subsidized rates, 24-hour access"
+    }
+  ],
+  "notes": "Only amenities were empty. Developer page and brochure differ slightly on the badminton court (rooftop vs indoor) and number of gyms/pools; wording above notes both. Housekeeping/maid facility per floor is a service, left out (could go in Ownership & Services)."
+}

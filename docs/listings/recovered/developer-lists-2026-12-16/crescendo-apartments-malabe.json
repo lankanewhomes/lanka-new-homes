@@ -1,0 +1,82 @@
+{
+  "slug": "crescendo-apartments-malabe",
+  "source": "https://housing.uda.lk/Clients/crescendo.aspx",
+  "amenities": [
+    {
+      "name": "Gym / Fitness Center",
+      "description": "Gymnasium"
+    },
+    {
+      "name": "Mini Mart",
+      "description": "Mini supermarkets"
+    },
+    {
+      "name": "Community Hall",
+      "description": "Community hall"
+    },
+    {
+      "name": "Centralized Gas Supply",
+      "description": "Central gas system"
+    },
+    {
+      "name": "Sewage Treatment Plant",
+      "description": "Sewer treatment plant, with public sewer line"
+    },
+    {
+      "name": "Elevator / Lift",
+      "description": "High speed elevator system"
+    },
+    {
+      "name": "Rainwater Harvesting",
+      "description": "Proper rainwater harvesting system"
+    },
+    {
+      "name": "EV Charging",
+      "description": "Electric vehicle charging facilities"
+    },
+    {
+      "name": "24/7 Security",
+      "description": "24-hour security system"
+    },
+    {
+      "name": "CCTV Surveillance",
+      "description": "CCTV coverage"
+    },
+    {
+      "name": "Fire Safety System",
+      "description": "Fire detection & fire fitting system"
+    },
+    {
+      "name": "Backup Generator",
+      "description": "Standby generators for common areas"
+    },
+    {
+      "name": "Solar Power",
+      "description": "Solar PV system for common area lighting"
+    },
+    {
+      "name": "Garbage Disposal",
+      "description": "Waste management facility with separate service lift"
+    },
+    {
+      "name": "Uninterrupted Water Supply",
+      "description": "Uninterrupted water supply for all apartments and common amenities"
+    }
+  ],
+  "keyFeatures": [
+    {
+      "group": "Comfort & Tech",
+      "items": [
+        {
+          "field": "Separate Electricity Meter",
+          "value": "Individual meter for each apartment"
+        },
+        {
+          "field": "Separate Water Meter",
+          "value": "Individual meter for each apartment"
+        }
+      ]
+    }
+  ],
+  "notes": "Dedicated Parking Area left out (facts row). Page has no per-unit specification text (interior renders and floor plan images only, no spec list), so Key Features is only the individual meters line. Nearby: not published (Location tab is only a Google map)."
+}

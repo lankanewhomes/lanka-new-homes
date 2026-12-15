@@ -1,0 +1,16 @@
+{
+  "slug": "cressida-resort-apartments",
+  "source": "https://www.homelandsskyline.lk/apartment-project/cressida-resort-apartments-for-sale-in-athurugiriya ; brochure PDF is image only (no text)",
+  "nearby": [
+    {
+      "category": "Transport",
+      "name": "Athurugiriya Expressway Interchange",
+      "distanceKm": 0.9
+    },
+    {
+      "category": "Landmark",
+      "name": "Colombo (10 min)"
+    }
+  ],
+  "notes": "Page says \"In between Malabe and Athurugiriya\", 900 m to the highway interchange, and \"just 10 minutes to Colombo\". Nothing else named. Brochure PDF has no readable text layer, not read visually. Only nearby was empty."
+}

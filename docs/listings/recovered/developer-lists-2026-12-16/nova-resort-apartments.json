@@ -1,0 +1,35 @@
+{
+  "slug": "nova-resort-apartments",
+  "source": "https://www.homelandsskyline.lk/apartment-project/nova-resort-apartments-rajagiriya ; developer brochure PDF (location map page)",
+  "nearby": [
+    {
+      "category": "Hospital",
+      "name": "Golden Key Hospital"
+    },
+    {
+      "category": "Landmark",
+      "name": "Diyatha Uyana"
+    },
+    {
+      "category": "Shopping",
+      "name": "JJC Mall"
+    },
+    {
+      "category": "Shopping",
+      "name": "Cargills Food City"
+    },
+    {
+      "category": "Shopping",
+      "name": "Keells Super"
+    },
+    {
+      "category": "School",
+      "name": "Universal College Lanka"
+    },
+    {
+      "category": "School",
+      "name": "Gateway College"
+    }
+  ],
+  "notes": "Page only says easy access to Battaramulla, Nugegoda, Borella and \"hospitals, schools, shopping within reach\" with no names or distances, so nothing taken from the page. Places above are labels read from the map in the developer brochure PDF (text layer, no distances). Other labels on the map were garbled and left out. Only nearby was empty."
+}

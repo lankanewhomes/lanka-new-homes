@@ -1,0 +1,72 @@
+{
+  "slug": "bay-one-residences-colombo",
+  "source": "https://bayonecolombo.com/ ; brochure https://media.lankanewhomes.com/projects/bay-one-residences-colombo/brochure/bay-one-residences-colombo_brochure.pdf",
+  "amenities": [
+    {"name": "Infinity Pool", "description": "Infinity Edge Pool with In-Pool Lounges"},
+    {"name": "Jacuzzi / Hot Tub", "description": "Jacuzzi"},
+    {"name": "Kids' Pool"},
+    {"name": "Gym / Fitness Center", "description": "Ocean-view Gym & Fitness Centre"},
+    {"name": "Rooftop Fitness Gallery"},
+    {"name": "Yoga / Meditation Area", "description": "Rooftop Yoga Deck"},
+    {"name": "Squash Court", "description": "Squash Courts"},
+    {"name": "Walking Trail", "description": "Walking Track Around Lush Landscaped Gardens"},
+    {"name": "Games Room", "description": "Deck Gaming & Recreation Lounge for Youth"},
+    {"name": "Kids' Activity Room", "description": "Kids' Club"},
+    {"name": "Party / Function Hall", "description": "Multi-purpose Function Hall"},
+    {"name": "Yacht Harbour Access", "description": "Access to Yacht Harbour"},
+    {"name": "Laundry Facility", "description": "Laundrette & Convenience Store"},
+    {"name": "Concierge Service", "description": "Personalised Concierge Services: housekeeping and on-call maintenance"},
+    {"name": "Lobby / Reception", "description": "Spacious double-height lobby"},
+    {"name": "Meeting / Conference Room", "description": "Condominium meeting room"},
+    {"name": "Cafe / Restaurant", "description": "Restaurant and coffee lounge"},
+    {"name": "Driver's Rest Room", "description": "Dedicated driver's lounge with seating, pantry and restroom"},
+    {"name": "Landscaped Garden", "description": "Gardens between buildings with water features"},
+    {"name": "Security", "description": "State-of-the-art security"},
+    {"name": "Smart Home System", "description": "Energy-efficient smart home system"},
+    {"name": "Rainwater Harvesting"},
+    {"name": "Robot Delivery Service", "description": "Automated service robots for secure in-building delivery"}
+  ],
+  "keyFeatures": [
+    {"group": "Layout & Space", "items": [
+      {"field": "Balconies", "value": "Ocean-view extra wide balconies; frameless glass railings; solid wood deck tiles"},
+      {"field": "Large Windows", "value": "Floor-to-ceiling windows with high-performance low-E glass"},
+      {"field": "Built-in Wardrobes", "value": "Full-height modular wardrobes with soft-close hinges and integrated lighting"},
+      {"field": "Maid's Room", "value": "Accommodation for domestic help"},
+      {"field": "Separate Entrance", "value": "Separate service entrance"},
+      {"field": "Utility / Laundry Area", "value": "Designated laundry area"}
+    ]},
+    {"group": "Kitchen", "items": [
+      {"field": "Modular Kitchen", "value": "Modular kitchen with cabinetry"},
+      {"field": "Countertops", "value": "Quartz/acrylic countertops"},
+      {"field": "Built-in Appliances", "value": "Integrated refrigerator, oven, microwave, dishwasher, chimney and drinking water purifier"},
+      {"field": "Sink", "value": "PVD-coated stainless steel sink with pull-out mixer and LED under-cabinet lighting"}
+    ]},
+    {"group": "Bathrooms", "items": [
+      {"field": "Bathroom Finishes", "value": "Floor-to-ceiling engineered marble tiles with anti-slip flooring"},
+      {"field": "Sanitary Fittings", "value": "Premium water-saving sanitary fittings and fixtures from high-end brands"}
+    ]},
+    {"group": "Finishes", "items": [
+      {"field": "Living & Dining Flooring", "value": "Imported engineered marble flooring"},
+      {"field": "Bedroom Flooring", "value": "Natural timber flooring with timber skirting"},
+      {"field": "Doors", "value": "Solid engineered timber main door with digital biometric access; solid core interior doors with concealed ironmongery"},
+      {"field": "Windows", "value": "Double-glazed high-performance low-E glass windows and sliding doors"},
+      {"field": "Walls & Ceilings", "value": "Painted walls and modern ceiling design"}
+    ]},
+    {"group": "Comfort & Tech", "items": [
+      {"field": "Air Conditioning", "value": "Energy-efficient VRF system"},
+      {"field": "Smart Home Ready", "value": "Energy-efficient smart home system"},
+      {"field": "Soundproofing", "value": "Double-glazed, sound-insulated windows and walls"}
+    ]},
+    {"group": "Views & Orientation", "items": [
+      {"field": "Sea View", "value": "Sea-facing decks with 270-degree panoramic views; sunrise over the landscape and sunset over the Indian Ocean"}
+    ]}
+  ],
+  "floorPlans": [
+    {"planName": "1 BHK (68-74 sq m)", "bedrooms": 1, "note": "Size range 68-74 sq m = about 732-797 sq ft (m2 x 10.764); developer gives a range per type, no bathrooms"},
+    {"planName": "2 BHK (103-128 sq m)", "bedrooms": 2, "note": "Size range 103-128 sq m = about 1,109-1,378 sq ft; no bathrooms published"},
+    {"planName": "3 BHK (150-165 sq m)", "bedrooms": 3, "note": "Size range 150-165 sq m = about 1,615-1,776 sq ft; no bathrooms published"},
+    {"planName": "4 BHK (306-515 sq m)", "bedrooms": 4, "note": "Size range 306-515 sq m = about 3,294-5,543 sq ft; no bathrooms published"},
+    {"planName": "Penthouse", "floorAreaSqFt": 8816, "note": "819 sq m (m2 x 10.764 = about 8,816 sq ft); bedrooms and bathrooms not published"}
+  ],
+  "notes": "Amenities and Key Features from the brochure (the website text lists only the amenity names; per-unit specs are in the brochure). Floor plans: the developer publishes size ranges per bedroom type (brochure p.11, 17 floors, 231 residences), not individual plans, and no bathroom counts; ranges are in the plan name and floorAreaSqFt is omitted for the range types. The website's 'Select a Unit' building map shows only 'Available'/'Sold' labels with no unit data, so no availability filled. The brochure floor plans are only the parking level and garden level (4th floor) drawings, not unit plans. Excluded: parking, retail promenade, built-up area figures, sustainability certification claims, investment/Port City growth marketing. Amenity 'Security' reads 'State-of-the-art Security' (no specifics such as CCTV published)."
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "platinum-10-negombo",
+  "source": "https://www.odiliyahomes.lk/residence/residencies/project-details/platinum-10-negombo/",
+  "amenities": [
+    {"name": "Swimming Pool", "description": "Private Swimming Pool"},
+    {"name": "Gym / Fitness Center", "description": "Private Gym"},
+    {"name": "Leisure Wing", "description": "Private Leisure Wing"},
+    {"name": "Landscaped Garden", "description": "Landscaped Grounds"},
+    {"name": "Gated Community", "description": "Fully secured perimeter with controlled access"},
+    {"name": "24/7 Security", "description": "Professional security management"},
+    {"name": "CCTV Surveillance", "description": "24/7 surveillance"}
+  ],
+  "keyFeatures": [
+    {"group": "Finishes", "items": [{"field": "Fully Furnished", "value": "Fully furnished interiors"}]}
+  ],
+  "nearby": [
+    {"category": "Transport", "name": "Colombo-Negombo Road", "distanceKm": 0.3},
+    {"category": "Transport", "name": "Bandaranaike International Airport (15 min)"},
+    {"category": "Transport", "name": "Katunayake Expressway (direct connectivity)"},
+    {"category": "Landmark", "name": "Negombo Town (5 min)"},
+    {"category": "Landmark", "name": "Negombo beach (5 min)"}
+  ],
+  "notes": "Key Features: the page gives only 'Fully Furnished Interiors' as a per-unit item; 'carefully selected finishes' is not specified, kitchen/bathroom/views not published. Two-storey, four bedrooms and size are excluded by the rules. Amenities: the page words the pool, gym and leisure wing as 'Private'; I read them as the development's shared facilities (the page also lists 'Zero Common Maintenance Fees'); owner may want to check. Secure Parking and Zero Common Maintenance Fees left out (parking rule / not an amenity). The 24/7 surveillance wording is from the page text (surveillance), CCTV mapped from it. Floor plans: Unit Types 'To be confirmed'; only '2,700 to 2,900 Sq.ft', four bedrooms and starting price are published, no bathrooms and no per-type plans, no plan image or brochure, so none filled. Nearby: no distances in km except the 300 m road; others are minutes, put in the name."
+}

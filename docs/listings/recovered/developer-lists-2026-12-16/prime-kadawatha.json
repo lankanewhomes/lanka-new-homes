@@ -1,0 +1,22 @@
+{
+  "slug": "prime-kadawatha",
+  "source": "https://www.primelands.lk/apartment/PRIME-KADAWATHA/en ; Prime Kadawatha brochure (location map, p.7 read visually)",
+  "nearby": [
+    {"category": "Transport", "name": "Kandy Road (Kandy - Colombo Rd)", "distanceKm": 0.3},
+    {"category": "Transport", "name": "Kadawatha Expressway Interchange (3 min)"},
+    {"category": "Transport", "name": "Kadawatha Multimodal Transport Center"},
+    {"category": "School", "name": "Kirillawala Central College"},
+    {"category": "School", "name": "York International School"},
+    {"category": "School", "name": "Dharmasoka College"},
+    {"category": "Shopping", "name": "Keells Super - Eldeniya"},
+    {"category": "Shopping", "name": "Kandy Selection"},
+    {"category": "Restaurant", "name": "Cafe Kandy Road"},
+    {"category": "Restaurant", "name": "Barista Kadawatha"},
+    {"category": "Restaurant", "name": "KFC - Kadawatha"},
+    {"category": "Restaurant", "name": "Domino's Pizza - Kadawatha"},
+    {"category": "Restaurant", "name": "Pizza Hut - Kadawatha"},
+    {"category": "Landmark", "name": "Holy Mother of Expectation Church - Eldeniya"},
+    {"category": "Landmark", "name": "Ruppagoda Temple"}
+  ],
+  "notes": "Only the nearby list was empty. 300 m to Kandy Road and the 3 minutes to the interchange are stated by the developer on the page and map; other places are named on the brochure location map without distances. Page also names the Kadawatha Multimodal Transport Center (no distance)."
+}
