@@ -65,8 +65,9 @@ export default async function NeighborhoodsHubPage() {
         </div>
       </section>
 
-      {groups.map(([label, items], index) => (
-        <section key={label} className={`fdv-box ${["fdv-box--gray", "fdv-box--sage", "fdv-box--cream", "fdv-box--lilac"][index % 4]}`} aria-label={label}>
+      {/* Every area group box is the same gray with the dot texture, like the postal code pages (owner 2026-12-15: "make it like the postal codes cards"). */}
+      {groups.map(([label, items]) => (
+        <section key={label} className="fdv-box fdv-box--gray" aria-label={label}>
           <div className="wdx-section-head" data-reveal>
             <h2>{label}.</h2>
             <p>{items.length} {items.length === 1 ? "area" : "areas"}</p>
@@ -75,7 +76,7 @@ export default async function NeighborhoodsHubPage() {
             {items.map(({ area, homes, plots }) => (
               <Link key={area.slug} href={`/neighborhoods/${area.slug}`} className="fdv-box-card fdv-box-card-link">
                 <h3>{area.name}</h3>
-                <p>
+                <p style={homes + plots > 0 ? { color: "#2e7d4f" } : undefined}>
                   {homes} new {homes === 1 ? "home" : "homes"} · {plots} land {plots === 1 ? "plot" : "plots"}
                 </p>
               </Link>
