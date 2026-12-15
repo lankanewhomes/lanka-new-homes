@@ -42,7 +42,7 @@ export default async function PostalCodesHubPage() {
           const count = districtCounts.get(district.name);
           const homes = count?.projects ?? 0;
           const land = count?.lands ?? 0;
-          return { href: postalDistrictPath(district.slug), name: `${district.name} district`, count: `${homes} ${homes === 1 ? "new home" : "new homes"} · ${land} land`, listed: homes + land > 0 };
+          return { href: postalDistrictPath(district.slug), name: `${district.name} district`, count: `${homes} ${homes === 1 ? "home" : "homes"} · ${land} land`, listed: homes + land > 0 };
         }),
       };
     })
