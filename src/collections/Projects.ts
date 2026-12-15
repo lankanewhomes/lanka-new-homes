@@ -54,6 +54,7 @@ const PROJECT_STATUS_OPTIONS = [
   'Under Construction',
   'Launching Soon',
   'Nearly Sold Out',
+  'Sold Out',
   'Nearly Complete',
   'Completed',
 ]

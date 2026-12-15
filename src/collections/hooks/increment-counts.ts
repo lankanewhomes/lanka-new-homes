@@ -1,4 +1,6 @@
 import type { CollectionAfterChangeHook, PayloadRequest } from 'payload'
+import { sql } from '@payloadcms/db-postgres/drizzle'
+import { computeFinalScore } from './project-scoring'
 
 function relatedId(value: unknown): string | number | undefined {
   if (value && typeof value === 'object' && 'id' in value) {
@@ -26,46 +28,46 @@ const COUNTER_FIELD_BY_EVENT: Record<string, CounterField | undefined> = {
   floor_plan_view: undefined,
 }
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-// Read-then-write, so two concurrent views on the same project (a real
-// visitor + a crawler, two tabs, etc.) can race: both read the same
-// current value, both write current+1, and one increment is silently
-// lost — or, under enough contention, Postgres detects a genuine deadlock
-// (error code 40P01) between the two UPDATEs and kills one. Payload's
-// Local API has no atomic "$inc" primitive, and doing a raw SQL increment
-// would skip scoreProjectBeforeChange (final_score would go stale for
-// view-driven ranking, the most frequent event type) — so this retries
-// with a fresh read instead, which is Postgres's own documented remedy
-// for 40P01 and keeps every existing hook in the normal update path.
+// Direct SQL counter bump (owner 2026-12-15: "do it"). The old version used payload.update, and EVERY Payload save deletes and re-inserts every array table of the
+// listing (gallery, floor plans, amenities, Key Features, nearby, videos...) in one transaction (proven by the array-delete logger). A cut-off view-counter save
+// could therefore leave those lists empty. Now: one atomic `UPDATE ... SET col = col + 1 RETURNING ...` (no read-then-write race, no deadlock retry needed),
+// then final_score is recomputed with the same formula as scoreProjectBeforeChange and written, and the public copy (public.projects.data) gets the same numbers.
+// No array table is touched. Skips Payload hooks on purpose; the only hook that mattered here was the score, which is recomputed below.
 async function bumpProjectCount(
   req: PayloadRequest,
   projectId: string | number | undefined,
   field: CounterField,
-  attempt = 1,
 ) {
   if (!projectId) return
-  const project = await req.payload.findByID({ collection: 'projects', id: projectId, depth: 0, overrideAccess: true, req })
-  if (!project) return
-  const current = typeof project[field] === 'number' ? project[field] : 0
-  try {
-    await req.payload.update({
-      collection: 'projects',
-      id: projectId,
-      data: { [field]: current + 1 },
-      overrideAccess: true,
-      req,
-    })
-  } catch (error) {
-    const isDeadlock = (error as { cause?: { code?: string }; code?: string })?.cause?.code === '40P01' || (error as { code?: string })?.code === '40P01'
-    if (isDeadlock && attempt < 4) {
-      await sleep(25 * attempt + Math.random() * 50)
-      return bumpProjectCount(req, projectId, field, attempt + 1)
-    }
-    throw error
-  }
+  const id = Number(projectId)
+  if (!Number.isFinite(id)) return
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- drizzle handle of the Postgres adapter
+  const db = (req.payload.db as any).drizzle
+  const col = sql.raw(`"${field}"`)
+  const res = await db.execute(sql`
+    UPDATE payload.projects SET ${col} = COALESCE(${col}, 0) + 1
+    WHERE id = ${id}
+    RETURNING slug, view_count, save_count, lead_count, paid_boost, "package", created_at, completeness_score`)
+  const row = (res.rows ?? res)[0] as Record<string, unknown> | undefined
+  if (!row) return
+  const finalScore = computeFinalScore(
+    {
+      view_count: Number(row.view_count ?? 0),
+      save_count: Number(row.save_count ?? 0),
+      lead_count: Number(row.lead_count ?? 0),
+      paid_boost: Number(row.paid_boost ?? 0),
+      package: row.package,
+      createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
+    },
+    Number(row.completeness_score ?? 0),
+  )
+  await db.execute(sql`UPDATE payload.projects SET final_score = ${finalScore} WHERE id = ${id}`)
+  // Public copy the site reads (written by syncProjectToSupabase on a full save); keep its counters and score in step.
+  await db.execute(sql`
+    UPDATE public.projects SET data = data || jsonb_build_object(
+      'viewCount', ${Number(row.view_count ?? 0)}::numeric, 'saveCount', ${Number(row.save_count ?? 0)}::numeric,
+      'leadCount', ${Number(row.lead_count ?? 0)}::numeric, 'finalScore', ${finalScore}::numeric)
+    WHERE slug = ${String(row.slug)}`)
 }
 
 // Analytics is the single source of truth for these counters — see
