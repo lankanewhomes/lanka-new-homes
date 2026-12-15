@@ -844,7 +844,7 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "Can you buy property if you left Sri Lanka years ago?",
         tone: "gray",
         body: "It depends on your citizenship today. If you still hold Sri Lankan citizenship, you buy like any other citizen. If you took another passport and your Sri Lankan citizenship ended, the Land (Restrictions on Alienation) Act bars you from receiving land, unless an exemption applies.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/flag.jpg", alt: "The Sri Lankan flag, with its golden lion, flying against a pale sky", credit: "Photo: Pexels" },
+        image: { src: "https://media.lankanewhomes.com/lands/velasis-homagama/gallery/velasis-homagama_photo-01.jpg", alt: "The tarred entrance road and gateposts of the Velasis land project in Homagama" },
         bullets: [
           "A dual citizen of Sri Lanka is exempt. Our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026) covers how to apply and what it costs.",
           "A condominium unit is exempt, if the whole price is paid up front through an inward foreign remittance before the deed is signed.",
@@ -856,7 +856,7 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "What changes on paper when you move back?",
         tone: "sage",
         body: "Buying is only part of it. Three other things change the day you start living in Sri Lanka again: your tax position, your bank accounts and your family's visas.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/street.jpg", alt: "A Sri Lankan town street at dusk with old shopfronts and tuk-tuks", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/projects/bayfonte-marina-villas/gallery/bayfonte-marina-villas_exterior-villa-row.jpg", alt: "The developer's render of a row of two-storey villas with car porches at Bayfonte Marina Villas" },
         bullets: [
           "Tax: under the Inland Revenue Act you count as a tax resident if you live in Sri Lanka, or spend 183 days or more there in a 12-month period. Residents are taxed on worldwide income. The rules on income earned abroad were changed in 2025 and have been amended since, so ask a tax adviser before you move.",
           "Bank accounts: the old NRFC and RFC accounts are now Personal Foreign Currency Accounts. A Sri Lankan who works abroad can hold the non-resident kind while abroad and for 182 days after returning, then the resident kind once living in Sri Lanka. Take your passport, NIC or driving licence, and ask your bank which account you should hold.",
@@ -869,7 +869,7 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "Should you rent first, or buy straight away?",
         tone: "cream",
         body: "Our advice is to rent for the first few months, if you can. Roads, traffic and the places people choose to live all change in a few years. Living in an area shows you what a brochure does not.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/house.jpg", alt: "A white Sri Lankan house with a red tiled roof, wooden windows and potted plants", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/projects/greendale-retirement-cottages/gallery/greendale-retirement-cottages_cottage-exterior-photo.jpg", alt: "A completed single-storey cottage with a veranda and grey tiled roof at Greendale Retirement Cottages in Athurugiriya" },
         bullets: [
           "Drive the daily trip to school and work at the hours you will travel.",
           "Visit in the rainy season, and ask neighbours whether the road or the land floods.",
@@ -882,12 +882,12 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "gray",
         body: "Most new homes are around Colombo. Of the 145 projects on LankaNewHomes in December 2026, 99 are in Colombo district, 18 in Gampaha, 5 in Kandy and 4 in Galle. Of the 350 land listings, 135 are in Colombo district, 64 in Gampaha, 39 in Kalutara, 27 in Galle, 26 in Kurunegala and 16 in Kandy.",
         gallery: [
-          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-colombo.jpg", alt: "The Colombo skyline at dusk, reflected in Beira Lake", caption: "Colombo" },
-          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-kandy.jpg", alt: "Kandy town around its lake, seen from the hills", caption: "Kandy" },
-          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-galle.jpg", alt: "Galle Fort and its lighthouse beside the sea", caption: "Galle" },
-          { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/gal-hills.jpg", alt: "Green tea country in Sri Lanka's hill country", caption: "Hill country" },
+          { src: "https://media.lankanewhomes.com/projects/central-park-boulevard-port-city-colombo/gallery/central-park-boulevard-port-city-colombo_aerial-dusk.jpg", alt: "The developer's render of twin towers beside a canal and park at Central Park Boulevard in Colombo", caption: "Colombo" },
+          { src: "https://media.lankanewhomes.com/projects/dynasty-residence-kandy/gallery/dynasty-residence-kandy_aerial-mahaweli-river.jpg", alt: "A white apartment tower beside the Mahaweli river among green hills at Dynasty Residence in Kandy", caption: "Kandy" },
+          { src: "https://media.lankanewhomes.com/lands/great-10-galle/gallery/great-10-galle_photo-01.jpg", alt: "A tarred road and cleared plots among palm trees at the Great 10 land project in Galle", caption: "Galle" },
+          { src: "https://media.lankanewhomes.com/projects/glenhaven-nuwara-eliya/gallery/glenhaven-nuwara-eliya_building-exterior.jpg", alt: "A white apartment building below misty green hills and a waterfall at Glenhaven in Nuwara Eliya", caption: "Hill country" },
         ],
-        galleryCredit: "Photos: Pexels (Colombo, Kandy, hill country) and Unsplash (Galle)",
+        galleryCredit: "Photos from our listings: Central Park Boulevard (developer's render), Dynasty Residence, Great 10 and Glenhaven",
         bullets: [
           "Colombo and its suburbs: the widest choice, close to work, schools and hospitals. See [homes in Colombo](/projects/colombo), or the areas of [Malabe](/neighborhoods/malabe), [Kottawa](/neighborhoods/kottawa), [Thalawathugoda](/neighborhoods/thalawathugoda) and [Battaramulla](/neighborhoods/battaramulla).",
           "Gampaha: towns such as [Gampaha](/neighborhoods/gampaha), [Kadawatha](/neighborhoods/kadawatha) and [Wattala](/neighborhoods/wattala), north of Colombo. See the [land in Gampaha district](/land/district/gampaha).",
@@ -916,7 +916,7 @@ export const blogPosts: Record<string, BlogPost> = {
           { name: "Premier, Kadawatha", href: "/land/premier-kadawatha", src: "https://media.lankanewhomes.com/lands/premier-kadawatha/gallery/premier-kadawatha_photo-01.jpg", alt: "A tree-lined road through the plots at Premier in Kadawatha", note: "Plots in Kadawatha, from Rs. 925,000 a perch" },
         ],
         body: "Land gives you control, and also work: approvals, a builder and many decisions, often from abroad. On LankaNewHomes, 284 of the 350 [land listings](/land) are available. Prices are quoted per perch.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/paddy.jpg", alt: "The sun setting over a paddy field and village houses in Sri Lanka", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/lands/atigala-floralia/gallery/atigala-floralia_plots-marked-out.webp", alt: "Marked-out plots with boundary posts and a gravel road at the Atigala Floralia land project" },
         bullets: [
           "Ask an attorney-at-law to trace the title before you pay. Read [how to check land before you buy](/blog/before-buying-land-in-sri-lanka).",
           "Ask whether the land is under title registration (the Bim Saviya programme). There, the Registration of Title Act, No. 21 of 1998, gives the owner a state guarantee, and a court can order compensation from the Title Insurance Fund. Claims must reach court within three years. Elsewhere, ownership is traced through the registered deeds.",
@@ -930,7 +930,6 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "How do you bring your things home?",
         tone: "gray",
         body: "Sri Lanka Customs sets a duty-free allowance by how long you were abroad. For more than 365 days it lists US$1,750 for goods bought at the duty-free shop and US$1,000 for unaccompanied baggage.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/market.jpg", alt: "Workers moving sacks of goods on a hand cart in a busy Colombo street market", credit: "Photo: Pexels" },
         bullets: [
           "Under 90 days abroad: US$187.50 at the duty-free shop and US$125 unaccompanied. Between 90 and 365 days: US$625 and US$500.",
           "Customs adds a further allowance for passengers who have remitted foreign currency to Sri Lanka, from US$600 (US$2,400 to US$4,799 sent) up to US$4,800 (US$24,000 or more).",
@@ -942,7 +941,7 @@ export const blogPosts: Record<string, BlogPost> = {
         heading: "How do you pay and handle the paperwork from abroad?",
         tone: "sage",
         body: "Keep every step traceable and in writing. Most of the risk in buying from abroad is in what nobody wrote down.",
-        image: { src: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/villa.jpg", alt: "A villa veranda with white columns, palm trees and a pool on Sri Lanka's south coast", credit: "Photo: Unsplash" },
+        image: { src: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-04.jpg", alt: "Numbered plots with red and white boundary posts and a Green Life sign at the Green Life project in Homagama" },
         bullets: [
           "Pay by bank transfer to the account named in the agreement, never in cash, and keep every transfer record.",
           "If you buy an apartment on a foreign passport, the whole price must come as an inward foreign remittance before the deed is signed.",
