@@ -2834,6 +2834,7 @@ export interface Project {
         | 'Under Construction'
         | 'Launching Soon'
         | 'Nearly Sold Out'
+        | 'Sold Out'
         | 'Nearly Complete'
         | 'Completed'
       )
@@ -3421,7 +3422,32 @@ export interface Project {
           | 'Centralized Gas Supply'
           | 'Sewage Treatment Plant'
           | 'Rainwater Harvesting'
-          | 'Uninterrupted Water Supply';
+          | 'Uninterrupted Water Supply'
+          | 'Intercom'
+          | 'Water Storage Tank'
+          | 'Perimeter Wall'
+          | 'Lightning Protection'
+          | 'Maintenance Staff'
+          | 'Mail Boxes'
+          | 'Changing Rooms'
+          | 'Tennis Court'
+          | 'Housekeeping Service'
+          | 'ATM'
+          | 'Car Wash Bay'
+          | 'Private Beach Access'
+          | 'Outdoor Dining Area'
+          | 'Storage Units'
+          | 'Leisure Wing'
+          | 'Daycare / Crèche'
+          | 'Golf Course'
+          | 'Yacht Harbour Access'
+          | "Driver's Rest Room"
+          | 'Smart Home System'
+          | 'Robot Delivery Service'
+          | 'Rooftop Reading Garden'
+          | 'High-Speed Internet'
+          | 'Wheelchair Access'
+          | 'Solar Power';
         /**
          * The developer's own one- or two-sentence description of this amenity, as published. Blank = the standard line is shown.
          */
@@ -7071,7 +7097,32 @@ export interface Land {
           | 'Centralized Gas Supply'
           | 'Sewage Treatment Plant'
           | 'Rainwater Harvesting'
-          | 'Uninterrupted Water Supply';
+          | 'Uninterrupted Water Supply'
+          | 'Intercom'
+          | 'Water Storage Tank'
+          | 'Perimeter Wall'
+          | 'Lightning Protection'
+          | 'Maintenance Staff'
+          | 'Mail Boxes'
+          | 'Changing Rooms'
+          | 'Tennis Court'
+          | 'Housekeeping Service'
+          | 'ATM'
+          | 'Car Wash Bay'
+          | 'Private Beach Access'
+          | 'Outdoor Dining Area'
+          | 'Storage Units'
+          | 'Leisure Wing'
+          | 'Daycare / Crèche'
+          | 'Golf Course'
+          | 'Yacht Harbour Access'
+          | "Driver's Rest Room"
+          | 'Smart Home System'
+          | 'Robot Delivery Service'
+          | 'Rooftop Reading Garden'
+          | 'High-Speed Internet'
+          | 'Wheelchair Access'
+          | 'Solar Power';
         /**
          * The developer's own one- or two-sentence description of this amenity, as published. Blank = the standard line is shown.
          */

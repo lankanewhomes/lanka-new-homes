@@ -3028,6 +3028,25 @@ export function PlansAndHomesSection({ project, title = "Floor Plans", excludeFl
     return sorted;
   }, [activeTab, floorPlans, quickMoveIns, addOns, availabilityFilter, bedroomFilter, sortBy]);
 
+  // A listing with no floor plans at all (owner, 2026-12-15: "if there is no floor plan you can put floor plan coming soon") shows one
+  // neutral "Floor plan coming soon" card instead of "All (0)" and an empty grid. No plan is invented. Not for plot lists or "Other floor plans".
+  if (project.floorPlans.length === 0 && !excludeFloorPlanId && showBedBath) {
+    return (
+      <section id="plans-homes" className="plans-homes-shell" aria-label="Plans and homes">
+        <div className="plans-homes-head">
+          <h2>{t(title)}</h2>
+        </div>
+        <div className="plans-homes-grid">
+          <div className="plans-home-card">
+            <figure>
+              <FloorPlanPlaceholder variant="card" />
+            </figure>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="plans-homes" className="plans-homes-shell" aria-label="Plans and homes">
       <div className="plans-homes-head">
