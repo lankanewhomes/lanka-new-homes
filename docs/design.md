@@ -3021,3 +3021,12 @@ the header instead of the old small dropdown.
 - Town and district pages show new homes and land as two separate sections right after the hero (`PostalListingSections`). Every box under the hero on ALL postal code pages (hub, districts, towns) uses one background: gray #f1f0ec with the dot texture, the hub's "Postal codes by district" box (`.postal-page` in globals.css; owner 2026-12-14: "i like this bg ... be constant"), except the two listing sections, which keep the home page's own backgrounds: New homes mint #dfeae8 with teal box lines, Land sage #e8ede2 with green box lines (owner 2026-12-14); the "nothing listed" box on a town with no listings uses the mint one too. Headings are `h2` with a one-line description under them; the "See all N" link has 28px of space above it.
 - Cards on the hub and district pages show the count on its own green line (#2E7D4F) under the postal code, split like "13 listings (5 projects, 8 land)"; districts and towns with listings come first, most listings first, then A to Z.
 - Floating bottom menu (`PostalQuickjump`, the shared QuickjumpBar): hub = Districts / Most searched / Colombo 1 to 15; district = New homes / Land / Towns; town = New homes / Land / Nearby codes (the "at a glance" facts section is last on the page and not in the menu). New homes and Land use the phone menu's own icons (MobileBuildingIcon / MobileLandIcon paths). No "About" tab.
+
+## "At a glance" fact boxes and "See all" buttons (owner 2026-12-15)
+
+- Every "… at a glance" fact box ("{Town} at a glance" on postal town pages, "Brand at a glance" on /press) uses ONE background:
+  `fdv-box--glance`, warm cream `#f7f1e6` with the fine grid texture. It is separate from the gray `#f1f0ec` used by the other postal-page boxes
+  (the `.postal-page` all-gray rule is overridden for it). Owner: "for all this type of section we need a new bg ... keep it constant".
+  Use `fdv-box--glance` for any new fact-sheet box so it stays the same.
+- The "See all N new homes / land listings in {Town}" links under the postal listing sections are buttons, the same `.featured-listings-button`
+  as the home page "View all new listings" (Ink `#1a1a1a`, square corners, Archivo 14px / 600, 48px high, ArrowUpRight icon).

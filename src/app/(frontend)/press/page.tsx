@@ -148,7 +148,7 @@ export default async function PressPage() {
         </div>
       </section>
 
-      <section className="fdv-box fdv-box--gray" id="brand-guidelines" aria-label="Brand guidelines">
+      <section className="fdv-box fdv-box--glance" id="brand-guidelines" aria-label="Brand guidelines">
         <div className="wdx-section-head" data-reveal>
           <h2>Brand at a glance.</h2>
           <p>How to write our name, and the colours, typeface and links to use.</p>

@@ -147,7 +147,7 @@ export default async function PostalTownPage({ params }: Props) {
         </section>
       ) : null}
 
-      <section className="fdv-box fdv-box--gray" id="at-a-glance" aria-label={`${town.name} at a glance`}>
+      <section className="fdv-box fdv-box--glance" id="at-a-glance" aria-label={`${town.name} at a glance`}>
         <div className="wdx-section-head" data-reveal>
           <h2>{town.name} at a glance.</h2>
           <p>The postal code of {town.name}, its district and province, and how to address post to it.</p>

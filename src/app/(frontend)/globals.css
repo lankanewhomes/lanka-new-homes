@@ -22199,3 +22199,16 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 .construction-guide-areas h3 { margin: 0 0 8px; font-size: 16px; font-weight: 400; color: #1f1f1f; }
 .construction-guide-areas ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
 .construction-guide-faqs { max-width: 900px; }
+
+/* "At a glance" fact boxes (town page "{Town} at a glance", /press "Brand at a glance"): ONE background everywhere, warm cream #f7f1e6
+   with the fine grid texture, so a fact sheet reads differently from the gray boxes around it (owner 2026-12-15: "for all this type of
+   section we need a new bg ... keep it constant"). Also beats the all-gray rule on .postal-page boxes above. */
+.fdv-page .fdv-box.fdv-box--glance,
+.fdv-page.postal-page > .fdv-box.fdv-box--glance { background: #f7f1e6; }
+.fdv-page .fdv-box.fdv-box--glance::before,
+.fdv-page.postal-page > .fdv-box.fdv-box--glance::before {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px),
+    repeating-linear-gradient(90deg, transparent 0 28px, rgba(21, 20, 26, 0.07) 28px 29px);
+  background-size: auto;
+}

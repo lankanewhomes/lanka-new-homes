@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
 import type { TownListings } from "@/lib/postal-listings";
 import { buildItemListJsonLd, jsonLdScriptProps } from "@/lib/seo";
@@ -27,7 +28,12 @@ export function PostalListingSections({ name, listings }: { name: string; listin
             ))}
           </div>
           {listings.projectTotal > listings.projects.length ? (
-            <p className="postal-see-all" data-reveal><Link href={`/projects?location=${where}`}>See all {listings.projectTotal} new homes in {name}</Link></p>
+            <p className="postal-see-all" data-reveal>
+              <Link href={`/projects?location=${where}`} className="featured-listings-button">
+                See all {listings.projectTotal} new homes in {name}
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </p>
           ) : null}
         </section>
       ) : null}
@@ -43,7 +49,12 @@ export function PostalListingSections({ name, listings }: { name: string; listin
             ))}
           </div>
           {listings.landTotal > listings.lands.length ? (
-            <p className="postal-see-all" data-reveal><Link href={`/land?location=${where}`}>See all {listings.landTotal} land listings in {name}</Link></p>
+            <p className="postal-see-all" data-reveal>
+              <Link href={`/land?location=${where}`} className="featured-listings-button">
+                See all {listings.landTotal} land listings in {name}
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </p>
           ) : null}
         </section>
       ) : null}
