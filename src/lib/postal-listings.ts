@@ -49,7 +49,7 @@ const sharedIndex = memoizeAsync(loadIndex, 5 * 60_000);
 
 export type TownListings = { projects: Project[]; lands: Project[]; projectTotal: number; landTotal: number };
 
-export async function getTownListings(townName: string, limit = 6): Promise<TownListings> {
+export async function getTownListings(townName: string, limit = 12): Promise<TownListings> {
   const index = await sharedIndex();
   const projectSlugs = matchingSlugs(index.projects, townName);
   const landSlugs = matchingSlugs(index.lands, townName);
@@ -70,8 +70,8 @@ export async function getTownListingCounts(townNames: string[]): Promise<Map<str
   return counts;
 }
 
-/** Listings anywhere in a district (its own district column), newest index order, up to `limit` of each kind. */
-export async function getDistrictListings(districtName: string, limit = 6): Promise<TownListings> {
+/** Listings anywhere in a district (its own district column), newest index order, up to `limit` (12) of each kind. */
+export async function getDistrictListings(districtName: string, limit = 12): Promise<TownListings> {
   const index = await sharedIndex();
   const district = norm(districtName);
   const inDistrict = (rows: ListingIndexRow[]) => rows.filter((row) => norm(row.district) === district).map((row) => row.slug);
