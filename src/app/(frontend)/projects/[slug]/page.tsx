@@ -36,7 +36,8 @@ import {
   StatsContactCard,
 } from "@/components/marketplace/components";
 import { ProjectViewTracker } from "@/components/marketplace/view-tracker";
-import { buildBreadcrumbJsonLd, jsonLdScriptProps, toAbsoluteUrl, withSocial } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, toAbsoluteUrl, withSocial } from "@/lib/seo";
+import { compactLkr } from "@/lib/format";
 
 // Regenerate at most once a minute so admin edits (e.g. status changes)
 // show up without waiting for the next deploy.
@@ -78,7 +79,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const developerSuffix = DEVELOPER_TITLE_SUFFIX[project.developerSlug];
   const developerTitle = developerSuffix && !project.name.toLowerCase().includes(developerSuffix.toLowerCase()) ? `${project.name} by ${developerSuffix}` : "";
   const title = project.seoTitle?.trim() || developerTitle || (fullTitle.length <= titleBudget ? fullTitle : shortTitle.length <= titleBudget ? shortTitle : `${project.name.slice(0, titleBudget - 1).trimEnd()}…`);
-  const generatedDescription = `${project.summary} Starting from ${typeof project.priceRange === "string" ? project.priceRange.replace(/^\s*from\s+/i, "") : project.priceRange}. Explore floor plans, amenities, and availability.`;
+  // Owner request 2026-12-15 (site audit: 142 of 179 project pages had descriptions over 160 characters, up to 506): name, area and the price lead,
+  // then the summary, cut to about 155 characters so Google does not cut it before the price.
+  const priceFrom = project.startingPriceLkr > 0 ? (project.priceCurrency === "USD" ? (typeof project.priceRange === "string" ? project.priceRange.replace(/^\s*from\s+/i, "") : "") : compactLkr(project.startingPriceLkr)) : "";
+  const areaName = project.city?.trim() && !project.name.toLowerCase().includes(project.city.trim().toLowerCase()) ? ` in ${project.city.trim()}` : "";
+  const generatedDescription = clipDescription(`${project.name}${areaName}: new ${homeLabel.toLowerCase()}${priceFrom ? ` from ${priceFrom}` : ""}. ${project.summary}`);
   const description = project.seoDescription?.trim() || generatedDescription;
   const canonicalPath = `/projects/${project.slug}`;
 

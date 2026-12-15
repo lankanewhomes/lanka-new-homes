@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatCodes, getPostalTown, nearestTowns, postalDistrictPath, postalTownPath } from "@/lib/postal-codes";
-import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial } from "@/lib/seo";
 import { describeCount, getDistrictListingCounts, getTownListingCounts, getTownListings, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { getNeighborhoodForPostalTown } from "@/lib/postal-neighborhoods";
@@ -28,8 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = postalTownPath(town);
   const codes = formatCodes(town);
   return withSocial({
-    title: `${town.name} Postal Code: ${codes} (${town.district} District)`,
-    description: `The postal code (zip code) of ${town.name}, Sri Lanka is ${codes}. ${town.name} is in ${town.district} district, ${town.province} Province. See nearby postal codes and homes and land for sale in the area.`,
+    // Site audit 2026-12-15: long town names pushed titles to 72 characters and every description past 160. The district moves out of the title when it would not fit.
+    title: (`${town.name} Postal Code: ${codes} (${town.district} District)`.length + 16 <= 65 ? `${town.name} Postal Code: ${codes} (${town.district} District)` : `${town.name} Postal Code: ${codes}`),
+    description: clipDescription(`The postal code (zip code) of ${town.name} is ${codes}. ${town.name} is in ${town.district} district, ${town.province} Province. See nearby codes and homes for sale.`),
     alternates: { canonical: path },
   }, { path });
 }

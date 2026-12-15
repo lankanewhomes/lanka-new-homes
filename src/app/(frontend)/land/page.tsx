@@ -14,7 +14,7 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const count = (await getAllLands()).length;
   const title = count > 0 ? `Land for Sale in Sri Lanka: ${count} Plots & Prices` : "Land for Sale in Sri Lanka: Plots & Prices";
-  const description = `Land for sale in Sri Lanka: ${count > 0 ? `${count} plots` : "plots"} from developers and builders in Colombo, Gampaha, Kalutara and more, with price per perch, size in perches and exact location. Enquire direct, no agent.`;
+  const description = `Land for sale in Sri Lanka: ${count > 0 ? `${count} plots` : "plots"} from developers and builders, with price per perch, size in perches and exact location. Enquire direct, no agent.`;
   return withSocial({
     title,
     description,

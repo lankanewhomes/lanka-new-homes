@@ -10,7 +10,7 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const count = (await getAllProjects()).length;
   const title = `Property for Sale in Sri Lanka: ${count} New Projects`;
-  const description = `Property for sale in Sri Lanka: ${count} new apartment, condominium, house and villa projects from developers, with prices, floor plans, photos and locations. Enquire direct, no agent.`;
+  const description = `Property for sale in Sri Lanka: ${count} new apartment, house and villa projects from developers, with prices, floor plans and photos. Enquire direct, no agent.`;
   return withSocial({
     title,
     description,

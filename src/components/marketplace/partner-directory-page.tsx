@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SeoLinkButtons } from "@/components/marketplace/seo-about-block";
+import { buildBreadcrumbJsonLd, jsonLdScriptProps, type BreadcrumbEntry } from "@/lib/seo";
 import { PartnerDirectoryCard } from "@/components/marketplace/partner-directory-card";
 
 export type PartnerDirectoryEntry = {
@@ -30,6 +31,7 @@ export function PartnerDirectoryPage({
   children,
   featuredSlot,
   afterDirectory,
+  breadcrumb,
 }: {
   title: string;
   intro: string;
@@ -46,6 +48,8 @@ export function PartnerDirectoryPage({
   featuredSlot?: React.ReactNode;
   /** Extra written sections under the directory grid, above the link buttons (e.g. the construction guide and FAQ). */
   afterDirectory?: React.ReactNode;
+  /** BreadcrumbList JSON-LD for the page (site audit 2026-12-15); pages that already emit their own leave it out. */
+  breadcrumb?: BreadcrumbEntry[];
 }) {
   const LETTER_GROUPS = [
     { label: "A – F", test: (l: string) => l >= "A" && l <= "F" },
@@ -59,6 +63,7 @@ export function PartnerDirectoryPage({
 
   return (
     <div className="fdv-page directory-page">
+      {breadcrumb ? <script {...jsonLdScriptProps(buildBreadcrumbJsonLd(breadcrumb))} /> : null}
       {children}
       <section className="fdv-hero fdv-hero--split" aria-label={title}>
         <div className="fdv-hero-split-inner">

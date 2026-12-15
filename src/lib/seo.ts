@@ -200,3 +200,13 @@ export function withSocial(meta: Metadata, options: { path?: string; socialTitle
     }),
   };
 }
+
+/** A meta description of at most `max` characters (Google shows about 155-160): cut at the last full sentence if one fits, else at a word with an ellipsis. */
+export function clipDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (stop >= Math.floor(max * 0.55)) return cut.slice(0, stop + 1);
+  return `${cut.slice(0, max - 1).replace(/[\s,;:.\-–]*\S*$/, "").replace(/[,;:\s]+$/, "")}…`;
+}

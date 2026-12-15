@@ -12,7 +12,7 @@ const cfg = ((await import('../payload.config')) as any).default
 const { getPayload } = await import('payload')
 const p = await getPayload({ config: cfg })
 const SLUG = 'viman-ja-ela-apartments'
-const seoTitle = 'VIMAN Ja-Ela Apartments: Rs. 33M, Brochure & Plans'
+const seoTitle = 'VIMAN Ja-Ela Apartments: Rs. 33M & Brochure'
 const seoDescription = 'VIMAN Ja-Ela: 2 and 3 bedroom apartments from Rs. 33M on a 6-acre gated site by the expressway. See floor plans, download the brochure, enquire direct.'
 const x: any = (await p.find({ collection: 'projects' as never, where: { slug: { equals: SLUG } } as never, limit: 1, overrideAccess: true, depth: 0 })).docs[0]
 if (!x) throw new Error('project not found')

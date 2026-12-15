@@ -28,7 +28,7 @@ export const constructionCompanyPages: Record<string, ConstructionCompanyPageCon
     path: "/construction-companies/custom-home-construction",
     category: "general",
     breadcrumbs: [{ label: "Home", href: "/" }, { label: "Construction Companies", href: "/construction-companies" }, { label: "Custom Home Construction" }],
-    metaTitle: "Custom Home Construction in Sri Lanka | Home Builders",
+    metaTitle: "Custom Home Builders in Sri Lanka",
     metaDescription: "Custom home construction companies in Sri Lanka: builders for a new house on your own land, with contact details and years in business.",
     h1: "Custom Home Construction in Sri Lanka",
     intro: "Planning to build your own house? These construction companies in Sri Lanka build custom homes on your land, from design and approvals through to finishing, in Colombo and across the island.",

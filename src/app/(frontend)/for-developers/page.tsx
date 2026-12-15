@@ -27,7 +27,7 @@ export const revalidate = 300;
 export const metadata: Metadata = withSocial({
   title: "List Your Project | For Developers",
   description:
-    "A premium platform for discovering new property in Sri Lanka. Publish your development, present it beautifully, and reach buyers actively searching — free to list.",
+    "A premium platform for new property in Sri Lanka. Publish your development, present it beautifully and reach buyers actively searching. Free to list.",
   alternates: { canonical: "/for-developers" },
   openGraph: {
     title: "List Your Project | For Developers",

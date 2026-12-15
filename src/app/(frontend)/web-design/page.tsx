@@ -18,7 +18,7 @@ import { withSocial } from "@/lib/seo";
 export const metadata: Metadata = withSocial({
   title: "Website Design for Property Developers",
   description:
-    "Beyond your LankaNewHomes listing — we design and build dedicated project websites for developers, or redesign an existing one, from scratch. See a sample homepage.",
+    "Beyond your LankaNewHomes listing: we design and build dedicated project websites for developers, or redesign an existing one. See a sample homepage.",
   alternates: { canonical: "/web-design" },
   openGraph: {
     title: "Website Design for Property Developers",

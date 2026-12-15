@@ -12,7 +12,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = withSocial({
   title: "About Us – Sri Lanka's New Homes Marketplace",
-  description: "LankaNewHomes is Sri Lanka's marketplace for new homes, developments, and developer-led land projects — connecting buyers directly with developers and builders across the island.",
+  description: "LankaNewHomes is Sri Lanka's marketplace for new homes and developer-led land projects, connecting buyers directly with developers and builders.",
   alternates: { canonical: "/about" },
 }, { path: "/about" });
 

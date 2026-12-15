@@ -26,6 +26,7 @@ export function CompanyProfileListView({
       noun={entityLabel.toLowerCase()}
       nounPlural={plural}
       basePath={basePath}
+      breadcrumb={[{ label: "Home", href: "/" }, { label: title }]}
       entries={companies}
       layout={layout}
       about={{

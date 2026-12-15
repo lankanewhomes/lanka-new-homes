@@ -4,7 +4,7 @@ import { getAllSalesCompanies, getSalesCompanyBySlug } from "@/lib/sales-company
 import { getAllProjects } from "@/lib/project-store";
 import { getApprovedReviewsByEntity } from "@/lib/review-store";
 import { CompanyProfileDetailView } from "@/components/marketplace/company-profile-views";
-import { withSocial } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Regenerate at most once a minute so admin edits (e.g. status changes)
 // show up without waiting for the next deploy.
@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: SalesCompanyPageProps): Promi
   const title = `${company.name} Sales Company Profile`;
   return withSocial({
     title,
-    description: company.description,
+    description: clipDescription(company.description),
     alternates: { canonical: `/sales-companies/${company.slug}` },
-    openGraph: { title, description: company.description, url: `/sales-companies/${company.slug}`, type: "profile", images: [{ url: company.logo, alt: company.name }] },
+    openGraph: { title, description: clipDescription(company.description), url: `/sales-companies/${company.slug}`, type: "profile", images: [{ url: company.logo, alt: company.name }] },
   });
 }
 
@@ -42,6 +42,7 @@ export default async function SalesCompanyPage({ params }: SalesCompanyPageProps
 
   return (
     <div className="developer-page">
+      <script {...jsonLdScriptProps(buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Sales Companies", href: "/sales-companies" }, { label: company.name }]))} />
       <CompanyProfileDetailView company={company} entityType="sales-company" entityLabel="Sales Company" projects={projects} reviews={reviews} />
     </div>
   );

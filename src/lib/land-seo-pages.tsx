@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getAllLands } from "@/lib/land-store";
 import { landToProjectShape } from "@/lib/land-to-project";
 import { formatLkr } from "@/lib/format";
-import { withSocial } from "@/lib/seo";
+import { clipDescription, withSocial } from "@/lib/seo";
 import { ProjectListingShell } from "@/components/marketplace/listing-shell";
 import type { Land } from "@/types";
 
@@ -228,7 +228,7 @@ for (const town of LAND_TOWNS) LAND_SEO_PAGES[`town-${town.slug}`] = townPageDef
 export async function landSeoMetadata(key: string): Promise<Metadata> {
   const def = LAND_SEO_PAGES[key];
   const picked = def.select(await getAllLands());
-  const meta = withSocial({ title: def.title, description: def.description, alternates: { canonical: def.path } }, { path: def.path });
+  const meta = withSocial({ title: def.title, description: clipDescription(def.description), alternates: { canonical: def.path } }, { path: def.path });
   // Keep a page with no listings out of search results until it has some.
   return picked.length ? meta : { ...meta, robots: { index: false, follow: true } };
 }
@@ -282,7 +282,7 @@ function districtPageDef(district: string): PageDef {
     path,
     title: `Land for Sale in ${district}`,
     h1: `Land for Sale in ${district}`,
-    description: `Land for sale in ${district}, Sri Lanka (${district} district): plots from developers and builders with prices, sizes in perches and exact locations on LankaNewHomes.`,
+    description: `Land for sale in ${district}, Sri Lanka: plots from developers and builders with prices, sizes in perches and exact locations.`,
     intro: `Land plots for sale in the ${district} district, listed by developers and builders, with prices, sizes in perches and exact locations.`,
     aboutTitle: `About land for sale in ${district} district.`,
     emptyText: `No land listings in ${district} district yet. Browse all land for sale in Sri Lanka.`,
@@ -318,7 +318,7 @@ export async function landDistrictMetadata(slug: string): Promise<Metadata> {
   const cityCounts = new Map<string, number>();
   for (const land of all) if ((land.district ?? "").trim().toLowerCase() === match.name.toLowerCase() && land.city) cityCounts.set(land.city.trim(), (cityCounts.get(land.city.trim()) ?? 0) + 1);
   const topCities = [...cityCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([city]) => city);
-  const description = topCities.length ? `${def.description} Areas include ${topCities.join(", ")}.` : def.description;
+  const description = clipDescription(topCities.length ? `${def.description} Areas include ${topCities.join(", ")}.` : def.description);
   return withSocial({ title: `${def.title}: ${match.count} ${match.count === 1 ? "Plot" : "Plots"}`, description, alternates: { canonical: def.path } }, { path: def.path });
 }
 

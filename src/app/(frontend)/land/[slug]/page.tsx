@@ -1,4 +1,4 @@
-import { toAbsoluteUrl, withSocial } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, toAbsoluteUrl, withSocial } from "@/lib/seo";
 import { withPaidSocialLinks } from "@/lib/featured/store";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
 import type { Metadata } from "next";
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: LandPageProps): Promise<Metad
 
   return withSocial({
     title: fitTitle(`${land.title} - Land for Sale in ${land.location}`, `${land.title} - Land for Sale`),
-    description: land.summary?.trim() || fallbackLandDescription(land),
+    description: clipDescription(land.summary?.trim() || fallbackLandDescription(land)), // about 155 characters (site audit 2026-12-15: 317 of 378 land pages were over 160)
     alternates: { canonical: `/land/${land.slug}`, types: { "text/markdown": `/llms/land/${land.slug}.md` } },
     // Sold land stays indexable, like sold-out projects (owner, 2026-12-01: "bring it back. sold land"); it was noindex since 2026-09-02.
   }, { socialTitle: `${land.title} - Land for Sale in ${land.location}`, image: land.heroImage, imageAlt: land.title });
@@ -188,6 +188,7 @@ export default async function LandDetailPage({ params }: LandPageProps) {
   return (
     <div className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script {...jsonLdScriptProps(buildBreadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Land for Sale", href: "/land" }, { label: land.title }]))} />
       <ProjectViewTracker projectSlug={land.slug} projectName={land.title} developerSlug={land.sellerSlug ?? ""} kind="land" />
       <ProjectHero
         project={project}

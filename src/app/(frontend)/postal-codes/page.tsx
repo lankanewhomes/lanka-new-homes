@@ -7,8 +7,8 @@ import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo"
 
 // Hub for the postal code pages (2026-11-24). Static data, see src/lib/postal-codes.ts.
 const PATH = "/postal-codes";
-const TITLE = "Sri Lanka Postal Codes: Find the Postal Code of Any Town";
-const DESCRIPTION = `Postal codes (zip codes) for ${postalTowns.length.toLocaleString("en-US")} towns in all 25 districts of Sri Lanka, including Colombo 1 to 15, Kandy, Gampaha and Galle. Pick a district to see every code.`;
+const TITLE = "Sri Lanka Postal Codes: Find the Code of Any Town";
+const DESCRIPTION = `Postal codes (zip codes) for ${postalTowns.length.toLocaleString("en-US")} towns in all 25 districts of Sri Lanka, including Colombo 1 to 15, Kandy and Galle. Pick a district.`;
 
 export const metadata: Metadata = withSocial({ title: TITLE, description: DESCRIPTION, alternates: { canonical: PATH } }, { path: PATH });
 

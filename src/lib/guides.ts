@@ -23,7 +23,7 @@ export const guides: Record<string, Guide> = {
     path: "/guides/foreigners-buying-property",
     breadcrumbs: [{ label: "Home", href: "/" }, { label: "Guides", href: "/guides" }, { label: "Foreigners Buying Property" }],
     metaTitle: "Can Foreigners Buy Property in Sri Lanka?",
-    metaDescription: "Can foreigners buy property in Sri Lanka? Land cannot be transferred to a foreigner, but a condominium unit paid from abroad, a 99-year lease, a family gift or dual citizenship can work.",
+    metaDescription: "Can foreigners buy property in Sri Lanka? Not land by transfer, but a condo paid from abroad, a 99-year lease, a gift or dual citizenship can work.",
     h1: "Can Foreigners Buy Property in Sri Lanka?",
     intro: "Partly. Under the Land (Restrictions on Alienation) Act, No. 38 of 2014, land cannot be transferred to a foreigner, and a transfer that breaks the Act is void. The Act lists exemptions, and four of them matter to a foreign buyer: a condominium unit paid for from abroad, a lease of up to 99 years, land received from a relative, and dual citizenship. This guide explains each one in plain words. It is general information, not legal advice, so have your own attorney-at-law confirm the current position before you pay.",
     sections: [

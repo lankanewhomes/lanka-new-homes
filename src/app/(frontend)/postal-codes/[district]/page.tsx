@@ -5,7 +5,7 @@ import { formatCodes, getPostalDistrict, postalDistrictPath, postalDistricts, po
 import { getDistrictListings, getTownListingCounts, describeCount, type TownCount, type TownListings } from "@/lib/postal-listings";
 import { PostalQuickjump } from "@/components/marketplace/postal-quickjump";
 import { PostalListingSections } from "@/components/marketplace/postal-listing-sections";
-import { buildBreadcrumbJsonLd, jsonLdScriptProps, withSocial } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, clipDescription, jsonLdScriptProps, withSocial } from "@/lib/seo";
 
 // Every town's postal code in one district (2026-11-24). Static data, see src/lib/postal-codes.ts.
 type Props = { params: Promise<{ district: string }> };
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = postalDistrictPath(district.slug);
   const main = district.towns.find((town) => town.slug === district.slug);
   return withSocial({
-    title: `${district.name} Postal Codes: All ${district.towns.length} Towns in ${district.name} District`,
-    description: `Postal codes (zip codes) of all ${district.towns.length} towns in ${district.name} district, ${district.province} Province, Sri Lanka${main ? `. The postal code of ${main.name} town is ${formatCodes(main)}` : ""}. Towns with homes or land for sale are listed first, then the rest A to Z.`,
+    title: `${district.name} Postal Codes: All ${district.towns.length} Towns`,
+    description: clipDescription(`Postal codes (zip codes) of all ${district.towns.length} towns in ${district.name} district, ${district.province} Province${main ? `. ${main.name} town: ${formatCodes(main)}` : ""}. Towns with homes or land for sale come first.`),
     alternates: { canonical: path },
   }, { path });
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { withSocial } from "@/lib/seo";
+import { clipDescription, withSocial } from "@/lib/seo";
 
 export type BlogExample = { name: string; href: string; src: string; alt: string; note: string };
 
@@ -216,7 +216,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "what-buyers-actually-look-for-in-a-new-home-in-sri-lanka": {
     slug: "what-buyers-actually-look-for-in-a-new-home-in-sri-lanka",
     path: "/blog/what-buyers-actually-look-for-in-a-new-home-in-sri-lanka",
-    metaTitle: "What to Check Before Buying a New Home in Sri Lanka",
+    metaTitle: "What to Check Before Buying a Home in Sri Lanka",
     metaDescription:
       "Five things to check before you choose a new home in Sri Lanka: the real commute, the floor plan, how far construction is, the full payment plan and whether the developer replies.",
     title: "What Buyers Should Check Before Choosing a New Home in Sri Lanka",
@@ -618,7 +618,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "land-apartment-or-house-in-sri-lanka": {
     slug: "land-apartment-or-house-in-sri-lanka",
     path: "/blog/land-apartment-or-house-in-sri-lanka",
-    metaTitle: "Land, Apartment or House in Sri Lanka: Which to Buy?",
+    metaTitle: "Land, Apartment or House in Sri Lanka: Which?",
     metaDescription:
       "Choosing between land, an apartment and a house in Sri Lanka? Compare cost, control, upkeep, risk and what you can do with each, with a short checklist for your budget.",
     title: "Land, Apartment or House in Sri Lanka: Which Should You Buy?",
@@ -717,7 +717,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "sri-lanka-dual-citizenship-new-rules-2026": {
     slug: "sri-lanka-dual-citizenship-new-rules-2026",
     path: "/blog/sri-lanka-dual-citizenship-new-rules-2026",
-    metaTitle: "Sri Lanka Dual Citizenship: How to Apply, Cost, 2026 Rules",
+    metaTitle: "Sri Lanka Dual Citizenship: Apply, Cost, 2026",
     metaDescription:
       "Sri Lanka dual citizenship in 2026: online applications from 29 October, the new age limit for children, the fees, the seven ways to qualify and what it means for home buyers.",
     title: "Sri Lanka Dual Citizenship: How to Apply, Cost and the 2026 Rules",
@@ -813,7 +813,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "moving-back-to-sri-lanka-after-years-abroad": {
     slug: "moving-back-to-sri-lanka-after-years-abroad",
     path: "/blog/moving-back-to-sri-lanka-after-years-abroad",
-    metaTitle: "Moving Back to Sri Lanka: What to Know Before You Buy",
+    metaTitle: "Moving Back to Sri Lanka: What to Know First",
     metaDescription:
       "Moving back to Sri Lanka after years abroad? Citizenship, tax, bank accounts, where to live, title checks and how to buy a home or land safely.",
     title: "Moving Back to Sri Lanka After Years Abroad: What to Know Before You Buy",
@@ -995,7 +995,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "retiring-in-sri-lanka-guide-for-sri-lankans-abroad": {
     slug: "retiring-in-sri-lanka-guide-for-sri-lankans-abroad",
     path: "/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad",
-    metaTitle: "Retiring in Sri Lanka: A Guide for Sri Lankans Abroad",
+    metaTitle: "Retiring in Sri Lanka: A Guide for Sri Lankans",
     metaDescription:
       "Retiring in Sri Lanka after living abroad? Citizenship, visas for family, healthcare, money, where to live and what to check in a retirement home.",
     title: "Retiring in Sri Lanka: A Complete Guide for Sri Lankans Living Abroad",
@@ -1149,7 +1149,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "best-places-to-buy-a-holiday-home-in-sri-lanka": {
     slug: "best-places-to-buy-a-holiday-home-in-sri-lanka",
     path: "/blog/best-places-to-buy-a-holiday-home-in-sri-lanka",
-    metaTitle: "Holiday Home in Sri Lanka: Beach, Hills or Hometown?",
+    metaTitle: "Holiday Home in Sri Lanka: Beach, Hills or Town?",
     metaDescription:
       "Buying a holiday home in Sri Lanka? Compare beach, hill country and hometown: travel time, rain, building rules, renting it out and what to check before you pay.",
     title: "Beach, Hills or Hometown? Best Places in Sri Lanka to Buy a Holiday Home",
@@ -1649,7 +1649,7 @@ export const blogPosts: Record<string, BlogPost> = {
   "mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka": {
     slug: "mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka",
     path: "/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka",
-    metaTitle: "10 Mistakes Sri Lankans Abroad Make Buying Property",
+    metaTitle: "10 Property Buying Mistakes by Sri Lankans Abroad",
     metaDescription:
       "Buying a home in Sri Lanka from abroad? Ten mistakes to avoid: land and your passport, the seller's lawyer, renders, power of attorney, payments, approvals and tax.",
     title: "10 Mistakes Sri Lankans Abroad Make When Buying Property Back Home",
@@ -1788,7 +1788,7 @@ export function buildBlogMetadata(post: BlogPost): Metadata {
   return withSocial(
     {
       title: post.metaTitle,
-      description: post.metaDescription,
+      description: clipDescription(post.metaDescription), // about 155 characters (site audit 2026-12-15)
       alternates: { canonical: post.path },
       ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     },

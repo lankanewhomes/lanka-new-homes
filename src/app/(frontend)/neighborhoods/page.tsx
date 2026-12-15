@@ -13,7 +13,7 @@ export const revalidate = 60;
 
 const PATH = "/neighborhoods";
 const TITLE = "Houses, Land & New Homes by Area in Sri Lanka";
-const DESCRIPTION = "Find houses, land and new homes for sale by area in Sri Lanka: Colombo 1 to 15, Maharagama, Nugegoda, Kandy, Galle and more, with the live number of listings in each.";
+const DESCRIPTION = "Find houses, land and new homes for sale by area in Sri Lanka: Colombo 1 to 15, Nugegoda, Kandy, Galle and more, with the live number of listings.";
 
 export const metadata: Metadata = withSocial({ title: TITLE, description: DESCRIPTION, alternates: { canonical: PATH } }, { path: PATH });
 
