@@ -18,6 +18,7 @@ export const SOCIAL_KINDS = [
   { label: 'Photo post', value: 'photo' },
   { label: 'Video', value: 'video' },
   { label: 'Story', value: 'story' },
+  { label: 'Article link', value: 'article' },
 ] as const
 export const SOCIAL_SOURCES = [
   { label: 'Published from LankaNewHomes', value: 'published_by_us' },
@@ -58,6 +59,8 @@ export const SocialPosts: CollectionConfig = {
     // Where on the platform: empty = the Page / account feed itself; set = a group the post went to (owner 2026-12-15).
     { name: 'groupName', type: 'text', index: true, admin: { description: 'Name of the Facebook group the post went to. Leave empty for posts on the Page or account itself.' } },
     { name: 'groupUrl', type: 'text', admin: { description: 'Link to that group.' } },
+    // Set when the post shares a blog article (kind 'article'); the card on /dashboard/social links to /blog/<slug>.
+    { name: 'blogSlug', type: 'text', index: true, admin: { description: 'The blog article this post shares (the slug after /blog/).' } },
     { name: 'mediaUrl', type: 'text' },
     { name: 'thumbnailUrl', type: 'text' },
     { name: 'likes', type: 'number' },

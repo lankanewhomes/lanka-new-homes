@@ -7600,7 +7600,7 @@ export interface SocialPost {
    */
   removedAt?: string | null;
   platform: 'facebook' | 'instagram' | 'tiktok' | 'linkedin';
-  kind: 'carousel' | 'reel' | 'photo' | 'video' | 'story';
+  kind: 'carousel' | 'reel' | 'photo' | 'video' | 'story' | 'article';
   status: 'published' | 'processing' | 'failed' | 'dry_run' | 'scheduled';
   /**
    * Post / video / media id on Meta.
@@ -7619,6 +7619,10 @@ export interface SocialPost {
    * Link to that group.
    */
   groupUrl?: string | null;
+  /**
+   * The blog article this post shares (the slug after /blog/).
+   */
+  blogSlug?: string | null;
   mediaUrl?: string | null;
   thumbnailUrl?: string | null;
   likes?: number | null;
@@ -9965,6 +9969,7 @@ export interface SocialPostsSelect<T extends boolean = true> {
   matchedBy?: T;
   groupName?: T;
   groupUrl?: T;
+  blogSlug?: T;
   mediaUrl?: T;
   thumbnailUrl?: T;
   likes?: T;
