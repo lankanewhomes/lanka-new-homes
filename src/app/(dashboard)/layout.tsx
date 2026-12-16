@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { archivoSite } from "@/lib/local-fonts";
+import { archivoSite } from "@/lib/site-font";
 import "./dashboard/_components/dashboard.css";
 
 // Its own root layout (like (payload) and (sample)): the dashboard design preview shares nothing with the public site's header,

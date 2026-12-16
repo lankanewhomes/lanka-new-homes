@@ -3068,3 +3068,11 @@ Left rail background: neutral grey `#f5f5f4`, border and divider `#d8d8d8`, hove
 `SeoLinkButtons` (`seo-about-block.tsx`; headings "Browse more", "More like {project}", "Keep exploring") is one gray `#f1f0ec` box with a 24px weight-400 heading and the links as white tiles (`.seo-link-tile`: label 15px / 600 plus an `ArrowUpRight` icon on the right, 56px tall, `#e4e0d6` border, ink border and a small arrow nudge on hover), in a grid of 300px-minimum columns (one column on phones). It replaces the old row of outlined buttons. The 404 page still uses the old `.seo-link-button` style.
 
 Homepage hero text (owner, 2026-12-15: "no bold for hero home page texts"): heading, line under it, search box, region picker and the quick-link chips are all weight 400 (they were 500). Override at the end of `globals.css` under `.luxury-hero-two-panel`.
+
+## Page speed rules (2026-12-15)
+
+- The site font (Archivo) is imported from `src/lib/site-font.ts` only. Never import `src/lib/local-fonts.ts` (sample-theme fonts) from the
+  main or dashboard layout or any shared component: it makes every page preload all its font files ahead of the hero photo.
+- The homepage hero's first slide uses `preload` + `fetchPriority="high"`; other slides stay lazy.
+- Give `next/image` a `sizes` that matches the real column width (e.g. city tiles: `(max-width: 760px) 50vw, 25vw`), not `100vw` by habit.
+- A photo with its name written on top of it (city tiles) gets `alt=""` so screen readers do not read the name twice.

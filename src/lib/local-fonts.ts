@@ -4,16 +4,7 @@ import localFont from "next/font/local";
 // next/font/google fetch failed intermittently ("Cannot read properties of null (reading '1')") on GitHub CI and always on
 // Cloudflare builds (2026-10-07). Latin subset only, same weights/styles as before.
 
-export const archivoSite = localFont({
-  src: [
-    { path: "../fonts/archivo-normal-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/archivo-normal-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/archivo-normal-600.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/archivo-normal-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-avenir-trial",
-  display: "swap",
-});
+// The site font (archivoSite) lives in site-font.ts so the main layouts do not pull in the sample-theme fonts below.
 
 export const cormorantSample = localFont({
   src: [

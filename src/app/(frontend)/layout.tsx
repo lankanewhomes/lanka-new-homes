@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { archivoSite as bodyFont } from "@/lib/local-fonts";
+import { archivoSite as bodyFont } from "@/lib/site-font";
 import { DeferredGoogleTags } from "@/components/analytics/deferred-google-tags";
 import { DeferredClarity } from "@/components/analytics/deferred-clarity";
 import { DeferredMetaPixel } from "@/components/analytics/deferred-meta-pixel";
