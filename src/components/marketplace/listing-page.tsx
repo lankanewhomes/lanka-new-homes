@@ -661,12 +661,22 @@ export function ListingPageBody({
     // weighted by final_score so stronger listings still tend to come earlier but no single project always leads. The tier
     // partition above is untouched. rotationSalt is 0 on the server render (stable order for the first paint and for crawlers)
     // and a fresh random number once the page has mounted, so the visitor sees a different order each time.
+    // Sold-out listings stay published (own page, developer profile, direct links) but are kept out of the way here (owner 2026-12-16:
+    // "keep it published, try not to show it all the time ... show it once in a while"): they are ranked as Free whatever their plan,
+    // score as if they had no points, and their random key is cut to a quarter, so on most visits they land near the end and now and then
+    // one slips higher. Stable first paint (salt 0): by score, so after the live ones of the same tier.
     if (sortBy === "featured") {
-      const rotationKey = (project: Project) => rotationUnit(`${project.slug}:${rotationSalt}`) ** (1 / (1 + Math.max(0, project.finalScore ?? 0) / 25));
+      const soldOut = (project: Project) => String(project.status) === "Sold Out";
+      const tierOf = (project: Project) => (soldOut(project) ? planRotationWeight(null) : planRotationWeight(project.package));
+      const scoreOf = (project: Project) => (soldOut(project) ? 0 : Math.max(0, project.finalScore ?? 0));
+      const rotationKey = (project: Project) => {
+        const score = scoreOf(project);
+        return rotationUnit(`${project.slug}:${rotationSalt}`) ** (1 / (1 + score / 25)) * (soldOut(project) ? 0.25 : 1);
+      };
       list.sort((a, b) => {
-        const tierDiff = planRotationWeight(b.package) - planRotationWeight(a.package);
+        const tierDiff = tierOf(b) - tierOf(a);
         if (tierDiff !== 0) return tierDiff;
-        if (rotationSalt === 0) return (b.finalScore ?? 0) - (a.finalScore ?? 0);
+        if (rotationSalt === 0) return scoreOf(b) - scoreOf(a);
         return rotationKey(b) - rotationKey(a);
       });
     }
