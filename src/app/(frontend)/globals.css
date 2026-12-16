@@ -21340,36 +21340,34 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 @media (max-width: 640px) { .pg-tiles { grid-template-columns: 1fr 1fr; } .pg-range-col { display: none; } .pg-table { min-width: 0; } }
 .pg-page .new-listings-section .pg-table-card { background: #fff; padding: 8px 20px 20px; overflow-x: auto; }
 
-/* Price by area (redesigned 2026-12-16, owner): one white board, one row per area. Each row: area + project count, a price bar on one shared
-   scale (lowest to highest starting price, tick = typical start), then the From price and the typical start. Lowest first. */
-.pg-ab { background: #fff; border: 1px solid rgba(0,0,0,.08); padding: 6px 24px 8px; }
-.pg-ab-head, .pg-ab-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(220px, 2.6fr) 120px 120px; gap: 24px; align-items: center; }
-.pg-ab-head { padding: 14px 0 10px; border-bottom: 1px solid #1f1f1f; font-size: 13px; color: #5b6659; }
-.pg-ab-head > span:nth-child(3), .pg-ab-head > span:nth-child(4) { text-align: right; }
-.pg-ab-head-scale { display: flex; justify-content: space-between; }
-.pg-ab-head-scale em { font-style: normal; }
-.pg-ab-list { list-style: none; margin: 0; padding: 0; }
-.pg-ab-row { padding: 16px 0; border-bottom: 1px solid #ececec; }
-.pg-ab-row:last-child { border-bottom: 0; }
-.pg-ab-name h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: #1f1f1f; }
-.pg-ab-name span { display: block; margin-top: 2px; font-size: 13px; color: #5b6659; }
-.pg-ab-track { position: relative; display: block; height: 10px; background: #f1f0ec; }
-.pg-ab-range { position: absolute; top: 0; bottom: 0; background: #2e7d4f; }
-.pg-ab-mid { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: #1f1f1f; }
-.pg-ab-range-text { display: block; margin-top: 8px; font-size: 13px; color: #5b6659; }
-.pg-ab-from, .pg-ab-typical { margin: 0; text-align: right; font-size: 20px; line-height: 1.2; color: #1f1f1f; font-weight: 400; }
-.pg-ab-typical { font-size: 15px; color: #5b6659; }
-.pg-ab-from span, .pg-ab-typical span { display: none; }
-@media (max-width: 900px) {
-  .pg-ab { padding: 4px 16px 6px; }
-  .pg-ab-head { display: none; }
-  .pg-ab-row { grid-template-columns: 1fr auto; grid-template-areas: "name from" "chart chart" "typical typical"; gap: 10px 16px; padding: 16px 0; }
-  .pg-ab-name { grid-area: name; }
-  .pg-ab-from { grid-area: from; }
-  .pg-ab-chart { grid-area: chart; }
-  .pg-ab-typical { grid-area: typical; text-align: left; font-size: 13px; }
-  .pg-ab-typical span { display: inline; }
-  .pg-ab-typical span::after { content: ": "; }
+/* Price by area (staircase chart, 2026-12-16, owner; brand colours: Ink #1C1C20, Orange #F47B36, Stone #F1F0EC, white, hairline #E4E0D6, muted #6B6355;
+   square corners, regular weight). White board on the tinted section, one column per area from cheapest to dearest "From" price; the picked area's
+   numbers show in a Stone strip underneath. On a phone the chart scrolls sideways. */
+.pg-st { background: #fff; border: 1px solid #e4e0d6; padding: 32px 32px 28px; }
+.pg-st-scroll { overflow-x: auto; padding-bottom: 8px; }
+.pg-st-chart { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; min-width: 860px; align-items: stretch; }
+.pg-st-col { flex: 1 1 0; min-width: 0; display: flex; }
+.pg-st-btn { flex: 1; display: grid; grid-template-rows: 250px auto auto; align-items: end; justify-items: stretch; padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; text-align: center; color: #1c1c20; }
+.pg-st-plot { position: relative; display: block; height: 250px; border-bottom: 1px solid #1c1c20; }
+.pg-st-price { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * 216px + 8px); font-size: 14px; line-height: 1.2; color: #1c1c20; }
+.pg-st-bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--h) * 216px); background: #e4e0d6; transition: background .15s ease; }
+.pg-st-btn:hover .pg-st-bar { background: #f99958; }
+.pg-st-btn.is-active .pg-st-bar { background: #f47b36; }
+.pg-st-btn.is-active .pg-st-price { font-weight: 600; }
+.pg-st-name { display: block; margin-top: 12px; font-size: 14px; line-height: 1.3; min-height: 2.6em; }
+.pg-st-count { display: block; margin-top: 2px; font-size: 13px; color: #6b6355; }
+.pg-st-btn:focus-visible { outline: 2px solid #1c1c20; outline-offset: 2px; }
+.pg-st-detail { margin-top: 24px; padding: 24px 28px; background: #f1f0ec; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.pg-st-detail[hidden] { display: none; }
+.pg-st-detail-title h3 { margin: 0; font-size: 24px; font-weight: 400; line-height: 1.2; color: #1c1c20; }
+.pg-st-detail-title span { display: block; margin-top: 4px; font-size: 14px; color: #6b6355; }
+.pg-st-stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
+.pg-st-stats dt { font-size: 13px; color: #6b6355; }
+.pg-st-stats dd { margin: 2px 0 0; font-size: 20px; font-weight: 400; color: #1c1c20; }
+@media (max-width: 640px) {
+  .pg-st { padding: 20px 16px 16px; }
+  .pg-st-detail { padding: 18px 16px; }
+  .pg-st-detail-title h3 { font-size: 22px; }
 }
 
 /* Owner, 2026-11-19: on a phone the form must fill the REAL visible screen (dvh follows the browser bar hiding; svh left a gap at the bottom where the

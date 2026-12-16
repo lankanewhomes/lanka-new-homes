@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, jsonLdScriptProps } from "@/lib/seo";
 import { compactLkr } from "@/lib/format";
+import { PriceStairs } from "@/components/marketplace/price-stairs";
 import { ListingGridCard } from "@/components/marketplace/listing-page";
 import { slimForHome } from "@/lib/home-slim";
 import type { Guide } from "@/lib/guides";
@@ -45,7 +46,6 @@ export function PriceGuidePage({
   const areaRows = [...areas.entries()]
     .map(([name, list]) => ({ name, count: list.length, low: list[0].startingPriceLkr, high: list[list.length - 1].startingPriceLkr, mid: median(list.map((p) => p.startingPriceLkr)) }))
     .sort((a, b) => a.low - b.low);
-  const maxHigh = Math.max(...areaRows.map((r) => r.high), 1);
   const ready = priced.filter((p) => String(p.status) === "Completed").length;
 
   const tiles = priced.length
@@ -95,37 +95,7 @@ export function PriceGuidePage({
           <p className="featured-listings-subhead">Starting prices of the projects in each {areaNoun}, lowest first.</p>
         </div>
         <div className="featured-listings-shell">
-          <div className="pg-ab">
-            <div className="pg-ab-head" aria-hidden="true">
-              <span>{areaNoun.charAt(0).toUpperCase() + areaNoun.slice(1)}</span>
-              <span className="pg-ab-head-scale"><em>Rs. 0</em><em>{compactLkr(maxHigh)}</em></span>
-              <span>From</span>
-              <span>Typical start</span>
-            </div>
-            <ul className="pg-ab-list">
-              {areaRows.map((row) => {
-                const left = (row.low / maxHigh) * 100;
-                const width = Math.max(((row.high - row.low) / maxHigh) * 100, 1.2);
-                return (
-                  <li key={row.name} className="pg-ab-row">
-                    <div className="pg-ab-name">
-                      <h3>{row.name}</h3>
-                      <span>{row.count} {row.count === 1 ? "project" : "projects"}</span>
-                    </div>
-                    <div className="pg-ab-chart">
-                      <span className="pg-ab-track" aria-hidden="true">
-                        <span className="pg-ab-range" style={{ left: `${left}%`, width: `${width}%` }} />
-                        <span className="pg-ab-mid" style={{ left: `${(row.mid / maxHigh) * 100}%` }} />
-                      </span>
-                      <span className="pg-ab-range-text">{row.low === row.high ? `Single price: ${compactLkr(row.low)}` : `Range ${compactLkr(row.low)} to ${compactLkr(row.high)}`}</span>
-                    </div>
-                    <p className="pg-ab-from"><span>From</span>{compactLkr(row.low)}</p>
-                    <p className="pg-ab-typical"><span>Typical start</span>{compactLkr(row.mid)}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <PriceStairs rows={areaRows} areaNoun={areaNoun} />
           <p className="pg-note">&quot;Typical start&quot; is the middle starting price of the projects in that {areaNoun}. Every figure is the price of the smallest unit a developer advertises, not the price of every unit.</p>
         </div>
       </section>
