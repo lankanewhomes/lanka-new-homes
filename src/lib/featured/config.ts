@@ -22,6 +22,7 @@ export const TIERS: Record<
       "Premium map pin (bigger, branded, always visible)",
       "Spot in Similar and Nearby projects",
       "Spot on the thank-you page after an enquiry",
+      "Your listing on our Facebook page cover", // owner, 2026-12-16: "facebook cover will also have your listing also"
       "Monthly performance report",
     ],
   },
