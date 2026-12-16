@@ -27,7 +27,7 @@ const COMPARE_ROWS = ([
   ...(Object.entries(PLACEMENT_MIN_TIER) as [Placement, FeaturedTier][])
     .sort((a, b) => TIER_RANK[a[1]] - TIER_RANK[b[1]])
     .map(([placement, min]) => ({ label: COMPARE_LABEL[placement] ?? PLACEMENT_LABEL[placement], min })),
-  { label: "Your listing on our Facebook page cover", min: "featured" },
+  { label: "Your listing on our Facebook page cover", min: "elite" },
   { label: "Monthly performance report", min: "featured" },
   { label: "Developer logo and video on your cards", min: "premium" },
   { label: "First in every rotation", min: "elite" },

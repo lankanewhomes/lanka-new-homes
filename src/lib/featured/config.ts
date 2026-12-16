@@ -22,7 +22,6 @@ export const TIERS: Record<
       "Premium map pin (bigger, branded, always visible)",
       "Spot in Similar and Nearby projects",
       "Spot on the thank-you page after an enquiry",
-      "Your listing on our Facebook page cover", // owner, 2026-12-16: "facebook cover will also have your listing also"
       "Monthly performance report",
     ],
   },
@@ -58,6 +57,7 @@ export const TIERS: Record<
       "Your social media icons (Facebook, Instagram, TikTok, YouTube) on your listings and profile", // owner, 2026-12-09: Elite only; everyone else gets the WhatsApp and Request info buttons
       "Competitor-free project pages (no other developer's featured projects on yours)",
       "1 newsletter feature + 2 social posts a month",
+      "Your listing on our Facebook page cover", // owner, 2026-12-16: "only on elite"
     ],
   },
 };
