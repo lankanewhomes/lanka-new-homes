@@ -21340,20 +21340,37 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 @media (max-width: 640px) { .pg-tiles { grid-template-columns: 1fr 1fr; } .pg-range-col { display: none; } .pg-table { min-width: 0; } }
 .pg-page .new-listings-section .pg-table-card { background: #fff; padding: 8px 20px 20px; overflow-x: auto; }
 
-/* Price by area: cards instead of a table (owner, 2026-11-20) */
-.pg-area-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-@media (max-width: 900px) { .pg-area-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .pg-area-grid { grid-template-columns: 1fr; gap: 12px; } }
-.pg-area-card { background: #fff; border: 1px solid rgba(0,0,0,.08); padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.pg-area-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.pg-area-top h3 { margin: 0; font-size: 17px; font-weight: 700; color: #1f2a1f; }
-.pg-area-count { font-size: 12px; color: #5b6659; white-space: nowrap; }
-.pg-area-from { margin: 4px 0 0; font-size: clamp(24px, 3vw, 30px); font-weight: 700; color: #1f2a1f; display: flex; flex-direction: column-reverse; line-height: 1.1; }
-.pg-area-from span { font-size: 12px; font-weight: 400; color: #5b6659; text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
-.pg-area-card .pg-bar { margin: 6px 0 0; }
-.pg-area-card .pg-range-text { margin: 0; }
-.pg-area-typical { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.08); font-size: 13px; color: #5b6659; }
-.pg-area-typical strong { color: #1f2a1f; font-weight: 600; }
+/* Price by area (redesigned 2026-12-16, owner): one white board, one row per area. Each row: area + project count, a price bar on one shared
+   scale (lowest to highest starting price, tick = typical start), then the From price and the typical start. Lowest first. */
+.pg-ab { background: #fff; border: 1px solid rgba(0,0,0,.08); padding: 6px 24px 8px; }
+.pg-ab-head, .pg-ab-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(220px, 2.6fr) 120px 120px; gap: 24px; align-items: center; }
+.pg-ab-head { padding: 14px 0 10px; border-bottom: 1px solid #1f1f1f; font-size: 13px; color: #5b6659; }
+.pg-ab-head > span:nth-child(3), .pg-ab-head > span:nth-child(4) { text-align: right; }
+.pg-ab-head-scale { display: flex; justify-content: space-between; }
+.pg-ab-head-scale em { font-style: normal; }
+.pg-ab-list { list-style: none; margin: 0; padding: 0; }
+.pg-ab-row { padding: 16px 0; border-bottom: 1px solid #ececec; }
+.pg-ab-row:last-child { border-bottom: 0; }
+.pg-ab-name h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: #1f1f1f; }
+.pg-ab-name span { display: block; margin-top: 2px; font-size: 13px; color: #5b6659; }
+.pg-ab-track { position: relative; display: block; height: 10px; background: #f1f0ec; }
+.pg-ab-range { position: absolute; top: 0; bottom: 0; background: #2e7d4f; }
+.pg-ab-mid { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: #1f1f1f; }
+.pg-ab-range-text { display: block; margin-top: 8px; font-size: 13px; color: #5b6659; }
+.pg-ab-from, .pg-ab-typical { margin: 0; text-align: right; font-size: 20px; line-height: 1.2; color: #1f1f1f; font-weight: 400; }
+.pg-ab-typical { font-size: 15px; color: #5b6659; }
+.pg-ab-from span, .pg-ab-typical span { display: none; }
+@media (max-width: 900px) {
+  .pg-ab { padding: 4px 16px 6px; }
+  .pg-ab-head { display: none; }
+  .pg-ab-row { grid-template-columns: 1fr auto; grid-template-areas: "name from" "chart chart" "typical typical"; gap: 10px 16px; padding: 16px 0; }
+  .pg-ab-name { grid-area: name; }
+  .pg-ab-from { grid-area: from; }
+  .pg-ab-chart { grid-area: chart; }
+  .pg-ab-typical { grid-area: typical; text-align: left; font-size: 13px; }
+  .pg-ab-typical span { display: inline; }
+  .pg-ab-typical span::after { content: ": "; }
+}
 
 /* Owner, 2026-11-19: on a phone the form must fill the REAL visible screen (dvh follows the browser bar hiding; svh left a gap at the bottom where the
    floating bar showed through) and fit without scrolling. Everything below is tighter so email, name, phone, message, tick box and Submit

@@ -3076,3 +3076,7 @@ Homepage hero text (owner, 2026-12-15: "no bold for hero home page texts"): head
 - The homepage hero's first slide uses `preload` + `fetchPriority="high"`; other slides stay lazy.
 - Give `next/image` a `sizes` that matches the real column width (e.g. city tiles: `(max-width: 760px) 50vw, 25vw`), not `100vw` by habit.
 - A photo with its name written on top of it (city tiles) gets `alt=""` so screen readers do not read the name twice.
+
+## Price guide "Price by area" (2026-12-16, owner: "lets redesign this section")
+
+`PriceGuidePage` (`price-guide-page.tsx`, used by the apartment-prices-in-colombo style guides): the ten area cards became one white board with one row per area, lowest first. Columns: area name and project count; a bar on one shared scale (Rs. 0 to the highest price on the page, green bar = lowest to highest starting price, black tick = typical start, a single price shows as a thin bar), the range text, then "From" (20px) and "Typical start" (15px, muted) right-aligned. Under 900px each row stacks: name and From on one line, bar below, "Typical start: Rs. X" under it. Classes `.pg-ab-*` in `globals.css`. Values are unchanged (same live-listing numbers, same note under the board).
