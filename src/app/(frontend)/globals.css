@@ -22212,3 +22212,11 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
   .seo-link-buttons-heading { font-size: 22px; }
   .seo-link-buttons ul { grid-template-columns: 1fr; }
 }
+
+/* Homepage hero text is regular weight, nothing bold or medium (owner, 2026-12-15: "no bold for hero home page texts"). */
+.luxury-hero-two-panel .luxury-hero-two-subheading,
+.luxury-hero-two-panel .luxury-hero-two-top-search input,
+.luxury-hero-two-panel .luxury-hero-two-top-search .hero-region-picker,
+.luxury-hero-two-panel .luxury-hero-two-top-search .hero-region-picker *,
+.luxury-hero-two-panel .hero-quick-links,
+.luxury-hero-two-panel .hero-quick-links * { font-weight: 400; }

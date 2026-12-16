@@ -3066,3 +3066,5 @@ Left rail background: neutral grey `#f5f5f4`, border and divider `#d8d8d8`, hove
 ## "Browse more" link section (2026-12-15, owner: "redesign this section Browse more")
 
 `SeoLinkButtons` (`seo-about-block.tsx`; headings "Browse more", "More like {project}", "Keep exploring") is one gray `#f1f0ec` box with a 24px weight-400 heading and the links as white tiles (`.seo-link-tile`: label 15px / 600 plus an `ArrowUpRight` icon on the right, 56px tall, `#e4e0d6` border, ink border and a small arrow nudge on hover), in a grid of 300px-minimum columns (one column on phones). It replaces the old row of outlined buttons. The 404 page still uses the old `.seo-link-button` style.
+
+Homepage hero text (owner, 2026-12-15: "no bold for hero home page texts"): heading, line under it, search box, region picker and the quick-link chips are all weight 400 (they were 500). Override at the end of `globals.css` under `.luxury-hero-two-panel`.
