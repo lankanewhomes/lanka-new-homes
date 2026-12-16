@@ -43,6 +43,8 @@ export type BlogPost = {
   /** Closing call-to-action box; the default (web-design service) is used when omitted. */
   cta?: { heading: string; body: string; links: { label: string; href: string }[]; /** Up to three short steps shown as cards beside the text. */ steps?: string[] };
   heroImage: string;
+  /** Link-preview cover (1200x630, black look with the title) shown when the post is shared; falls back to heroImage. */
+  previewImage?: string;
   /** Describes the hero photo for search and screen readers; empty = decorative. */
   heroImageAlt?: string;
   /** ISO date of the last meaningful edit (structured data dateModified). */
@@ -57,7 +59,6 @@ export type BlogPost = {
 // route reads it, rather than a bespoke page per post. Only one post exists
 // today; this is still worth the small amount of structure since a blog is
 // meant to accumulate posts over time, unlike a one-off guide.
-const unsplash = (id: string, width: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=${width}`;
 
 export const blogPosts: Record<string, BlogPost> = {
   "7-ways-to-make-your-project-website-sell-more-units": {
@@ -75,6 +76,7 @@ export const blogPosts: Record<string, BlogPost> = {
     updatedDate: "2026-10-24",
     readMinutes: 4,
     heroImage: "https://media.lankanewhomes.com/projects/crystal-sands-sky-villas/gallery/crystal-sands-sky-villas_building-exterior.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/7-ways-to-make-your-project-website-sell-more-units/preview.png",
     heroImageAlt: "A new beachfront apartment building in Hikkaduwa, Sri Lanka",
     intro:
       "A listing gets your project found. What happens next, after a Facebook ad click, a signboard QR code or a referral, usually happens on your own website. Seven fixes decide whether that visitor enquires. Counts below are from the 107 projects on LankaNewHomes in October 2026.",
@@ -229,6 +231,7 @@ export const blogPosts: Record<string, BlogPost> = {
     readMinutes: 3,
     featured: true,
     heroImage: "https://media.lankanewhomes.com/projects/crystal-sands-sky-villas/gallery/crystal-sands-sky-villas_suite-living-room-ocean-view.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/what-buyers-actually-look-for-in-a-new-home-in-sri-lanka/preview.png",
     heroImageAlt: "Living room of a new apartment with an ocean view in Hikkaduwa",
     intro:
       "Before you choose a new home in Sri Lanka, check five things: the real commute, the floor plan, how far construction has got, the full payment plan, and whether the developer replies. The counts below come from the 107 projects on LankaNewHomes in October 2026.",
@@ -416,6 +419,7 @@ export const blogPosts: Record<string, BlogPost> = {
     updatedDate: "2026-10-24",
     readMinutes: 3,
     heroImage: "https://media.lankanewhomes.com/lands/isla-hokandara/gallery/isla-hokandara_photo-01.png",
+    previewImage: "https://media.lankanewhomes.com/blog/before-buying-land-in-sri-lanka/preview.png",
     heroImageAlt: "Aerial view of a gated residential plot development with tarred internal roads in Hokandara, Sri Lanka",
     intro:
       "Before you pay for land in Sri Lanka, have an attorney-at-law check the title, read the deed and survey plan, and confirm what you may build. This short guide shows how. It is general guidance, not legal advice.",
@@ -514,6 +518,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-11-02",
     readMinutes: 4,
     heroImage: "https://media.lankanewhomes.com/projects/lakefront-residencies/gallery/lakefront-residencies_exterior-gardens-lake-view.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/questions-to-ask-before-buying-a-home-in-sri-lanka/preview.png",
     heroImageAlt: "A new residential building with gardens near Gregory Lake, Nuwara Eliya",
     intro:
       "Before you pay a deposit on a new home in Sri Lanka, ask the developer five things in writing: when you receive the deed, what you pay and when, how far the build has got, what the finishes are, and what happens if handover is late. These are the worries buyers raise most often when they ask each other for advice online. This is general guidance, not legal advice.",
@@ -629,6 +634,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-11-02",
     readMinutes: 4,
     heroImage: "https://media.lankanewhomes.com/lands/callisto-kadawatha/gallery/callisto-kadawatha_photo-03.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/land-apartment-or-house-in-sri-lanka/preview.png",
     heroImageAlt: "Tarred road and residential plots in a land development in Kadawatha",
     intro:
       "With one budget you can often choose between buying land and building, buying a new apartment, or buying a house. Land gives you the most control and the most work. An apartment gives you a finished home with shared upkeep. A house sits between the two. This guide compares them so you can match the choice to your plans. It is general guidance, not financial or legal advice.",
@@ -728,6 +734,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-11-26",
     readMinutes: 3,
     heroImage: "https://media.lankanewhomes.com/projects/villa-samagi/gallery/villa-samagi_image-01.webp",
+    previewImage: "https://media.lankanewhomes.com/blog/sri-lanka-dual-citizenship-new-rules-2026/preview.png",
     heroImageAlt: "A new villa among palm trees on Sri Lanka's south coast",
     intro:
       "Two things changed in late 2026: you can now apply online, and children must apply before they turn 21. Everything else stays the same. This is general information, not legal advice.",
@@ -824,6 +831,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-02",
     readMinutes: 7,
     heroImage: "https://media.lankanewhomes.com/projects/the-palace-gampaha/gallery/the-palace-gampaha_apartment-blocks-and-pool.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/preview.png",
     heroImageAlt: "Apartment blocks and a swimming pool at a completed home in Gampaha",
     intro:
       "Before you buy a home in Sri Lanka after years abroad, settle three things: your citizenship status, where you will live, and who will check the paperwork. Status comes first, because Sri Lankan law bars land transfers to foreigners but exempts dual citizens. This guide takes the steps in order, from citizenship, tax and bank accounts to choosing an area, checking the title and shipping your belongings. Figures come from Sri Lankan government pages, and listing counts from LankaNewHomes in December 2026. It is general information, not legal advice.",
@@ -1005,6 +1013,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-04",
     readMinutes: 8,
     heroImage: "https://media.lankanewhomes.com/blog/moving-back-to-sri-lanka-after-years-abroad/coast.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/retiring-in-sri-lanka-guide-for-sri-lankans-abroad/preview.png",
     heroImageAlt: "A quiet palm-lined beach on Sri Lanka's south coast near Tangalle, seen from above",
     intro:
       "Before you retire in Sri Lanka, settle four things: your citizenship status, your healthcare, how your income will reach you, and a home that suits you at 70 as well as at 60. Status comes first, because Sri Lankan law bars land transfers to foreigners but exempts dual citizens. This guide takes the four in order, then looks at where to live and what to check in a retirement home. Figures come from Sri Lankan government pages, UNFPA and the WHO, and listing details from LankaNewHomes in December 2026. It is general information, not legal advice.",
@@ -1159,6 +1168,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-05",
     readMinutes: 8,
     heroImage: "https://media.lankanewhomes.com/projects/mira-weligama/gallery/mira-weligama_exterior-aerial-lagoon.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/best-places-to-buy-a-holiday-home-in-sri-lanka/preview.png",
     heroImageAlt: "The developer's image of a beachfront apartment building between a lagoon and the beach on Weligama Bay",
     intro:
       "The best place for a holiday home in Sri Lanka is the one you will reach often, with the people you travel with. For most families abroad that means choosing between three kinds of place: the beach, the hill country or the town your family comes from. Each has its own travel time, weather, building rules and running costs. This guide compares them, then covers renting the home out and the checks to make before you pay. Facts come from Sri Lankan law and official pages, listed under Sources. Listings are as shown on LankaNewHomes on 5 December 2026.",
@@ -1323,6 +1333,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-05",
     readMinutes: 8,
     heroImage: "https://media.lankanewhomes.com/lands/prime-azure-ahangama/gallery/prime-azure-ahangama_photo-01.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/buying-land-in-sri-lanka-with-a-foreign-passport/preview.png",
     heroImageAlt: "A numbered plot marker among rubber trees on a residential land project near Ahangama",
     intro:
       "You cannot buy land in Sri Lanka on a foreign passport alone. The Land (Restrictions on Alienation) Act, No. 38 of 2014 bars the transfer of land to a foreigner, and a transfer that breaks the Act is void. The Act also lists exemptions, and four of them matter to a buyer with a foreign passport: becoming a dual citizen, buying a condominium unit paid for from abroad, taking a lease of up to 99 years, and receiving land from a relative by gift or inheritance. This guide explains each one using the text of the Act (the 2024 consolidated copy). It is general information, not legal advice, and laws change, so have your own attorney-at-law confirm the current position before you pay.",
@@ -1480,6 +1491,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-07",
     readMinutes: 9,
     heroImage: "https://media.lankanewhomes.com/projects/cinnamon-life-apartments/gallery/cinnamon-life-apartments_aerial-exterior.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/buy-property-in-sri-lanka-from-overseas/preview.png",
     heroImageAlt: "The developer's aerial image of the Cinnamon Life complex beside the lake in Colombo, with the Lotus Tower behind",
     intro:
       "You can buy property in Sri Lanka while you live abroad, and many Sri Lankans do. The work is the same as for a buyer on the island, but you do it in a different order: settle what you are allowed to buy, choose a home you can check from a distance, put a trusted attorney-at-law on the job, and pay in a way that leaves a record. This guide gives the seven steps, and the rules for a power of attorney, using the Powers of Attorney Ordinance and the official Registrar General pages listed under Sources. It is general information, not legal advice. Listings are as shown on LankaNewHomes on 7 December 2026.",
@@ -1659,6 +1671,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-11",
     readMinutes: 8,
     heroImage: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-03.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka/preview.png",
     heroImageAlt: "Red and white marker posts on newly cleared plots beside a rubber plantation at a land project near Homagama",
     intro:
       "Buying a home in Sri Lanka while you live abroad goes wrong in a small number of ways, and almost all of them are about order: money sent before the papers are checked, a lawyer the seller chose, a decision made from a render. This article lists ten mistakes, explains why each one hurts and says what to do instead. The rules quoted come from the Land (Restrictions on Alienation) Act, the Powers of Attorney Ordinance and the official Registrar General and Inland Revenue pages listed under Sources. It is general information, not legal advice. Listings are as shown on LankaNewHomes on 11 December 2026.",
@@ -1795,6 +1808,7 @@ export const blogPosts: Record<string, BlogPost> = {
     publishDate: "2026-12-15",
     readMinutes: 7,
     heroImage: "https://media.lankanewhomes.com/projects/greendale-retirement-apartments/gallery/greendale-retirement-apartments_exterior-lawn.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/what-to-look-for-in-a-retirement-home-in-sri-lanka/preview.png",
     heroImageAlt: "The developer's render of the Greendale retirement apartment blocks behind a wide lawn in Athurugiriya",
     intro:
       "A retirement home has to work for the person you will be at 80, not the person you are at 60. That means a safe way in, a bathroom you can use, help that arrives quickly, a plan for power cuts, monthly costs you understand and papers your own attorney has checked. This checklist covers each one. It uses the World Health Organization on falls, the Protection of the Rights of Elders Act and a June 2026 news report on elders' homes, plus the details developers list on LankaNewHomes in December 2026. It is general information, not legal or medical advice.",
@@ -1975,7 +1989,7 @@ export function buildBlogMetadata(post: BlogPost): Metadata {
       alternates: { canonical: post.path },
       ...(post.draft ? { robots: { index: false, follow: false } } : {}),
     },
-    { type: "article", image: post.heroImage, imageAlt: post.metaTitle },
+    { type: "article", image: post.previewImage ?? post.heroImage, imageAlt: post.metaTitle },
   );
 }
 
