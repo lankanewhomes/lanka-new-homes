@@ -21,6 +21,7 @@ const TABS: Tab[] = [
   { key: "facebook", label: "Facebook", where: { platform: { equals: "facebook" } } },
   { key: "tiktok", label: "TikTok", where: { platform: { equals: "tiktok" } } },
   { key: "linkedin", label: "LinkedIn", where: { platform: { equals: "linkedin" } } },
+  { key: "groups", label: "Groups", where: { groupName: { exists: true } } },
   { key: "reels", label: "Reels and videos", where: { kind: { in: ["reel", "video"] } } },
   { key: "stories", label: "Stories", where: { kind: { equals: "story" } } },
   { key: "land", label: "Land", where: { land: { exists: true } } },
@@ -195,6 +196,7 @@ export function SocialPage() {
                   <a href={String(p.permalink || "#")} target="_blank" rel="noopener noreferrer" aria-label="Open the post"><Thumb post={p} /></a>
                   <div className="flex flex-1 flex-col gap-1.5 p-3">
                     <p className="d-label">{(() => { const brand = PLATFORM[String(p.platform)] ?? PLATFORM.facebook; return <><span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: brand.color }}><span aria-hidden="true" className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: brand.color }} />{brand.name}</span> · {when(p.postedAt)}{p.removedAt ? <span className="ml-1.5 border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted">Deleted on {brand.name}</span> : null}</>; })()}</p>
+                    {p.groupName ? <p className="text-xs"><span className="border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted">Group</span>{" "}{p.groupUrl ? <a href={String(p.groupUrl)} target="_blank" rel="noopener noreferrer" className="font-medium underline hover:text-fg">{String(p.groupName)}</a> : <span className="font-medium">{String(p.groupName)}</span>}</p> : null}
                     {p.project ? <Link href={`/dashboard/projects/${idOf(p.project)}`} className="text-sm font-semibold hover:underline">{d.labelOf("projects", idOf(p.project))}</Link> : p.land ? <a href={`/land/${String((p.details as { landSlug?: string } | null)?.landSlug ?? "")}`} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold hover:underline">Land: {String((p.details as { landSlug?: string } | null)?.landSlug ?? "listing")}</a> : (p.details as { listingType?: string } | null)?.listingType === "business" ? <p className="text-sm font-semibold">LankaNewHomes: {String((p.details as { topic?: string } | null)?.topic ?? "business post")}</p> : admin ? <Assign post={p} onDone={() => setReload((n) => n + 1)} /> : null}
                     {p.caption ? <p className="line-clamp-3 text-xs leading-relaxed text-muted">{String(p.caption)}</p> : null}
                     <div className="mt-auto flex items-center gap-3 pt-1.5 text-xs text-muted">

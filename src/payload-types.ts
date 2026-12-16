@@ -7611,6 +7611,14 @@ export interface SocialPost {
    * How the listing was found: link, name or hashtag in the caption.
    */
   matchedBy?: string | null;
+  /**
+   * Name of the Facebook group the post went to. Leave empty for posts on the Page or account itself.
+   */
+  groupName?: string | null;
+  /**
+   * Link to that group.
+   */
+  groupUrl?: string | null;
   mediaUrl?: string | null;
   thumbnailUrl?: string | null;
   likes?: number | null;
@@ -9955,6 +9963,8 @@ export interface SocialPostsSelect<T extends boolean = true> {
   externalId?: T;
   source?: T;
   matchedBy?: T;
+  groupName?: T;
+  groupUrl?: T;
   mediaUrl?: T;
   thumbnailUrl?: T;
   likes?: T;

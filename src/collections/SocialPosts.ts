@@ -55,6 +55,9 @@ export const SocialPosts: CollectionConfig = {
     { name: 'externalId', type: 'text', index: true, admin: { description: 'Post / video / media id on Meta.' } },
     { name: 'source', type: 'select', options: [...SOCIAL_SOURCES], defaultValue: 'published_by_us', index: true },
     { name: 'matchedBy', type: 'text', admin: { description: 'How the listing was found: link, name or hashtag in the caption.' } },
+    // Where on the platform: empty = the Page / account feed itself; set = a group the post went to (owner 2026-12-15).
+    { name: 'groupName', type: 'text', index: true, admin: { description: 'Name of the Facebook group the post went to. Leave empty for posts on the Page or account itself.' } },
+    { name: 'groupUrl', type: 'text', admin: { description: 'Link to that group.' } },
     { name: 'mediaUrl', type: 'text' },
     { name: 'thumbnailUrl', type: 'text' },
     { name: 'likes', type: 'number' },
