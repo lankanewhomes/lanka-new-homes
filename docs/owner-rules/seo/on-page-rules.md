@@ -17,3 +17,5 @@
 | Numbers | Only published figures; never invent a market price (e.g. 1-acre land page uses published per-perch prices only) |
 | Share tags | Use `withSocial` / `socialMetadata` in `src/lib/seo.ts`; never hand-write a partial `openGraph`; default image `public/og-default-2.jpg` (1200x630) |
 | Brand name | Site name is "LankaNewHomes" (alternate "Lanka New Homes"); one address, `www` |
+
+**Homepage hero (owner, 2026-12-15):** the H1 is "Discover new homes and land for sale across Sri Lanka, all in one place." (was "New homes for sale across Sri Lanka"); the line under it is a different sentence ("Browse apartments, houses, villas and land from Sri Lankan developers, with prices, floor plans and brochures in one place."). The `<title>` ("LankaNewHomes | New Homes in Sri Lanka") and the live-count meta description in `app/(frontend)/page.tsx` are unchanged, so the exact phrase "new homes for sale" is no longer in the H1; it stays in the page text and the Popular searches links. Watch the homepage position for "new homes sri lanka" in Search Console after this.

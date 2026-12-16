@@ -257,8 +257,8 @@ export function HomeClient({
   }> = {
     en: {
       shelfLaunching: "New communities launching soon",
-      heroTitle: "New homes for sale across Sri Lanka",
-      heroSubtitle: "Discover new homes and land for sale across Sri Lanka, all in one place.",
+      heroTitle: "Discover new homes and land for sale across Sri Lanka, all in one place.",
+      heroSubtitle: "Browse apartments, houses, villas and land from Sri Lankan developers, with prices, floor plans and brochures in one place.",
       searchPlaceholder: "Search projects & lands",
       searchRegion: "All of Sri Lanka",
       searchButton: "Search",
@@ -271,8 +271,8 @@ export function HomeClient({
     },
     ta: {
       shelfLaunching: "விரைவில் தொடங்கும் புதிய சமூகங்கள்",
-      heroTitle: "New homes for sale across Sri Lanka",
-      heroSubtitle: "Discover new homes and land for sale across Sri Lanka, all in one place.",
+      heroTitle: "Discover new homes and land for sale across Sri Lanka, all in one place.",
+      heroSubtitle: "Browse apartments, houses, villas and land from Sri Lankan developers, with prices, floor plans and brochures in one place.",
       searchPlaceholder: "Search projects & lands",
       searchRegion: "இலங்கை முழுவதும்",
       searchButton: "தேடல்",
@@ -285,8 +285,8 @@ export function HomeClient({
     },
     si: {
       shelfLaunching: "ඉක්මනින් ආරම්භ වන නව ප්‍රජාවන්",
-      heroTitle: "New homes for sale across Sri Lanka",
-      heroSubtitle: "Discover new homes and land for sale across Sri Lanka, all in one place.",
+      heroTitle: "Discover new homes and land for sale across Sri Lanka, all in one place.",
+      heroSubtitle: "Browse apartments, houses, villas and land from Sri Lankan developers, with prices, floor plans and brochures in one place.",
       searchPlaceholder: "Search projects & lands",
       searchRegion: "ශ්‍රී ලංකාව පුරා",
       searchButton: "සොයන්න",
