@@ -25,16 +25,18 @@ const filters: Record<string, string[]> = {
   Landmark: ['["tourism"~"^(attraction|museum|viewpoint)$"]', '["historic"]', '["leisure"="park"]', '["amenity"="place_of_worship"]'],
 }
 const hav = (a: number, b: number, c: number, d: number) => { const t = (x: number) => (x * Math.PI) / 180; const h = Math.sin(t(c - a) / 2) ** 2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(t(d - b) / 2) ** 2; return 6371 * 2 * Math.asin(Math.sqrt(h)) }
-const query = (lat: number, lng: number, cats: string[]) => `[out:json][timeout:40];(${cats.flatMap((c) => filters[c].map((f) => `nwr${f}["name"](around:${R},${lat},${lng});`)).join('')});out tags center 400;`
-const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
+const query = (lat: number, lng: number, cats: string[]) => `[out:json][timeout:40];(${cats.flatMap((c) => filters[c].map((f) => `nwr${f}["name"](around:${c === 'Landmark' ? 3000 : R},${lat},${lng});`)).join('')});out tags center;`
+// 2026-12-17: overpass-api.de (502) and private.coffee (500) were down; maps.mail.ru answered, so it goes first.
+const ENDPOINTS = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
 async function overpass(q: string): Promise<any[]> {
-  for (let attempt = 0; attempt < 8; attempt++) {
+  for (let attempt = 0; attempt < 24; attempt++) {
     const url = ENDPOINTS[attempt % ENDPOINTS.length]
     try {
       const res = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'listing-nearby-check/1.0 (contact: site owner)' }, signal: AbortSignal.timeout(60000) })
       if (res.ok) { const j: any = await res.json(); if (!/runtime error|timed out|out of memory/i.test(String(j.remark ?? ''))) return j.elements ?? [] }
-    } catch { /* retry on the next server */ }
-    await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)))
+      else console.error('overpass', url, res.status)
+    } catch (e: any) { console.error('overpass', url, e?.message) }
+    await new Promise((r) => setTimeout(r, Math.min(30000, 4000 * (attempt + 1))))
   }
   throw new Error('overpass failed after retries')
 }
@@ -56,7 +58,9 @@ for (;;) {
     const missing = CATS.filter((c) => !have.has(c))
     const lat = p.coordinates?.lat, lng = p.coordinates?.lng
     if (!missing.length || typeof lat !== 'number' || typeof lng !== 'number') continue
-    const els = await overpass(query(lat, lng, missing as unknown as string[]))
+    // 2026-12-17: one small query per category (the single big query timed out on every server).
+    const els: any[] = []
+    for (const c of missing) { els.push(...(await overpass(query(lat, lng, [c])))); await new Promise((r) => setTimeout(r, 1000)) }
     const best: Record<string, any> = {}
     for (const e of els) {
       const c = catOf(e.tags ?? {}); if (!c || !missing.includes(c as any)) continue
