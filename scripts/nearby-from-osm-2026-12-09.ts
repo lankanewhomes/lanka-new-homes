@@ -48,6 +48,27 @@ const catOf = (t: any): string | null => {
   if (t.tourism || t.historic || t.leisure === 'park' || t.amenity === 'place_of_worship') return 'Landmark'
   return null
 }
+const localPois: { cat: string; name: string; lat: number; lng: number }[] | null = process.env.POIS ? JSON.parse(fs.readFileSync(process.env.POIS, 'utf8')) : null
+const TAG_FOR = { School: { amenity: 'school' }, Hospital: { amenity: 'hospital' }, Shopping: { shop: 'supermarket' }, Transport: { railway: 'station' }, Landmark: { tourism: 'attraction' } }
+// 2026-12-17: skip map entries that would read badly on a listing: bare generic names ("General", "Temple"), and places a buyer
+// would not mean by School/Hospital (playgrounds, pre-schools, prison/animal/ayurveda hospitals).
+const GENERIC = /^(general|temple|church|mosque|kovil|hospital|school|college|park|station|bus stand|bus station|halt|supermarket|shop|viharaya|devalaya|playground)$/i
+const badName = (c: string, n: string) => {
+  const s = n.trim()
+  if (s.length < 4 || GENERIC.test(s)) return true
+  if (c === 'School' && (!/school|vidyal|vidiyal|viduhal|viddyal|college|university|campus|piriven|academy/i.test(s) || /playground|montessori|pre-?school|day ?care|nursery|tuition|daham pasala|cooking|driving|beauty|deaf|blind|institute of/i.test(s))) return true
+  if (c === 'Hospital' && (!/hospital/i.test(s) || /prison|ayur|veterin|animal|pet |nursing home|half ?way|siddhalepa|weda|lab\b/i.test(s))) return true
+  if (c === 'Transport' && /private bus|bus stop$/i.test(s)) return true
+  if (c === 'Landmark' && /^stupa$|school|college/i.test(s)) return true
+  return false
+}
+// A railway stop is shown as "<name> Railway Station" when the map name is only the town (e.g. "Kottawa").
+const showName = (x: { cat: string; kind?: string; name: string }) => {
+  const n = x.name.trim()
+  if (x.cat === 'Transport' && x.kind === 'rail' && !/station|halt/i.test(n)) return `${n} Railway Station`
+  if (x.cat === 'Transport' && x.kind === 'bus' && !/bus|stand|depot|station|terminal/i.test(n)) return `${n} Bus Station`
+  return n
+}
 const proposals: any[] = []
 let page = 1
 for (;;) {
@@ -59,11 +80,18 @@ for (;;) {
     const lat = p.coordinates?.lat, lng = p.coordinates?.lng
     if (!missing.length || typeof lat !== 'number' || typeof lng !== 'number') continue
     // 2026-12-17: one small query per category (the single big query timed out on every server).
+    // POIS=<file>: use a local extract of the Geofabrik Sri Lanka OpenStreetMap file instead of the Overpass servers (all down 2026-12-17).
     const els: any[] = []
-    for (const c of missing) { els.push(...(await overpass(query(lat, lng, [c])))); await new Promise((r) => setTimeout(r, 1000)) }
+    if (localPois) {
+      for (const x of localPois) {
+        if (!missing.includes(x.cat)) continue
+        if (hav(lat, lng, x.lat, x.lng) * 1000 > (x.cat === 'Landmark' ? 3000 : R)) continue
+        els.push({ lat: x.lat, lon: x.lng, tags: { name: showName(x as any), ...TAG_FOR[x.cat as keyof typeof TAG_FOR] } })
+      }
+    } else for (const c of missing) { els.push(...(await overpass(query(lat, lng, [c])))); await new Promise((r) => setTimeout(r, 1000)) }
     const best: Record<string, any> = {}
     for (const e of els) {
-      const c = catOf(e.tags ?? {}); if (!c || !missing.includes(c as any)) continue
+      const c = catOf(e.tags ?? {}); if (!c || !missing.includes(c as any) || badName(c, String(e.tags.name))) continue
       const eLat = e.lat ?? e.center?.lat, eLng = e.lon ?? e.center?.lon; if (typeof eLat !== 'number') continue
       const d = hav(lat, lng, eLat, eLng)
       if (!best[c] || d < best[c].d) best[c] = { name: String(e.tags.name).trim(), d, lat: eLat, lng: eLng }
@@ -75,7 +103,7 @@ for (;;) {
       const existing = (p.nearby ?? []).map(({ id: _i, ...x }: any) => x)
       await payload.update({ collection: 'projects', id: p.id, data: { nearby: [...existing, ...rows] } as never, overrideAccess: true })
     }
-    await new Promise((r) => setTimeout(r, 1500))
+    if (!localPois) await new Promise((r) => setTimeout(r, 1500))
   }
   if (page >= r.totalPages) break
   page++
