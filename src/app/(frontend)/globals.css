@@ -640,26 +640,38 @@ button.mobile-search-trigger { padding: 0; cursor: pointer; font: inherit; -webk
   border-radius: 8px 0 0 8px;
 }
 
+/* Slide dots: each button is a 24px tap area (PageSpeed touch-target check, owner OK 2026-12-17: "do it bigger");
+   the visible dot is drawn by ::before, 12px. */
 .luxury-hero-two-pagination {
   position: absolute;
   left: 50%;
-  bottom: 30px;
+  bottom: 24px;
   transform: translateX(-50%);
   display: inline-flex;
-  gap: 9px;
+  gap: 4px;
   z-index: 2;
 }
 
 .luxury-hero-two-pagination button {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 24px;
+  height: 24px;
   padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.luxury-hero-two-pagination button::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
   border-radius: 999px;
   background: #ffffff80;
   border: 1px solid #ffffffb5;
 }
 
-.luxury-hero-two-pagination button.active {
+.luxury-hero-two-pagination button.active::before {
   background: #fff;
 }
 
@@ -939,7 +951,7 @@ button.mobile-search-trigger { padding: 0; cursor: pointer; font: inherit; -webk
   }
 
   .luxury-hero-two-pagination {
-    bottom: 22px;
+    bottom: 16px;
   }
 }
 
