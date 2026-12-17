@@ -1,0 +1,90 @@
+[
+ {
+  "id": 206,
+  "slug": "boyd-heights-cross-road-mount-lavinia",
+  "missing": [
+   "Hospital",
+   "Transport"
+  ],
+  "rows": [
+   {
+    "category": "Hospital",
+    "name": "Colombo South Teaching Hospital",
+    "distanceKm": 3.8,
+    "lat": 6.867566,
+    "lng": 79.876391
+   },
+   {
+    "category": "Transport",
+    "name": "Mount Lavinia Bus Stand",
+    "distanceKm": 0.2,
+    "lat": 6.833009,
+    "lng": 79.867273
+   }
+  ]
+ },
+ {
+  "id": 205,
+  "slug": "blue-ocean-moratuwa",
+  "missing": [
+   "Hospital",
+   "Landmark"
+  ],
+  "rows": [
+   {
+    "category": "Hospital",
+    "name": "Lunawa hospital",
+    "distanceKm": 2.7,
+    "lat": 6.783666,
+    "lng": 79.877507
+   },
+   {
+    "category": "Landmark",
+    "name": "St.Peter's Church",
+    "distanceKm": 0.5,
+    "lat": 6.765631,
+    "lng": 79.887223
+   }
+  ]
+ },
+ {
+  "id": 204,
+  "slug": "ramanathan-avenue-dehiwala",
+  "missing": [
+   "Landmark"
+  ],
+  "rows": [
+   {
+    "category": "Landmark",
+    "name": "Frazer Ground",
+    "distanceKm": 0.2,
+    "lat": 6.860453,
+    "lng": 79.860585
+   }
+  ]
+ },
+ {
+  "id": 203,
+  "slug": "blue-ocean-urban-crown-maharagama",
+  "missing": [
+   "School",
+   "Landmark"
+  ],
+  "rows": [
+   {
+    "category": "School",
+    "name": "Dharmasena Atigala Balika Vidyalaya",
+    "distanceKm": 1.1,
+    "lat": 6.793973,
+    "lng": 79.944378
+   },
+   {
+    "category": "Landmark",
+    "name": "Sri Wijayanandanaramaya, Honnantara, Piliyandala",
+    "distanceKm": 0.6,
+    "lat": 6.801377,
+    "lng": 79.948851
+   }
+  ]
+ }
+]
