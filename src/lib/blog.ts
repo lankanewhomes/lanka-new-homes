@@ -17,7 +17,7 @@ export type BlogSection = {
    * Shown as photo cards that open the listing; one card is wide, two or three sit in a row. */
   examples?: BlogExample[];
   /** An interactive widget shown under the paragraph (owner, 2026-11-27: engaging articles). Only the citizenship route picker exists. */
-  widget?: "citizenship-picker";
+  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist";
   /** One highlighted takeaway at the end of the section. */
   callout?: string;
   /** Puts the whole section in one of the site's soft contained boxes (owner, 2026-10-23: "apply a container bg"). */
@@ -2012,9 +2012,15 @@ export const blogPosts: Record<string, BlogPost> = {
           "For an apartment: the monthly contribution paid on time, every time.",
           "A registered power of attorney if someone has to sign papers for you.",
           "Bills and council rates paid from a Sri Lankan account you can see online.",
-          "A repair fund, and checks before each monsoon.",
+          "A repair fund, and checks before the big rains.",
           "Dated photos or a video call every month, and a visit when you can.",
         ],
+      },
+      {
+        heading: "Five dates that matter while you are away",
+        tone: "sage",
+        body: "Sri Lankan law puts a clock on several things an owner abroad can miss. Here they are on one line, from 14 days to 10 years. Each one is explained further down.",
+        widget: "abroad-clock",
       },
       {
         heading: "Who will look after the home?",
@@ -2026,6 +2032,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "A property management company: finds tenants, collects rent and arranges repairs for a fee. Ask for a written contract, a sample monthly report and references from other owners abroad.",
           "The building's own management: in an apartment, the Management Corporation looks after the common areas. You still need someone for the inside of your own unit.",
         ],
+        widget: "care-picker",
         callout: "Still choosing what to buy? A [house, an apartment and land](/blog/land-apartment-or-house-in-sri-lanka) need very different care. An apartment in a managed building is usually the easiest to own from abroad.",
       },
       {
@@ -2091,13 +2098,14 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "cream",
         body: "Heat, humidity and heavy rain are hard on a closed house. Small jobs done on time are much cheaper than repairs found a year later.",
         bullets: [
-          "Before each monsoon (the south-west from about May, the north-east from about December): clear gutters and drains, check the roof and the flashing, and trim trees near the house.",
+          "Before the big rains (the south-west monsoon from May, and the October to November rains that run into the north-east monsoon): clear gutters and drains, check the roof and the flashing, and trim trees near the house. For the island as a whole, October to November is the rainiest period of the year.",
           "Damp and mould: ask for the windows to be opened, the fans run and the cupboards aired every week.",
           "Termites: ask for a check of doors, frames and roof timbers twice a year, and treat early.",
           "Water: run every tap, flush every toilet and check the tank and pump on each visit, so seals do not dry out.",
           "Power: switch off the main supply if no one is staying, or leave only what must run, such as the fridge and lights on a timer.",
           "Keep a repair fund in the Sri Lankan account, and agree a limit the caretaker can spend without asking you.",
         ],
+        widget: "care-calendar",
         callout: "Buying new helps: ask about the defects period and the developer's warranty before you sign. A new home has fewer surprises in its first years.",
       },
       {
@@ -2127,16 +2135,8 @@ export const blogPosts: Record<string, BlogPost> = {
       {
         heading: "Your checklist before you fly back",
         tone: "cream",
-        body: "Tick these off on your last visit.",
-        bullets: [
-          "One person in charge, with a signed agreement that names you as the owner.",
-          "The original deed in a bank locker or with your attorney, and copies with you.",
-          "A registered power of attorney, only if someone must sign for you, and no wider than needed.",
-          "A Sri Lankan account with online banking, a repair fund and a spending limit.",
-          "Standing payments for electricity, water, council rates and any apartment contribution.",
-          "A written lease, inventory and Sri Lanka Tourism registration, if you rent it out.",
-          "A monthly photo or video check, and a second contact nearby.",
-        ],
+        body: "Tick these off on your last visit. Your ticks are saved on this device.",
+        widget: "flyback-checklist",
         callout: "Buying from abroad for the first time? Avoid the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka).",
       },
       {
@@ -2158,6 +2158,7 @@ export const blogPosts: Record<string, BlogPost> = {
       { label: "Registrar General's Department: registration of power of attorney", href: "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/power-of-attorney/registration-of-power-of-attorney" },
       { label: "Sri Lanka Tourism: home stay units, bungalows, rented houses and rented apartments", href: "https://sltda.gov.lk/home-stay" },
       { label: "Law & Society Trust, Law Tracker January 2026: Rent (Repeal) Bill No. 6 of 2026", href: "https://lst.lk/wp-content/uploads/2026/03/Law-Tracker-Jan-english.pdf" },
+      { label: "Department of Census and Statistics: Statistical Abstract 2024, chapter 1 (climate and rainfall seasons)", href: "https://www.statistics.gov.lk/abstract2024/chapter1" },
     ],
     cta: {
       heading: "Find a home that is easy to own from abroad.",

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { blogPosts, buildBlogMetadata, formatBlogDate } from "@/lib/blog";
 import { BlogViewTracker } from "@/components/marketplace/blog-view-tracker";
 import { CitizenshipPicker } from "@/components/blog/citizenship-picker";
+import { AbroadClock, CareCalendar, CarePicker, FlybackChecklist } from "@/components/blog/home-abroad-widgets";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, toAbsoluteUrl } from "@/lib/seo";
 
 
@@ -159,6 +160,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             ) : null}
             {section.widget === "citizenship-picker" ? <CitizenshipPicker /> : null}
+            {section.widget === "abroad-clock" ? <AbroadClock /> : null}
+            {section.widget === "care-picker" ? <CarePicker /> : null}
+            {section.widget === "care-calendar" ? <CareCalendar /> : null}
+            {section.widget === "flyback-checklist" ? <FlybackChecklist /> : null}
             {section.callout ? <aside className="blog-article-callout">{renderCopy(section.callout)}</aside> : null}
           </section>
           );
