@@ -4,6 +4,7 @@ import { blogPosts, type BlogPost } from './blog'
 import { formatLkr } from './format'
 import { formatLkrShort } from './natural-search'
 import { renderNewsletter, type NewsletterItem } from './newsletter-email'
+import { isSoldOutProject } from './status-badge'
 import { loadSendableRecipients } from './subscribers'
 
 // The weekly newsletter (owner, 2026-11-29: "you need to send weekly emails newsletter ... what needs to be sent, once I approve it,
@@ -68,7 +69,7 @@ const inLastDays = (iso: string | undefined, now: Date, days: number) => {
 const newestFirst = (a?: string, b?: string) => (b ?? '').localeCompare(a ?? '')
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-export type ProjectLite = Pick<Project, 'slug' | 'name' | 'city' | 'developerName' | 'startingPriceLkr' | 'createdAt' | 'publishedAt' | 'updatedAt'> & { heroImage?: string; location?: string; status?: string; isMoveInNow?: boolean; completionYear?: number; bedrooms?: string; floorAreaRange?: string; paymentPlanBadge?: string }
+export type ProjectLite = Pick<Project, 'slug' | 'name' | 'city' | 'developerName' | 'startingPriceLkr' | 'createdAt' | 'publishedAt' | 'updatedAt'> & { heroImage?: string; location?: string; status?: string; availabilityBadge?: string; isMoveInNow?: boolean; completionYear?: number; bedrooms?: string; floorAreaRange?: string; paymentPlanBadge?: string }
 export type LandLite = Pick<Land, 'slug' | 'title' | 'city' | 'sellerName' | 'priceLkr' | 'createdAt'> & { heroImage?: string; location?: string; landSizePerches?: number; landSizePerchesMax?: number; landUse?: string[]; plotCount?: number }
 export type PostLite = Pick<BlogPost, 'title' | 'excerpt' | 'path' | 'publishDate' | 'draft'> & { heroImage?: string }
 
@@ -124,9 +125,11 @@ const postItem = (a: PostLite): NewsletterItem => ({
 })
 
 /** Pure: picks this week's items. New = went live in the last 7 days (articles: 14 days, they are rare). Only real counts, nothing invented. */
-export function pickWeeklyContent(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date(), featured?: ProjectLite): WeeklyContent {
+export function pickWeeklyContent(allProjects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date(), featured?: ProjectLite): WeeklyContent {
+  // Sold-out listings never go in the email (owner, 2026-12-17: "if it's sold out ... it shouldn't be in the emails").
+  const projects = allProjects.filter((p) => !isSoldOutProject(p))
   const base = pickBase(projects, lands, posts, now)
-  if (!featured) return base
+  if (!featured || isSoldOutProject(featured)) return base
   // An Elite developer's featured listing goes first, once (if it is also new this week, the plain card is dropped).
   const href = `${SITE}/projects/${featured.slug}`
   return { ...base, items: [{ ...projectItem(featured), featured: true, badge: undefined }, ...base.items.filter((it) => it.href !== href)] }

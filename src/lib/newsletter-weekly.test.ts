@@ -70,3 +70,14 @@ describe('pickWeeklyContent: Elite featured listing', () => {
     expect(c.items.some((i) => i.featured)).toBe(false)
   })
 })
+
+describe('pickWeeklyContent: sold-out listings', () => {
+  it('leaves sold-out listings out of every part of the email, whether marked by status or by the Availability Badge (owner, 2026-12-17)', () => {
+    const badge = project({ slug: 'aquaria', availabilityBadge: 'Sold Out', publishedAt: daysAgo(1), updatedAt: daysAgo(0) })
+    const status = project({ slug: 'gone', status: 'Sold Out', publishedAt: daysAgo(1) })
+    const open = project({ slug: 'open', publishedAt: daysAgo(2) })
+    expect(pickWeeklyContent([badge, status, open], [], [], NOW, badge).items.map((i) => i.title)).toEqual(['open'])
+    const fallback = pickWeeklyContent([{ ...badge, publishedAt: daysAgo(30) }, project({ slug: 'old' })], [], [], NOW)
+    expect(fallback.items.map((i) => i.title)).toEqual(['old'])
+  })
+})

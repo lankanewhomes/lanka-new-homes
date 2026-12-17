@@ -1,6 +1,7 @@
 // Pure selection logic for the Featured placements. No database, no React: everything here takes plain data in and returns plain data,
 // so the rules (order, rotation, matching, caps) are unit-tested in engine.test.ts.
 import type { Project } from "@/types";
+import { isSoldOutProject } from "@/lib/status-badge";
 import { MAX_PINNED_PER_PAGE, PLACEMENT_MIN_TIER, TIER_ORDER, TIER_RANK, type FeaturedTier, type Placement } from "./config";
 import type { AddOnBooking, FeaturedItem, FeaturedPackage, FeaturedState, SlotContext } from "./types";
 
@@ -100,7 +101,7 @@ export function activeItems(state: FeaturedState, projects: Project[], now: Date
   for (const pkg of activePackages(state, now)) {
     for (const slug of pkg.projectSlugs.slice(0, pkg.slots)) {
       const project = bySlug.get(slug);
-      if (!project || project.isPublished === false || project.status === ("Sold Out" as string)) continue;
+      if (!project || project.isPublished === false || isSoldOutProject(project)) continue; // status or Availability Badge "Sold Out" (Aquaria, owner 2026-12-17)
       const existing = items.get(slug);
       if (existing && TIER_RANK[existing.tier] >= TIER_RANK[pkg.tier]) continue;
       items.set(slug, { project, tier: pkg.tier, packageId: pkg.id, developerSlug: pkg.developerSlug });

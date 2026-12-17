@@ -33,6 +33,7 @@ import { hasPremiumStyleBadge, isPaidPackageTier, planRotationWeight } from "@/l
 import { renderSavedSearchAlertEmailHTML } from "@/lib/saved-search-alert-email"
 import { isProductionDeployment, DEFAULT_TEST_INBOX } from "@/lib/lead-alerts"
 import type { Project } from "@/types"
+import { isSoldOutProject } from "@/lib/status-badge"
 
 const NEW_MATCHES_CAP = 5
 const FEATURED_BLOCK_CAP = 3
@@ -145,7 +146,7 @@ export async function sendSavedSearchAlerts(): Promise<{ sent: number; skipped: 
     const notifiedSearchIds: number[] = []
     const groups = userSearches
       .map((search) => {
-        const allMatches = projects.filter((project) => matchesSavedSearch(project, search.filters))
+        const allMatches = projects.filter((project) => !isSoldOutProject(project) && matchesSavedSearch(project, search.filters)) // no sold-out listings in emails (owner, 2026-12-17)
         const newMatches = allMatches
           .filter((project) => !search.last_notified_at || (project.createdAt ?? "") > search.last_notified_at)
           .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""))
