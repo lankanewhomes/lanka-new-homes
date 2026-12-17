@@ -1129,7 +1129,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "A year before: confirm your citizenship status and, if you need it, apply for [dual citizenship](/blog/sri-lanka-dual-citizenship-new-rules-2026). Ask your pension provider and a tax adviser how your income will arrive.",
           "Six months before: visit for a few weeks. Stay in two or three areas, see the hospital you would use and look at ready homes in our [new homes](/projects).",
           "Before you pay: have your own attorney-at-law check the documents and list every cost, and pay by bank transfer to the account in the agreement.",
-          "After you move: rent a home first if you are unsure, and keep a caretaker's number for your old home.",
+          "After you move: rent a home first if you are unsure, and keep a caretaker's number for your old home. Keeping a home in Sri Lanka while you still live abroad? Read [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad).",
         ],
       },
     ],
@@ -1271,7 +1271,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Caretaker: someone to hand over keys, clean and call a plumber. Agree the fee in writing.",
           "Return: read our [investment property guide](/guides/investment-property) before you count on rent.",
         ],
-        callout: "Ask for real booking figures, not a promised return. If a seller quotes a guaranteed return, ask for it in the contract.",
+        callout: "Ask for real booking figures, not a promised return. If a seller quotes a guaranteed return, ask for it in the contract. For caretakers, tenants and repairs while you are away, read [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad).",
       },
       {
         heading: "What should you check before you pay?",
@@ -1609,7 +1609,7 @@ export const blogPosts: Record<string, BlogPost> = {
         bullets: [
           "Capital gains tax: the Inland Revenue Department says the Inland Revenue Act, No. 24 of 2017, introduced capital gains tax from 1 April 2018 on gains from selling investment assets, and that land and buildings are included. Its table shows 10% for individuals until 2 June 2026 and 15% from 3 June 2026. The page does not say how it applies to people living abroad, so ask an accountant.",
           "Someone to look after it: an empty home needs a person you trust nearby, to check the roof, the water and the gate, and to keep the garden. Agree what they do and what you pay.",
-          "Renting it out: decide who finds the tenant, who collects the rent and who pays for repairs, and write it down.",
+          "Renting it out: decide who finds the tenant, who collects the rent and who pays for repairs, and write it down. Our guide to [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad) covers caretakers, tenants, bills and repairs.",
         ],
       },
       {
@@ -1747,7 +1747,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "Mistake 10: forgetting the costs, the tax and who looks after the home. Do this instead: ask for every cost in writing, including stamp duty, legal fees, registration and handover charges, and agree who checks the home while you are away. On selling later, the Inland Revenue Department shows capital gains tax of 10% for individuals until 2 June 2026 and 15% from 3 June 2026, and does not say how it applies to people living abroad, so ask an accountant.",
         ],
         image: { src: "https://media.lankanewhomes.com/projects/green-life-homagama/gallery/green-life-homagama_photo-02.jpg", alt: "A tarred road with a kerb and marker posts beside cleared plots at the Green Life project in Homagama" },
-        callout: "Planning to rent the home out while you are away? Read the [investment property guide](/guides/investment-property). Choosing between a plot, an apartment and a house? Read [land, apartment or house](/blog/land-apartment-or-house-in-sri-lanka).",
+        callout: "Planning to rent the home out while you are away? Read the [investment property guide](/guides/investment-property) and our guide to [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad). Choosing between a plot, an apartment and a house? Read [land, apartment or house](/blog/land-apartment-or-house-in-sri-lanka).",
       },
       {
         heading: "What should you do before you send any money?",
@@ -1979,7 +1979,7 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Choose the kind of home", "Test it with the checklist", "Have your attorney check"],
     },
   },
-  // DRAFT 2026-12-17 (owner: "do number 6"). Article 6 of the "Sri Lankans abroad" list. Hidden draft, direct link only, until the owner says publish.
+  // PUBLISHED 2026-12-17 (owner: "push it now", after the draft "do number 6"). Article 6 of the "Sri Lankans abroad" list.
   // Facts read in the law texts: Prescription Ordinance ss 3-4, Apartment Ownership Law ss 20B, 20C, 20H, 20J (srilankalaw.lk consolidations),
   // Powers of Attorney Ordinance ss 2, 3, 3C (as in article 1), Sri Lanka Tourism home stay page (as in article 5), LST Law Tracker Jan 2026 (Rent (Repeal) Bill).
   // Not stated on purpose: withholding tax rates on rent (IRD circular not read in full), minimum wage or EPF rules for caretakers, management fees.
@@ -1996,8 +1996,8 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-17",
     readMinutes: 8,
-    draft: true,
     heroImage: "https://media.lankanewhomes.com/projects/canterbury-golf-villas/gallery/canterbury-golf-villas_villa-private-pool.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/managing-your-sri-lanka-home-from-abroad/preview.png",
     heroImageAlt: "The developer's render of a completed villa with a private pool and a walled garden at Canterbury Golf Villas in Piliyandala",
     intro:
       "You can own a home in Sri Lanka and live abroad, but the home will not look after itself. Someone has to open it, air it, pay the bills, deal with a leak and keep strangers off the land. This guide covers who that person should be, how to protect your ownership while you are away, what an apartment owner must pay, the rules if you rent it out, and how to check the work from overseas. It uses the Prescription Ordinance, the Apartment Ownership Law, the Powers of Attorney Ordinance and Sri Lanka Tourism's own pages, listed under Sources. It is general information, not legal or tax advice.",

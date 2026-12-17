@@ -90,7 +90,7 @@ export const guides: Record<string, Guide> = {
       { question: "Is Sri Lanka a good place to buy investment property?", answer: "Sri Lanka's new-build condo market offers relatively low entry prices compared to other South and Southeast Asian markets, with rental demand concentrated in Colombo and coastal tourist areas." },
       { question: "What is a typical payment plan for new construction?", answer: "Most developers use a staged payment plan — a down payment at reservation, progress payments tied to construction milestones, and a balance due at handover." },
     ],
-    relatedPaths: ["/guides/foreigners-buying-property", "/projects/pre-construction", "/projects/beachfront"],
+    relatedPaths: ["/guides/foreigners-buying-property", "/projects/pre-construction", "/projects/beachfront", "/blog/managing-your-sri-lanka-home-from-abroad"],
   },
   "golden-visa": {
     slug: "golden-visa",
