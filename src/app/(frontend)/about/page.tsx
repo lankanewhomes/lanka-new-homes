@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { getAllProjects } from "@/lib/project-store";
@@ -7,6 +6,8 @@ import { getAllLands } from "@/lib/land-store";
 import { getAllDevelopers } from "@/lib/developer-store";
 import { getAllNeighborhoods } from "@/lib/neighborhood-store";
 import { withSocial } from "@/lib/seo";
+import { isSoldOutProject } from "@/lib/status-badge";
+import { ListingGridCard } from "@/components/marketplace/listing-page";
 
 export const revalidate = 3600;
 
@@ -105,9 +106,20 @@ export default async function AboutPage() {
     { label: "Areas Covered", value: neighborhoods.length },
   ];
 
-  const showcaseProjects = SHOWCASE_SLUGS
+  // Owner, 2026-12-17: "you can actually add the cards listings" — the
+  // site's real listing cards (ListingGridCard), never sold-out or hidden
+  // ones. The hand-picked building shots come first, then other live
+  // listings with a photo fill it to 8 (two full rows of 4).
+  type ShowcaseProject = (typeof projects)[number];
+  const showable = (project: ShowcaseProject) =>
+    project.isPublished !== false && !isSoldOutProject(project) && Boolean(project.heroImage);
+  const picked = SHOWCASE_SLUGS
     .map((slug) => projects.find((project) => project.slug === slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project));
+    .filter((project): project is ShowcaseProject => Boolean(project) && showable(project as ShowcaseProject));
+  const showcaseProjects = [
+    ...picked,
+    ...projects.filter((project) => showable(project) && !picked.includes(project)),
+  ].slice(0, 8);
 
   return (
     <div className="fdv-page about-page">
@@ -211,20 +223,9 @@ export default async function AboutPage() {
               land, from developers across the island.
             </p>
           </div>
-          <div className="about-showcase-grid" data-reveal>
+          <div className="home-card-grid fdv-showcase-grid" data-reveal>
             {showcaseProjects.map((project) => (
-              <Link href={`/projects/${project.slug}`} className="about-showcase-card" key={project.slug}>
-                <div className="about-showcase-card-media">
-                  <Image
-                    src={project.heroImage}
-                    alt={project.name}
-                    fill
-                    sizes="(min-width: 900px) 33vw, 50vw"
-                    className="about-showcase-card-img"
-                  />
-                </div>
-                <span className="about-showcase-card-label">{project.name}</span>
-              </Link>
+              <ListingGridCard key={project.slug} project={project} />
             ))}
           </div>
         </section>
