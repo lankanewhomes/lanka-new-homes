@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Project } from "@/types";
 import { MAX_PINNED_PER_PAGE } from "./config";
-import { eliteHeroPackages, matchesLocation, matchesType, orderFeatured, rotateFairly, selectFeatured, sellingLine, websiteLinkFor, websiteUrl } from "./engine";
+import { eliteHeroPackages, eliteNewsletterFeature, matchesLocation, matchesType, orderFeatured, rotateFairly, selectFeatured, sellingLine, websiteLinkFor, websiteUrl } from "./engine";
 import type { FeaturedItem, FeaturedState } from "./types";
 
 const NOW = new Date("2026-11-20T10:00:00Z");
@@ -161,5 +161,24 @@ describe("paid social links", () => {
     expect(hasSocialIconsPerk(state, "paid-dev", new Date("2027-02-01"))).toBe(false);
     expect(onlyWhatsApp({ whatsapp: "94771234567", facebook: "https://fb.com/x" } as { whatsapp?: string })).toEqual({ whatsapp: "94771234567" });
     expect(onlyWhatsApp(undefined)).toBeUndefined();
+  });
+});
+
+describe("eliteNewsletterFeature", () => {
+  it("only features an Elite package's project, never Premium or Featured", () => {
+    expect(eliteNewsletterFeature(state([pkg("p1", "a", "premium", ["a1"]), pkg("p2", "b", "featured", ["b1"])]), projects, NOW)).toBeUndefined();
+    expect(eliteNewsletterFeature(state([pkg("p1", "a", "elite", ["a1"])]), projects, NOW)?.project.slug).toBe("a1");
+  });
+  it("skips expired packages, sold-out projects and demo data", () => {
+    expect(eliteNewsletterFeature(state([pkg("p1", "a", "elite", ["a1"], { endDate: "2026-11-10" })]), projects, NOW)).toBeUndefined();
+    expect(eliteNewsletterFeature(state([pkg("p1", "a", "elite", ["a1"])]), [project("a1", "a", { status: "Sold Out" } as Partial<Project>)], NOW)).toBeUndefined();
+    expect(eliteNewsletterFeature({ ...state([pkg("p1", "a", "elite", ["a1"])]), demo: true }, projects, NOW)).toBeUndefined();
+  });
+  it("rotates Elite developers week by week", () => {
+    const st = state([pkg("p1", "a", "elite", ["a1"]), pkg("p2", "b", "elite", ["b1"])]);
+    const week = 7 * 86400000;
+    const a = eliteNewsletterFeature(st, projects, NOW)?.project.slug;
+    const b = eliteNewsletterFeature(st, projects, new Date(NOW.getTime() + week))?.project.slug;
+    expect(new Set([a, b])).toEqual(new Set(["a1", "b1"]));
   });
 });

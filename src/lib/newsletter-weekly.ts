@@ -124,7 +124,15 @@ const postItem = (a: PostLite): NewsletterItem => ({
 })
 
 /** Pure: picks this week's items. New = went live in the last 7 days (articles: 14 days, they are rare). Only real counts, nothing invented. */
-export function pickWeeklyContent(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date()): WeeklyContent {
+export function pickWeeklyContent(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date(), featured?: ProjectLite): WeeklyContent {
+  const base = pickBase(projects, lands, posts, now)
+  if (!featured) return base
+  // An Elite developer's featured listing goes first, once (if it is also new this week, the plain card is dropped).
+  const href = `${SITE}/projects/${featured.slug}`
+  return { ...base, items: [{ ...projectItem(featured), featured: true, badge: undefined }, ...base.items.filter((it) => it.href !== href)] }
+}
+
+function pickBase(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now: Date): WeeklyContent {
   const liveAt = (p: ProjectLite) => p.publishedAt ?? p.createdAt
   const newProjects = projects.filter((p) => inLastDays(liveAt(p), now, 7)).sort((a, b) => newestFirst(liveAt(a), liveAt(b))).slice(0, MAX_PROJECTS)
   const newLands = lands.filter((l) => inLastDays(l.createdAt, now, 7)).sort((a, b) => newestFirst(a.createdAt, b.createdAt)).slice(0, MAX_LANDS)
@@ -153,7 +161,15 @@ export function pickWeeklyContent(projects: ProjectLite[], lands: LandLite[], po
 export async function buildWeeklyContent(now = new Date()): Promise<WeeklyContent> {
   const [{ getAllProjects }, { getAllLands }] = await Promise.all([import('./project-store'), import('./land-store')])
   const [projects, lands] = await Promise.all([getAllProjects(), getAllLands()])
-  return pickWeeklyContent(projects, lands, Object.values(blogPosts), now)
+  let featured: ProjectLite | undefined
+  try {
+    const [{ getFeaturedData }, { eliteNewsletterFeature }] = await Promise.all([import('./featured/store'), import('./featured/engine')])
+    const { state, projects: all } = await getFeaturedData()
+    featured = eliteNewsletterFeature(state, all, now)?.project
+  } catch {
+    featured = undefined // the newsletter never fails because of the packages
+  }
+  return pickWeeklyContent(projects, lands, Object.values(blogPosts), now, featured)
 }
 
 export const issueItems = (issue: Issue): NewsletterItem[] => (Array.isArray(issue.items) ? (issue.items as NewsletterItem[]) : [])

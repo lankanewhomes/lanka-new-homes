@@ -28,6 +28,8 @@ export type NewsletterItem = {
   developer?: string
   location?: string
   facts?: NewsletterFact[]
+  /** An Elite developer's featured listing: shown first, tinted, with a Featured tag (owner, 2026-12-16). */
+  featured?: boolean
 }
 export type NewsletterInput = { subject: string; intro: string; items: NewsletterItem[]; email: string }
 
@@ -39,7 +41,7 @@ export async function renderNewsletter(i: NewsletterInput): Promise<{ subject: s
   const body = [
     emailHero(esc(i.subject), esc(i.intro)),
     `  <tr><td style="padding:14px 32px 0;"></td></tr>`,
-    ...i.items.map((it) => emailListingCard({ name: esc(it.title), meta: esc(meta(it)), href: it.href, image: it.image, imageAlt: it.title, cta: it.cta ? esc(it.cta) : 'Read more' })),
+    ...i.items.map((it) => emailListingCard({ name: esc(it.title), meta: esc(meta(it)), href: it.href, image: it.image, imageAlt: it.title, cta: it.cta ? esc(it.cta) : 'Read more', sponsored: it.featured })),
     emailSignoff(),
   ].join('\n')
   const lastRow = emailNoteRow(`You are receiving this email because you asked for updates from LankaNewHomes.<br><a href="${url}" style="color:#6b6b6b;text-decoration:underline;">Unsubscribe from all emails</a>`)

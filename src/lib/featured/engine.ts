@@ -203,3 +203,17 @@ export function eliteHeroPackages(state: FeaturedState, now: Date): FeaturedPack
   const week = weekOfMonth(now);
   return activePackages(state, now).filter((pkg) => pkg.tier === "elite" && hashString(pkg.id) % 4 === week);
 }
+
+const WEEK_MS = 7 * 86400000;
+
+/** The one Elite listing the weekly subscriber email features this week (owner, 2026-12-16: "add it for featured elite membership").
+ *  Candidates are the projects in active Elite packages (sold-out and unpublished ones are skipped, like everywhere else); with several
+ *  Elite developers they take turns week by week, so each one gets its share. Demo data is never used. Undefined when no Elite package is active. */
+export function eliteNewsletterFeature(state: FeaturedState, projects: Project[], now: Date): FeaturedItem | undefined {
+  if (state.demo) return undefined;
+  const elite = activeItems(state, projects, now)
+    .filter((item) => item.tier === "elite")
+    .sort((a, b) => (a.packageId + a.project.slug).localeCompare(b.packageId + b.project.slug));
+  if (!elite.length) return undefined;
+  return elite[Math.floor(now.getTime() / WEEK_MS) % elite.length];
+}

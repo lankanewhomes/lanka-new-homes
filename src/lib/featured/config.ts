@@ -56,7 +56,7 @@ export const TIERS: Record<
       "1 week on the homepage hero every month",
       "Your social media icons (Facebook, Instagram, TikTok, YouTube) on your listings and profile", // owner, 2026-12-09: Elite only; everyone else gets the WhatsApp and Request info buttons
       "Competitor-free project pages (no other developer's featured projects on yours)",
-      "1 newsletter feature + 2 social posts a month",
+      "Your listing featured at the top of our weekly email to subscribers, plus 2 social posts a month", // owner, 2026-12-16: Elite only
       "Your listing on our Facebook page cover", // owner, 2026-12-16: "only on elite"
     ],
   },

@@ -56,3 +56,17 @@ describe('pickWeeklyContent', () => {
     expect(c.counts.projects).toBe(0)
   })
 })
+
+describe('pickWeeklyContent: Elite featured listing', () => {
+  it('puts the featured listing first with the featured flag, and drops its duplicate card', () => {
+    const feat = project({ slug: 'elite-one', publishedAt: daysAgo(2) })
+    const c = pickWeeklyContent([feat, project({ slug: 'other', publishedAt: daysAgo(1) })], [], [], NOW, feat)
+    expect(c.items.map((i) => i.title)).toEqual(['elite-one', 'other'])
+    expect(c.items[0].featured).toBe(true)
+    expect(c.items[1].featured).toBeUndefined()
+  })
+  it('is unchanged when nobody is Elite', () => {
+    const c = pickWeeklyContent([project({ slug: 'a', publishedAt: daysAgo(1) })], [], [], NOW)
+    expect(c.items.some((i) => i.featured)).toBe(false)
+  })
+})
