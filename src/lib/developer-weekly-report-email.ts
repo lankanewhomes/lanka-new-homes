@@ -4,15 +4,28 @@ import { blurred } from './lead-alert-email'
 // Sender (owner, 2026-11-22): send from developers@lankanewhomes.com, not no-reply@, because the email invites replies.
 // Weekly report for a developer: how their listings did on LankaNewHomes in the last 7 days (owner, 2026-11-22: "weekly report email i want to
 // send it to developers"). Same shell as every other email (emailShell, the lead-notice look). Never contains a buyer's phone or email. Since 2026-12-07 it lists the week's leads (name, country, listing, how); a developer without an account sees the contact masked and is asked to register (leadsSection below).
-// Views and enquiries only: project_views holds no click, save, brochure or share events yet (checked 2026-11-22), so those sections were
-// left out rather than always showing 0. No automatic schedule yet: render with scripts/preview-developer-weekly-report-email.ts, send by hand with scripts/send-developer-weekly-reports.ts.
+// Views and enquiries come from project_views and leads. Since 2026-12-22 the "engagement" part (people, actions, sources, cities) comes
+// from the Payload analytics list, which does hold clicks, saves and brochure downloads; an action with 0 this week is not shown. No automatic schedule yet: render with scripts/preview-developer-weekly-report-email.ts, send by hand with scripts/send-developer-weekly-reports.ts.
 
 export type WeeklyReportListing = { name: string; url: string; views: number; enquiries: number; /** Land plots are counted too (owner, 2026-11-22) and get a small green "Land" tag. */ kind?: 'project' | 'land' }
 
 /** One enquiry of the week (owner, 2026-12-07: "mention if got any leads, include that also, they need to register to see the leads").
  *  Everything is already formatted. The buyer's phone and email are never in here: `contact` is the masked phone or email, and only for a
  *  developer without an account. */
-export type WeeklyReportLead = { name: string; country: string; day: string; listing: string; how: string; contact: string; status: string }
+export type WeeklyReportLead = { name: string; country: string; day: string; listing: string; how: string; contact: string; status: string; /** Sent before this week and still marked New (owner, 2026-12-22: "make sure you list all the leads"). */ earlier?: boolean }
+
+export type WeeklyEngagement = {
+  visitors: number
+  previousVisitors: number
+  /** Only the actions that happened this week, most first. */
+  actions: { label: string; value: number }[]
+  /** Share of this week's page views per source, most first. */
+  sources: { label: string; value: number; percent: number }[]
+  /** Top cities by page views. */
+  cities: { label: string; value: number }[]
+  /** Share of page views on a phone (0-100), or null with no views. */
+  mobilePercent: number | null
+}
 
 export type DeveloperWeeklyReportInput = {
   developerName: string
@@ -31,7 +44,7 @@ export type DeveloperWeeklyReportInput = {
   /** Enquiries still marked New (no reply recorded), all time. */
   waitingForReply: number
   listings: WeeklyReportListing[]
-  /** This week's enquiries, newest first (at most 8 are shown, the rest are counted). Empty or unset = no leads section. */
+  /** This week's enquiries, then older ones still waiting for a reply, newest first. All are listed (owner, 2026-12-22). Empty or unset = no leads section. */
   leads?: WeeklyReportLead[]
   /** The developer has no account yet, so the leads list shows names but masks the contact details and asks them to register (same rule as the instant lead alert, lead-alerts.ts leadsLockedFor). */
   leadsLocked?: boolean
@@ -41,6 +54,10 @@ export type DeveloperWeeklyReportInput = {
   featured?: { label: string; impressions: number; clicks: number; leads: number }[]
   /** Set when the developer's Featured package is a free trial, not paid: the section says so and gives the trial dates (owner, 2026-11-22, Maison Ceylon). */
   featuredTrial?: { from: Date; to: Date } | null
+  /** More of what we track (owner, 2026-12-22: "how many views, page views etc, leads"): people (unique visitors), what they did on the
+   *  listing pages (floor plans, WhatsApp, phone, saves...), how they found the listings and where they were. From the Payload analytics
+   *  list (no bots, no duplicates). Left out when unset. */
+  engagement?: WeeklyEngagement
   dashboardUrl: string
   siteUrl?: string
 }
@@ -91,18 +108,19 @@ function leadsSection(i: DeveloperWeeklyReportInput, site: string, utm: string):
   const leads = i.leads ?? []
   if (!leads.length) return ''
   const locked = Boolean(i.leadsLocked)
-  const shown = leads.slice(0, 8)
-  const more = leads.length - shown.length
+  const shown = leads
   const th = `padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${MUTED};background:#faf7f2;border-bottom:1px solid ${LINE};`
   const td = `padding:11px 12px;font-size:14px;line-height:1.4;color:${INK};border-bottom:1px solid ${LINE};vertical-align:top;`
   const sub = `font-size:12px;color:${MUTED};`
-  const rows = shown.map((l) => `<tr><td style="${td}"><strong>${esc(l.name)}</strong><div style="${sub}">${esc(l.country)} &middot; ${esc(l.day)}</div></td><td style="${td}">${esc(l.listing)}<div style="${sub}">${esc(l.how)}</div></td><td style="${td}">${locked ? blurred(l.contact || 'Contact hidden') : esc(l.status)}</td></tr>`).join('')
+  const rows = shown.map((l) => `<tr><td style="${td}"><strong>${esc(l.name)}</strong><div style="${sub}">${esc(l.country)} &middot; ${esc(l.day)}${l.earlier ? ` &middot; <span style="color:#c0392b;font-weight:700;">Still waiting</span>` : ''}</div></td><td style="${td}">${esc(l.listing)}<div style="${sub}">${esc(l.how)}</div></td><td style="${td}">${locked ? blurred(l.contact || 'Contact hidden') : esc(l.status)}</td></tr>`).join('')
   const count = leads.length
+  const older = leads.filter((l) => l.earlier).length
+  const fresh = count - older
+  const said = [fresh ? `${fresh === 1 ? 'A buyer' : `${n(fresh)} buyers`} asked about your listings this week.` : '', older ? `${n(older)} earlier ${older === 1 ? 'buyer is' : 'buyers are'} still waiting for a reply.` : ''].filter(Boolean).join(' ')
   const lead = locked
-    ? `  <tr><td style="padding:4px 32px 10px;font-size:14px;line-height:1.6;color:${MUTED};">${count === 1 ? 'A buyer' : `${n(count)} buyers`} asked about your ${count === 1 ? 'listing' : 'listings'} this week. You can see who and about what below. <strong style="color:${INK};">Register to see their phone number and email.</strong></td></tr>`
-    : `  <tr><td style="padding:4px 32px 10px;font-size:14px;line-height:1.6;color:${MUTED};">${count === 1 ? 'A buyer' : `${n(count)} buyers`} asked about your ${count === 1 ? 'listing' : 'listings'} this week. Their phone numbers and emails are in your dashboard.</td></tr>`
+    ? `  <tr><td style="padding:4px 32px 10px;font-size:14px;line-height:1.6;color:${MUTED};">${said} You can see who and about what below. <strong style="color:${INK};">Register to see their phone number and email.</strong></td></tr>`
+    : `  <tr><td style="padding:4px 32px 10px;font-size:14px;line-height:1.6;color:${MUTED};">${said} Their phone numbers and emails are in your dashboard.</td></tr>`
   const table = `  <tr><td style="padding:0 32px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};border-bottom:0;"><tr><th align="left" style="${th}">Buyer</th><th align="left" style="${th}">Asked about</th><th align="left" style="${th}">${locked ? 'Contact' : 'Status'}</th></tr>${rows}</table></td></tr>`
-  const plus = more > 0 ? `  <tr><td style="padding:4px 32px 0;font-size:12px;color:${MUTED};">Plus ${n(more)} more ${more === 1 ? 'enquiry' : 'enquiries'} this week.</td></tr>` : ''
   const action = locked
     ? [
         emailPanel({
@@ -113,7 +131,24 @@ function leadsSection(i: DeveloperWeeklyReportInput, site: string, utm: string):
         emailButton('Register to see my leads', `${site}/developers/register?${utm}`, { label: 'Already registered? Log in', href: `${site}/developers/login?${utm}` }),
       ].join('\n')
     : emailButton('Open my leads', `${site}/dashboard/leads?${utm}`)
-  return [emailSectionLabel(count === 1 ? 'Your lead this week' : 'Your leads this week'), lead, table, plus, action].filter(Boolean).join('\n')
+  return [emailSectionLabel(older ? (count === 1 ? 'Your lead' : 'Your leads') : count === 1 ? 'Your lead this week' : 'Your leads this week'), lead, table, action].filter(Boolean).join('\n')
+}
+
+/** "What buyers did", "How buyers found you" and "Where they were": three small tables under the listing table. Each is left out when empty. */
+function engagementSection(i: DeveloperWeeklyReportInput): string {
+  const e = i.engagement
+  if (!e) return ''
+  const th = `padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${MUTED};background:#faf7f2;border-bottom:1px solid ${LINE};`
+  const td = `padding:10px 12px;font-size:14px;color:${INK};border-bottom:1px solid ${LINE};`
+  const table = (head: [string, string], rows: [string, string][]) => `  <tr><td style="padding:0 32px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};border-bottom:0;"><tr><th align="left" style="${th}">${head[0]}</th><th align="right" style="${th}">${head[1]}</th></tr>${rows.map(([a, b]) => `<tr><td style="${td}">${a}</td><td align="right" style="${td}font-weight:700;">${b}</td></tr>`).join('')}</table></td></tr>`
+  const out: string[] = []
+  if (e.actions.length) out.push(emailSectionLabel('What buyers did on your listings'), table(['Action', 'Times'], e.actions.map((a) => [esc(a.label), n(a.value)])))
+  if (e.sources.length) out.push(emailSectionLabel('How buyers found your listings'), table(['Came from', 'Share of views'], e.sources.map((s) => [esc(s.label), `${s.percent}%`])))
+  if (e.cities.length) {
+    out.push(emailSectionLabel('Where buyers were'), table(['City', 'Views'], e.cities.map((c) => [esc(c.label), n(c.value)])))
+    if (e.mobilePercent !== null) out.push(`  <tr><td style="padding:4px 32px 0;font-size:12px;color:${MUTED};">${e.mobilePercent}% of views were on a phone, ${100 - e.mobilePercent}% on a computer or tablet.</td></tr>`)
+  }
+  return out.join('\n')
 }
 
 /** Bottom section for companies without the badge: the steps to get Verified, and one button. Same steps as the invite email (developer-invite-email.ts). */
@@ -175,11 +210,15 @@ export function renderDeveloperWeeklyReportHTML(i: DeveloperWeeklyReportInput): 
     emailHero('Your week on LankaNewHomes.', `${esc(i.developerName)} &nbsp;·&nbsp; ${esc(weeklyReportRange(i))}`),
     tiles([
       { label: 'Listing views', value: i.views, before: i.previousViews },
+      ...(i.engagement ? [{ label: 'People', value: i.engagement.visitors, before: i.engagement.previousVisitors }] : []),
       { label: 'Enquiries', value: i.enquiries, before: i.previousEnquiries },
     ]),
     i.waitingForReply > 0
       ? emailPanel({
-          heading: `${n(i.waitingForReply)} ${i.waitingForReply === 1 ? 'buyer is' : 'buyers are'} waiting for your reply`,
+          heading: `<span style="color:#c0392b;">${n(i.waitingForReply)} ${i.waitingForReply === 1 ? 'buyer is' : 'buyers are'} waiting for your reply</span>`,
+          // Red so it stands out from the other boxes (owner, 2026-12-22: "should be in different color"); the site's Sold Out red and its pill tint.
+          tint: '#fdeaec',
+          rule: '#c0392b',
           bodyHtml: `${i.waitingForReply === 1 ? 'This enquiry is' : 'These enquiries are'} still marked New. Buyers usually go with the first developer who answers, and your reply time shows on your profile.${i.hasAccount ? `<div style="margin:12px 0 0;"><a href="${esc(i.dashboardUrl)}" style="font-weight:700;color:${INK};text-decoration:underline;">Open your enquiries &rarr;</a></div>` : ''}`,
         })
       : '',
@@ -187,6 +226,7 @@ export function renderDeveloperWeeklyReportHTML(i: DeveloperWeeklyReportInput): 
     top.length ? emailSectionLabel('Your listings this week') : '',
     top.length ? listingTable(top) : '',
     hidden > 0 ? `  <tr><td style="padding:4px 32px 0;font-size:12px;color:${MUTED};">Plus ${hidden} more ${hidden === 1 ? 'listing' : 'listings'} had views this week.</td></tr>` : '',
+    engagementSection(i),
     featuredSection(i),
     i.hasAccount ? emailButton('Open your dashboard', i.dashboardUrl) : emailButton('View your page', pageUrl, undefined, { bg: INK, fg: '#ffffff' }),
     `  <tr><td style="padding:14px 32px 0;font-size:15px;line-height:1.65;color:#2b2b29;">Is a price, unit or photo out of date? Reply to this email and we will update your listing.</td></tr>`,

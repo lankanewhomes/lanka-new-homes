@@ -90,8 +90,8 @@ export function emailBulletSections(items: { title: string; bullets: string[] }[
 }
 
 /** A tinted panel with a heading and a body (used for the Verified Developer steps and "where buyers see it"). */
-export function emailPanel(opts: { heading: string; bodyHtml: string; pill?: boolean; tint?: string }): string {
-  return `  <tr><td style="padding:14px 32px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${opts.tint ?? '#faf7f2'};border:1px solid ${LINE};border-left:4px solid ${ORANGE};"><tr><td style="padding:20px 22px;">
+export function emailPanel(opts: { heading: string; bodyHtml: string; pill?: boolean; tint?: string; /** Left rule colour, orange by default (red for the weekly report's "buyers waiting" alert, owner 2026-12-22). */ rule?: string }): string {
+  return `  <tr><td style="padding:14px 32px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${opts.tint ?? '#faf7f2'};border:1px solid ${LINE};border-left:4px solid ${opts.rule ?? ORANGE};"><tr><td style="padding:20px 22px;">
     ${opts.pill ? `<div style="margin:0 0 12px;">${verifiedPill()}</div>` : ''}
     <div style="margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.3;color:${INK};">${opts.heading}</div>
     <div style="font-size:14px;line-height:1.7;color:${TEXT};">${opts.bodyHtml}</div>

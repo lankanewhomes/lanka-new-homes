@@ -2,7 +2,7 @@ import type { Payload } from 'payload'
 import { ANALYTICS_START, fromAnalyticsStart } from './analytics-start'
 import { LEAD_SOURCE_OPTIONS } from '@/collections/Leads'
 import { countryName } from './daily-digest'
-import { developerWeeklyReportSubject, renderDeveloperWeeklyReportHTML, weeklyReportRange, type DeveloperWeeklyReportInput, type WeeklyReportLead } from './developer-weekly-report-email'
+import { developerWeeklyReportSubject, renderDeveloperWeeklyReportHTML, weeklyReportRange, type DeveloperWeeklyReportInput, type WeeklyEngagement, type WeeklyReportLead } from './developer-weekly-report-email'
 import { maskEmail, maskPhone } from './lead-alert-email'
 import { leadsLockedFor } from './lead-alerts'
 import { PLACEMENT_LABEL, type Placement } from './featured/config'
@@ -27,10 +27,38 @@ export type WeeklyReport = { slug: string; to: string | null; subject: string; i
 type Ev = { project_slug: string; developer_slug: string; event_type: string; viewed_at: string }
 type Feat = { developer_slug: string | null; event: string; placement: string }
 type Pkg = { developer_slug: string; start_date: string; end_date: string; note: string | null; data: { free?: boolean } | null }
-type Lead = { project_slug: string; developer_slug: string; status: string; created_at: string }
+type Lead = { project_slug: string; developer_slug: string; status: string; created_at: string; name?: string | null; email?: string | null; phone?: string | null; source?: string | null }
 
 type PayloadLead = { name?: string | null; email?: string | null; phone?: string | null; source?: string | null; status?: string | null; listing_name?: string | null; createdAt: string; project?: unknown; land?: unknown; origin?: { country?: string | null } | null }
 const LEAD_HOW: Record<string, string> = Object.fromEntries(LEAD_SOURCE_OPTIONS.map((o) => [o.value, o.label]))
+// Plain words for the developer email (owner, 2026-12-22). Only actions that happened are shown.
+const ACTION_LABELS: [string, string][] = [
+  ['floor_plan_view', 'Opened a floor plan or plot page'], ['whatsapp_click', 'Tapped WhatsApp'], ['phone_click', 'Tapped your phone number'],
+  ['email_click', 'Tapped your email'], ['brochure_download', 'Downloaded a brochure'], ['save', 'Saved a listing to favourites'],
+  ['map_pin_click', 'Opened the map location'], ['compare_add', 'Added a listing to compare'],
+]
+const SOURCE_WORDS: Record<string, string> = {
+  organic_search: 'Google and other search engines', ai_assistant: 'AI assistants (ChatGPT and others)', organic_social: 'Facebook, Instagram and other social media',
+  paid_search: 'Google Ads', paid_social: 'Facebook and Instagram ads', referral: 'Other websites', email: 'Email', direct: 'Typed our address or a saved link',
+}
+type An = { developer?: unknown; land?: unknown; event_type: string; session_id?: string | null; timestamp: string; traffic_source?: string | null; city?: string | null; device_type?: string | null }
+
+function engagementFor(rows: An[], thisWeek: (iso: string) => boolean, lastWeek: (iso: string) => boolean): WeeklyEngagement {
+  const week = rows.filter((r) => thisWeek(r.timestamp))
+  const views = week.filter((r) => r.event_type === 'view')
+  const people = (list: An[]) => new Set(list.map((r) => r.session_id).filter(Boolean)).size
+  const tally = (list: An[], key: (r: An) => string) => { const m = new Map<string, number>(); for (const r of list) { const k = key(r); if (k) m.set(k, (m.get(k) ?? 0) + 1) } return [...m].sort((a, b) => b[1] - a[1]) }
+  const pct = (v: number) => (views.length ? Math.round((v / views.length) * 100) : 0)
+  return {
+    visitors: people(views),
+    previousVisitors: people(rows.filter((r) => r.event_type === 'view' && lastWeek(r.timestamp))),
+    actions: ACTION_LABELS.map(([type, label]) => ({ label, value: week.filter((r) => r.event_type === type).length })).filter((a) => a.value > 0).sort((a, b) => b.value - a.value),
+    sources: tally(views, (r) => r.traffic_source || 'direct').map(([k, v]) => ({ label: SOURCE_WORDS[k] ?? k, value: v, percent: pct(v) })),
+    cities: tally(views, (r) => (r.city || '').trim()).slice(0, 5).map(([label, value]) => ({ label, value })),
+    mobilePercent: views.length ? pct(views.filter((r) => r.device_type === 'mobile').length) : null,
+  }
+}
+
 const LEAD_STATUS: Record<string, string> = { new: 'New, needs a reply', contacted: 'Contacted', site_visit: 'Site visit', closed: 'Closed' }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the Supabase query builder type changes with every chained call
@@ -55,7 +83,7 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
 
   const [events, leads, projects, developers, featured, packages] = await Promise.all([
     all<Ev>('project_views', 'project_slug,developer_slug,event_type,viewed_at', (q) => q.eq('event_type', 'view').gte('viewed_at', fromAnalyticsStart(prevStart.toISOString())).lt('viewed_at', endIso).order('id')),
-    all<Lead>('leads', 'project_slug,developer_slug,status,created_at', (q) => q.gte('created_at', ANALYTICS_START).lt('created_at', endIso).order('created_at')),
+    all<Lead>('leads', 'project_slug,developer_slug,status,created_at,name,email,phone,source', (q) => q.gte('created_at', ANALYTICS_START).lt('created_at', endIso).order('created_at')),
     all<{ slug: string; name: string }>('projects', 'slug,name', (q) => q.order('slug')),
     payload.find({ collection: 'developers', limit: 1000, depth: 0, overrideAccess: true }),
     // Featured placements (paid packages): times shown, clicks and leads this week. Empty for developers without a package.
@@ -65,7 +93,7 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
   ])
   // Land plots (owner, 2026-11-22: "include the lands also"). Land views are not in project_views: they are in the Payload analytics list
   // with `land` set. Same exclusions as the listing counters (no duplicates, no bots). A land belongs to the developer in its `seller` field.
-  const [lands, landViews, projectDocs, leadDocs] = await Promise.all([
+  const [lands, landViews, projectDocs, leadDocs, analyticsDocs] = await Promise.all([
     payload.find({ collection: 'lands' as never, limit: 2000, depth: 0, overrideAccess: true }),
     payload.find({
       collection: 'analytics' as never,
@@ -77,8 +105,16 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
     // This week's leads with who, where from, which listing and how (request form, brochure, WhatsApp). The leads section of the email.
     payload.find({
       collection: 'leads',
-      where: { and: [{ createdAt: { greater_than_equal: fromAnalyticsStart(startIso) } }, { createdAt: { less_than: endIso } }] },
+      // This week's leads plus every older one still marked New (owner, 2026-12-22: "make sure you list all the leads").
+      where: { and: [{ createdAt: { greater_than_equal: ANALYTICS_START } }, { createdAt: { less_than: endIso } }, { or: [{ createdAt: { greater_than_equal: fromAnalyticsStart(startIso) } }, { status: { equals: 'new' } }] }] },
       sort: '-createdAt', limit: 5000, depth: 0, pagination: false, overrideAccess: true,
+    }),
+    // Every tracked event of the two weeks (views, clicks, saves, floor plans) for the engagement part of the email. No bots, no duplicates.
+    payload.find({
+      collection: 'analytics' as never,
+      where: { and: [{ is_duplicate: { equals: false } }, { is_bot: { equals: false } }, { timestamp: { greater_than_equal: fromAnalyticsStart(prevStart.toISOString()) } }, { timestamp: { less_than: endIso } }] } as never,
+      limit: 50000, depth: 0, pagination: false, overrideAccess: true,
+      select: { developer: true, land: true, event_type: true, session_id: true, timestamp: true, traffic_source: true, city: true, device_type: true } as never,
     }),
   ])
   const relId = (v: unknown) => (v && typeof v === 'object' ? (v as { id: number | string }).id : (v as number | string | null | undefined))
@@ -96,12 +132,40 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
   }
   const projectDev = new Map((projectDocs.docs as unknown as { id: number | string; developer?: unknown }[]).map((p) => [String(p.id), devSlugById.get(String(relId(p.developer))) ?? '']))
   const leadsByDev = new Map<string, WeeklyReportLead[]>()
+  const seen = new Set<string>()
   for (const l of leadDocs.docs as unknown as PayloadLead[]) {
     const slug = l.project ? projectDev.get(String(relId(l.project))) : l.land ? landById.get(String(relId(l.land)))?.developer : ''
     if (!slug) continue
     const row = leadsByDev.get(slug) ?? []
-    row.push({ name: (l.name || '').trim() || 'A buyer', country: countryName(l.origin?.country), day: new Date(l.createdAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short' }), listing: l.listing_name || 'Listing', how: LEAD_HOW[l.source ?? ''] ?? 'Request info', contact: l.phone ? maskPhone(l.phone) : l.email ? maskEmail(l.email) : '', status: LEAD_STATUS[l.status ?? ''] ?? 'New' })
+    row.push({ name: (l.name || '').trim() || 'A buyer', country: countryName(l.origin?.country), day: new Date(l.createdAt).toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short' }), listing: l.listing_name || 'Listing', how: LEAD_HOW[l.source ?? ''] ?? 'Request info', contact: l.phone ? maskPhone(l.phone) : l.email ? maskEmail(l.email) : '', status: LEAD_STATUS[l.status ?? ''] ?? 'New', earlier: new Date(l.createdAt).toISOString() < startIso })
     leadsByDev.set(slug, row)
+    seen.add(`${slug}|${(l.name || '').trim().toLowerCase()}|${Math.floor(new Date(l.createdAt).getTime() / 600000)}`)
+  }
+  // A lead can be in Supabase but not in the Payload list (Harbour View, 9 Dec 2026, found 2026-12-22). Add those from Supabase so the
+  // email lists every lead (owner: "make sure you list all the leads"). Matched by developer, name and a 10-minute window.
+  const listingName = new Map(projects.map((p) => [p.slug, p.name]))
+  for (const l of leads) {
+    const isWeek = l.created_at >= startIso
+    if (!isWeek && l.status !== 'New') continue
+    const nm = (l.name || '').trim()
+    const t = new Date(l.created_at).getTime()
+    const k = (b: number) => `${l.developer_slug}|${nm.toLowerCase()}|${b}`
+    const bucket = Math.floor(t / 600000)
+    if (seen.has(k(bucket)) || seen.has(k(bucket - 1)) || seen.has(k(bucket + 1))) continue
+    const row = leadsByDev.get(l.developer_slug) ?? []
+    row.push({ name: nm || 'A buyer', country: countryName(null), day: new Date(l.created_at).toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short' }), listing: listingName.get(l.project_slug) ?? landBySlug.get(l.project_slug)?.name ?? 'Listing', how: LEAD_HOW[l.source ?? ''] ?? 'Request info', contact: l.phone ? maskPhone(l.phone) : l.email ? maskEmail(l.email) : '', status: l.status === 'New' ? LEAD_STATUS.new : l.status, earlier: !isWeek })
+    leadsByDev.set(l.developer_slug, row)
+  }
+  // Newest first; the "day" text sorts by the original order, so keep this week's first, then the earlier ones (both already newest first).
+  for (const [k, row] of leadsByDev) leadsByDev.set(k, [...row.filter((r) => !r.earlier), ...row.filter((r) => r.earlier)])
+  // Analytics rows per developer: the row's developer, or for a land event the land's seller.
+  const analyticsByDev = new Map<string, An[]>()
+  for (const a of analyticsDocs.docs as unknown as An[]) {
+    const slug = a.developer ? devSlugById.get(String(relId(a.developer))) : a.land ? landById.get(String(relId(a.land)))?.developer : ''
+    if (!slug) continue
+    const row = analyticsByDev.get(slug) ?? []
+    row.push({ ...a, timestamp: new Date(a.timestamp).toISOString() })
+    analyticsByDev.set(slug, row)
   }
   const nameOf = new Map(projects.map((p) => [p.slug, p.name]))
   const thisWeek = (iso: string) => iso >= startIso
@@ -147,7 +211,8 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
       previousViews: views.filter((e) => lastWeek(e.viewed_at)).length,
       enquiries: weekLeads.length,
       previousEnquiries: mine.filter((l) => lastWeek(l.created_at)).length,
-      waitingForReply: mine.filter((l) => l.status === 'New').length,
+      // Counted from the same lead list the email shows, so the red box and the list always agree (owner, 2026-12-22).
+      waitingForReply: (leadsByDev.get(slug) ?? []).filter((l) => l.status === LEAD_STATUS.new).length,
       listings,
       leads: leadsByDev.get(slug) ?? [],
       // Same rule as the instant lead alert (owner, 2026-12-04: "they will need to register to see the leads"): no account yet = names only, contact masked.
@@ -155,6 +220,7 @@ export async function buildDeveloperWeeklyReports(payload: Payload, now = new Da
       registerEmail: String(dev.lead_alerts?.email || dev.contact_email || '').trim() || null,
       featured: [...byPlacement].map(([placement, c]) => ({ label: PLACEMENT_LABEL[placement as Placement] ?? placement, ...c })).sort((a, b) => b.impressions - a.impressions),
       featuredTrial: trial ? { from: new Date(`${trial.start_date}T06:00:00Z`), to: new Date(`${trial.end_date}T06:00:00Z`) } : null,
+      engagement: engagementFor(analyticsByDev.get(slug) ?? [], thisWeek, lastWeek),
       dashboardUrl: `${SITE}/developers/dashboard`,
     }
     const to = String(dev.lead_alerts?.email || dev.contact_email || '').trim() || null

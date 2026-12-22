@@ -42,10 +42,23 @@ describe('developer weekly report: leads', () => {
     expect(html).not.toContain('Register to see')
   })
 
-  it('shows at most 8 leads and counts the rest', () => {
-    const html = renderDeveloperWeeklyReportHTML({ ...base, leads: Array.from({ length: 11 }, (_, i) => lead(i + 1)), leadsLocked: true })
-    expect(html).toContain('Buyer 8')
-    expect(html).not.toContain('Buyer 9')
-    expect(html).toContain('Plus 3 more enquiries this week')
+  it('lists every lead and marks older ones still waiting (owner, 2026-12-22)', () => {
+    const html = renderDeveloperWeeklyReportHTML({ ...base, leads: [...Array.from({ length: 10 }, (_, i) => lead(i + 1)), { ...lead(11), earlier: true }], leadsLocked: true })
+    expect(html).toContain('Buyer 11')
+    expect(html).toContain('Still waiting')
+    expect(html).toContain('1 earlier buyer is still waiting')
+  })
+})
+
+// Engagement part (owner, 2026-12-22: "how many views, page views etc, leads"): people, actions, sources and cities.
+describe('developer weekly report: engagement', () => {
+  it('shows people, actions, sources and cities when set, and nothing when unset', () => {
+    expect(renderDeveloperWeeklyReportHTML(base)).not.toContain('What buyers did')
+    const html = renderDeveloperWeeklyReportHTML({ ...base, engagement: { visitors: 9, previousVisitors: 6, actions: [{ label: 'Tapped WhatsApp', value: 2 }], sources: [{ label: 'Google and other search engines', value: 8, percent: 67 }], cities: [{ label: 'Colombo', value: 5 }], mobilePercent: 75 } })
+    expect(html).toContain('People')
+    expect(html).toContain('Tapped WhatsApp')
+    expect(html).toContain('67%')
+    expect(html).toContain('Colombo')
+    expect(html).toContain('75% of views were on a phone')
   })
 })
