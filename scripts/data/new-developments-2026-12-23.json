@@ -1,0 +1,2667 @@
+{
+  "newDevelopers": [
+    {
+      "slug": "bellevue-residencies",
+      "name": "Bellevue Residencies (Pvt) Ltd",
+      "website": "https://bellevueresidencies.lk",
+      "logoUrl": "https://bellevueresidencies.lk/logo-gold.svg",
+      "description": "Bellevue Residencies (Pvt) Ltd is a private limited company incorporated in Sri Lanka and the developer of Bellevue Residencies on Negombo Road, Thudella, Ja-Ela. The site is planned in three phases: the 44-storey North Tower, a second residential tower, and a mall and hotel. Projects on LankaNewHomes: Bellevue Residencies.",
+      "email": "residencies@bellevuegroupintl.com",
+      "phone": "+94 71 515 0150",
+      "location": "Ja-Ela",
+      "socialLinks": {
+        "facebook": "https://www.facebook.com/BellevueResidencies/",
+        "instagram": null,
+        "linkedin": null,
+        "youtube": null,
+        "tiktok": null,
+        "twitter": null,
+        "whatsapp": "https://wa.me/94715150150"
+      },
+      "establishedYear": null,
+      "officeHours": [],
+      "awards": [],
+      "sourceUrls": [
+        "https://bellevueresidencies.lk/en",
+        "https://bellevueresidencies.lk/en/privacy",
+        "https://bellevueresidencies.lk/en/enquire"
+      ]
+    },
+    {
+      "slug": "wills-realtors",
+      "name": "Wills Realtors (Pvt) Ltd",
+      "website": "https://96legendssquare.com",
+      "logoUrl": "https://96legendssquare.com/wp-content/uploads/2025/08/Wills.webp",
+      "description": "Wills Realtors (Pvt) Ltd is a Sri Lankan real estate company working in property development and land ownership. It is the land owner and named developer of 96 Legends Square in Battaramulla, a 45-storey tower themed on the 1996 Cricket World Cup team. Projects on LankaNewHomes: 96 Legends Square.",
+      "email": "info@96legendssquare.com",
+      "phone": "+94 76 536 9696",
+      "location": "Battaramulla",
+      "socialLinks": {
+        "facebook": null,
+        "instagram": null,
+        "linkedin": null,
+        "youtube": null,
+        "tiktok": null,
+        "twitter": null,
+        "whatsapp": null
+      },
+      "establishedYear": null,
+      "officeHours": [],
+      "awards": [],
+      "sourceUrls": [
+        "https://96legendssquare.com/partners/wills-realtors-pvt-ltd/",
+        "https://96legendssquare.com/about/",
+        "https://96legendssquare.com/contact/"
+      ]
+    },
+    {
+      "slug": "evercore-properties",
+      "name": "Evercore Properties (Pvt) Ltd",
+      "website": "https://www.evercoreproperties.lk",
+      "logoUrl": "https://static.wixstatic.com/media/80b008_c32dace4acab49b381976a54a340f5d8~mv2.png",
+      "description": "Evercore Properties (Pvt) Ltd is a Sri Lankan real estate company incorporated in 2015. It develops residential apartments and also offers property investment, sales and marketing, and design-to-construction management. Its completed project The Mount in Mount Lavinia won at the Asia Pacific Property Awards 2019/2020. Projects on LankaNewHomes: Verdant Square.",
+      "email": null,
+      "phone": "+94 77 280 8053",
+      "location": null,
+      "socialLinks": {
+        "facebook": null,
+        "instagram": null,
+        "linkedin": null,
+        "youtube": null,
+        "tiktok": null,
+        "twitter": null,
+        "whatsapp": "https://wa.me/94772808053"
+      },
+      "establishedYear": 2015,
+      "officeHours": [],
+      "awards": [
+        {
+          "title": "Asia Pacific Property Awards 2019/2020 (The Mount)",
+          "issuer": "Asia Pacific Property Awards",
+          "year": "2019"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.evercoreproperties.lk/",
+        "https://www.evercoreproperties.lk/about",
+        "https://www.evercoreproperties.lk/verdant-square"
+      ]
+    },
+    {
+      "slug": "stk-group",
+      "name": "STK Developers (Pvt) Ltd (STK Group)",
+      "website": "https://stkgroup.lk",
+      "logoUrl": "https://stkgroup.lk/images/stk-emblem.png",
+      "description": "STK Group was founded by an engineer and his wife and incorporated in 2008. It designs and builds apartment buildings in Colombo with its own in-house architects, engineers and builders, and gives a one-year defects liability period on every home. Its completed projects include Park Heights and Kalinga Heights in Colombo 5, Melbourne Heights in Colombo 4 and 342 Galle Road in Bambalapitiya. Projects on LankaNewHomes: Verdant Heights.",
+      "email": "sysadmin@stkgroup.biz",
+      "phone": "+94 11 258 6488",
+      "location": "Colombo 05",
+      "socialLinks": {
+        "facebook": null,
+        "instagram": null,
+        "linkedin": null,
+        "youtube": null,
+        "tiktok": null,
+        "twitter": null,
+        "whatsapp": null
+      },
+      "establishedYear": 2008,
+      "officeHours": [
+        {
+          "day": "Monday",
+          "open": true,
+          "from": "9am",
+          "to": "5pm"
+        },
+        {
+          "day": "Tuesday",
+          "open": true,
+          "from": "9am",
+          "to": "5pm"
+        },
+        {
+          "day": "Wednesday",
+          "open": true,
+          "from": "9am",
+          "to": "5pm"
+        },
+        {
+          "day": "Thursday",
+          "open": true,
+          "from": "9am",
+          "to": "5pm"
+        },
+        {
+          "day": "Friday",
+          "open": true,
+          "from": "9am",
+          "to": "5pm"
+        },
+        {
+          "day": "Saturday",
+          "open": true,
+          "from": "9am",
+          "to": "2pm"
+        }
+      ],
+      "awards": [],
+      "sourceUrls": [
+        "https://stkgroup.lk/",
+        "https://stkgroup.lk/about.html",
+        "https://stkgroup.lk/projects.html",
+        "https://stkgroup.lk/contact.html"
+      ]
+    },
+    {
+      "slug": "kristall-spaces-lanka",
+      "name": "Kristall Spaces Lanka Pvt. Ltd",
+      "website": "https://property-srilanka.com",
+      "logoUrl": "https://property-srilanka.com/wp-content/themes/minimum/images/logo.png",
+      "description": "Kristall Spaces Lanka is the Sri Lankan arm of the Austrian Kristall Group, which has developed, sold and run holiday apartment-hotels in Austrian ski resorts for 20 years. In Sri Lanka it builds serviced apartments that its associate company All-Suite Resorts Lanka can rent out for owners. Its Sundown Lodge units are sold out. Projects on LankaNewHomes: All-Suite Resort Talpe Heights.",
+      "email": "info@kristall-spaces.com",
+      "phone": "+94 77 623 2924",
+      "location": "Colombo 08",
+      "socialLinks": {
+        "facebook": "https://www.facebook.com/Kristall-Spaces-1468550060096822/",
+        "instagram": null,
+        "linkedin": null,
+        "youtube": null,
+        "tiktok": null,
+        "twitter": "https://twitter.com/kristall_spaces",
+        "whatsapp": null
+      },
+      "establishedYear": null,
+      "officeHours": [],
+      "awards": [
+        {
+          "title": "Best Apartment in Europe (Mountain Spa Residences, St. Anton am Arlberg)",
+          "issuer": "International Property Awards",
+          "year": "2016"
+        }
+      ],
+      "sourceUrls": [
+        "https://property-srilanka.com/about-us/",
+        "https://property-srilanka.com/contact/"
+      ]
+    },
+    {
+      "slug": "savi-lands",
+      "name": "Savi Lands",
+      "website": "https://savilands.lk",
+      "logoUrl": "https://savilands.lk/wp-content/uploads/2021/04/header-logo.png",
+      "description": "Savi Lands is a real estate company in Wattala that sells land plots and homes in the Western Province. It says it works in housing, apartments and commercial construction, and offers real estate, legal and financial advice to buyers. Projects on LankaNewHomes: Blue Meridian Villa.",
+      "email": "info@savilands.lk",
+      "phone": "+94 112 948 989",
+      "location": "Wattala",
+      "socialLinks": {
+        "facebook": "https://www.facebook.com/savilands/",
+        "instagram": "https://www.instagram.com/savilands/",
+        "linkedin": null,
+        "youtube": null,
+        "tiktok": null,
+        "twitter": null,
+        "whatsapp": "https://wa.me/94777518787"
+      },
+      "establishedYear": null,
+      "officeHours": [
+        {
+          "day": "Monday",
+          "open": true,
+          "from": "9am",
+          "to": "6pm"
+        },
+        {
+          "day": "Tuesday",
+          "open": true,
+          "from": "9am",
+          "to": "6pm"
+        },
+        {
+          "day": "Wednesday",
+          "open": true,
+          "from": "9am",
+          "to": "6pm"
+        },
+        {
+          "day": "Thursday",
+          "open": true,
+          "from": "9am",
+          "to": "6pm"
+        },
+        {
+          "day": "Friday",
+          "open": true,
+          "from": "9am",
+          "to": "6pm"
+        }
+      ],
+      "awards": [],
+      "sourceUrls": [
+        "https://savilands.lk/",
+        "https://savilands.lk/about-us/",
+        "https://savilands.lk/contact/"
+      ]
+    }
+  ],
+  "listings": [
+    {
+      "pgSlug": "bellevue-residencies-ja-ela",
+      "slug": "bellevue-residencies-ja-ela",
+      "name": "Bellevue Residencies",
+      "developerSlug": "bellevue-residencies",
+      "type": "Apartments",
+      "status": "Under Construction",
+      "statusNote": null,
+      "constructionStatus": "Under Construction",
+      "constructionStageNote": "North Tower, 44 storeys: under construction. Second residential tower, and a mall and hotel, are planned.",
+      "isMoveInNow": false,
+      "completionYear": null,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [],
+      "location": "#Fourty, Negombo Road, Thudella, Ja-Ela",
+      "road": "Negombo Road",
+      "city": "Ja-Ela",
+      "district": "Gampaha",
+      "province": "Western",
+      "neighborhoodSlug": "ja-ela",
+      "coordinates": {
+        "lat": 7.090781,
+        "lng": 79.8891316
+      },
+      "floors": 44,
+      "units": null,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "floorAreaRange": "1,176 - 1,440 sq ft",
+      "parking": null,
+      "ownership": null,
+      "startingPriceLkr": 0,
+      "priceRange": "Contact for pricing",
+      "paymentPlan": null,
+      "summary": "Three-bedroom apartments in the 44-storey North Tower of Bellevue Residencies on Negombo Road, Thudella, Ja-Ela, now under construction.",
+      "description": "Bellevue Residencies is a development on Negombo Road in Thudella, Ja-Ela. Its first building, the North Tower, has 44 storeys and is under construction. The developer publishes six three-bedroom apartment types (Type A to F) on floors 5 to 43, from 1,176 to 1,440 sq ft, each with two bathrooms plus a maid's bathroom. A second residential tower and a mall and hotel are planned on the same site.\n\nShared spaces include a pool set among landscaped gardens with poolside cabanas, a residents' lounge and a rooftop garden. The developer says the Ja-Ela expressway interchange is about 4 minutes away and the airport about 10 minutes. Contact the sales team for prices and availability.",
+      "highlights": [
+        "44-storey North Tower, under construction",
+        "Three-bedroom apartments from 1,176 to 1,440 sq ft",
+        "Pool, residents' lounge and rooftop garden",
+        "About 4 minutes to the Ja-Ela expressway interchange (developer)"
+      ],
+      "amenities": [
+        [
+          "Pool",
+          "Pool set among landscaped gardens"
+        ],
+        [
+          "Poolside Lounge",
+          "Poolside cabanas"
+        ],
+        [
+          "Resident Lounge",
+          "Residents' lounge for time with guests and neighbours"
+        ],
+        [
+          "Roof Terrace",
+          "Rooftop garden, open air at the top of the tower"
+        ],
+        [
+          "Garden",
+          "Podium gardens between the towers"
+        ]
+      ],
+      "keyFeatures": [
+        {
+          "key": null,
+          "label": "Layout & Space",
+          "items": [
+            [
+              "Bathrooms",
+              "Two bathrooms plus a maid's bathroom in every type"
+            ],
+            [
+              "Aspect",
+              "West, north, east or south facing, depending on the type"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [
+        {
+          "planName": "Type A",
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1440,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "5 to 43",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": null
+        },
+        {
+          "planName": "Type B",
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1176,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "5 to 43",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": null
+        },
+        {
+          "planName": "Type C",
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1440,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "5 to 43",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": null
+        },
+        {
+          "planName": "Type D",
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1440,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "5 to 43",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": null
+        },
+        {
+          "planName": "Type E",
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1190,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "5 to 43",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": null
+        },
+        {
+          "planName": "Type F",
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1440,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "5 to 43",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": null
+        }
+      ],
+      "images": [
+        [
+          "https://bellevueresidencies.lk/video/hero-poster.jpg",
+          "Building exterior"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/exterior-night/5.webp",
+          "Towers at night"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/exterior-night/12.webp",
+          "Towers at dusk"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/exterior-day/1.webp",
+          "Entrance on Negombo Road"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/exterior-day/10.webp",
+          "Podium garden"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/pool-day/e/06.webp",
+          "Pool"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/pool-day/e/05.webp",
+          "Poolside lounge cabanas"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/lobby-night/a-05.webp",
+          "Residents' lounge"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/roof-top-night/b-01.webp",
+          "Rooftop garden"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/bed-room-day/a-1.webp",
+          "Bedroom"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/bed-room-day/a-2.webp",
+          "Bedroom"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/bed-room-day/a-3.webp",
+          "Bedroom seating area"
+        ],
+        [
+          "https://bellevueresidencies.lk/images/renders/bed-room-night/b-1.webp",
+          "Bedroom at night"
+        ]
+      ],
+      "brochureUrl": null,
+      "videos": [],
+      "nearby": [
+        [
+          "Transport",
+          "Ja-Ela expressway interchange",
+          null
+        ],
+        [
+          "Transport",
+          "Bandaranaike International Airport",
+          null
+        ],
+        [
+          "Landmark",
+          "Colombo Fort",
+          null
+        ],
+        [
+          "Landmark",
+          "Negombo",
+          null
+        ]
+      ],
+      "contact": {
+        "name": "Bellevue Residencies",
+        "email": "residencies@bellevuegroupintl.com",
+        "phone": "+94 71 515 0150",
+        "address": "#Fourty, Negombo Road, Thudella, Ja-Ela",
+        "hours": null
+      },
+      "whatsapp": "https://wa.me/94715150150",
+      "sourceUrl": "https://bellevueresidencies.lk/en",
+      "referenceLinks": [
+        [
+          "Developer project site",
+          "https://bellevueresidencies.lk/en",
+          "Read 2026-12-23."
+        ],
+        [
+          "Enquire page (contacts)",
+          "https://bellevueresidencies.lk/en/enquire",
+          "Read 2026-12-23."
+        ],
+        [
+          "Privacy page (developer company name)",
+          "https://bellevueresidencies.lk/en/privacy",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": null,
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [
+        [
+          "https://bellevueresidencies.lk/plans/simple/floor.svg?v=2",
+          "Typical floor plan, North Tower"
+        ]
+      ],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "No prices or unit count published on the developer site. Handover year (2028 in launch news) and BOI approval are not on the developer site, so left out. Plans have no image: the developer's unit drawings are small SVG files that our image check rejects as under 500 px (bellevueresidencies.lk/plans/bare/unit-a.svg to unit-f.svg); add them by hand if wanted. Bathroom figure is the developer's '2, plus maid's'. Nearby times are minutes, not km, so distances are blank. www.bellevueresidencies.com is now a parked domain; the live site is bellevueresidencies.lk. No video, brochure or construction photos published."
+    },
+    {
+      "pgSlug": "the-residencies-kohuwala",
+      "slug": "the-residencies-kohuwala",
+      "name": "The Residencies Kohuwala",
+      "developerSlug": "icc-port-city",
+      "type": "Apartments",
+      "status": "Under Construction",
+      "statusNote": null,
+      "constructionStatus": "Under Construction",
+      "constructionStageNote": "Listed as an ongoing project on the ICC website.",
+      "isMoveInNow": false,
+      "completionYear": 2027,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [],
+      "location": "Kohuwala",
+      "road": null,
+      "city": "Kohuwala",
+      "district": "Colombo",
+      "province": "Western",
+      "neighborhoodSlug": "nugegoda",
+      "coordinates": null,
+      "floors": null,
+      "units": 90,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "floorAreaRange": null,
+      "parking": "Car parking",
+      "ownership": null,
+      "startingPriceLkr": 54000000,
+      "priceRange": "Rs 54M upwards",
+      "paymentPlan": null,
+      "summary": "An ICC project of three towers with 90 apartments in Kohuwala, from Rs 54 million, with an infinity pool, gym and jogging track.",
+      "description": "The Residencies Kohuwala is an ICC development in Kohuwala with 90 apartments across three towers. ICC lists it as an ongoing project with completion in 2027. Prices start from Rs 54 million.\n\nFacilities listed by the developer are an infinity swimming pool, a gym, a recreational hall, a jogging track, commercial spaces and a podium level. The building has 24-hour security and car parking.",
+      "highlights": [
+        "90 apartments in three towers",
+        "From Rs 54 million",
+        "Infinity pool, gym and jogging track",
+        "Completion listed for 2027"
+      ],
+      "amenities": [
+        [
+          "Infinity Pool",
+          "Infinity swimming pool"
+        ],
+        [
+          "Gym",
+          "Gym"
+        ],
+        [
+          "Multifunctional Room",
+          "Recreational hall"
+        ],
+        [
+          "Jogging Track",
+          "Jogging track"
+        ],
+        [
+          "Boutique Shops",
+          "Commercial spaces"
+        ]
+      ],
+      "keyFeatures": [
+        {
+          "key": "safety-security",
+          "label": null,
+          "items": [
+            [
+              "Security",
+              "24*7 security"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [],
+      "images": [
+        [
+          "https://icc-construct.com/storage/media/2025/10/The-Residencies-Kohuwala.jpg",
+          "Building exterior"
+        ],
+        [
+          "https://properties.icc.lk/wp-content/uploads/2025/08/Kohuwala02.jpg",
+          "Three towers"
+        ],
+        [
+          "https://properties.icc.lk/wp-content/uploads/2025/08/Kohuwala01.jpg",
+          "Street view"
+        ],
+        [
+          "https://properties.icc.lk/wp-content/uploads/2025/08/Kohuwala04-scaled-e1754398667793.jpg",
+          "Entrance"
+        ],
+        [
+          "https://properties.icc.lk/wp-content/uploads/2025/08/144.jpg",
+          "Tower at dusk"
+        ]
+      ],
+      "brochureUrl": null,
+      "videos": [],
+      "nearby": [],
+      "contact": {
+        "name": "ICC Properties",
+        "email": "icc@icc-construct.com",
+        "phone": "+94 76 633 3666",
+        "address": "70 S. De S. Jayasinghe Mawatha, Nugegoda",
+        "hours": null
+      },
+      "whatsapp": null,
+      "sourceUrl": "https://properties.icc.lk/",
+      "referenceLinks": [
+        [
+          "Developer property site (Kohuwala section)",
+          "https://properties.icc.lk/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer project page (enquiry form only)",
+          "https://properties.icc.lk/icc-residencies-kohuwala/",
+          "Read 2026-12-23."
+        ],
+        [
+          "ICC construction page (status, completion 2027)",
+          "https://icc-construct.com/developments/the-residencies-kohuwala",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": null,
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Developer publishes only: 3 towers, 90 apartments, Rs 54M upwards, amenities list, completion 2027. No floors, unit types, sizes, floor plans, street address, map pin, brochure, specifications or video published, so those sections are empty. News says 10-storey towers with 2 and 3 bedroom units, not used (not on ICC's site). Neighbourhood set to Nugegoda (Kohuwala is part of it): please check. Kohuwala project page is only an enquiry form."
+    },
+    {
+      "pgSlug": "96-legends-square-battaramulla",
+      "slug": "96-legends-square-battaramulla",
+      "name": "96 Legends Square",
+      "developerSlug": "wills-realtors",
+      "type": "Apartments",
+      "status": "Now Selling",
+      "statusNote": null,
+      "constructionStatus": null,
+      "constructionStageNote": null,
+      "isMoveInNow": false,
+      "completionYear": null,
+      "availabilityBadge": null,
+      "locationBadges": [
+        "City View"
+      ],
+      "marketingBadges": [
+        "BOI Approved Project"
+      ],
+      "location": "Battaramulla (sales office: No. 147, Kaduwela Road, Battaramulla)",
+      "road": null,
+      "city": "Battaramulla",
+      "district": "Colombo",
+      "province": "Western",
+      "neighborhoodSlug": "battaramulla",
+      "coordinates": {
+        "lat": 6.9020415,
+        "lng": 79.9270103
+      },
+      "floors": 45,
+      "units": 272,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": "2-4",
+      "bathrooms": null,
+      "floorAreaRange": "1,198 - 2,550 sq ft",
+      "parking": "400+ parking slots; each apartment has at least one reserved slot, more can be bought; 4-bedroom units include two slots",
+      "ownership": null,
+      "startingPriceLkr": 0,
+      "priceRange": "Contact for pricing",
+      "paymentPlan": null,
+      "summary": "A 45-storey tower in Battaramulla with 272 apartments of 2, 3 and 4 bedrooms, themed on the 1996 Cricket World Cup team, with a pool, gym and rooftop walk.",
+      "description": "96 Legends Square is a 45-storey residential tower in Battaramulla, near the Parliament, themed on Sri Lanka's 1996 Cricket World Cup winning team. It has 272 apartments: 43 two-bedroom units of 1,198 to 1,200 sq ft, 192 three-bedroom units of 1,315 to 1,832 sq ft and 37 four-bedroom units of 2,245 to 2,550 sq ft. Some floors are named after the players.\n\nFacilities include a main pool and a kids' pool on the 6th floor, a gym, a rooftop walking track, a residents' club with indoor cricket and table tennis, a banquet hall, a coffee shop, a minimart, a lobby and an on-site management office. The developer says the project is BOI approved and has smart key access and over 400 parking slots. Contact the sales team for prices and availability.",
+      "highlights": [
+        "272 apartments on 45 floors",
+        "2, 3 and 4 bedroom units from 1,198 to 2,550 sq ft",
+        "Pool, kids' pool, gym and rooftop walking track",
+        "BOI-approved project (developer)",
+        "400+ parking slots"
+      ],
+      "amenities": [
+        [
+          "Pool",
+          "Main swimming pool on the 6th floor"
+        ],
+        [
+          "Kids Pool",
+          "Kids' pool"
+        ],
+        [
+          "Gym",
+          "Fully equipped gymnasium"
+        ],
+        [
+          "Jogging Track",
+          "Rooftop skywalk walking track"
+        ],
+        [
+          "Clubhouse",
+          "Legends Club for residents"
+        ],
+        [
+          "Indoor Cricket",
+          "Indoor cricket in the Legends Club"
+        ],
+        [
+          "Function Room",
+          "Banquet hall"
+        ],
+        [
+          "Cafe",
+          "Coffee shop"
+        ],
+        [
+          "Mini Mart",
+          "Minimart for daily essentials"
+        ],
+        [
+          "Reception & Lobby",
+          "Lobby and reception"
+        ],
+        [
+          "Children's Area",
+          "Kids' play area"
+        ],
+        [
+          "Sky Lounge",
+          "Rooftop lounge shaped like a cricket ball"
+        ]
+      ],
+      "keyFeatures": [
+        {
+          "key": "building-structure",
+          "label": null,
+          "items": [
+            [
+              "Foundation",
+              "Pile foundation with RCC ground slab"
+            ],
+            [
+              "Superstructure",
+              "RCC columns, walls, beams and slabs, brick or cement block walls, aluminium framing and glazing"
+            ]
+          ]
+        },
+        {
+          "key": "finishes",
+          "label": null,
+          "items": [
+            [
+              "Internal Walls",
+              "Two coats of putty, filler coat and two coats of emulsion paint"
+            ],
+            [
+              "External Walls",
+              "Five-coat paint system with 10-year warranty"
+            ],
+            [
+              "Floors",
+              "High quality floor tiles in internal areas"
+            ],
+            [
+              "Balconies",
+              "Non-slip floor tiles on veranda, balconies and terrace"
+            ],
+            [
+              "Bathroom Floors",
+              "Non-slip floor tiles"
+            ]
+          ]
+        },
+        {
+          "key": "safety-security",
+          "label": null,
+          "items": [
+            [
+              "Access Control",
+              "Secure smart key access"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [],
+      "images": [
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/12/DREX04-scaled.webp",
+          "Building exterior"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/legends-bg-image-scaled.webp",
+          "Tower"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Exterior-4-scaled.webp",
+          "Podium and entrance"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/pool-005-scaled.webp",
+          "Pool"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/10/Rooftop2-scaled.webp",
+          "Rooftop"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/G2-scaled.webp",
+          "Gym"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/PLAY-AREA-001-scaled.webp",
+          "Children's area"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/BANQUET-HALL-4K-scaled.webp",
+          "Banquet hall"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/CS02-scaled.webp",
+          "Coffee shop"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/superMarket-02-scaled.webp",
+          "Minimart"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Reception-01-scaled.webp",
+          "Lobby"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/CH-BAR-02-scaled.webp",
+          "Club lounge"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/07/Section-04-scaled.webp",
+          "Living room"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/07/Section-06-scaled.webp",
+          "Bedroom"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/12/BATHROOM-scaled.webp",
+          "Bathroom"
+        ]
+      ],
+      "brochureUrl": null,
+      "videos": [],
+      "nearby": [],
+      "contact": {
+        "name": "96 Legends Square",
+        "email": "info@96legendssquare.com",
+        "phone": "+94 76 536 9696",
+        "address": "No. 147, Kaduwela Road, Battaramulla",
+        "hours": null
+      },
+      "whatsapp": null,
+      "sourceUrl": "https://96legendssquare.com/",
+      "referenceLinks": [
+        [
+          "Developer project site",
+          "https://96legendssquare.com/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Apartment types",
+          "https://96legendssquare.com/apartments/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Amenities",
+          "https://96legendssquare.com/amenties/",
+          "Read 2026-12-23."
+        ],
+        [
+          "FAQ (unit counts, parking)",
+          "https://96legendssquare.com/faq/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Contact and map",
+          "https://96legendssquare.com/contact/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Tower location (developer directions link)",
+          "https://maps.google.com?q=6.9020415,79.9270103",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [
+        {
+          "group": "After-Sales & Services",
+          "items": [
+            [
+              "Property Management",
+              "On-site management office for maintenance, services and daily requests"
+            ]
+          ]
+        }
+      ],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": null,
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/30th-43rd-legends-floor-plan-image-scaled.webp",
+          "Typical floor plan, 30th to 43rd floors"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/36th-legends-floor-plan-image-scaled.webp",
+          "36th floor plan"
+        ]
+      ],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-C1-scaled.webp",
+          "Type C1, 2 bedrooms, 1,200 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-C2-scaled.webp",
+          "Type C2, 2 bedrooms, 1,198 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B1-scaled.webp",
+          "Type B1, 3 bedrooms, 1,832 sq ft, floors 30th to 43rd (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B2-scaled.webp",
+          "Type B2, 3 bedrooms, 1,817 sq ft, floors 30th to 43rd (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B3-scaled.webp",
+          "Type B3, 3 bedrooms, 1,600 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B4-scaled.webp",
+          "Type B4, 3 bedrooms, 1,518 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B5-scaled.webp",
+          "Type B5, 3 bedrooms, 1,429 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B6-scaled.webp",
+          "Type B6, 3 bedrooms, 1,384 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B7-scaled.webp",
+          "Type B7, 3 bedrooms, 1,371 sq ft, floors 30th to 43rd (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B8-scaled.webp",
+          "Type B8, 3 bedrooms, 1,326 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B9-scaled.webp",
+          "Type B9, 3 bedrooms, 1,319 sq ft, floors 7th to 29th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-B10-scaled.webp",
+          "Type B10, 3 bedrooms, 1,315 sq ft, floors 30th to 43rd (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-A1-scaled.webp",
+          "Type A1, 4 bedrooms, 2,250 sq ft, floors 30th to 43rd (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-A2-scaled.webp",
+          "Type A2, 4 bedrooms, 2,423 sq ft, floors 36th (bathrooms not given as a number)"
+        ],
+        [
+          "https://96legendssquare.com/wp-content/uploads/2025/08/Type-A3-scaled.webp",
+          "Type A3, 4 bedrooms, 2,245 sq ft, floors 30th to 43rd (bathrooms not given as a number)"
+        ]
+      ],
+      "todo": "No prices published (site shows 'Starting N/A'). The 15 unit plans have bedrooms and size but no bathroom number (the site only lists rooms such as '1 Attached Toilet, Common Toilet'), so they are under planDrawingsWithoutDetails; ask the developer for bathroom counts to turn them into plans. Developer name conflict: the site disclaimer says 'developed by Wills Realtors Pvt Ltd' and calls Wills the land owner, while the FAQ names R. P. P. Realtor (Pvt) Ltd; please confirm. Site says 45 storeys (news says 46) and piling began Aug 2026 per news only, so no construction stage set. Brochure is a download button with no link. Street address of the tower not given; map pin is the developer's directions link. No completion date."
+    },
+    {
+      "pgSlug": "the-elizabeth-colombo-07",
+      "slug": "the-elizabeth-colombo-07",
+      "name": "The Elizabeth Colombo 07",
+      "developerSlug": "prime-lands",
+      "type": "Apartments",
+      "status": "Under Construction",
+      "statusNote": null,
+      "constructionStatus": "Under Construction",
+      "constructionStageNote": "Construction commenced October 2026. Estimated completion June 2030.",
+      "isMoveInNow": false,
+      "completionYear": 2030,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [],
+      "location": "Bauddhaloka Mawatha, Colombo 07",
+      "road": "Bauddhaloka Mawatha",
+      "city": "Colombo 7",
+      "district": "Colombo",
+      "province": "Western",
+      "neighborhoodSlug": "colombo-07",
+      "coordinates": {
+        "lat": 6.9052408603536,
+        "lng": 79.874125939214
+      },
+      "floors": null,
+      "units": null,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": "2-4",
+      "bathrooms": "3-5",
+      "floorAreaRange": "1,038 - 2,420 sq ft",
+      "parking": null,
+      "ownership": null,
+      "startingPriceLkr": 129750000,
+      "priceRange": "Rs 129.75M upwards",
+      "paymentPlan": "Reservation LKR 5 million, 25% down payment, 5% quarterly payments until January 2029, then 6% quarterly payments from April 2029 to April 2030, 5% balance on handover.",
+      "summary": "A Prime Residencies tower in Colombo 07 with 2, 3 and 4 bedroom apartments from Rs 129.75 million; construction began October 2026, completion due June 2030.",
+      "description": "The Elizabeth is a Prime Residencies apartment tower in Colombo 07, part of its One Collection, with Victorian-inspired architecture. It has 2, 3 and 4 bedroom apartments in 11 published layouts from 1,038 to 2,420 sq ft, on the 6th to 21st floors. Prices start from Rs 129,750,000.\n\nThe developer mentions private balconies and separate service spaces; most plans have a separate service entrance, a maid's washroom and a utility room. Construction began in October 2026 with completion estimated for June 2030. The payment plan is a LKR 5 million reservation, 25% down payment, quarterly instalments to April 2030 and 5% on handover.",
+      "highlights": [
+        "2, 3 and 4 bedroom apartments from 1,038 to 2,420 sq ft",
+        "From Rs 129.75 million",
+        "Construction began October 2026, completion June 2030",
+        "25% down payment with quarterly instalments"
+      ],
+      "amenities": [],
+      "keyFeatures": [
+        {
+          "key": null,
+          "label": "Layout & Space",
+          "items": [
+            [
+              "Service Areas",
+              "Separate service entrance, maid's washroom and utility room in most plans"
+            ],
+            [
+              "Balconies",
+              "Private balconies"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [
+        {
+          "planName": "Type 9/10/11/12/13 & J",
+          "bedrooms": 2,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1038,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-9-13.png"
+        },
+        {
+          "planName": "Type 2/3/4",
+          "bedrooms": 2,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1202,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 15th",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-2-4.png"
+        },
+        {
+          "planName": "Type 5",
+          "bedrooms": 2,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1218,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 15th",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-05.png"
+        },
+        {
+          "planName": "Type 1 & A",
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1806,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-1.png"
+        },
+        {
+          "planName": "Type 7 & E",
+          "bedrooms": 3,
+          "bathrooms": 4,
+          "floorAreaSqFt": 1535,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-7.png"
+        },
+        {
+          "planName": "Type 8 & F",
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1437,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-8-F.png"
+        },
+        {
+          "planName": "Type 14 & K",
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1314,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-14-K.png"
+        },
+        {
+          "planName": "Type B",
+          "bedrooms": 4,
+          "bathrooms": 5,
+          "floorAreaSqFt": 2405,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "16th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-B.png"
+        },
+        {
+          "planName": "Type C",
+          "bedrooms": 4,
+          "bathrooms": 5,
+          "floorAreaSqFt": 2420,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "16th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-C.png"
+        },
+        {
+          "planName": "Type 6 & D",
+          "bedrooms": 4,
+          "bathrooms": 4,
+          "floorAreaSqFt": 2062,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "6th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-6-D.png"
+        },
+        {
+          "planName": "Type G & H",
+          "bedrooms": 4,
+          "bathrooms": 5,
+          "floorAreaSqFt": 2076,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": "16th to 21st",
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://primeresidencies.eme-devops.com/2026/02/Type-G-H.png"
+        }
+      ],
+      "images": [
+        [
+          "https://primeresidencies.eme-devops.com/2026/07/Elizabeth-2.jpg",
+          "Building exterior"
+        ],
+        [
+          "https://primeresidencies.eme-devops.com/2026/02/Image2.jpg",
+          "Street view"
+        ],
+        [
+          "https://primeresidencies.eme-devops.com/2026/07/ChatGPT-Image-Jun-27-2026-12_17_33-PM.png",
+          "Entrance porch"
+        ],
+        [
+          "https://primeresidencies.eme-devops.com/2026/02/Image4.jpg",
+          "Rooftop view"
+        ],
+        [
+          "https://primeresidencies.eme-devops.com/2026/02/Scene-46-scaled.jpg",
+          "Tower render"
+        ],
+        [
+          "https://primeresidencies.eme-devops.com/2026/02/1000210345-1.png",
+          "Aerial view"
+        ]
+      ],
+      "brochureUrl": null,
+      "videos": [
+        [
+          "The Elizabeth, Colombo 07 | Walkthrough",
+          "https://www.youtube.com/watch?v=UD7UYBZzG1M"
+        ],
+        [
+          "The Elizabeth Groundbreaking Ceremony",
+          "https://www.youtube.com/watch?v=Yy_Zp-oBzf4"
+        ],
+        [
+          "The Elizabeth, Colombo 07 | A Rare Address",
+          "https://www.youtube.com/watch?v=wMB8B9w5VLE"
+        ],
+        [
+          "The Elizabeth Colombo 07 - View from the 20th Floor",
+          "https://www.youtube.com/watch?v=KyihE4HCphw"
+        ]
+      ],
+      "nearby": [
+        [
+          "School",
+          "Royal College",
+          null
+        ],
+        [
+          "School",
+          "Colombo International School",
+          null
+        ],
+        [
+          "School",
+          "Musaeus College",
+          null
+        ],
+        [
+          "School",
+          "Ladies' College",
+          null
+        ],
+        [
+          "Hospital",
+          "Asiri Medical Hospital",
+          null
+        ],
+        [
+          "Hospital",
+          "Asiri Surgical Hospital",
+          null
+        ],
+        [
+          "Hospital",
+          "Lanka Hospitals",
+          null
+        ],
+        [
+          "Landmark",
+          "Australian High Commission",
+          null
+        ],
+        [
+          "Landmark",
+          "BMICH",
+          null
+        ]
+      ],
+      "contact": {
+        "name": "Prime Residencies",
+        "email": "info@primeresidencies.lk",
+        "phone": "+94 70 277 7777",
+        "address": "No.75, D.S. Senanayake Mawatha, Colombo 08",
+        "hours": null
+      },
+      "whatsapp": "https://wa.me/94706295591",
+      "sourceUrl": "https://www.primeresidencies.lk/residencies/the-elizabeth-colombo-07/",
+      "referenceLinks": [
+        [
+          "Developer project page",
+          "https://www.primeresidencies.lk/residencies/the-elizabeth-colombo-07/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer map pin (project)",
+          "https://maps.app.goo.gl/2qH3mnnAQAkk7KiMA",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [
+          "Reservation: LKR 5 million",
+          "Down payment: 25%",
+          "5% quarterly payments until January 2029",
+          "6% quarterly payments from April 2029 to April 2030",
+          "Handover: 5% balance"
+        ],
+        "downPayment": "25%",
+        "installmentSchedule": "5% quarterly until January 2029, then 6% quarterly from April 2029 to April 2030",
+        "reservationDeposit": "LKR 5 million",
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [
+        [
+          "https://primeresidencies.eme-devops.com/2026/02/ELIZABETH-BROUCHER-RESIZE-01.jpg",
+          "Typical floor plan (numbered unit types)"
+        ],
+        [
+          "https://primeresidencies.eme-devops.com/2026/02/ELIZABETH-BROUCHER-RESIZE-06.jpg",
+          "Typical floor plan (lettered unit types)"
+        ]
+      ],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Bathroom numbers and floor ranges are read from the figures printed on each plan drawing (bath icon); Type 9-13 & J bedrooms (2) also come from its drawing, the page text gives only its size. Floors, unit count, amenities and specifications are not published, so those sections are empty. Road taken from the site plan drawing (Bauddhaloka Mawatha and Sarana Road); please check. Two gallery renders (Scene-46, aerial 1000210345) show a different facade from the newer renders; check they are this design. A rooftop pool shows in a render but is not named, so not added. Nearby places come from the developer's map with no distances. Brochure needs an email form."
+    },
+    {
+      "pgSlug": "verdant-square-nugegoda",
+      "slug": "verdant-square-nugegoda",
+      "name": "The Residence at Verdant Square",
+      "developerSlug": "evercore-properties",
+      "type": "Apartments",
+      "status": "Under Construction",
+      "statusNote": "The developer's home page lists The Residence at Verdant Square as its launched project.",
+      "constructionStatus": "Under Construction",
+      "constructionStageNote": "October 2026 update: the foundation car park levels are complete and work is moving through car park levels CP-4 and CP-5, with CP-6 and CP-7 next. Ground was broken on 5 July 2025.",
+      "isMoveInNow": false,
+      "completionYear": null,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [
+        "BOI Approved Project"
+      ],
+      "location": "No. 18, Pagoda Road, Nugegoda",
+      "road": "Pagoda Road",
+      "city": "Nugegoda",
+      "district": "Colombo",
+      "province": "Western",
+      "neighborhoodSlug": "nugegoda",
+      "coordinates": null,
+      "floors": 16,
+      "units": 70,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": "1-3",
+      "bathrooms": "1-3",
+      "floorAreaRange": "570 - 1,356 sq ft",
+      "parking": "79 parking spaces on split-level car parks, an EV charging port for each parking spot, accessible parking and visitor parking",
+      "ownership": null,
+      "startingPriceLkr": 0,
+      "priceRange": "Contact for pricing",
+      "paymentPlan": null,
+      "summary": "A 16-storey BOI-approved apartment building at No. 18, Pagoda Road, Nugegoda, with 1 to 3 bedroom homes of 570 to 1,356 sq ft and a rooftop infinity pool.",
+      "description": "The Residence at Verdant Square is a 16-storey apartment building by Evercore Properties at No. 18, Pagoda Road, Nugegoda. The developer lists 70 units, including 2 penthouses, in 7 unit types: a 570 sq ft one-bedroom home, two-bedroom homes of 1,055 to 1,227 sq ft and three-bedroom homes of 1,346 and 1,356 sq ft. It is designed by Chartered Architect Upula Chandrakumara and built by L H Piyasena & Company.\n\nThe rooftop has an infinity swimming pool, pool deck, terrace, BBQ area, gym and a function and meeting room. The building has 2 passenger lifts, a standby generator, 24-hour security, CCTV in common areas, smart access, fibre-optic internet, solar panels and rainwater harvesting. Each of the 79 parking spots has an EV charging port. The project is BOI approved. Contact the sales team for prices and availability.",
+      "highlights": [
+        "70 homes on 16 floors, including 2 penthouses",
+        "1 to 3 bedrooms, 570 to 1,356 sq ft",
+        "Rooftop infinity pool, gym and BBQ area",
+        "EV charging port at every parking spot",
+        "BOI approved; built by L H Piyasena & Company"
+      ],
+      "amenities": [
+        [
+          "Rooftop Infinity Pool",
+          "Rooftop infinity swimming pool with pool deck"
+        ],
+        [
+          "Gym",
+          "Gymnasium on the rooftop"
+        ],
+        [
+          "Roof Terrace",
+          "Rooftop terrace area"
+        ],
+        [
+          "BBQ Area",
+          "Rooftop BBQ area"
+        ],
+        [
+          "Function Room",
+          "Function hall and meeting room"
+        ],
+        [
+          "Reception & Lobby",
+          "Entrance lobby lounge"
+        ],
+        [
+          "Car Wash Bay",
+          "Vehicle washing bay"
+        ]
+      ],
+      "keyFeatures": [
+        {
+          "key": "safety-security",
+          "label": null,
+          "items": [
+            [
+              "Security",
+              "24-hour security"
+            ],
+            [
+              "CCTV",
+              "CCTV in common areas"
+            ],
+            [
+              "Access Control",
+              "Smart access system"
+            ]
+          ]
+        },
+        {
+          "key": "building-services",
+          "label": null,
+          "items": [
+            [
+              "Elevators",
+              "Two passenger lifts"
+            ],
+            [
+              "Standby Power",
+              "Standby generator"
+            ],
+            [
+              "Internet",
+              "Fibre-optic-enabled internet"
+            ],
+            [
+              "EV Charging",
+              "Electric charging port for each parking spot"
+            ]
+          ]
+        },
+        {
+          "key": "sustainability",
+          "label": null,
+          "items": [
+            [
+              "Solar Power",
+              "Solar panels"
+            ],
+            [
+              "Rainwater Harvesting",
+              "Available"
+            ]
+          ]
+        },
+        {
+          "label": "Layout & Space",
+          "key": null,
+          "items": [
+            [
+              "Balconies",
+              "Two or three balconies in each unit type"
+            ],
+            [
+              "Interior Options",
+              "Choice of fittings, with an optional fully furnished interior design package"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [
+        {
+          "planName": "Type A",
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1227,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_e4e4f3a9f5294d2582c86097c290dbb0~mv2.jpg"
+        },
+        {
+          "planName": "Type B",
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1346,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_f9a95442c1984b168f53f95a9fd3f41f~mv2.jpg"
+        },
+        {
+          "planName": "Type C",
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1356,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_4b9aa9217cd549c393bf79978b0d8ac5~mv2.jpg"
+        },
+        {
+          "planName": "Type D",
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1356,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_7ccceaec341b46f09b6642715c3eafd8~mv2.jpg"
+        },
+        {
+          "planName": "Type E",
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "floorAreaSqFt": 570,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_c2474083e1f64154a6099c58248419ae~mv2.jpg"
+        },
+        {
+          "planName": "Type F",
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "floorAreaSqFt": 1055,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_63734b73cc4b48acb1af1a51b0bc7235~mv2.jpg"
+        },
+        {
+          "planName": "Type G",
+          "bedrooms": 2,
+          "bathrooms": 3,
+          "floorAreaSqFt": 1206,
+          "interiorSizeSqFt": null,
+          "balconySizeSqFt": null,
+          "terraceSqFt": null,
+          "floorRange": null,
+          "startingPriceLkr": 0,
+          "availability": "Available",
+          "unitsInPlan": null,
+          "unitsAvailable": null,
+          "image": "https://static.wixstatic.com/media/215c91_381a9b2b336543c6bc45ea6e9737ea45~mv2.jpg"
+        }
+      ],
+      "images": [
+        [
+          "https://static.wixstatic.com/media/215c91_306ae14bf699452eabe9b3f5025f2db8~mv2.jpg",
+          "Building exterior from the street"
+        ],
+        [
+          "https://static.wixstatic.com/media/215c91_b3d2590e5138495785bbc1623097c7a1~mv2.jpg",
+          "Building at night, aerial view"
+        ],
+        [
+          "https://static.wixstatic.com/media/215c91_d0fdc642b3624ae19da1ef20dd4403b3~mv2.jpg",
+          "Aerial view of the building"
+        ],
+        [
+          "https://static.wixstatic.com/media/215c91_e23bab57426f45ccbf1db97ccc8c1b6c~mv2.jpg",
+          "Building and garden, aerial view"
+        ],
+        [
+          "https://static.wixstatic.com/media/215c91_5dd2d21c59454209b53d4c59a4385e50~mv2.png",
+          "Building lit up at night"
+        ],
+        [
+          "https://static.wixstatic.com/media/215c91_ff6cb07a48bc4e428f0b5f835bb58358~mv2.jpg",
+          "Rooftop infinity pool"
+        ],
+        [
+          "https://static.wixstatic.com/media/80b008_02d93c7c400b4d408f7faae6be7247f7~mv2.jpg",
+          "Rooftop pool and terrace, aerial view"
+        ],
+        [
+          "https://static.wixstatic.com/media/80b008_72de868fcb5348bc86301e1fd2c27753~mv2.jpg",
+          "Living and dining area"
+        ],
+        [
+          "https://static.wixstatic.com/media/80b008_73760cc313154dcf9eccd6eeb449cdf2~mv2.jpg",
+          "Living room with balcony"
+        ],
+        [
+          "https://static.wixstatic.com/media/80b008_bd9250df6cc549d097526ea1fab9b255~mv2.jpg",
+          "Living, dining and pantry"
+        ]
+      ],
+      "brochureUrl": null,
+      "videos": [],
+      "nearby": [
+        [
+          "Shopping",
+          "Cargills Food City",
+          null
+        ],
+        [
+          "Shopping",
+          "Keells",
+          null
+        ],
+        [
+          "Shopping",
+          "Glomark",
+          null
+        ],
+        [
+          "Shopping",
+          "Arpico",
+          null
+        ]
+      ],
+      "contact": {
+        "name": "Evercore Properties (Pvt) Ltd",
+        "email": null,
+        "phone": "+94 77 280 8053",
+        "address": "No. 18, Pagoda Road, Nugegoda (project site)",
+        "hours": null
+      },
+      "whatsapp": "https://wa.me/94772808053",
+      "sourceUrl": "https://www.evercoreproperties.lk/verdant-square",
+      "referenceLinks": [
+        [
+          "Developer project page: Verdant Square",
+          "https://www.evercoreproperties.lk/verdant-square",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer post: BOI approval, 72 apartments, architect and contractor (Oct 2025)",
+          "https://www.evercoreproperties.lk/post/verdant-square-a-boi-approved-project-transforming-urban-living",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer post: construction update October 2026",
+          "https://www.evercoreproperties.lk/post/construction-update-october-2026-progress-milestones-and-next-phase",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer 'online brochure' page (architect's statement only)",
+          "https://www.evercoreproperties.lk/verdantbrochure",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": null,
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [
+        [
+          "https://static.wixstatic.com/media/215c91_220d458cf41547859c0fb2c65ed274ec~mv2.jpg",
+          "Rooftop floor plan (pool, gym, function room, penthouses B and C)"
+        ]
+      ],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Found online, not from PropertyGuide (no pgUrl). No prices published on the developer's site. Unit count differs: project page says 70 units, the Oct 2025 BOI post says 72; 70 used. Penthouses are Types B (1,346 sq ft) and C (1,356 sq ft), no separate plan. No completion year, office address, email or map pin published (only a WhatsApp number for sales contact Michel). Car park levels not stated. Ownership and payment plan not published. Construction update post has no dated site photos."
+    },
+    {
+      "pgSlug": "verdant-heights-colombo-05",
+      "slug": "verdant-heights-colombo-05",
+      "name": "Verdant Heights",
+      "developerSlug": "stk-group",
+      "type": "Apartments",
+      "status": "Under Construction",
+      "statusNote": "The developer lists Verdant Heights as 'Ongoing - Now selling'.",
+      "constructionStatus": "Under Construction",
+      "constructionStageNote": "The developer publishes site photos from July 2024 to 19 October 2026.",
+      "isMoveInNow": false,
+      "completionYear": null,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [],
+      "location": "312 Thimbirigasyaya Road, Colombo 05",
+      "road": "Thimbirigasyaya Road",
+      "city": "Colombo 5",
+      "district": "Colombo",
+      "province": "Western",
+      "neighborhoodSlug": "colombo-05",
+      "coordinates": null,
+      "floors": 20,
+      "units": null,
+      "availableUnits": null,
+      "carparkLevels": 6,
+      "bedrooms": "3-4",
+      "bathrooms": null,
+      "floorAreaRange": "1,900 - 3,040 sq ft",
+      "parking": "Six car park levels reached by ramp, a dedicated space with an EV charging point for every apartment, and accessible parking",
+      "ownership": null,
+      "startingPriceLkr": 0,
+      "priceRange": "Contact for pricing",
+      "paymentPlan": null,
+      "summary": "A 20-storey STK Group building at 312 Thimbirigasyaya Road, Colombo 5, with 3-bedroom apartments and 4-bedroom duplexes of 1,900 to 3,040 sq ft and a ground-floor pool.",
+      "description": "Verdant Heights is a 20-storey apartment building by STK Developers at 312 Thimbirigasyaya Road, Colombo 5, behind a green planted facade. The developer lists five unit types: three-bedroom apartments of 1,900, 2,150 and 2,225 sq ft and four-bedroom duplexes of 2,350 and 3,040 sq ft. Every unit has a maid's room with toilet.\n\nResidents share a ground-floor swimming pool and gym under one roof, a rooftop landscaped garden terrace with a clubhouse for 60 people, a landscaped front garden and a visitors' room. The building has 3 lifts including a bed lift, six car park levels with a space and EV charging point for every apartment, a backup generator, solar net metering and a central piped gas system. Contact the sales team for prices and availability.",
+      "highlights": [
+        "20 storeys on Thimbirigasyaya Road, Colombo 5",
+        "3-bedroom homes and 4-bedroom duplexes, 1,900 to 3,040 sq ft",
+        "Ground-floor pool and gym, rooftop clubhouse for 60",
+        "EV charging point for every apartment",
+        "Under construction, site photos to October 2026"
+      ],
+      "amenities": [
+        [
+          "Pool",
+          "Ground-floor swimming pool"
+        ],
+        [
+          "Gym",
+          "Residents' gym beside the pool"
+        ],
+        [
+          "Roof Terrace",
+          "Rooftop landscaped garden terrace"
+        ],
+        [
+          "Clubhouse",
+          "Rooftop clubhouse for 60 people"
+        ],
+        [
+          "Garden",
+          "Hard and soft landscaped front garden"
+        ],
+        [
+          "Reception & Lobby",
+          "Separate visitors' room on the ground floor"
+        ],
+        [
+          "Driver's Rest Room",
+          "Drivers' rest room and toilet"
+        ],
+        [
+          "Mail Boxes",
+          "A letter box for each apartment"
+        ]
+      ],
+      "keyFeatures": [
+        {
+          "key": "safety-security",
+          "label": null,
+          "items": [
+            [
+              "Intercom",
+              "Intercom to each apartment and common areas"
+            ],
+            [
+              "CCTV",
+              "CCTV surveillance in some common areas"
+            ],
+            [
+              "Fire Safety",
+              "Addressable fire detection, wet riser and sprinkler system"
+            ],
+            [
+              "Emergency Lighting",
+              "Emergency lamps in the fire staircase on every floor"
+            ],
+            [
+              "Lightning Protection",
+              "Lightning protection and earthing system"
+            ]
+          ]
+        },
+        {
+          "key": "building-services",
+          "label": null,
+          "items": [
+            [
+              "Elevators",
+              "Two 15-person passenger lifts and one service and fireman's lift with bed lift facility"
+            ],
+            [
+              "Standby Power",
+              "Prime rated backup generator"
+            ],
+            [
+              "Gas",
+              "Central piped gas system with a separate gas meter for each apartment"
+            ],
+            [
+              "Electricity",
+              "30A three-phase supply with individual metering"
+            ]
+          ]
+        },
+        {
+          "key": "utilities",
+          "label": null,
+          "items": [
+            [
+              "Water",
+              "Mains supply with individual metering, sump and overhead tanks"
+            ],
+            [
+              "Garbage",
+              "Refrigerated wet garbage collection room"
+            ]
+          ]
+        },
+        {
+          "key": "sustainability",
+          "label": null,
+          "items": [
+            [
+              "Solar Power",
+              "Solar net metering for common area power"
+            ]
+          ]
+        },
+        {
+          "key": "building-structure",
+          "label": null,
+          "items": [
+            [
+              "Foundation",
+              "Pile foundation"
+            ],
+            [
+              "Structure",
+              "Reinforced concrete structure"
+            ],
+            [
+              "External Walls",
+              "Burnt brick plastered walls with a PU coat paint system and five-year warranty"
+            ]
+          ]
+        },
+        {
+          "label": "Layout & Space",
+          "key": null,
+          "items": [
+            [
+              "Maid's Room",
+              "Maid's room with toilet in every unit"
+            ],
+            [
+              "Balconies",
+              "Area for a washing machine on the balcony"
+            ]
+          ]
+        },
+        {
+          "label": "Finishes",
+          "key": null,
+          "items": [
+            [
+              "Living and Bedroom Floors",
+              "Solid timber flooring"
+            ],
+            [
+              "Internal Doors",
+              "Fire rated engineered or solid timber doors"
+            ],
+            [
+              "Windows",
+              "Powder coated aluminium doors and windows"
+            ],
+            [
+              "Bathroom Floors",
+              "Non-slip homogeneous porcelain tiles"
+            ]
+          ]
+        },
+        {
+          "label": "Kitchen",
+          "key": null,
+          "items": [
+            [
+              "Pantry",
+              "Pantry cupboards with hob, integrated hood and stainless steel sink"
+            ],
+            [
+              "Hot Water",
+              "Hot water from an electric geyser"
+            ]
+          ]
+        },
+        {
+          "label": "Comfort & Tech",
+          "key": null,
+          "items": [
+            [
+              "Air Conditioning",
+              "Split type air conditioners in all bedrooms"
+            ],
+            [
+              "TV Points",
+              "TV and telephone points in the living area"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [],
+      "images": [
+        [
+          "https://stkgroup.lk/images/vh-day.jpg",
+          "Building exterior"
+        ],
+        [
+          "https://stkgroup.lk/images/vh-tower.jpg",
+          "Building at dusk"
+        ],
+        [
+          "https://stkgroup.lk/images/vh-pool2.jpg",
+          "Ground-floor pool"
+        ]
+      ],
+      "brochureUrl": "https://stkgroup.lk/brochures/Verdant-Heights-Brochure.pdf",
+      "videos": [],
+      "nearby": [],
+      "contact": {
+        "name": "STK Developers (Pvt) Ltd",
+        "email": "sysadmin@stkgroup.biz",
+        "phone": "+94 77 756 3630",
+        "address": "7/4, Isipathana Mawatha, Colombo 05",
+        "hours": "Mon-Fri 9.00 am - 5.00 pm, Sat 9.00 am - 2.00 pm"
+      },
+      "whatsapp": null,
+      "sourceUrl": "https://stkgroup.lk/projects.html",
+      "referenceLinks": [
+        [
+          "Developer projects page (Verdant Heights section)",
+          "https://stkgroup.lk/projects.html",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer brochure PDF (unit plans and specifications)",
+          "https://stkgroup.lk/brochures/Verdant-Heights-Brochure.pdf",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [
+        {
+          "group": "After-Sales & Services",
+          "items": [
+            [
+              "Warranty",
+              "One-year defects liability period, with technical advice after it ends"
+            ]
+          ]
+        }
+      ],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": null,
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [],
+      "roadMapImages": [],
+      "constructionUpdates": [
+        {
+          "date": "2026-10-19",
+          "image": "https://stkgroup.lk/images/progress/vh-2026-10-19-1.jpg",
+          "note": "Site photo, 19 Oct 2026"
+        },
+        {
+          "date": "2026-04-07",
+          "image": "https://stkgroup.lk/images/progress/vh-2026-04-07-1.jpg",
+          "note": "Site photo, 7 Apr 2026"
+        },
+        {
+          "date": "2025-10-01",
+          "image": "https://stkgroup.lk/images/progress/vh-2025-10-01-1.jpg",
+          "note": "Site photo, 1 Oct 2025"
+        },
+        {
+          "date": "2025-05-28",
+          "image": "https://stkgroup.lk/images/progress/vh-2025-05-28-1.jpg",
+          "note": "Site photo, 28 May 2025"
+        },
+        {
+          "date": "2025-03-23",
+          "image": "https://stkgroup.lk/images/progress/vh-2025-03-23-1.jpg",
+          "note": "Site photo, 23 Mar 2025"
+        },
+        {
+          "date": "2024-12-31",
+          "image": "https://stkgroup.lk/images/progress/vh-2024-12-31-1.jpg",
+          "note": "Site photo, 31 Dec 2024"
+        }
+      ],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Found online, not from PropertyGuide (no pgUrl). No prices, unit count or completion year on the developer's site. Floor plans not made: the brochure (pages 10-16) has unit drawings A to E with bedrooms and sizes (A 4-bed duplex 3,040; B 4-bed duplex 2,350; C 3-bed 1,900; D 3-bed 2,225; E 3-bed 2,150 sq ft) but gives no bathroom number, only room lists, and the drawings are inside the PDF, not separate images. Ask STK for bathroom counts and plan images. No map pin (brochure map is a picture). Only 3 renders on the site; brochure has interior renders not available as separate images. Construction photos have no captions beyond the date."
+    },
+    {
+      "pgSlug": "all-suite-resort-talpe-heights",
+      "slug": "all-suite-resort-talpe-heights-unawatuna",
+      "name": "All-Suite Resort Talpe Heights",
+      "developerSlug": "kristall-spaces-lanka",
+      "type": "Serviced Apartment",
+      "status": "Now Selling",
+      "statusNote": "The developer's page says 'On sale now' (updated 22 December 2026). Its 17 December 2026 price list marks some apartments as sold.",
+      "constructionStatus": null,
+      "constructionStageNote": "On-site works started on 11 December 2026 with soil testing for the excavation and underground parking. Handover of the apartments is scheduled from August 2029.",
+      "isMoveInNow": false,
+      "completionYear": 2029,
+      "availabilityBadge": null,
+      "locationBadges": [
+        "Ocean View"
+      ],
+      "marketingBadges": [
+        "BOI Approved Project",
+        "Early Bird"
+      ],
+      "location": "489 Matara Road, Dalawella, Unawatuna",
+      "road": "Matara Road",
+      "city": "Unawatuna",
+      "district": "Galle",
+      "province": "Southern",
+      "neighborhoodSlug": "talpe",
+      "coordinates": {
+        "lat": 6.0015439939837165,
+        "lng": 80.25863607498844
+      },
+      "floors": null,
+      "units": 64,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": "Studio - 3",
+      "bathrooms": null,
+      "floorAreaRange": "330 - 1,424 sq ft (internal, excluding loggias)",
+      "parking": "Underground parking with a dedicated secure parking space and EV charging for each apartment",
+      "ownership": "Freehold",
+      "startingPriceLkr": 0,
+      "priceRange": "Contact for pricing",
+      "paymentPlan": "Milestone-linked payments: funds are paid in stages tied to verified construction progress.",
+      "summary": "64 furnished serviced apartments facing Dalawella Beach near Unawatuna, from studios to 3-bedroom penthouses, with a rooftop infinity pool and optional rental management.",
+      "description": "All-Suite Resort Talpe Heights is a BOI-approved building of 64 serviced apartments by Kristall Spaces Lanka at 489 Matara Road, Dalawella, between Unawatuna and Talpe. Homes run from studios with a full kitchen (31.5 m2) through 1 and 2 bedroom apartments to 3-bedroom penthouses of up to 132.3 m2 inside, on floors 1 to 8. The developer says every south-facing apartment has Indian Ocean views and comes fully furnished with a parking space. Foreign buyers can own them 100% freehold.\n\nShared facilities include a 25 m rooftop infinity pool, an 18.5 m garden pool, a sky gym, an ocean-view yoga deck, a 282 m2 spa, an Italian restaurant, bakery and coffee shop, and an owners' lounge. All-Suite Resorts Lanka, the developer's associate company, offers optional rental management, 24-hour concierge, housekeeping and laundry. Residents reach the beach by a pedestrian crossing and a private beach path. Site works started in December 2026 and handovers are planned from August 2029. Prices are published in US dollars; contact the sales team for prices and availability.",
+      "highlights": [
+        "64 serviced apartments, studios to 3-bedroom penthouses",
+        "Ocean views from south-facing apartments (developer)",
+        "25 m rooftop infinity pool, garden pool, spa and sky gym",
+        "100% freehold for foreign buyers, BOI approved",
+        "Handover planned from August 2029"
+      ],
+      "amenities": [
+        [
+          "Rooftop Infinity Pool",
+          "25 m rooftop infinity sky pool"
+        ],
+        [
+          "Pool",
+          "18.5 m saltwater garden pool"
+        ],
+        [
+          "Gym",
+          "30.5 m2 sky gym"
+        ],
+        [
+          "Yoga Deck",
+          "Ocean-view yoga deck"
+        ],
+        [
+          "Spa",
+          "282 m2 wellness spa with treatment rooms"
+        ],
+        [
+          "Restaurant",
+          "Italian pasta restaurant at lobby level"
+        ],
+        [
+          "Cafe",
+          "Italian bakery, coffee shop and pizzeria on the ground floor"
+        ],
+        [
+          "Resident Lounge",
+          "Ocean-view private owners' lounge"
+        ],
+        [
+          "Roof Terrace",
+          "Roof garden and terrace"
+        ],
+        [
+          "Concierge",
+          "24/7 concierge for reservations, transport, groceries and deliveries"
+        ],
+        [
+          "Housekeeping Service",
+          "Professional cleaning service"
+        ],
+        [
+          "Laundry Service",
+          "Room service and laundry"
+        ],
+        [
+          "Mini Mart",
+          "On-site shop for apartment supplies"
+        ],
+        [
+          "Butler Service",
+          "Dedicated butler services"
+        ],
+        [
+          "Storage Units",
+          "Lock-away storage"
+        ],
+        [
+          "EV Charging",
+          "EV charging in the underground car park"
+        ]
+      ],
+      "keyFeatures": [
+        {
+          "key": "safety-security",
+          "label": null,
+          "items": [
+            [
+              "CCTV",
+              "Available"
+            ],
+            [
+              "Access Control",
+              "Secure entry"
+            ],
+            [
+              "Security",
+              "On-site security staff"
+            ]
+          ]
+        },
+        {
+          "key": "building-services",
+          "label": null,
+          "items": [
+            [
+              "Internet",
+              "High-speed fibre broadband"
+            ]
+          ]
+        },
+        {
+          "key": "sustainability",
+          "label": null,
+          "items": [
+            [
+              "Eco Features",
+              "Saltwater pools, solar power and filtered water"
+            ]
+          ]
+        },
+        {
+          "label": "Finishes",
+          "key": null,
+          "items": [
+            [
+              "Floors",
+              "Polished concrete floors with local teak"
+            ],
+            [
+              "Furniture",
+              "Full locally crafted luxury furniture pack included"
+            ]
+          ]
+        },
+        {
+          "label": "Kitchen",
+          "key": null,
+          "items": [
+            [
+              "Kitchen",
+              "Fully equipped kitchen with coffee machine, crockery and cutlery"
+            ]
+          ]
+        },
+        {
+          "label": "Bathrooms",
+          "key": null,
+          "items": [
+            [
+              "Fittings",
+              "Bathtub or rain shower with polished concrete finish"
+            ]
+          ]
+        },
+        {
+          "label": "Views & Orientation",
+          "key": null,
+          "items": [
+            [
+              "Ocean Views",
+              "South-facing apartments look over the Indian Ocean from the first floor up"
+            ]
+          ]
+        }
+      ],
+      "floorPlans": [],
+      "images": [
+        [
+          "https://property-srilanka.com/wp-content/uploads/2017/07/All-Suite-Resort-Talpe-Heights-from-South-East-from-surf-break-web-slider-2.jpg",
+          "Building exterior from the Dalawella surf break"
+        ],
+        [
+          "https://property-srilanka.com/wp-content/uploads/2026/04/newsletter-2.jpg",
+          "Restaurant and rooftop infinity pool"
+        ],
+        [
+          "https://property-srilanka.com/wp-content/uploads/2026/04/newsletter-1.jpg",
+          "Open-plan living area and kitchen"
+        ],
+        [
+          "https://property-srilanka.com/wp-content/uploads/2026/04/newsletter-3.jpg",
+          "Bedrooms"
+        ]
+      ],
+      "brochureUrl": "https://property-srilanka.com/wp-content/uploads/2026/11/261123-All-Suite-Resort-Talpe-Heights-Brochure.pdf",
+      "videos": [],
+      "nearby": [],
+      "contact": {
+        "name": "Kristall Spaces Lanka Pvt. Ltd",
+        "email": "info@kristall-spaces.com",
+        "phone": "+94 77 623 2924",
+        "address": "20 Rodney Street, Colombo 08",
+        "hours": null
+      },
+      "whatsapp": null,
+      "sourceUrl": "https://property-srilanka.com/apartments-for-sale-in-galle/",
+      "referenceLinks": [
+        [
+          "Developer project page: All-Suite Resort Talpe Heights",
+          "https://property-srilanka.com/apartments-for-sale-in-galle/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer price list and availability (17 Dec 2026, USD)",
+          "https://property-srilanka.com/wp-content/uploads/2026/12/261217-Early-Bird-Offer-All-Suite-Resort-Talpe-Heights-Pricing-and-Availability.pdf",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer floor plans PDF (whole-floor architect drawings)",
+          "https://property-srilanka.com/wp-content/uploads/2026/11/261119-All-Suite-Resort-Talpe-Heights-luxury-apartments-near-Galle-South-Sri-Lanka.pdf",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer brochure PDF",
+          "https://property-srilanka.com/wp-content/uploads/2026/11/261123-All-Suite-Resort-Talpe-Heights-Brochure.pdf",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer post: on-site works started 11 Dec 2026",
+          "https://property-srilanka.com/11-december-talpe-heights-on-site-works-have-started/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Map pin from the developer's Google Maps embed",
+          "https://www.google.com/maps?q=6.0015439939837165,80.25863607498844",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [
+        {
+          "group": "Ownership & Purchase",
+          "items": [
+            [
+              "Freehold / Leasehold",
+              "100% freehold"
+            ],
+            [
+              "Foreign Ownership",
+              "Foreign nationals can buy as 100% freehold"
+            ],
+            [
+              "Legal Requirements",
+              "Stamp duty 3% on the first LKR 100,000 and 4% on the balance; legal fees fixed at 2%, with D. L. & F. De Saram as project counsel"
+            ],
+            [
+              "Purchase Requirements",
+              "Foreign buyers bring purchase funds through an Inward Investment Account (IIA) at a licensed local bank"
+            ],
+            [
+              "Buyer Eligibility",
+              "Purchase is structured to support the Golden Paradise long-term residence visa"
+            ]
+          ]
+        },
+        {
+          "group": "After-Sales & Services",
+          "items": [
+            [
+              "Warranty",
+              "12-month post-handover defects warranty, secured by a 2% retention"
+            ],
+            [
+              "Property Management",
+              "Optional rental management by All-Suite Resorts Lanka"
+            ],
+            [
+              "Resident Services",
+              "24/7 concierge, room service, laundry and cleaning"
+            ]
+          ]
+        }
+      ],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": "Payments in stages tied to verified construction progress; refund with interest if the developer defaults or work stops for over a year.",
+        "reservationDeposit": null,
+        "bankingPartners": "Sampath Bank (endorsed for its customers)",
+        "financingOptions": null,
+        "incentives": [
+          "20% early-bird discount; prices include VAT, SSCL, a furniture pack and secure parking"
+        ]
+      },
+      "blockPlanImages": [],
+      "roadMapImages": [],
+      "constructionUpdates": [
+        {
+          "date": "2026-12-11",
+          "image": "https://property-srilanka.com/wp-content/uploads/2026/12/Excavation-inspection-3.jpeg",
+          "note": "On-site works started with geotechnical soil testing"
+        },
+        {
+          "date": "2026-12-11",
+          "image": "https://property-srilanka.com/wp-content/uploads/2026/12/Excavation-inspection-1.jpeg",
+          "note": "Soil testing equipment on site"
+        }
+      ],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Found online, not from PropertyGuide (no pgUrl). Prices only in USD: discounted prices $81,579 to $542,997 on the project page, but the 17 Dec 2026 price list tops out at $533,357 (PH 801); ask which is current. The price list marks 9 of 64 apartments SOLD (availableUnits left empty). Sizes converted from m2 (30.7 to 132.3 m2 internal, from the price list). Floor plans not made: the floor plan PDF is whole-floor architect drawings and no bathroom counts are published; drawings are in a PDF, not images. Studios appear as '1' bedroom in the price list. Floors not set: developer says floors 1 to 8 (8 = penthouse level). Map pin is the centre of the developer's Google Maps embed for 'All-Suite Resort Talpe Heights'. Neighbourhood set to Talpe (address is Unawatuna 80600, Dalawella); check. Only 4 renders available as images; brochure has more but only inside the PDF. Developer's projected return figures (13-20%) left out on purpose."
+    },
+    {
+      "pgSlug": "blue-meridian-villa-wattala",
+      "slug": "blue-meridian-villa-wattala",
+      "name": "Blue Meridian Villa",
+      "developerSlug": "savi-lands",
+      "type": "Villas",
+      "status": "Now Selling",
+      "statusNote": null,
+      "constructionStatus": null,
+      "constructionStageNote": null,
+      "isMoveInNow": false,
+      "completionYear": null,
+      "availabilityBadge": null,
+      "locationBadges": [
+        "Beachfront",
+        "Gated Community"
+      ],
+      "marketingBadges": [],
+      "location": "Wattala",
+      "road": null,
+      "city": "Wattala",
+      "district": "Gampaha",
+      "province": "Western",
+      "neighborhoodSlug": "wattala",
+      "coordinates": {
+        "lat": 6.998966,
+        "lng": 79.867277
+      },
+      "floors": null,
+      "units": null,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": null,
+      "bathrooms": null,
+      "floorAreaRange": null,
+      "parking": null,
+      "ownership": null,
+      "startingPriceLkr": 26000000,
+      "priceRange": "LKR 26,000,000 total price",
+      "paymentPlan": null,
+      "summary": "A gated community of villas in Wattala by Savi Lands, priced at LKR 26 million, with a swimming pool, kids pool, gym, sauna and steam room.",
+      "description": "Blue Meridian Villa is a gated community of villas in Wattala by Savi Lands. The developer calls it a beachfront development and lists the price as LKR 26,000,000 total price. It has not published the number of villas, bedrooms or sizes.\n\nShared facilities listed by the developer are a swimming pool, a kids pool, a gymnasium, a sauna and steam room, an entertainment area, an infinity pool deck and a housekeeping service.",
+      "highlights": [
+        "Gated community of villas in Wattala",
+        "LKR 26 million total price (developer)",
+        "Swimming pool, kids pool and infinity pool deck",
+        "Gym, sauna and steam room",
+        "Housekeeping service"
+      ],
+      "amenities": [
+        [
+          "Pool",
+          "Swimming pool"
+        ],
+        [
+          "Kids Pool",
+          "Kids pool"
+        ],
+        [
+          "Infinity Pool",
+          "Infinity pool deck"
+        ],
+        [
+          "Gym",
+          "Gymnasium"
+        ],
+        [
+          "Sauna",
+          "Sauna and steam room"
+        ],
+        [
+          "Steam Room",
+          "Sauna and steam room"
+        ],
+        [
+          "Housekeeping Service",
+          "Housekeeping service"
+        ],
+        [
+          "Gated Community",
+          "Exclusive gated community of villas"
+        ]
+      ],
+      "keyFeatures": [],
+      "floorPlans": [],
+      "images": [
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.48-PM-2.jpeg",
+          "Villa exterior"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.49-PM.jpeg",
+          "Villa front and gate"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.51-PM-1.jpeg",
+          "Living and dining area"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.50-PM.jpeg",
+          "Kitchen and dining"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.48-PM-1.jpeg",
+          "Bedroom"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.51-PM.jpeg",
+          "Bedroom"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.57-PM.jpeg",
+          "Bedroom"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.50-PM-1.jpeg",
+          "Bedroom"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.54-PM-2.jpeg",
+          "Bathroom"
+        ],
+        [
+          "https://savilands.lk/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-11-at-1.23.58-PM-3.jpeg",
+          "Bathroom"
+        ]
+      ],
+      "brochureUrl": null,
+      "videos": [],
+      "nearby": [],
+      "contact": {
+        "name": "Savi Lands",
+        "email": "info@savilands.lk",
+        "phone": "+94 112 948 989",
+        "address": "No. 425 Negombo Rd, Wattala 11830",
+        "hours": "9am to 6pm (Mon - Fri)"
+      },
+      "whatsapp": "https://wa.me/94777518787",
+      "sourceUrl": "https://savilands.lk/lands/blue-meridian-wattala/",
+      "referenceLinks": [
+        [
+          "Developer project page",
+          "https://savilands.lk/lands/blue-meridian-wattala/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer home page (beachfront wording, teaser video)",
+          "https://savilands.lk/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer contact page",
+          "https://savilands.lk/contact/",
+          "Read 2026-12-23."
+        ],
+        [
+          "Developer map embed",
+          "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.0875946272818!2d79.86727737431532!3d6.998965917456933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259f1057f762d%3A0xd9578dba9fd01673!2sBlue%20Meridian%20by%20Savi%20Lands!5e0!3m2!1sen!2slk!4v1789448559820!5m2!1sen!2slk",
+          "Read 2026-12-23."
+        ]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [],
+        "downPayment": null,
+        "installmentSchedule": null,
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Found online, not from PropertyGuide. Developer page gives one price ('LKR 26,000,000 total price'); not clear if it is per villa or a starting price. No unit count, bedrooms, sizes, floor plans, specifications (Key Features empty), parking, ownership or completion date published. 'Beach Road' (from portals) is not on the developer's page, so road left empty. Map pin is the centre of the developer's Google map embed named 'Blue Meridian by Savi Lands'; check it. 'Entertainment area' not mapped to an amenity. Developer's teaser video is an MP4 on its site (https://savilands.lk/wp-content/uploads/2026/08/BLUU-Meridian-Teaser-Website-hero-banner.mp4), not YouTube, so not added. Site hero image (sunset infinity pool) looks like a generic picture, left out. Sales agent on the page: Danushka +94 777 518 787. Founding year not on the developer's site."
+    }
+  ],
+  "notDrafted": [
+    {
+      "pgSlug": "aarana-boutique-residencies-pita-kotte",
+      "availability": "not_found",
+      "reason": "Developer site aarana.lk exists (found via search, lists the project with architect Vinod Jayasinghe) but returned HTTP 503 on every try on 2026-12-23 (home page and /architecture), so nothing could be read from the developer. No official social page found. Retry later; portal listings say 20 two and three bedroom apartments.",
+      "url": "https://aarana.lk/"
+    },
+    {
+      "pgSlug": "lake-edge-boralesgamuwa",
+      "availability": "not_found",
+      "reason": "No developer website or official social page found for the private 'Lake Edge' Boralesgamuwa project (only portal listings, which cannot be used). UDA lists a 'Lake Edge Residencies' in Boralesgamuwa (120 units, contractor George Steuart Engineering, duration 2021-2022) under ongoing affordable housing, but gives no price or sale details and it is not on UDA's sales site housing.uda.lk, so it cannot be confirmed as the same project or as selling.",
+      "url": "https://www.uda.gov.lk/middle-income-housing.html"
+    },
+    {
+      "pgSlug": "kandy-heritage-residences-kandy",
+      "availability": "not_found",
+      "reason": "Sky Homes & Construction is a building contractor; its projects page lists Kandy Heritage Residences only as a 'House Building' portfolio item ('a boutique residential development of eight units') with placeholder images, no sale page, price, status or contact for buying. Nothing says homes are for sale.",
+      "url": "https://skyhomes.lk/projects"
+    },
+    {
+      "pgSlug": "santorini-resort-apartments-residencies-negombo",
+      "availability": "completed_no_sale_info",
+      "reason": "Home Lands Skyline (home-lands-skyline) has no project or sale page for Santorini. Its site mentions it only as an award ('Merit Award for Construction Excellence of Santorini Resort Apartments, Negombo for the year 2024-25') and a VR tour card ('Santorini Resort Apartments Negombo, Baseline Rd, Negombo'). Not on its apartments-for-sale or house-for-sale pages (checked 2026-12-23).",
+      "url": "https://www.homelandsskyline.lk/vr-experience"
+    }
+  ],
+  "sources": []
+}
