@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import { memoizeAsync, retryQuery } from "@/lib/retry";
 import { withPrivateContact } from "@/lib/private-contact-developers";
+import { withoutPrivateFields } from "@/lib/developer-public";
 import type { CoDeveloperEntry, Developer, OfficeHoursEntry } from "@/types";
 
 type CreateDeveloperInput = {
@@ -35,7 +36,7 @@ function toSlug(value: string) {
 }
 
 function rowToDeveloper(row: DeveloperRow): Developer {
-  return withPrivateContact({ ...row.data, slug: row.slug });
+  return withPrivateContact(withoutPrivateFields({ ...row.data, slug: row.slug }));
 }
 
 /** The stored developer, untouched (the update path must never write the public, blanked values back). */

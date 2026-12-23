@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import { memoizeAsync, retryQuery } from "@/lib/retry";
+import { listingWithoutPrivateFields } from "@/lib/developer-public";
 import type { FloorPlan, Project } from "@/types";
 
 function toSlug(value: string) {
@@ -46,6 +47,10 @@ function deriveFloorAreaRange(floorPlans: FloorPlan[]): string {
 }
 
 function rowToProject(row: ProjectRow): Project {
+  return listingWithoutPrivateFields(rowToProjectFull(row)); // no private developer fields to visitors (2026-12-23)
+}
+
+function rowToProjectFull(row: ProjectRow): Project {
   const floorPlans = withFloorPlanSlugs(row.data.floorPlans ?? []);
   const typedRange = (row.data.floorAreaRange ?? "").trim();
   return {

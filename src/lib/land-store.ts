@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import { memoizeAsync, retryQuery } from "@/lib/retry";
+import { listingWithoutPrivateFields } from "@/lib/developer-public";
 import type { Land } from "@/types";
 
 function toSlug(value: string) {
@@ -18,7 +19,7 @@ type LandRow = {
 };
 
 function rowToLand(row: LandRow): Land {
-  return { ...row.data, slug: row.slug, createdAt: row.created_at };
+  return listingWithoutPrivateFields({ ...row.data, slug: row.slug, createdAt: row.created_at }); // no private developer fields to visitors (2026-12-23)
 }
 
 function landToRow(land: Land) {
