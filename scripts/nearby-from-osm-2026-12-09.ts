@@ -52,7 +52,8 @@ const localPois: { cat: string; name: string; lat: number; lng: number }[] | nul
 const TAG_FOR = { School: { amenity: 'school' }, Hospital: { amenity: 'hospital' }, Shopping: { shop: 'supermarket' }, Transport: { railway: 'station' }, Landmark: { tourism: 'attraction' } }
 // 2026-12-17: skip map entries that would read badly on a listing: bare generic names ("General", "Temple"), and places a buyer
 // would not mean by School/Hospital (playgrounds, pre-schools, prison/animal/ayurveda hospitals).
-const GENERIC = /^(general|temple|church|mosque|kovil|hospital|school|college|park|station|bus stand|bus station|halt|supermarket|shop|viharaya|devalaya|playground)$/i
+// 2026-12-23: also bare hospital types with no place name ("Rural Hospital").
+const GENERIC = /^(general|temple|church|mosque|kovil|hospital|school|college|park|station|bus stand|bus station|halt|supermarket|shop|viharaya|devalaya|playground|(rural|divisional|base|district|general) hospital)$/i
 const badName = (c: string, n: string) => {
   const s = n.trim()
   if (s.length < 4 || GENERIC.test(s)) return true
@@ -72,7 +73,9 @@ const showName = (x: { cat: string; kind?: string; name: string }) => {
 const proposals: any[] = []
 let page = 1
 for (;;) {
-  const r: any = await payload.find({ collection: 'projects', where: { isPublished: { equals: true } }, depth: 0, limit: 100, page, overrideAccess: true })
+  // --include-drafts (2026-12-23, owner: "make the listing also with sections"): with --only, unpublished drafts get nearby places too.
+  const where = only.length && process.argv.includes('--include-drafts') ? { slug: { in: only } } : { isPublished: { equals: true } }
+  const r: any = await payload.find({ collection: 'projects', where: where as any, depth: 0, limit: 100, page, overrideAccess: true })
   for (const p of r.docs) {
     if (only.length && !only.includes(p.slug)) continue
     const have = new Set((p.nearby ?? []).map((n: any) => n.category))
