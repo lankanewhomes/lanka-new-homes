@@ -1,0 +1,193 @@
+/* Extra styles for the buy-or-build article blocks. Shares the base box/option/result styles in home-abroad-widgets.module.css.
+   Site colours: orange #f47b36, ink #1f1f1f, muted #6b6355, hairline #e4e0d6, soft fills #f7f6f2 / #fdf3e0 / #ecf1ea, land green #3d5a35. */
+.qBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.resultWhy {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #1f1f1f;
+}
+
+/* Routes */
+.routes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .routes { grid-template-columns: 1fr 1fr 1fr; }
+}
+.route {
+  display: flex;
+  flex-direction: column;
+  background: #f7f6f2;
+  border-top: 4px solid #f47b36;
+  padding: 14px;
+}
+.route:nth-child(3) { border-top-color: #3d5a35; }
+.routeTitle {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+.routeSteps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #1f1f1f;
+  flex: 1;
+}
+.routeGate {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+/* Bar chart */
+.chartTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+.bars {
+  display: grid;
+  gap: 10px;
+}
+.barRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .barRow { grid-template-columns: 150px 1fr 120px; gap: 12px; }
+}
+.barLabel {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+.barSub {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b6355;
+}
+.barTrack {
+  display: block;
+  height: 22px;
+  background: #f7f6f2;
+}
+.bar {
+  display: block;
+  height: 100%;
+  background: #3d5a35;
+}
+.barValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+/* Estimator */
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .form { grid-template-columns: 1fr 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+.field input[type="number"],
+.field select {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border: 1px solid #e4e0d6;
+  background: #fff;
+  color: #1f1f1f;
+}
+.field input[type="range"] {
+  accent-color: #f47b36;
+}
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid #1f1f1f;
+  outline-offset: 1px;
+}
+.stack {
+  display: flex;
+  height: 22px;
+  margin-top: 8px;
+  background: #fff;
+}
+.segLand { background: #3d5a35; }
+.segBuild { background: #f47b36; }
+.segBuffer { background: #c9bfae; }
+.stackLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #1f1f1f;
+}
+.stackLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stackLegend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-top: 14px;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .compare { grid-template-columns: 1fr 1.4fr auto; gap: 12px; }
+}
+.compareLabel { font-size: 14px; font-weight: 600; color: #1f1f1f; }
+.compareTrack {
+  display: block;
+  height: 14px;
+  background: #fff;
+}
+.compareBar {
+  display: block;
+  height: 100%;
+  background: #1f1f1f;
+}
+.compareValue { font-size: 14px; font-weight: 700; color: #1f1f1f; }
+.hint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4d473c;
+}

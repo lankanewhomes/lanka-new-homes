@@ -17,7 +17,7 @@ export type BlogSection = {
    * Shown as photo cards that open the listing; one card is wide, two or three sit in a row. */
   examples?: BlogExample[];
   /** An interactive widget shown under the paragraph (owner, 2026-11-27: engaging articles). Only the citizenship route picker exists. */
-  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist";
+  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator";
   /** One highlighted takeaway at the end of the section. */
   callout?: string;
   /** Puts the whole section in one of the site's soft contained boxes (owner, 2026-10-23: "apply a container bg"). */
@@ -2168,6 +2168,152 @@ export const blogPosts: Record<string, BlogPost> = {
         { label: "Browse land", href: "/land" },
       ],
       steps: ["Choose one person in charge", "Put it in writing", "Check every month"],
+    },
+  },
+  // DRAFT 2026-12-22 (owner: "do number 2"). Article 2 of the "Sri Lankans abroad" list. Hidden draft, direct link only, until the owner says publish.
+  // Facts: UDA Law s 8J (srilankalaw.lk consolidation: permit valid one year, extensions up to two years if started), UDA Planning and Development
+  // Regulations text on uda.gov.lk (regs 28(1), 82(1), 84), Coast Conservation Act s 14 and NBRO (as in article 5), Land Act and PoA Ordinance
+  // (as in articles 1 and 9). Land and house prices: LankaNewHomes listings read 22 Dec 2026 (see buy-or-build-widgets.tsx).
+  // Not stated on purpose: construction cost per square foot (no official 2026 figure found; the estimator asks for the reader's quote), stamp duty.
+  "buy-new-or-build-your-own-home-in-sri-lanka": {
+    slug: "buy-new-or-build-your-own-home-in-sri-lanka",
+    path: "/blog/buy-new-or-build-your-own-home-in-sri-lanka",
+    metaTitle: "Buy New or Build Your Own Home in Sri Lanka? (From Abroad)",
+    metaDescription:
+      "Living abroad and want a home in Sri Lanka? Compare buying a new home with building your own: time, approvals, land prices by district and a cost estimator.",
+    title: "Buy New or Build Your Own in Sri Lanka? What Works Best When You Live Abroad",
+    excerpt:
+      "Building gives you the home you drew. Buying new gives you a home you can see. Here is how to choose from abroad, with land prices and a cost estimator.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-22",
+    readMinutes: 8,
+    draft: true,
+    heroImage: "https://media.lankanewhomes.com/lands/lakefront-bolgoda/gallery/lakefront-bolgoda_photo-01.jpg",
+    heroImageAlt: "Aerial photo of a green lakefront land plot beside Bolgoda Lake, with houses on the hill behind",
+    intro:
+      "Many Sri Lankans abroad dream of building the family home on their own land. Others want a new home that is ready, or nearly ready, without running a building site from another time zone. Both can work. The right choice depends on how soon you need the home, who you have on the ground, and how much your own design matters. This guide compares the three routes, sets out the approvals a self-build needs under the Urban Development Authority's rules, shows what land costs by district on LankaNewHomes, and lets you work out your own budget. It is general information, not legal advice.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "In short:",
+        bullets: [
+          "Need the home within a year, or nobody to watch a site? Buy a completed new home.",
+          "Have a year or two? A new home bought before it is finished gives you choice without running the build.",
+          "Have time, a trusted person on the ground and a design you love? Build your own.",
+          "Building needs approval before any work starts, and a Certificate of Conformity before anyone moves in.",
+          "Land alone, at the typical asking price, ranges from about Rs. 187,500 a perch in Kandy to Rs. 620,000 in Colombo on our listings.",
+        ],
+      },
+      {
+        heading: "Which route suits you?",
+        tone: "sage",
+        body: "Answer four questions to see your best fit. Nothing is saved or sent.",
+        widget: "buy-build-picker",
+      },
+      {
+        heading: "The three routes, step by step",
+        tone: "gray",
+        body: "Every route ends in the same place, a home with a clean title in your name. The difference is how many steps happen in Sri Lanka while you are abroad.",
+        widget: "routes-compare",
+      },
+      {
+        heading: "What buying new gets you",
+        tone: "cream",
+        image: { src: "https://media.lankanewhomes.com/projects/elemint-suites-gampaha/gallery/elemint-suites-gampaha_photo-2.jpg", alt: "The developer's render of a single-storey new house with a garden and a car porch at Elemint Suites in Gampaha" },
+        body: "A developer has already bought the land, drawn the plans, got the approvals and hired the builders. You choose the finished product, or a unit on the plan.",
+        bullets: [
+          "A completed home: you see the real thing, so ask for the Certificate of Conformity. Under the UDA regulations, nobody may occupy a new development until the local authority issues one (regulation 82(1)).",
+          "A home before it is finished: you choose early and pay by stages. Get the handover date, the stage payments and what happens if handover is late in the agreement, and pay only as you see progress.",
+          "An apartment: check that the condominium plan is registered, because the owners become the Management Corporation only once it is (Apartment Ownership Law, section 20B).",
+          "From abroad: a developer's sales office, video walk-throughs and a registered power of attorney make most of this possible without flying in for every step.",
+        ],
+        callout: "Read the [seven steps for buying from overseas](/blog/buy-property-in-sri-lanka-from-overseas) and the [questions to ask a developer](/blog/questions-to-ask-before-buying-a-home-in-sri-lanka).",
+      },
+      {
+        heading: "What building your own involves",
+        tone: "sage",
+        image: { src: "https://media.lankanewhomes.com/lands/velasis-homagama/gallery/velasis-homagama_photo-01.jpg", alt: "A tarred entrance road lined with coconut palms leading into the Velasis land project in Homagama" },
+        body: "Building puts you in charge of every step, and the law sets some fixed gates along the way.",
+        bullets: [
+          "The land first: your own attorney traces the title. With a foreign passport you cannot take a transfer of land, so read [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) before you start.",
+          "Approval before work: the UDA regulations require prior approval from the relevant authority for any construction, alteration or renovation of a building (regulation 28(1)).",
+          "The permit clock: under the Urban Development Authority Law, a permit is valid for one year. The Authority may extend it for up to two more years if the work has started but not finished for unforeseen reasons (section 8J(6)).",
+          "Moving in: when the building is finished, you ask the relevant authority for a Certificate of Conformity in order to occupy it (regulation 84(1)). A certificate for part of the building does not remove the need for a full one later (regulation 84(2)).",
+          "On the coast, building within 300 metres of the mean high water line needs a Coast Conservation permit (section 14 of the Act). On a slope, check the NBRO landslide hazard map and ask for its risk assessment.",
+          "On site: someone you trust visits every week, checks the work against the drawings and sends dated photos. Pay the builder by stages against finished work, never far ahead.",
+        ],
+        callout: "Choosing a plot? Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) and compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka).",
+      },
+      {
+        heading: "What does land cost?",
+        tone: "gray",
+        body: "If you build, the land comes first. Here is the typical asking price per perch in the six districts with the most land projects on LankaNewHomes.",
+        widget: "land-price-chart",
+        callout: "Prices within a district vary widely. In Colombo district our listings run from Rs. 65,000 to Rs. 6,950,000 a perch. Browse [all land for sale](/land).",
+      },
+      {
+        heading: "Work out your own number",
+        tone: "cream",
+        body: "Pick a district, set the plot and house size, and add your builder's quote. The estimate adds a buffer you choose, and shows it next to a typical new house on LankaNewHomes.",
+        widget: "build-cost-estimator",
+      },
+      {
+        heading: "New homes and land to compare",
+        tone: "sage",
+        body: "Listed on LankaNewHomes in December 2026. The house images are the developers' renders.",
+        examples: [
+          { name: "Prime Villas, Dalugama", href: "/projects/prime-villas-dalugama", src: "https://media.lankanewhomes.com/projects/prime-villas-dalugama/gallery/prime-villas-dalugama_photo-3.jpg", alt: "The developer's render of the gated entrance and houses at Prime Villas in Dalugama", note: "New houses, now selling. From Rs. 65 million" },
+          { name: "Elemint Suites, Gampaha", href: "/projects/elemint-suites-gampaha", src: "https://media.lankanewhomes.com/projects/elemint-suites-gampaha/gallery/elemint-suites-gampaha_photo-2.jpg", alt: "The developer's render of a single-storey house at Elemint Suites in Gampaha", note: "New houses, now selling. From Rs. 45 million" },
+          { name: "Velasis, Homagama", href: "/land/velasis-homagama", src: "https://media.lankanewhomes.com/lands/velasis-homagama/gallery/velasis-homagama_photo-01.jpg", alt: "The palm-lined entrance road of the Velasis land project in Homagama", note: "Land to build on. From Rs. 495,000 a perch" },
+          { name: "Lakefront Bolgoda", href: "/land/lakefront-bolgoda", src: "https://media.lankanewhomes.com/lands/lakefront-bolgoda/gallery/lakefront-bolgoda_photo-01.jpg", alt: "Aerial photo of the Lakefront Bolgoda land beside the lake", note: "Lakefront land. From Rs. 1,250,000 a perch" },
+        ],
+        callout: "Compare areas in our [area guides](/neighborhoods), such as [Homagama](/neighborhoods/homagama) and [Gampaha](/neighborhoods/gampaha).",
+      },
+      {
+        heading: "Before you decide",
+        tone: "gray",
+        body: "Whichever route you take, check these.",
+        bullets: [
+          "Your status: citizen, dual citizen or foreign passport. It decides whether you can own land. See our [dual citizenship article](/blog/sri-lanka-dual-citizenship-new-rules-2026).",
+          "Your own attorney-at-law, not the seller's or the builder's.",
+          "A registered power of attorney, if someone signs for you.",
+          "The Certificate of Conformity before anyone moves in.",
+          "Payments by stages, from an account that leaves a record.",
+          "Who will look after the home once it is done: read [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad).",
+        ],
+        callout: "Avoid the [10 mistakes Sri Lankans abroad make](/blog/mistakes-sri-lankans-abroad-make-buying-property-in-sri-lanka) when buying back home.",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "cream",
+        body: "Work in this order.",
+        bullets: [
+          "Use the picker above to choose your route.",
+          "Buying: browse [new homes](/projects) and shortlist three. Building: browse [land](/land) and ask your attorney to check the title first.",
+          "Get written quotes from at least two builders, or the full price list from the developer.",
+          "Hire your own attorney before you pay a deposit.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Urban Development Authority Law, No. 41 of 1978, as amended: section 8J (consolidated text)", href: "https://www.srilankalaw.lk/urban-development-authority-law/" },
+      { label: "Urban Development Authority: Planning and Development Regulations (text on the UDA website): regulations 28, 82 and 84", href: "https://www.uda.gov.lk/attachments/act/mcK3c2YfvS.pdf" },
+      { label: "Apartment Ownership Law, No. 11 of 1973, as amended: section 20B (consolidated text)", href: "https://www.srilankalaw.lk/apartment-ownership-law/" },
+      { label: "Coast Conservation and Coastal Resource Management Act (consolidated 2024): section 14 and the definition of the Coastal Zone", href: "https://lankalaw.net/wp-content/uploads/2025/03/Coast-Conservation-Consolidated-2024.pdf" },
+      { label: "National Building Research Organisation: landslide hazard maps and risk assessment for development", href: "https://nbri.gov.lk/" },
+      { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy)", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
+      { label: "LankaNewHomes land and new home listings, read 22 December 2026", href: "https://www.lankanewhomes.com/land" },
+    ],
+    cta: {
+      heading: "Buy it ready, or build it your way.",
+      body: "Browse new homes and land across Sri Lanka, and message us from wherever you are.",
+      links: [
+        { label: "Browse new homes", href: "/projects" },
+        { label: "Browse land", href: "/land" },
+      ],
+      steps: ["Pick your route", "Check the title", "Pay by stages"],
     },
   },
 };

@@ -7,6 +7,7 @@ import { blogPosts, buildBlogMetadata, formatBlogDate } from "@/lib/blog";
 import { BlogViewTracker } from "@/components/marketplace/blog-view-tracker";
 import { CitizenshipPicker } from "@/components/blog/citizenship-picker";
 import { AbroadClock, CareCalendar, CarePicker, FlybackChecklist } from "@/components/blog/home-abroad-widgets";
+import { BuildCostEstimator, BuyBuildPicker, LandPriceChart, RoutesCompare } from "@/components/blog/buy-or-build-widgets";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, toAbsoluteUrl } from "@/lib/seo";
 
 
@@ -164,6 +165,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {section.widget === "care-picker" ? <CarePicker /> : null}
             {section.widget === "care-calendar" ? <CareCalendar /> : null}
             {section.widget === "flyback-checklist" ? <FlybackChecklist /> : null}
+            {section.widget === "buy-build-picker" ? <BuyBuildPicker /> : null}
+            {section.widget === "routes-compare" ? <RoutesCompare /> : null}
+            {section.widget === "land-price-chart" ? <LandPriceChart /> : null}
+            {section.widget === "build-cost-estimator" ? <BuildCostEstimator /> : null}
             {section.callout ? <aside className="blog-article-callout">{renderCopy(section.callout)}</aside> : null}
           </section>
           );
