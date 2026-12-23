@@ -7,7 +7,7 @@ import type { Session } from "@/app/(dashboard)/dashboard/_data/session";
 import { ADD_ONS, TIERS, type AddOnType, type FeaturedTier } from "./config";
 import { FEATURED_DEMO } from "./demo";
 import { toDay, websiteUrl } from "./engine";
-import { getFeaturedData } from "./store";
+import { getFeaturedAdminData } from "./store";
 
 export type WriteResult = { ok: boolean; message: string; demo?: boolean };
 
@@ -38,7 +38,7 @@ export async function assignPackage(session: Session, input: { developerSlug: st
 
 /** Pick (or swap) the projects filling a package's slots. Developers may do this for their own package until its end date. */
 export async function savePackageProjects(session: Session, packageId: string, projectSlugs: string[]): Promise<WriteResult> {
-  const { state, projects } = await getFeaturedData();
+  const { state, projects } = await getFeaturedAdminData();
   const pkg = state.packages.find((entry) => entry.id === packageId);
   if (!pkg) return { ok: false, message: "Package not found." };
   const allowed = await manageableDeveloperSlugs(session);

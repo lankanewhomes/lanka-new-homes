@@ -6,7 +6,7 @@ import { getSession } from "../../../_data/session";
 import { manageableDeveloperSlugs } from "@/lib/featured/admin";
 import { FEATURED_DEMO } from "@/lib/featured/demo";
 import { getMonthlyReport } from "@/lib/featured/report";
-import { getFeaturedData } from "@/lib/featured/store";
+import { getFeaturedAdminData } from "@/lib/featured/store";
 import { FEATURED_ENABLED } from "@/lib/featured/demo";
 import { notFound } from "next/navigation";
 
@@ -18,7 +18,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
   const session = await getSession();
   if (!session) redirect("/developers/login");
   const query = await searchParams;
-  const { state, developers } = await getFeaturedData();
+  const { state, developers } = await getFeaturedAdminData();
   const allowed = await manageableDeveloperSlugs(session);
   const withPackage = [...new Set(state.packages.map((pkg) => pkg.developerSlug))].filter((slug) => allowed === "all" || allowed.includes(slug));
   const developer = query.developer && withPackage.includes(query.developer) ? query.developer : withPackage[0];

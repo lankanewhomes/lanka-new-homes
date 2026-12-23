@@ -3,14 +3,14 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIER_RANK, type Placement } from "./config";
 import { demoReportNumbers, FEATURED_DEMO } from "./demo";
 import { activePackages } from "./engine";
-import { getFeaturedData } from "./store";
+import { getFeaturedAdminData } from "./store";
 
 export type ReportRow = { placement: Placement; label: string; impressions: number; clicks: number; leads: number };
 
 export async function getMonthlyReport(developerSlug: string, month: string): Promise<{ rows: ReportRow[]; demo: boolean }> {
   if (FEATURED_DEMO) {
     // Invented numbers for the placements this developer's demo package actually unlocks.
-    const { state } = await getFeaturedData();
+    const { state } = await getFeaturedAdminData();
     const pkg = activePackages(state, new Date()).find((entry) => entry.developerSlug === developerSlug);
     const placements = (Object.keys(PLACEMENT_LABEL) as Placement[]).filter((placement) => {
       const min = PLACEMENT_MIN_TIER[placement];

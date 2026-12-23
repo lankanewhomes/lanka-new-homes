@@ -5,7 +5,7 @@ import { PageHero } from "../../../_components/PageHero";
 import { getSession } from "../../../_data/session";
 import { ADD_ONS, type AddOnType } from "@/lib/featured/config";
 import { FEATURED_DEMO } from "@/lib/featured/demo";
-import { getFeaturedData } from "@/lib/featured/store";
+import { getFeaturedAdminData } from "@/lib/featured/store";
 import { bookAddonAction } from "../actions";
 import { FEATURED_ENABLED } from "@/lib/featured/demo";
 import { notFound } from "next/navigation";
@@ -23,7 +23,7 @@ export default async function AddonsPage({ searchParams }: { searchParams: Promi
   if (!session) redirect("/developers/login");
   if (session.role !== "admin") redirect("/dashboard/featured");
   const { notice, ok } = await searchParams;
-  const { state, projects, developers } = await getFeaturedData();
+  const { state, projects, developers } = await getFeaturedAdminData();
   const name = (slug: string) => developers.find((developer) => developer.slug === slug)?.name ?? slug;
   const devs = developers.filter((developer) => projects.some((project) => project.developerSlug === developer.slug)).sort((a, b) => a.name.localeCompare(b.name));
   const sorted = [...state.bookings].sort((a, b) => a.type.localeCompare(b.type) || a.startDate.localeCompare(b.startDate));

@@ -7,7 +7,7 @@ import { TIERS, TIER_ORDER, priceWithDiscount, PLACEMENT_LABEL, PLACEMENT_MIN_TI
 import { FEATURED_DEMO } from "@/lib/featured/demo";
 import { isActive } from "@/lib/featured/engine";
 import { manageableDeveloperSlugs } from "@/lib/featured/admin";
-import { getFeaturedData } from "@/lib/featured/store";
+import { getFeaturedAdminData } from "@/lib/featured/store";
 import { assignPackageAction, saveProjectsAction } from "./actions";
 import { ADVERTISE_PUBLIC, FEATURED_ENABLED } from "@/lib/featured/demo";
 import { notFound } from "next/navigation";
@@ -24,7 +24,7 @@ export default async function FeaturedAdminPage({ searchParams }: { searchParams
   const session = await getSession();
   if (!session) redirect("/developers/login");
   const { notice, ok } = await searchParams;
-  const { state, projects, developers } = await getFeaturedData();
+  const { state, projects, developers } = await getFeaturedAdminData();
   const allowed = await manageableDeveloperSlugs(session);
   const isAdmin = session.role === "admin";
   const packages = state.packages.filter((pkg) => allowed === "all" || allowed.includes(pkg.developerSlug));

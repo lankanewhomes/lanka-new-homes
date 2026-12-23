@@ -2950,7 +2950,7 @@ export function PricingInformationLayout({ project, floorPlan }: { project: Proj
 
 
 const PLAN_SORT_OPTIONS = [
-  { value: "default", label: "Featured" },
+  { value: "default", label: "Recommended" },
   { value: "priceAsc", label: "Price: Low to high" },
   { value: "priceDesc", label: "Price: High to low" },
   { value: "bedsAsc", label: "Beds: Low to high" },

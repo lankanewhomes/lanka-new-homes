@@ -7,7 +7,7 @@ import { getAllProjects } from "@/lib/project-store";
 import { getAllDevelopers } from "@/lib/developer-store";
 import type { Developer, Project } from "@/types";
 import type { AddOnType, Placement } from "./config";
-import { buildDemoState, FEATURED_DEMO, FEATURED_ENABLED } from "./demo";
+import { buildDemoState, FEATURED_DEMO, FEATURED_ENABLED, FEATURED_ON_SITE } from "./demo";
 import { activeBookings, featuredDevelopers, hasSocialIconsPerk, onlyWhatsApp, selectFeatured } from "./engine";
 import type { AddOnBooking, FeaturedItem, FeaturedPackage, FeaturedState, SlotContext } from "./types";
 
@@ -38,12 +38,19 @@ async function loadFromDatabase(): Promise<FeaturedState> {
   }
 }
 
-/** Everything a slot needs, loaded once per request. */
-export const getFeaturedData = cache(async (): Promise<{ state: FeaturedState; projects: Project[]; developers: Developer[] }> => {
+/** Everything the backend needs (packages, bookings, report), loaded once per request. Used by /dashboard/featured only. */
+export const getFeaturedAdminData = cache(async (): Promise<{ state: FeaturedState; projects: Project[]; developers: Developer[] }> => {
   if (!FEATURED_ENABLED) return { state: { packages: [], bookings: [], demo: false }, projects: [], developers: [] }; // switched off: no reads at all
   const [projects, developers] = await Promise.all([getAllProjects(), getAllDevelopers()]);
   const state = FEATURED_DEMO ? buildDemoState(projects, developers) : await loadFromDatabase();
   return { state, projects, developers };
+});
+
+/** What the public site sees. Empty packages and bookings while FEATURED_ON_SITE is off (owner, 2026-12-23), so every slot is empty. */
+export const getFeaturedData = cache(async (): Promise<{ state: FeaturedState; projects: Project[]; developers: Developer[] }> => {
+  const data = await getFeaturedAdminData();
+  if (FEATURED_ON_SITE || FEATURED_DEMO) return data;
+  return { ...data, state: { packages: [], bookings: [], demo: false } };
 });
 
 export async function getFeaturedProjects(placement: Placement, ctx: SlotContext = {}): Promise<FeaturedItem[]> {

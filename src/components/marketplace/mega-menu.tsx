@@ -62,7 +62,7 @@ export const MEGA_MENUS: Record<MegaKey, { columns: MegaColumn[]; tilesHeading: 
         ],
       },
     ],
-    tilesHeading: "Featured listings",
+    tilesHeading: "Top listings",
     tiles: "projects",
     viewAll: { label: "View all new homes", href: "/projects" },
   },
@@ -102,7 +102,7 @@ export const MEGA_MENUS: Record<MegaKey, { columns: MegaColumn[]; tilesHeading: 
         ],
       },
     ],
-    tilesHeading: "Featured land",
+    tilesHeading: "Top land",
     tiles: "lands",
     viewAll: { label: "View all land", href: "/land" },
   },
@@ -139,7 +139,7 @@ export const MEGA_MENUS: Record<MegaKey, { columns: MegaColumn[]; tilesHeading: 
         ],
       },
     ],
-    tilesHeading: "Featured listings",
+    tilesHeading: "Top listings",
     tiles: "projects",
     viewAll: { label: "View all new homes", href: "/projects" },
   },
@@ -169,8 +169,7 @@ export function NavMegaPanel({ menuKey, tiles, onNavigate }: { menuKey: MegaKey;
               {tiles.map((tile) => (
                 <Link key={tile.href} href={tile.href} prefetch={false} className="nav-mega-tile" onClick={onNavigate}>
                   <Image src={tile.image} alt="" fill sizes="190px" />
-                  {tile.paid || tile.featured ? <span className="fp-badge nav-mega-tile-badge">Featured</span> : null}
-                  <span className="nav-mega-tile-text">
+                                    <span className="nav-mega-tile-text">
                     <strong>{tile.name}</strong>
                     {tile.place ? <small>{tile.place}</small> : null}
                   </span>

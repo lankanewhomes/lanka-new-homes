@@ -7,7 +7,6 @@ import { newListingsCutoff } from "@/lib/new-listings";
 import { rotationSeed } from "@/lib/daily-rotation";
 import { countFloorPlans, slimForHome } from "@/lib/home-slim";
 import { popularSearchGroups } from "@/lib/popular-searches";
-import { FeaturedSlot } from "@/components/featured/featured-slot";
 import { getHeroSlides } from "@/lib/featured/hero";
 import { withSocial } from "@/lib/seo";
 
@@ -41,21 +40,6 @@ export default async function Home() {
       rotationSeed={rotationSeed()}
       popularSearches={popularSearchGroups(projects, lands)}
       initialHeroAds={heroSlides.length > 0 ? heroSlides : undefined}
-      featuredSlots={{
-        afterStats: (
-          <>
-            <FeaturedSlot placement="home-featured-carousel" />
-            <FeaturedSlot placement="home-new-launches" />
-          </>
-        ),
-        afterNewListings: (
-          <>
-            <FeaturedSlot placement="home-developer-of-month" />
-            <FeaturedSlot placement="home-logo-bar" />
-          </>
-        ),
-        beforeCities: <FeaturedSlot placement="home-city-tiles" heading="Featured in your city" subheading="One sponsored project in each popular city" />,
-      }}
     />
   );
 }

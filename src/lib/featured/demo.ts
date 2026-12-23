@@ -21,6 +21,10 @@ export const FEATURED_DEMO = process.env.NEXT_PUBLIC_FEATURED_DEMO === "1"; // p
 export const FEATURED_ENABLED = FEATURED_DEMO || process.env.NEXT_PUBLIC_FEATURED_ENABLED !== "0";
 // The /advertise pricing page is LIVE (owner, 2026-12-01: "I want /advertise"; it was preview-only since 2026-11-21).
 // Kill switch: build with NEXT_PUBLIC_ADVERTISE_PUBLIC=0 to hide it again (it then answers 404).
+// Featured is OFF on the public site (owner, 2026-12-23: "We don't need to have featured anymore ... all the featured, wherever it
+// featured, needs to go"). Visitors see no Featured slot, label, pinned spot, hero slide, newsletter feature or paid social icons, even
+// if a package is booked. The backend (/dashboard/featured, its report and past view numbers) keeps working. Set to true to bring it back.
+export const FEATURED_ON_SITE = false;
 export const ADVERTISE_PUBLIC = FEATURED_DEMO || process.env.NEXT_PUBLIC_ADVERTISE_PUBLIC !== "0";
 
 type DemoPlan = { developerSlug: string; tier: FeaturedTier; foundingPartner?: boolean };
