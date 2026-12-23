@@ -164,7 +164,7 @@ export const guides: Record<string, Guide> = {
       { question: "Can Sri Lankans living abroad buy land?", answer: "Yes. Sri Lankan citizens living overseas can buy land the same way as residents, usually by sending money through a bank and appointing a lawyer or power of attorney." },
       { question: "How is land priced in Sri Lanka?", answer: "Land is priced per perch. A perch is about 25.3 square metres, so a 10-perch plot is about 253 square metres. Price per perch varies widely between Colombo and other towns." },
     ],
-    relatedPaths: ["/land", "/guides/foreigners-buying-property", "/guides/investment-property", "/projects/colombo"],
+    relatedPaths: ["/land", "/guides/foreigners-buying-property", "/guides/investment-property", "/projects/colombo", "/blog/buy-new-or-build-your-own-home-in-sri-lanka"],
   },
   "house-prices-in-sri-lanka": {
     slug: "house-prices-in-sri-lanka",

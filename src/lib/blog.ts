@@ -1609,7 +1609,7 @@ export const blogPosts: Record<string, BlogPost> = {
         bullets: [
           "Capital gains tax: the Inland Revenue Department says the Inland Revenue Act, No. 24 of 2017, introduced capital gains tax from 1 April 2018 on gains from selling investment assets, and that land and buildings are included. Its table shows 10% for individuals until 2 June 2026 and 15% from 3 June 2026. The page does not say how it applies to people living abroad, so ask an accountant.",
           "Someone to look after it: an empty home needs a person you trust nearby, to check the roof, the water and the gate, and to keep the garden. Agree what they do and what you pay.",
-          "Renting it out: decide who finds the tenant, who collects the rent and who pays for repairs, and write it down. Our guide to [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad) covers caretakers, tenants, bills and repairs.",
+          "Building instead of buying? Read [buy new or build your own](/blog/buy-new-or-build-your-own-home-in-sri-lanka) first. Renting it out: decide who finds the tenant, who collects the rent and who pays for repairs, and write it down. Our guide to [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad) covers caretakers, tenants, bills and repairs.",
         ],
       },
       {
@@ -2033,7 +2033,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "The building's own management: in an apartment, the Management Corporation looks after the common areas. You still need someone for the inside of your own unit.",
         ],
         widget: "care-picker",
-        callout: "Still choosing what to buy? A [house, an apartment and land](/blog/land-apartment-or-house-in-sri-lanka) need very different care. An apartment in a managed building is usually the easiest to own from abroad.",
+        callout: "Still choosing what to buy? A [house, an apartment and land](/blog/land-apartment-or-house-in-sri-lanka) need very different care. An apartment in a managed building is usually the easiest to own from abroad. Thinking of building instead? Read [buy new or build your own](/blog/buy-new-or-build-your-own-home-in-sri-lanka).",
       },
       {
         heading: "How do you hire a caretaker and keep your land safe?",
@@ -2170,7 +2170,7 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Choose one person in charge", "Put it in writing", "Check every month"],
     },
   },
-  // DRAFT 2026-12-22 (owner: "do number 2"). Article 2 of the "Sri Lankans abroad" list. Hidden draft, direct link only, until the owner says publish.
+  // PUBLISHED 2026-12-22 (owner: "post it everywhere and groups", after the draft "do number 2"). Article 2 of the "Sri Lankans abroad" list.
   // Facts: UDA Law s 8J (srilankalaw.lk consolidation: permit valid one year, extensions up to two years if started), UDA Planning and Development
   // Regulations text on uda.gov.lk (regs 28(1), 82(1), 84), Coast Conservation Act s 14 and NBRO (as in article 5), Land Act and PoA Ordinance
   // (as in articles 1 and 9). Land and house prices: LankaNewHomes listings read 22 Dec 2026 (see buy-or-build-widgets.tsx).
@@ -2188,8 +2188,8 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-22",
     readMinutes: 8,
-    draft: true,
     heroImage: "https://media.lankanewhomes.com/lands/lakefront-bolgoda/gallery/lakefront-bolgoda_photo-01.jpg",
+    previewImage: "https://media.lankanewhomes.com/blog/buy-new-or-build-your-own-home-in-sri-lanka/preview.png",
     heroImageAlt: "Aerial photo of a green lakefront land plot beside Bolgoda Lake, with houses on the hill behind",
     intro:
       "Many Sri Lankans abroad dream of building the family home on their own land. Others want a new home that is ready, or nearly ready, without running a building site from another time zone. Both can work. The right choice depends on how soon you need the home, who you have on the ground, and how much your own design matters. This guide compares the three routes, sets out the approvals a self-build needs under the Urban Development Authority's rules, shows what land costs by district on LankaNewHomes, and lets you work out your own budget. It is general information, not legal advice.",
