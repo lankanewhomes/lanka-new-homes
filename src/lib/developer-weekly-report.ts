@@ -75,10 +75,11 @@ async function all<T>(table: string, columns: string, filter: (q: Query) => Quer
 }
 
 /** One report per developer that had at least one view or enquiry in the week, most views first. `now` is only for tests and previews. */
-export async function buildDeveloperWeeklyReports(payload: Payload, now = new Date()): Promise<WeeklyReport[]> {
+/** `days` lets a one-off report cover a longer period, e.g. a Featured trial month (owner, 2026-12-23, Maison Ceylon); the comparison is the same number of days before. */
+export async function buildDeveloperWeeklyReports(payload: Payload, now = new Date(), days = 7): Promise<WeeklyReport[]> {
   const end = new Date(now.toISOString().slice(0, 10) + 'T00:00:00.000Z') // today 00:00 UTC, exclusive
-  const start = new Date(end.getTime() - 7 * DAY)
-  const prevStart = new Date(end.getTime() - 14 * DAY)
+  const start = new Date(end.getTime() - days * DAY)
+  const prevStart = new Date(end.getTime() - 2 * days * DAY)
   const [startIso, endIso] = [start.toISOString(), end.toISOString()]
 
   const [events, leads, projects, developers, featured, packages] = await Promise.all([
