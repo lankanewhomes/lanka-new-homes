@@ -35,10 +35,10 @@ describe('pickWeeklyContent', () => {
   })
 
   it('caps the lists and adds a fresh article at the end, never a draft one', () => {
-    const projects = Array.from({ length: 9 }, (_, i) => project({ slug: `p${i}`, publishedAt: daysAgo(i * 0.5) }))
+    const projects = Array.from({ length: 27 }, (_, i) => project({ slug: `p${i}`, publishedAt: daysAgo(i * 0.2) }))
     const c = pickWeeklyContent(projects, [], [post({ title: 'Fresh', publishDate: daysAgo(3).slice(0, 10) }), post({ title: 'Draft', publishDate: daysAgo(1).slice(0, 10), draft: true })], NOW)
-    expect(c.counts).toEqual({ projects: 6, lands: 0, articles: 1 })
-    expect(c.items).toHaveLength(7)
+    expect(c.counts).toEqual({ projects: 24, lands: 0, articles: 1 })
+    expect(c.items).toHaveLength(25)
     expect(c.items.at(-1)).toMatchObject({ title: 'Fresh', cta: 'Read more', href: 'https://www.lankanewhomes.com/blog/x' })
     expect(c.intro).toContain('plus a new article')
   })
@@ -79,5 +79,14 @@ describe('pickWeeklyContent: sold-out listings', () => {
     expect(pickWeeklyContent([badge, status, open], [], [], NOW, badge).items.map((i) => i.title)).toEqual(['open'])
     const fallback = pickWeeklyContent([{ ...badge, publishedAt: daysAgo(30) }, project({ slug: 'old' })], [], [], NOW)
     expect(fallback.items.map((i) => i.title)).toEqual(['old'])
+  })
+})
+
+describe('pickWeeklyContent since the last issue (owner, 2026-12-26)', () => {
+  it('takes everything since the last send and skips links that issue already had', () => {
+    const projects = [project({ slug: 'old-sent', publishedAt: daysAgo(9) }), project({ slug: 'new-a', publishedAt: daysAgo(9) }), project({ slug: 'new-b', publishedAt: daysAgo(2) })]
+    const c = pickWeeklyContent(projects, [], [], NOW, undefined, { since: new Date(NOW.getTime() - 10 * 86400000), exclude: new Set(['https://www.lankanewhomes.com/projects/old-sent']) })
+    expect(c.items.map((i) => i.href)).toEqual(['https://www.lankanewhomes.com/projects/new-b', 'https://www.lankanewhomes.com/projects/new-a'])
+    expect(c.intro).toContain('since our last email')
   })
 })

@@ -19,9 +19,9 @@ export const NEWSLETTER_FROM = 'no-reply@lankanewhomes.com'
 /** Where the "ready to approve" notice and test copies go: the owner's business Gmail (owner-preferences.md, "My gmail"). */
 export const NEWSLETTER_APPROVER = process.env.NEWSLETTER_APPROVER_EMAIL || 'lankanewhomes@gmail.com'
 const DAY = 86400000
-const MAX_PROJECTS = 6
+const MAX_PROJECTS = 24
 const MAX_LANDS = 4
-const MAX_ARTICLES = 2
+const MAX_ARTICLES = 4
 const FALLBACK_LISTINGS = 4
 const ISSUES = 'newsletter-issues' as const
 
@@ -125,21 +125,29 @@ const postItem = (a: PostLite): NewsletterItem => ({
 })
 
 /** Pure: picks this week's items. New = went live in the last 7 days (articles: 14 days, they are rare). Only real counts, nothing invented. */
-export function pickWeeklyContent(allProjects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date(), featured?: ProjectLite): WeeklyContent {
+/** Since 2026-12-26 (owner: "we don't want to send the same thing ... everybody's email should look the same"): `since` = when the last
+ *  issue went out, so everything new since then is in, and `exclude` = the links that issue already had, so nothing is sent twice. */
+export type PickOptions = { since?: Date | null; exclude?: Set<string> }
+
+export function pickWeeklyContent(allProjects: ProjectLite[], lands: LandLite[], posts: PostLite[], now = new Date(), featured?: ProjectLite, opts: PickOptions = {}): WeeklyContent {
   // Sold-out listings never go in the email (owner, 2026-12-17: "if it's sold out ... it shouldn't be in the emails").
   const projects = allProjects.filter((p) => !isSoldOutProject(p))
-  const base = pickBase(projects, lands, posts, now)
+  const base = pickBase(projects, lands, posts, now, opts)
   if (!featured || isSoldOutProject(featured)) return base
   // An Elite developer's featured listing goes first, once (if it is also new this week, the plain card is dropped).
   const href = `${SITE}/projects/${featured.slug}`
   return { ...base, items: [{ ...projectItem(featured), featured: true, badge: undefined }, ...base.items.filter((it) => it.href !== href)] }
 }
 
-function pickBase(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now: Date): WeeklyContent {
+function pickBase(projects: ProjectLite[], lands: LandLite[], posts: PostLite[], now: Date, opts: PickOptions = {}): WeeklyContent {
   const liveAt = (p: ProjectLite) => p.publishedAt ?? p.createdAt
-  const newProjects = projects.filter((p) => inLastDays(liveAt(p), now, 7)).sort((a, b) => newestFirst(liveAt(a), liveAt(b))).slice(0, MAX_PROJECTS)
-  const newLands = lands.filter((l) => inLastDays(l.createdAt, now, 7)).sort((a, b) => newestFirst(a.createdAt, b.createdAt)).slice(0, MAX_LANDS)
-  const newPosts = posts.filter((a) => !a.draft && inLastDays(a.publishDate, now, 14)).sort((a, b) => newestFirst(a.publishDate, b.publishDate)).slice(0, MAX_ARTICLES)
+  // Window: since the last issue went out (at least 7 days), else the last 7 days. Links already sent in that issue are left out.
+  const days = opts.since ? Math.max(7, Math.ceil((now.getTime() - opts.since.getTime()) / DAY)) : 7
+  const fresh = (href: string) => !opts.exclude?.has(href)
+  const window = opts.since ? 'since our last email' : 'in the last 7 days'
+  const newProjects = projects.filter((p) => inLastDays(liveAt(p), now, days) && fresh(`${SITE}/projects/${p.slug}`)).sort((a, b) => newestFirst(liveAt(a), liveAt(b))).slice(0, MAX_PROJECTS)
+  const newLands = lands.filter((l) => inLastDays(l.createdAt, now, days) && fresh(`${SITE}/land/${l.slug}`)).sort((a, b) => newestFirst(a.createdAt, b.createdAt)).slice(0, MAX_LANDS)
+  const newPosts = posts.filter((a) => !a.draft && inLastDays(a.publishDate, now, Math.max(14, days)) && fresh(`${SITE}${a.path}`)).sort((a, b) => newestFirst(a.publishDate, b.publishDate)).slice(0, MAX_ARTICLES)
   const counts = { projects: newProjects.length, lands: newLands.length, articles: newPosts.length }
   const listings = counts.projects + counts.lands
   if (listings > 0) {
@@ -147,7 +155,7 @@ function pickBase(projects: ProjectLite[], lands: LandLite[], posts: PostLite[],
     const articles = counts.articles ? (counts.articles === 1 ? ', plus a new article' : ', plus new articles') : ''
     return {
       subject: `New on LankaNewHomes this week: ${plural(listings, 'new listing')}`,
-      intro: `${parts.join(' and ')} went live on LankaNewHomes in the last 7 days${articles}. Here is what is new.`,
+      intro: `${parts.join(' and ')} went live on LankaNewHomes ${window}${articles}. Here is what is new.`,
       items: [...newProjects.map(projectItem), ...newLands.map(landItem), ...newPosts.map(postItem)],
       counts,
       empty: false,
@@ -161,7 +169,7 @@ function pickBase(projects: ProjectLite[], lands: LandLite[], posts: PostLite[],
 }
 
 /** Loads the live listings (published projects, all lands) and the blog, and picks this week's content. */
-export async function buildWeeklyContent(now = new Date()): Promise<WeeklyContent> {
+export async function buildWeeklyContent(now = new Date(), opts: PickOptions = {}): Promise<WeeklyContent> {
   const [{ getAllProjects }, { getAllLands }] = await Promise.all([import('./project-store'), import('./land-store')])
   const [projects, lands] = await Promise.all([getAllProjects(), getAllLands()])
   let featured: ProjectLite | undefined
@@ -172,7 +180,7 @@ export async function buildWeeklyContent(now = new Date()): Promise<WeeklyConten
   } catch {
     featured = undefined // the newsletter never fails because of the packages
   }
-  return pickWeeklyContent(projects, lands, Object.values(blogPosts), now, featured)
+  return pickWeeklyContent(projects, lands, Object.values(blogPosts), now, featured, opts)
 }
 
 export const issueItems = (issue: Issue): NewsletterItem[] => (Array.isArray(issue.items) ? (issue.items as NewsletterItem[]) : [])
@@ -189,10 +197,18 @@ export async function findWeeklyIssue(payload: Payload, now = new Date()): Promi
 export async function prepareWeeklyIssue(payload: Payload, now = new Date()): Promise<{ issue: Issue; action: 'created' | 'rebuilt' | 'unchanged' }> {
   const existing = await findWeeklyIssue(payload, now)
   if (existing && existing.status !== 'draft') return { issue: existing, action: 'unchanged' }
-  const content = await buildWeeklyContent(now)
+  const content = await buildWeeklyContent(now, await lastSentIssue(payload, now))
   const data = { weekOf: weekOf(now).toISOString(), subject: content.subject, intro: content.intro, items: content.items, status: 'draft' as const }
   if (existing) return { issue: (await payload.update({ collection: ISSUES, id: existing.id, data, overrideAccess: true })) as unknown as Issue, action: 'rebuilt' }
   return { issue: (await payload.create({ collection: ISSUES, data, overrideAccess: true })) as unknown as Issue, action: 'created' }
+}
+
+/** The most recent issue sent before `now`: when it went out and the links it had (so the next issue skips them). */
+export async function lastSentIssue(payload: Payload, now = new Date()): Promise<PickOptions> {
+  const res = await payload.find({ collection: ISSUES, where: { and: [{ status: { equals: 'sent' } }, { sentAt: { less_than: now.toISOString() } }] }, sort: '-sentAt', limit: 1, depth: 0, overrideAccess: true })
+  const last = res.docs[0] as unknown as Issue | undefined
+  if (!last?.sentAt) return {}
+  return { since: new Date(last.sentAt), exclude: new Set(issueItems(last).map((it) => it.href).filter((h): h is string => Boolean(h))) }
 }
 
 export async function getIssue(payload: Payload, id: number | string): Promise<Issue | null> {
