@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { UpdatesOptIn } from "@/components/marketplace/updates-optin";
+import { UpdatesOptIn, wantsEmailUpdates, wantsWhatsAppUpdates } from "@/components/marketplace/updates-optin";
 import { FormEvent, useState } from "react";
 import { PhoneField, type PhoneValue } from "./phone-field";
 import { buildInternationalPhone, DEFAULT_PHONE_COUNTRY } from "@/lib/phone";
@@ -35,6 +35,10 @@ export function ContactForm() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (wantsWhatsAppUpdates(interests) && !phone.national.trim()) {
+      setError("Please enter your WhatsApp number so we can send you new listings.");
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
@@ -48,7 +52,7 @@ export function ContactForm() {
           phone: buildInternationalPhone(phone.country, phone.national),
           audience,
           message,
-          updatesOptIn: interests.length > 0,
+          updatesOptIn: wantsEmailUpdates(interests),
           interests,
         }),
       });

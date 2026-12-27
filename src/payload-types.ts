@@ -8388,12 +8388,16 @@ export interface PlanWaitlist {
  */
 export interface Subscriber {
   id: number;
-  email: string;
+  email?: string | null;
   name?: string | null;
   /**
-   * What they ticked: newsletter, news, listings, launches.
+   * What they ticked: newsletter, news, listings, launches (the email box), whatsapp (the WhatsApp box).
    */
   interests?: string | null;
+  /**
+   * When they ticked "Send me new listings on WhatsApp". Empty = never agreed to WhatsApp messages.
+   */
+  whatsappOptInAt?: string | null;
   company?: string | null;
   phone?: string | null;
   /**

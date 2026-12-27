@@ -10,7 +10,7 @@ import { toWhatsAppNumber, whatsappChatHref } from "@/lib/whatsapp";
 import { captureUtmParams, getLandingPage, getStoredUtmParams, getTrafficSource, trackEvent } from "@/lib/ga4";
 import { getSessionId } from "@/components/marketplace/view-tracker";
 import { newMetaEventId } from "@/lib/metaPixel";
-import { UpdatesOptIn } from "@/components/marketplace/updates-optin";
+import { UpdatesOptIn, wantsEmailUpdates } from "@/components/marketplace/updates-optin";
 import { recordFeaturedLead } from "@/components/featured/featured-track";
 
 // "Capture their number before opening WhatsApp" (owner, 2026-11-09). Every WhatsApp button on a listing calls openWhatsAppCapture();
@@ -92,7 +92,7 @@ function WhatsAppCaptureDialog({ detail, onClose }: { detail: WhatsAppCaptureDet
     event.preventDefault();
     const phone = isPlausiblePhone(phoneValue.country, phoneValue.national) ? buildInternationalPhone(phoneValue.country, phoneValue.national) : null;
     const next: { name?: string; phone?: string; email?: string } = {};
-    if (interests.length && !/^\S+@\S+\.\S+$/.test(email.trim())) next.email = "Please enter your email so we can send you the updates you ticked.";
+    if (wantsEmailUpdates(interests) && !/^\S+@\S+\.\S+$/.test(email.trim())) next.email = "Please enter your email so we can send you the updates you ticked.";
     if (!name.trim()) next.name = "Please enter your name so the developer knows who you are.";
     if (!phone) next.phone = phoneValue.country === "LK" ? "That number does not look right. Type your WhatsApp number without the first 0, for example 77 123 4567." : "That number does not look right. Please check the country and the number.";
     if (next.name || next.phone || next.email) {
@@ -118,7 +118,7 @@ function WhatsAppCaptureDialog({ detail, onClose }: { detail: WhatsAppCaptureDet
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: name.trim(),
-        email: interests.length ? email.trim() : "",
+        email: wantsEmailUpdates(interests) ? email.trim() : "",
         interests,
         phone,
         preferredContactMethod: "WhatsApp",
@@ -196,7 +196,7 @@ function WhatsAppCaptureDialog({ detail, onClose }: { detail: WhatsAppCaptureDet
               <textarea value={message} onChange={(event) => setMessage(event.target.value.slice(0, 900))} rows={3} />
             </label>
             <UpdatesOptIn value={interests} onChange={(next) => { setInterests(next); if (errors.email) setErrors((e) => ({ ...e, email: undefined })); }} />
-            {interests.length ? (
+            {wantsEmailUpdates(interests) ? (
               <label className="request-info-field">
                 <span>Email<span className="request-info-star">*</span></span>
                 <input type="email" inputMode="email" autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); if (errors.email) setErrors((e) => ({ ...e, email: undefined })); }} placeholder="Enter your email" aria-invalid={errors.email ? true : undefined} />

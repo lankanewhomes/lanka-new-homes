@@ -34,8 +34,9 @@ export async function POST(req: Request) {
     const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
     const audience = typeof body?.audience === "string" ? body.audience.trim() : "";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
-    const allowed = ["newsletter", "news", "listings", "launches"];
-    const interests = Array.isArray(body?.interests) ? body.interests.filter((v: unknown): v is string => typeof v === "string" && allowed.includes(v)) : [];
+    const allowed = ["newsletter", "news", "listings", "launches", "whatsapp"];
+    // The WhatsApp box needs a phone number to mean anything (owner, 2026-12-27).
+    const interests = (Array.isArray(body?.interests) ? body.interests.filter((v: unknown): v is string => typeof v === "string" && allowed.includes(v)) : []).filter((v: string) => v !== "whatsapp" || phone.replace(/\D/g, "").length >= 8);
     const updatesOptIn = body?.updatesOptIn === true || interests.length > 0;
 
     if (!name || !email || !audience || !message) {
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
         const entry = `[${stamp}] ${message}`;
         const merged = Array.from(new Set([...(existing?.interests ? existing.interests.split(", ") : []), ...interests])).join(", ");
         const status = interests.length ? "subscribed" : existing?.status ?? "contact_only";
-        const data = { name: name || existing?.name, company: company || existing?.company, phone: phone || existing?.phone, audience: audienceLabel, interests: merged, message: existing?.message ? `${entry}\n\n${existing.message}` : entry, status } as const;
+        const data = { name: name || existing?.name, company: company || existing?.company, phone: phone || existing?.phone, audience: audienceLabel, interests: merged, message: existing?.message ? `${entry}\n\n${existing.message}` : entry, status, whatsappOptInAt: interests.includes("whatsapp") ? existing?.whatsappOptInAt || new Date().toISOString() : existing?.whatsappOptInAt || undefined } as const;
         if (existing) await payload.update({ collection: "subscribers", id: existing.id, data });
         else await payload.create({ collection: "subscribers", data: { ...data, email: email.toLowerCase(), source: "contact-form" } });
       } catch (error) {

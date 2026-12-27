@@ -149,7 +149,7 @@ import { floorPlanSummarySentence } from "@/lib/i18n/floor-plan-sentence";
 import { listingWhatsAppHref, toWhatsAppNumber, whatsappChatHref } from "@/lib/whatsapp";
 import { buildInternationalPhone, DEFAULT_PHONE_COUNTRY, isPlausiblePhone } from "@/lib/phone";
 import { PhoneField, type PhoneValue } from "@/components/marketplace/phone-field";
-import { UpdatesOptIn } from "@/components/marketplace/updates-optin";
+import { UpdatesOptIn, wantsWhatsAppUpdates } from "@/components/marketplace/updates-optin";
 import { openWhatsAppCapture } from "@/components/marketplace/whatsapp-capture";
 import { groupNearbyPlaces } from "@/lib/nearby-places";
 import { sortConstructionUpdates } from "@/lib/construction-updates";
@@ -2329,6 +2329,7 @@ export function RequestInfoDialog({
     const typedPhone = phoneValue.national.trim().length > 0;
     const phone = typedPhone && isPlausiblePhone(phoneValue.country, phoneValue.national) ? buildInternationalPhone(phoneValue.country, phoneValue.national) : null;
     if (typedPhone && !phone) errors.phone = phoneValue.country === "LK" ? "That number does not look right. Type your mobile number without the first 0, for example 77 123 4567." : "That number does not look right. Please check it and the country code.";
+    else if (!phone && wantsWhatsAppUpdates(interests)) errors.phone = "Please enter your WhatsApp number so we can send you new listings.";
     if (errors.name || errors.email || errors.phone) {
       setFieldErrors(errors);
       if (errors.email) formRef.current?.querySelector<HTMLInputElement>("#request-info-email")?.focus();
@@ -2352,7 +2353,7 @@ export function RequestInfoDialog({
           name: name.trim(),
           email: email.trim(),
           phone: phone ?? "",
-          marketingOptIn: interests.length > 0,
+          marketingOptIn: interests.some((v) => v !== "whatsapp"),
           interests,
           preferredContactMethod: "Email",
           message: message.trim() || (isBrochure ? `Brochure request for ${subject}` : `Request info for ${subject}`),

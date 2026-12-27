@@ -10,9 +10,11 @@ export const Subscribers: CollectionConfig = {
   admin: { useAsTitle: 'email', group: 'Business', defaultColumns: ['email', 'name', 'status', 'interests', 'audience', 'createdAt'] },
   access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
   fields: [
-    { name: 'email', type: 'email', required: true },
+    // Not required since 2026-12-27: someone who only ticked "Send me new listings on WhatsApp" may give a phone number and no email.
+    { name: 'email', type: 'email' },
     { name: 'name', type: 'text' },
-    { name: 'interests', type: 'text', admin: { description: 'What they ticked: newsletter, news, listings, launches.' } },
+    { name: 'interests', type: 'text', admin: { description: 'What they ticked: newsletter, news, listings, launches (the email box), whatsapp (the WhatsApp box).' } },
+    { name: 'whatsappOptInAt', type: 'date', admin: { description: 'When they ticked "Send me new listings on WhatsApp". Empty = never agreed to WhatsApp messages.' } },
     { name: 'company', type: 'text' },
     { name: 'phone', type: 'text' },
     { name: 'audience', type: 'text', admin: { description: 'Who they wanted to reach on the form.' } },

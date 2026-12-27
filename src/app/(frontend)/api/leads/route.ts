@@ -6,7 +6,7 @@ import { isInternalRequest } from "@/lib/internal-traffic";
 import { renderBrochureEmailHTML } from "@/lib/brochure-email";
 import { requestOrigin } from "@/lib/request-origin";
 import { rateLimited } from "@/lib/rate-limit";
-import { cleanInterests, saveSubscriber } from "@/lib/save-subscriber";
+import { cleanInterests, saveSubscriber, UPDATE_INTERESTS } from "@/lib/save-subscriber";
 import { isProductionDeployment } from "@/lib/lead-alerts";
 
 export async function POST(req: Request) {
@@ -61,7 +61,8 @@ export async function POST(req: Request) {
       message: body.message,
       projectSlug: body.projectSlug,
       developerSlug: body.developerSlug,
-      marketingOptIn: updateInterests.length > 0 ? true : typeof body.marketingOptIn === "boolean" ? body.marketingOptIn : undefined,
+      // The lead's marketing flag is the EMAIL box only; the WhatsApp box is kept on the subscriber row (owner, 2026-12-27).
+      marketingOptIn: updateInterests.some((v) => UPDATE_INTERESTS.includes(v)) ? true : typeof body.marketingOptIn === "boolean" ? body.marketingOptIn : undefined,
       userId: user?.id,
       floorPlan: floorPlanName || undefined,
       source,
@@ -70,7 +71,7 @@ export async function POST(req: Request) {
 
     // Ticked "send me updates" boxes: add them to Contacts & subscribers (live site only; never blocks the enquiry).
     const buyerEmail = typeof body.email === "string" ? body.email.trim() : "";
-    if (updateInterests.length && buyerEmail && isProductionDeployment()) {
+    if (updateInterests.length && isProductionDeployment()) {
       after(async () => {
         try {
           const { getPayload } = await import("payload");
