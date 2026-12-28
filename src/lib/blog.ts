@@ -17,7 +17,7 @@ export type BlogSection = {
    * Shown as photo cards that open the listing; one card is wide, two or three sit in a row. */
   examples?: BlogExample[];
   /** An interactive widget shown under the paragraph (owner, 2026-11-27: engaging articles). Only the citizenship route picker exists. */
-  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator";
+  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator" | "forged-deeds-stat" | "red-flag-checker" | "check-steps" | "deed-or-title";
   /** One highlighted takeaway at the end of the section. */
   callout?: string;
   /** Puts the whole section in one of the site's soft contained boxes (owner, 2026-10-23: "apply a container bg"). */
@@ -2314,6 +2314,145 @@ export const blogPosts: Record<string, BlogPost> = {
         { label: "Browse land", href: "/land" },
       ],
       steps: ["Pick your route", "Check the title", "Pay by stages"],
+    },
+  },
+  // DRAFT 2026-12-28 (owner keyword list: "Learn How To Buy Land in Sri Lanka and Stay Safe from Fraud"; "create some"). Hidden draft until the owner says publish.
+  // Facts: News 1st 17 Mar 2019 (Registrar General: 40-50% of land deeds forged); RGD pages (online deed and extract copies, 5 working days, online.land.rgd.gov.lk;
+  // title registration, offices list); Registration of Documents Ordinance s 7 (priority, fraud defeats it) and s 32 (caveats, affidavit + attorney certificate);
+  // Registration of Title Act ss 37-39; Prevention of Frauds Ordinance s 2 (notarial deed). Not stated on purpose: fees, how long a caveat lasts, how many years to trace.
+  "how-to-avoid-land-fraud-in-sri-lanka": {
+    slug: "how-to-avoid-land-fraud-in-sri-lanka",
+    path: "/blog/how-to-avoid-land-fraud-in-sri-lanka",
+    metaTitle: "How to Avoid Land Fraud in Sri Lanka: Checks Before You Buy",
+    metaDescription:
+      "Forged deeds are common in Sri Lanka. Learn the warning signs, the title checks to do before you pay, and how owners abroad can protect their land.",
+    title: "How to Buy Land in Sri Lanka Safely and Avoid Fraud",
+    excerpt:
+      "The Registrar General once said up to half of land deeds were forged. Here are the warning signs, the checks to do in order, and how to protect land you already own.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-28",
+    readMinutes: 7,
+    draft: true,
+    heroImage: "https://media.lankanewhomes.com/lands/greenova-berukatiya/gallery/greenova-berukatiya_photo-01.webp",
+    heroImageAlt: "Land plots marked out with boundary posts at the Greenova land project in Berukatiya",
+    intro:
+      "Land is the biggest purchase many families ever make, and in Sri Lanka it is also a target for fraud. Forged deeds, fake sellers and sales of land the seller does not own all happen. The good news is that most fraud can be caught with checks you can do before you pay a single rupee, even from abroad. This guide shows the warning signs, the checks in the order to do them, the two land registration systems, and how to protect land you already own. It is general information, not legal advice.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "In short:",
+        bullets: [
+          "Hire your own attorney-at-law, never the seller's.",
+          "Get certified extracts from the Land Registry and check every deed in the chain.",
+          "Walk the boundaries with a licensed surveyor and the survey plan.",
+          "Pay nothing in cash, and nothing before the checks are done.",
+          "Register your deed quickly. If you own land and live abroad, ask your attorney about a caveat.",
+        ],
+      },
+      {
+        heading: "How common is land fraud?",
+        tone: "gray",
+        body: "In 2019 the Registrar General's Department said that almost 40 to 50 per cent of land deeds in Sri Lanka were forged documents. That figure is a few years old, but the message still holds: never trust a deed just because it looks official.",
+        widget: "forged-deeds-stat",
+      },
+      {
+        heading: "How land fraud usually works",
+        tone: "sage",
+        body: "The common tricks are simple, which is why they work.",
+        bullets: [
+          "A forged deed: someone makes a deed in the real owner's name, signs it, and sells the land to themselves or to a buyer.",
+          "A fake seller: a person pretends to be the owner, often with a copied ID, and takes your deposit.",
+          "A false power of attorney: someone claims to act for an owner who lives abroad.",
+          "Selling twice: the same land is sold to two buyers, and the one who registers first usually wins.",
+          "The wrong land: the deed is genuine, but the plot you are shown is not the one in the deed.",
+        ],
+        callout: "Owners who live abroad are a common target, because nobody is watching the land. See [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad).",
+      },
+      {
+        heading: "Warning signs to watch for",
+        tone: "cream",
+        body: "Tick any that apply to the land you are looking at. Nothing is saved or sent.",
+        widget: "red-flag-checker",
+      },
+      {
+        heading: "The checks, in the right order",
+        tone: "gray",
+        body: "Do these before you pay any deposit. Your attorney can do most of them for you while you are abroad.",
+        widget: "check-steps",
+        callout: "The Registrar General's Department lets you request copies of deeds and extracts online, from the Land Registry office where the land is registered. It says the process takes 5 working days.",
+      },
+      {
+        heading: "Deeds or title: which system is your land in?",
+        tone: "sage",
+        body: "Sri Lanka has two ways of recording who owns land. Most land is still in the older deeds system. Some is now in the title system, known as Bim Saviya, which is much harder to defraud.",
+        widget: "deed-or-title",
+      },
+      {
+        heading: "Signing and paying safely",
+        tone: "cream",
+        image: { src: "https://media.lankanewhomes.com/lands/viona-attidiya/gallery/viona-attidiya_photo-01.webp", alt: "A new tarred road running past marked land plots at the Viona land project in Attidiya" },
+        body: "Once the checks are clean, the last steps matter just as much.",
+        bullets: [
+          "A sale of land is only valid in law if the deed is in writing, signed by every party and attested by a notary public (Prevention of Frauds Ordinance, section 2).",
+          "Pay from a bank account, to the owner named on the deed, in stages your attorney agrees. Keep every receipt.",
+          "Register the deed at the Land Registry quickly. Under the Registration of Documents Ordinance, an unregistered deed is void against a later buyer who registers first, unless that buyer used fraud (section 7).",
+          "If someone signs for you, use a registered power of attorney, and give it only to a person you trust.",
+        ],
+      },
+      {
+        heading: "Already own land? Protect it",
+        tone: "gray",
+        body: "Fraud does not only happen to buyers. Owners, especially those abroad, can lose land to a forged sale.",
+        bullets: [
+          "Keep your original deeds in a safe place, and keep scanned copies abroad.",
+          "Every year or two, ask your attorney for a fresh extract and check that no new deed has been registered against your land.",
+          "Ask about a caveat. Under section 32 of the Registration of Documents Ordinance, a person with a right or interest in land can register a caveat, so they are notified when someone presents a deed affecting that land. It needs an affidavit and a certificate from an attorney-at-law.",
+          "Keep the boundaries visible and visit, or send someone, regularly. Land that looks cared for is a harder target.",
+          "Never hand over original deeds or a general power of attorney to anyone you would not trust with the land itself.",
+        ],
+        callout: "Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) for zoning, access and drainage checks, and [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport) if you are no longer a citizen.",
+      },
+      {
+        heading: "Land listed on LankaNewHomes",
+        tone: "sage",
+        body: "Land projects listed in December 2026. Do every check in this guide, whoever the seller is.",
+        examples: [
+          { name: "Greenova, Berukatiya", href: "/land/greenova-berukatiya", src: "https://media.lankanewhomes.com/lands/greenova-berukatiya/gallery/greenova-berukatiya_photo-01.webp", alt: "Marked plots with boundary posts at Greenova in Berukatiya", note: "Plots marked out. From Rs. 585,000 a perch" },
+          { name: "Viona, Attidiya", href: "/land/viona-attidiya", src: "https://media.lankanewhomes.com/lands/viona-attidiya/gallery/viona-attidiya_photo-01.webp", alt: "Tarred road and marked plots at Viona in Attidiya", note: "Road and plots ready. From Rs. 3,850,000 a perch" },
+          { name: "The Few, Nawala", href: "/land/the-few-nawala", src: "https://media.lankanewhomes.com/lands/the-few-nawala/gallery/the-few-nawala_photo-01.webp", alt: "Numbered plot signs along a new road at The Few in Nawala", note: "Numbered plots. From Rs. 6,950,000 a perch" },
+        ],
+        callout: "Browse [all land for sale](/land), or read our [guide to buying land in Sri Lanka](/guides/buy-land-in-sri-lanka).",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "cream",
+        body: "Work in this order.",
+        bullets: [
+          "Choose your own attorney-at-law before you look at land seriously.",
+          "Shortlist land, and ask each seller for the deed, the survey plan and their ID.",
+          "Let your attorney get the extracts and check the chain, and a surveyor check the boundaries.",
+          "Pay and sign only when both say it is clean, then register the deed straight away.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "News 1st, 17 March 2019: 50% of land deeds in Sri Lanka forged, Registrar General", href: "https://www.newsfirst.lk/2019/03/17/50-of-land-deeds-in-sri-lanka-forged-registrar-general/" },
+      { label: "Registrar General's Department: request deed and extract copies online", href: "https://rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-deed-and-extract-copies-via-online-platform" },
+      { label: "Registrar General's Department: title registration (Bim Saviya)", href: "https://rgd.gov.lk/web/index.php/en/services/document-land-registration/title/title-registration" },
+      { label: "Registration of Documents Ordinance: sections 7 and 32 (consolidated text)", href: "https://www.srilankalaw.lk/registration-of-documents-ordinance/" },
+      { label: "Registration of Title Act, No. 21 of 1998: sections 37 to 39 (consolidated text)", href: "https://www.srilankalaw.lk/registration-of-title-act/" },
+      { label: "Prevention of Frauds Ordinance: section 2 (consolidated text)", href: "https://www.srilankalaw.lk/prevention-of-frauds-ordinance/" },
+    ],
+    cta: {
+      heading: "Find land, then check it properly.",
+      body: "Browse land across Sri Lanka and message the seller from wherever you are.",
+      links: [
+        { label: "Browse land", href: "/land" },
+        { label: "Land buying guide", href: "/guides/buy-land-in-sri-lanka" },
+      ],
+      steps: ["Own attorney", "Check the extracts", "Register fast"],
     },
   },
 };
