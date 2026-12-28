@@ -1709,7 +1709,7 @@ export const blogPosts: Record<string, BlogPost> = {
         tone: "sage",
         body: "Two mistakes come from trusting someone else's checking, and from trusting a picture.",
         bullets: [
-          "Mistake 3: using the seller's lawyer. They work for the seller. Do this instead: hire your own attorney-at-law, one the seller did not choose, to trace the title and report to you in writing. The Registrar General's Department explains that under the Registration of Title Act, No. 21 of 1998, ownership is registered under a unique number and the title certificate confirms the location of the land.",
+          "Mistake 3: using the seller's lawyer (see [how to avoid land fraud](/blog/how-to-avoid-land-fraud-in-sri-lanka)). They work for the seller. Do this instead: hire your own attorney-at-law, one the seller did not choose, to trace the title and report to you in writing. The Registrar General's Department explains that under the Registration of Title Act, No. 21 of 1998, ownership is registered under a unique number and the title certificate confirms the location of the land.",
           "Mistake 4: paying a deposit because of photos and renders. A render shows the plan, not what is built. Do this instead: ask for a live video call from the unit or plot, dated photos of the building as it stands this month, and a visit by someone you trust. Read [how to see it from abroad](/blog/buy-property-in-sri-lanka-from-overseas).",
         ],
         examples: [
@@ -2244,7 +2244,7 @@ export const blogPosts: Record<string, BlogPost> = {
           "On the coast, building within 300 metres of the mean high water line needs a Coast Conservation permit (section 14 of the Act). On a slope, check the NBRO landslide hazard map and ask for its risk assessment.",
           "On site: someone you trust visits every week, checks the work against the drawings and sends dated photos. Pay the builder by stages against finished work, never far ahead.",
         ],
-        callout: "Choosing a plot? Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) and compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka).",
+        callout: "Choosing a plot? Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) and [how to avoid land fraud](/blog/how-to-avoid-land-fraud-in-sri-lanka), and compare [land, an apartment and a house](/blog/land-apartment-or-house-in-sri-lanka).",
       },
       {
         heading: "What does land cost?",
@@ -2316,7 +2316,7 @@ export const blogPosts: Record<string, BlogPost> = {
       steps: ["Pick your route", "Check the title", "Pay by stages"],
     },
   },
-  // DRAFT 2026-12-28 (owner keyword list: "Learn How To Buy Land in Sri Lanka and Stay Safe from Fraud"; "create some"). Hidden draft until the owner says publish.
+  // PUBLISHED 2026-12-28 (owner: "How to buy land safely and avoid fraud post it social network and groups"). From the owner's keyword list.
   // Facts: News 1st 17 Mar 2019 (Registrar General: 40-50% of land deeds forged); RGD pages (online deed and extract copies, 5 working days, online.land.rgd.gov.lk;
   // title registration, offices list); Registration of Documents Ordinance s 7 (priority, fraud defeats it) and s 32 (caveats, affidavit + attorney certificate);
   // Registration of Title Act ss 37-39; Prevention of Frauds Ordinance s 2 (notarial deed). Not stated on purpose: fees, how long a caveat lasts, how many years to trace.
@@ -2333,7 +2333,7 @@ export const blogPosts: Record<string, BlogPost> = {
     author: "LankaNewHomes",
     publishDate: "2026-12-28",
     readMinutes: 7,
-    draft: true,
+    previewImage: "https://media.lankanewhomes.com/blog/how-to-avoid-land-fraud-in-sri-lanka/preview.png",
     heroImage: "https://media.lankanewhomes.com/lands/greenova-berukatiya/gallery/greenova-berukatiya_photo-01.webp",
     heroImageAlt: "Land plots marked out with boundary posts at the Greenova land project in Berukatiya",
     intro:
