@@ -87,8 +87,9 @@ export function renderDeveloperInviteHTML(input: DeveloperInviteInput): string {
     emailPara(`Hello ${esc(input.name)} team, we created a free developer page for your company so buyers can find your projects.`),
     emailPara('LankaNewHomes is a free website where buyers in Sri Lanka and abroad browse new homes, apartments and land, with real prices, floor plans and photos, and send enquiries straight to developers.', true),
     emailButton('View your page', `${site}/developers/${input.slug}?${utm}`, undefined, { bg: '#1c1c20', fg: '#ffffff' }),
-    ...listingsSection,
+    // Enquiries before the listings (owner, 2026-12-28: "have the enquiries before showing the listings").
     ...(leadsSection.length ? leadsSection : enquiriesSection),
+    ...listingsSection,
     ...contactSection,
     ...[head('Get Verified (free)', 'Register to see your leads and show the Verified Developer badge on your page and every listing.'), `  <tr><td style="padding:0 32px 6px;">${verifiedPill()}</td></tr>`, emailNumbered(steps), emailButton('Register my developer account', `${site}/developers/register?${utm}`), emailPara('Buyers see that your company identity is confirmed, and you can edit your listings and see enquiries and views.', true)],
     ...missingSection,
