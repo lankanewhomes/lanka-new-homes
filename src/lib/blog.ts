@@ -17,7 +17,7 @@ export type BlogSection = {
    * Shown as photo cards that open the listing; one card is wide, two or three sit in a row. */
   examples?: BlogExample[];
   /** An interactive widget shown under the paragraph (owner, 2026-11-27: engaging articles). Only the citizenship route picker exists. */
-  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator" | "forged-deeds-stat" | "red-flag-checker" | "check-steps" | "deed-or-title";
+  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator" | "forged-deeds-stat" | "red-flag-checker" | "check-steps" | "deed-or-title" | "visit-season-picker" | "holiday-price-chart" | "own-or-stay-calculator";
   /** One highlighted takeaway at the end of the section. */
   callout?: string;
   /** Puts the whole section in one of the site's soft contained boxes (owner, 2026-10-23: "apply a container bg"). */
@@ -2453,6 +2453,134 @@ export const blogPosts: Record<string, BlogPost> = {
         { label: "Land buying guide", href: "/guides/buy-land-in-sri-lanka" },
       ],
       steps: ["Own attorney", "Check the extracts", "Register fast"],
+    },
+  },
+  // DRAFT 2026-12-28 (owner: "create some"; article 4 of the "Sri Lankans abroad" list, the last one unwritten). Hidden draft until the owner says publish.
+  // Facts: Statistical Abstract 2024 ch.1 seasons (as articles 5 and 6); Sri Lanka Tourism home stay registration (as articles 5 and 6);
+  // Land (Restrictions on Alienation) Act s 3(1)(b) condominium exemption by inward remittance (as article 9). Prices: our listings 28 Dec 2026
+  // (see second-home-widgets.tsx). Not stated on purpose: running costs, hotel rates, rental yields, tax on rent (no checked source).
+  "is-a-second-home-in-sri-lanka-worth-it": {
+    slug: "is-a-second-home-in-sri-lanka-worth-it",
+    path: "/blog/is-a-second-home-in-sri-lanka-worth-it",
+    metaTitle: "Is a Second Home in Sri Lanka Worth It? (For Sri Lankans Abroad)",
+    metaDescription:
+      "Spend every summer in Sri Lanka? Work out whether owning a second home beats renting, which coast suits your visiting month, and what new holiday homes cost.",
+    title: "Spend Every Summer in Sri Lanka: Is Owning a Second Home Worth It?",
+    excerpt:
+      "If you come back every year, a home of your own is tempting. Here is how to tell whether it is worth it, with a season picker, real prices and an own-or-stay calculator.",
+    category: "Buying guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-28",
+    readMinutes: 7,
+    draft: true,
+    heroImage: "https://media.lankanewhomes.com/projects/mira-weligama/gallery/mira-weligama_exterior-beach-lagoon.jpg",
+    heroImageAlt: "The developer's image of the MIRA Weligama building beside the beach and lagoon in Weligama",
+    intro:
+      "Many Sri Lankans abroad come back every year: for the school holidays, for a family wedding, or simply to be home for a few weeks. After a few years of hotels, rented villas and spare rooms, a home of your own starts to look sensible. Sometimes it is. Sometimes it is a house that sits empty for 46 weeks a year. This guide helps you decide, with the questions to ask, which side of the island suits the month you visit, what new holiday homes cost on LankaNewHomes, and a calculator for your own numbers.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "A second home is usually worth it when:",
+        bullets: [
+          "You come every year, for several weeks, and expect to keep coming.",
+          "Someone you trust can look after it for the rest of the year, or a managed building does.",
+          "You buy where the weather is good in the month you visit.",
+          "You would also enjoy it, or rent it out legally, while you are away.",
+          "It is not worth it if you visit for one week, in different places each time, or nobody can look after it.",
+        ],
+      },
+      {
+        heading: "Is it worth it for you?",
+        tone: "sage",
+        body: "Be honest about five things before you look at a single listing.",
+        bullets: [
+          "How often you really come: count the last five years, not the plan.",
+          "Where you stay: if you always stay with family in your hometown, a beach flat may sit empty.",
+          "Who looks after it: an empty home needs someone to air it, pay the bills and check the roof. See [managing your home from abroad](/blog/managing-your-sri-lanka-home-from-abroad).",
+          "Whether you will rent it out: a holiday let earns money, but needs a manager and registration.",
+          "Your status: with a foreign passport, you usually cannot buy land, but you can buy an apartment in a registered condominium if the whole price is sent from abroad before the deed is signed. See [buying land with a foreign passport](/blog/buying-land-in-sri-lanka-with-a-foreign-passport).",
+        ],
+      },
+      {
+        heading: "Which coast suits the month you visit?",
+        tone: "gray",
+        body: "Sri Lanka has two monsoons, so one side of the island is usually drier while the other is wet. If you always visit in July or August, a home on the south-west coast will often see rain on your holiday. Pick your month.",
+        widget: "visit-season-picker",
+        callout: "Compare beach, hills and hometown in [the best places to buy a holiday home](/blog/best-places-to-buy-a-holiday-home-in-sri-lanka).",
+      },
+      {
+        heading: "What does a new holiday home cost?",
+        tone: "cream",
+        body: "Here is the typical starting price of new homes still selling in three popular areas on LankaNewHomes, with Colombo for comparison.",
+        widget: "holiday-price-chart",
+      },
+      {
+        heading: "Own or stay? Run your numbers",
+        tone: "sage",
+        body: "Owning means paying to run the home all year. Staying elsewhere means paying only for the weeks you are there. Type in your own numbers to compare. Nothing is saved or sent.",
+        widget: "own-or-stay-calculator",
+      },
+      {
+        heading: "Renting it out while you are away",
+        tone: "gray",
+        image: { src: "https://media.lankanewhomes.com/projects/crystal-sands-sky-villas/gallery/crystal-sands-sky-villas_suite-living-room-ocean-view.jpg", alt: "The developer's image of a living room with an ocean view at Crystal Sands Sky Villas in Hikkaduwa" },
+        body: "Rent can cover some or all of the running cost, but plan it before you buy.",
+        bullets: [
+          "Registration: Sri Lanka Tourism says every owner of a home stay unit, bungalow or rented house or apartment under its scheme shall get registered with it. Register before you list the home on a booking site.",
+          "A manager: someone must check guests in, clean and fix things. Many serviced apartments and hotel residencies offer this. Ask what they charge and how they report to you.",
+          "Your own weeks: agree the weeks you keep for yourself, usually the busy season, so you are not renting it out exactly when you want it.",
+          "Tax: ask an accountant about tax on rent, in Sri Lanka and where you live.",
+        ],
+      },
+      {
+        heading: "Easier ways to own a holiday home",
+        tone: "cream",
+        body: "If a whole house feels like too much to look after, these options make ownership from abroad simpler.",
+        bullets: [
+          "An apartment in a managed building: security, a pool and maintenance are handled, and you lock the door when you leave.",
+          "A serviced apartment or hotel residency: the operator can rent it out for you when you are away.",
+          "A home near your family: someone you trust is already nearby, and you will use it more.",
+          "Buy before it is finished: you pay by stages. Read [buy new or build your own](/blog/buy-new-or-build-your-own-home-in-sri-lanka).",
+        ],
+      },
+      {
+        heading: "Holiday homes to compare",
+        tone: "sage",
+        body: "Listed on LankaNewHomes in December 2026. The images are the developers' own.",
+        examples: [
+          { name: "ICON X, Hikkaduwa", href: "/projects/icon-x-hikkaduwa", src: "https://media.lankanewhomes.com/projects/icon-x-hikkaduwa/gallery/icon-x-hikkaduwa_aerial-view-of-icon-x-on-the-hikkaduwa-coast.jpg", alt: "Aerial view of the ICON X building on the Hikkaduwa coast", note: "Apartments on the south coast. From Rs. 33 million" },
+          { name: "Crystal Sands Sky Villas, Hikkaduwa", href: "/projects/crystal-sands-sky-villas", src: "https://media.lankanewhomes.com/projects/crystal-sands-sky-villas/gallery/crystal-sands-sky-villas_building-facade-rooftop-above-beach.jpg", alt: "The Crystal Sands Sky Villas building and rooftop above the beach in Hikkaduwa", note: "Serviced apartments by the beach. From Rs. 66.1 million" },
+          { name: "Bayfonte Marina, Negombo", href: "/projects/bayfonte-marina", src: "https://media.lankanewhomes.com/projects/bayfonte-marina/gallery/bayfonte-marina_exterior-lagoon-dusk.jpg", alt: "The Bayfonte Marina buildings beside the lagoon in Negombo at dusk", note: "Near the airport, under construction. From Rs. 54 million" },
+        ],
+        callout: "Browse [all new homes](/projects), or the area guides for [Hikkaduwa](/neighborhoods/hikkaduwa) and [Negombo](/neighborhoods/negombo).",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "cream",
+        body: "Work in this order.",
+        bullets: [
+          "Count your visits for the last five years, and note the months.",
+          "Use the season picker to choose the coast, then shortlist three homes.",
+          "Ask each seller for the yearly running cost, in writing, and run the calculator.",
+          "Decide who will look after it, then hire your own attorney before any deposit. Read [the seven steps to buy from overseas](/blog/buy-property-in-sri-lanka-from-overseas).",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Department of Census and Statistics: Statistical Abstract 2024, chapter 1 (climate and rainfall seasons)", href: "https://www.statistics.gov.lk/abstract2024/chapter1" },
+      { label: "Sri Lanka Tourism: home stay units, bungalows, rented houses and rented apartments", href: "https://sltda.gov.lk/home-stay" },
+      { label: "Land (Restrictions on Alienation) Act, No. 38 of 2014, as amended (consolidated copy)", href: "https://lankalaw.net/wp-content/uploads/2025/03/Land-Restrictions-on-Alienation-Consolidated-2024.pdf" },
+      { label: "LankaNewHomes new home listings, read 28 December 2026", href: "https://www.lankanewhomes.com/projects" },
+    ],
+    cta: {
+      heading: "Your own place for every visit home.",
+      body: "Browse new holiday homes across Sri Lanka and message us from wherever you are.",
+      links: [
+        { label: "Browse new homes", href: "/projects" },
+        { label: "Holiday home areas", href: "/blog/best-places-to-buy-a-holiday-home-in-sri-lanka" },
+      ],
+      steps: ["Count your visits", "Pick the coast", "Run the numbers"],
     },
   },
 };

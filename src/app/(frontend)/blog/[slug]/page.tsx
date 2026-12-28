@@ -9,6 +9,7 @@ import { CitizenshipPicker } from "@/components/blog/citizenship-picker";
 import { AbroadClock, CareCalendar, CarePicker, FlybackChecklist } from "@/components/blog/home-abroad-widgets";
 import { BuildCostEstimator, BuyBuildPicker, LandPriceChart, RoutesCompare } from "@/components/blog/buy-or-build-widgets";
 import { CheckSteps, DeedOrTitle, ForgedDeedsStat, RedFlagChecker } from "@/components/blog/land-fraud-widgets";
+import { HolidayPriceChart, OwnOrStayCalculator, VisitSeasonPicker } from "@/components/blog/second-home-widgets";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, toAbsoluteUrl } from "@/lib/seo";
 
 
@@ -174,6 +175,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {section.widget === "red-flag-checker" ? <RedFlagChecker /> : null}
             {section.widget === "check-steps" ? <CheckSteps /> : null}
             {section.widget === "deed-or-title" ? <DeedOrTitle /> : null}
+            {section.widget === "visit-season-picker" ? <VisitSeasonPicker /> : null}
+            {section.widget === "holiday-price-chart" ? <HolidayPriceChart /> : null}
+            {section.widget === "own-or-stay-calculator" ? <OwnOrStayCalculator /> : null}
             {section.callout ? <aside className="blog-article-callout">{renderCopy(section.callout)}</aside> : null}
           </section>
           );
