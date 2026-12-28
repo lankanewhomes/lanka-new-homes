@@ -17,7 +17,7 @@ export type BlogSection = {
    * Shown as photo cards that open the listing; one card is wide, two or three sit in a row. */
   examples?: BlogExample[];
   /** An interactive widget shown under the paragraph (owner, 2026-11-27: engaging articles). Only the citizenship route picker exists. */
-  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator" | "forged-deeds-stat" | "red-flag-checker" | "check-steps" | "deed-or-title" | "visit-season-picker" | "holiday-price-chart" | "own-or-stay-calculator";
+  widget?: "citizenship-picker" | "abroad-clock" | "care-picker" | "care-calendar" | "flyback-checklist" | "buy-build-picker" | "routes-compare" | "land-price-chart" | "build-cost-estimator" | "forged-deeds-stat" | "red-flag-checker" | "check-steps" | "deed-or-title" | "visit-season-picker" | "holiday-price-chart" | "own-or-stay-calculator" | "wattala-route" | "wattala-population" | "wattala-land-prices";
   /** One highlighted takeaway at the end of the section. */
   callout?: string;
   /** Puts the whole section in one of the site's soft contained boxes (owner, 2026-10-23: "apply a container bg"). */
@@ -2581,6 +2581,122 @@ export const blogPosts: Record<string, BlogPost> = {
         { label: "Holiday home areas", href: "/blog/best-places-to-buy-a-holiday-home-in-sri-lanka" },
       ],
       steps: ["Count your visits", "Pick the coast", "Run the numbers"],
+    },
+  },
+  // DRAFT 2026-12-28 (owner keyword list: "Why is Wattala so Popular?"; "create some"). Hidden draft until the owner says publish.
+  // Facts: Wikipedia (9 km north-east of Colombo on the A3; 2012 census religion of the DS division), Department of Census and Statistics
+  // census 2001/2012/2024 by DS division (via citypopulation.de), our Wattala area page (expressway interchanges, St. Anne's 1872, Hamilton Canal),
+  // our postal code data (11300 and 11104), our listings (Dec 2026). Not stated on purpose: travel times, flood history, school rankings.
+  "why-is-wattala-so-popular": {
+    slug: "why-is-wattala-so-popular",
+    path: "/blog/why-is-wattala-so-popular",
+    metaTitle: "Why Is Wattala So Popular? Living and Buying in Wattala",
+    metaDescription:
+      "Wattala sits between Colombo and the airport, with the expressway on its doorstep. See its census growth, land prices and new homes, and whether it suits you.",
+    title: "Why Is Wattala So Popular? What Buyers Should Know",
+    excerpt:
+      "Between Colombo and the airport, with two expressway interchanges close by, Wattala has long been a favourite. Here is why, with census figures and land prices.",
+    category: "Area guide",
+    author: "LankaNewHomes",
+    publishDate: "2026-12-28",
+    readMinutes: 6,
+    draft: true,
+    heroImage: "https://media.lankanewhomes.com/lands/cazelle-wattala/gallery/cazelle-wattala_photo-02.jpg",
+    heroImageAlt: "Aerial view of the Cazelle land plots in Wattala beside a main road, with houses all around",
+    intro:
+      "Ask a family in Colombo where they would buy if the city were too expensive, and Wattala often comes up. It sits just north of the Kelani River, on the main road to Negombo, between Colombo and the international airport. This guide explains why it is popular, what has happened to its population over three censuses, what land costs, and who it suits best.",
+    sections: [
+      {
+        heading: "Quick answer",
+        tone: "cream",
+        body: "Wattala is popular because:",
+        bullets: [
+          "It is close to Colombo: about 9 km north-east, on the A3 road to Negombo.",
+          "It sits between the city and the airport, with expressway interchanges at Peliyagoda and Kerawalapitiya.",
+          "Its population kept growing: 160,127 people in 2001, 175,525 in 2012 and 182,505 in 2024.",
+          "It is a mixed, long-settled community with churches, temples, mosques and established schools.",
+          "Land is usually cheaper than in Colombo itself, though plots close to main roads can cost much more.",
+        ],
+      },
+      {
+        heading: "Between Colombo and the airport",
+        tone: "sage",
+        body: "Location is the biggest reason. Wattala is on the A3, the old main road from Colombo to Negombo. The Colombo to Katunayake Expressway starts at the New Kelani Bridge, has an interchange at Peliyagoda, and another at Kerawalapitiya, in a suburb of Wattala. For families who fly often, or work in Colombo but want more space, that is a strong mix.",
+        widget: "wattala-route",
+        callout: "See the [Wattala area guide](/neighborhoods/wattala) for schools, hospitals and landmarks, and the [Wattala postal codes](/postal-codes/gampaha/wattala), 11300 and 11104.",
+      },
+      {
+        heading: "A growing, mixed community",
+        tone: "gray",
+        image: { src: "https://media.lankanewhomes.com/neighborhoods/wattala/wattala_hero_hamilton-bridge-hendala.jpg", alt: "Sunset over the Hamilton Canal from the bridge at Hendala, in the Wattala area", credit: "Photo: Imaz Hameed, CC BY-SA 4.0 via Wikimedia Commons" },
+        body: "Wattala is in Gampaha District, in the Western Province. The Wattala Divisional Secretariat division has grown at every census. It is also a mixed community. In the 2012 census, Roman Catholics were the largest group in the division at about 45 per cent, followed by Buddhists at about 30 per cent, Hindus at about 13 per cent and Muslims at about 6.5 per cent.",
+        bullets: [
+          "St. Anne's Church, Wattala, founded in 1872, is one of the best-known landmarks.",
+          "Long-established schools include St. Anthony's College, Wattala.",
+          "The Hamilton Canal runs through the area, from Hekitta.",
+          "Hemas Hospital, Wattala, is in the town.",
+        ],
+      },
+      {
+        heading: "How Wattala's population has changed",
+        tone: "cream",
+        body: "Here are the census figures for the Wattala division, and how its growth since 2012 compares with its neighbours.",
+        widget: "wattala-population",
+      },
+      {
+        heading: "What does land cost in Wattala?",
+        tone: "sage",
+        body: "Land prices in Wattala vary a lot with the road and the plot. Here are the two Wattala land projects on LankaNewHomes, next to the typical price in Gampaha and Colombo districts.",
+        widget: "wattala-land-prices",
+        callout: "Low-lying land near rivers and canals needs extra checks for drainage and flooding. Read [before buying land in Sri Lanka](/blog/before-buying-land-in-sri-lanka) and [how to avoid land fraud](/blog/how-to-avoid-land-fraud-in-sri-lanka).",
+      },
+      {
+        heading: "Who is Wattala best for?",
+        tone: "gray",
+        body: "Wattala suits some buyers better than others.",
+        bullets: [
+          "Families who work in Colombo but want more space for the money.",
+          "People who fly often, or who live abroad and visit: the airport is on the same side of the city.",
+          "Buyers who want a long-settled area with schools, churches and temples already in place.",
+          "Less suited to: buyers who want quiet countryside, or a beach on the doorstep. For those, look further north towards Negombo, or inland.",
+        ],
+      },
+      {
+        heading: "New homes and land in Wattala",
+        tone: "cream",
+        body: "Listed on LankaNewHomes in December 2026.",
+        examples: [
+          { name: "Blue Meridian Villa, Wattala", href: "/projects/blue-meridian-villa-wattala", src: "https://media.lankanewhomes.com/projects/blue-meridian-villa-wattala/gallery/blue-meridian-villa-wattala_villa-exterior.jpg", alt: "A single-storey villa with a pale green front and a garden at Blue Meridian Villa in Wattala", note: "New villas, now selling. From Rs. 26 million" },
+          { name: "Cazelle, Wattala", href: "/land/cazelle-wattala", src: "https://media.lankanewhomes.com/lands/cazelle-wattala/gallery/cazelle-wattala_photo-01.jpg", alt: "The paved entrance road of the Cazelle land project in Wattala", note: "Land plots. From Rs. 1,850,000 a perch" },
+        ],
+        callout: "Compare nearby areas: [Ja-Ela](/neighborhoods/ja-ela), [Kelaniya](/neighborhoods/kelaniya), [Negombo](/neighborhoods/negombo) and [Gampaha](/neighborhoods/gampaha).",
+      },
+      {
+        heading: "What should you do next?",
+        tone: "sage",
+        body: "Work in this order.",
+        bullets: [
+          "Decide what matters most: the drive to Colombo, the airport, schools, or land size.",
+          "Visit in the rainy season and drive the roads at rush hour.",
+          "Shortlist homes or land in [Wattala](/neighborhoods/wattala) and nearby, and compare prices per perch.",
+          "Hire your own attorney to check the title before you pay anything.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Department of Census and Statistics: censuses of 2001, 2012 and 2024 by Divisional Secretariat division, Gampaha District (tabulated by City Population)", href: "https://citypopulation.de/en/srilanka/admin/12__gampaha/" },
+      { label: "Wikipedia: Wattala (location and 2012 census religion figures)", href: "https://en.wikipedia.org/wiki/Wattala" },
+      { label: "LankaNewHomes: Wattala area guide", href: "https://www.lankanewhomes.com/neighborhoods/wattala" },
+      { label: "LankaNewHomes land and new home listings, December 2026", href: "https://www.lankanewhomes.com/land" },
+    ],
+    cta: {
+      heading: "Close to the city, close to the airport.",
+      body: "Browse new homes and land in Wattala and nearby, and message the seller from wherever you are.",
+      links: [
+        { label: "Wattala area guide", href: "/neighborhoods/wattala" },
+        { label: "Browse land", href: "/land" },
+      ],
+      steps: ["Pick what matters", "Visit in the rain", "Check the title"],
     },
   },
 };

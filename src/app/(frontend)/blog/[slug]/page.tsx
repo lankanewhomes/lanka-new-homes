@@ -10,6 +10,7 @@ import { AbroadClock, CareCalendar, CarePicker, FlybackChecklist } from "@/compo
 import { BuildCostEstimator, BuyBuildPicker, LandPriceChart, RoutesCompare } from "@/components/blog/buy-or-build-widgets";
 import { CheckSteps, DeedOrTitle, ForgedDeedsStat, RedFlagChecker } from "@/components/blog/land-fraud-widgets";
 import { HolidayPriceChart, OwnOrStayCalculator, VisitSeasonPicker } from "@/components/blog/second-home-widgets";
+import { WattalaLandPrices, WattalaPopulation, WattalaRoute } from "@/components/blog/wattala-widgets";
 import { buildBreadcrumbJsonLd, jsonLdScriptProps, toAbsoluteUrl } from "@/lib/seo";
 
 
@@ -178,6 +179,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {section.widget === "visit-season-picker" ? <VisitSeasonPicker /> : null}
             {section.widget === "holiday-price-chart" ? <HolidayPriceChart /> : null}
             {section.widget === "own-or-stay-calculator" ? <OwnOrStayCalculator /> : null}
+            {section.widget === "wattala-route" ? <WattalaRoute /> : null}
+            {section.widget === "wattala-population" ? <WattalaPopulation /> : null}
+            {section.widget === "wattala-land-prices" ? <WattalaLandPrices /> : null}
             {section.callout ? <aside className="blog-article-callout">{renderCopy(section.callout)}</aside> : null}
           </section>
           );
