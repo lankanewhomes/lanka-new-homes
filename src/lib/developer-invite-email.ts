@@ -20,6 +20,9 @@ export type DeveloperInviteInput = {
   missing?: { listing: string; items: string[] }[]
   /** The company's live listings as cards (name, city / price line, link, photo). Without it the names are listed in a box. */
   listings?: { name: string; meta?: string; href: string; image?: string }[]
+  /** Buyer enquiries already sent to them (owner, 2026-12-28: "add the leads info but blurred"). Only the date, listing and how
+   *  the buyer asked are real; the buyer's name and number are never put in the email, a blurred placeholder stands in. */
+  leads?: { date: string; listing: string; how: string }[]
   siteUrl?: string
 }
 
@@ -71,6 +74,12 @@ export function renderDeveloperInviteHTML(input: DeveloperInviteInput): string {
   const enquiriesSection = input.leadsEmail
     ? [plainHead('Your enquiries'), emailPanel({ heading: 'Buyer enquiries go to your inbox', bodyHtml: `When a buyer fills in the form on one of your listings, the enquiry goes to <strong style="color:#1c1c20;">${esc(input.leadsEmail)}</strong>. Register below to see each buyer's phone number and email in your dashboard.` })]
     : []
+  // Blurred stand-ins: the real name/number is never in the HTML (view-source would show it). text-shadow blurs where supported; elsewhere it reads as dots.
+  const blur = (t: string) => `<span style="color:transparent;text-shadow:0 0 7px rgba(28,28,32,0.55);letter-spacing:1px;">${t}</span>`
+  const leadRows = (input.leads ?? []).map((l, i) => `<tr><td style="padding:8px 0;border-top:1px solid #ececea;font-size:13px;color:#6b6a66;white-space:nowrap;vertical-align:top;">${esc(l.date)}</td><td style="padding:8px 10px;border-top:1px solid #ececea;font-size:14px;color:#1c1c20;vertical-align:top;"><strong>${esc(l.listing)}</strong><br>${blur(['Nimal Perera', 'Kasun Silva', 'Dilani Fernando', 'Ruwan Jayasinghe'][i % 4])} &middot; ${blur('+94 77 123 4567')}</td><td style="padding:8px 0;border-top:1px solid #ececea;font-size:13px;color:#6b6a66;text-align:right;vertical-align:top;">${esc(l.how)}</td></tr>`).join('')
+  const leadsSection = input.leads?.length
+    ? [plainHead(`${input.leads.length} buyer enquir${input.leads.length === 1 ? 'y' : 'ies'} for your listings`), emailPanel({ heading: 'Buyers who asked about your listings', bodyHtml: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${leadRows}</table><div style="margin-top:12px;color:#6b6a66;">Register below to see each buyer's name, phone number and email, and reply to them from your dashboard.</div>`, tint: '#fdeaec', rule: '#c0392b' })]
+    : []
   const contactSection = contact.length > (input.email ? 1 : 0) ? [box('Contact details we show', contact, `Something wrong? Reply to this email or write to <a href="mailto:developers@lankanewhomes.com" style="color:#1c1c20;">developers@lankanewhomes.com</a>.`)] : []
   const missingSection = missingLines.length ? [plainHead('A few details we still need'), box('', missingLines, 'Reply to this email with whatever you can and we will update your listings straight away.')] : []
   const body = [
@@ -79,10 +88,11 @@ export function renderDeveloperInviteHTML(input: DeveloperInviteInput): string {
     emailPara('LankaNewHomes is a free website where buyers in Sri Lanka and abroad browse new homes, apartments and land, with real prices, floor plans and photos, and send enquiries straight to developers.', true),
     emailButton('View your page', `${site}/developers/${input.slug}?${utm}`, undefined, { bg: '#1c1c20', fg: '#ffffff' }),
     ...listingsSection,
-    ...enquiriesSection,
+    ...(leadsSection.length ? leadsSection : enquiriesSection),
     ...contactSection,
     ...[head('Get Verified (free)', 'Register to see your leads and show the Verified Developer badge on your page and every listing.'), `  <tr><td style="padding:0 32px 6px;">${verifiedPill()}</td></tr>`, emailNumbered(steps), emailButton('Register my developer account', `${site}/developers/register?${utm}`), emailPara('Buyers see that your company identity is confirmed, and you can edit your listings and see enquiries and views.', true)],
     ...missingSection,
+    emailPara(`Any issue with your listings? Email us at <a href="mailto:developers@lankanewhomes.com" style="color:#1c1c20;">developers@lankanewhomes.com</a> and we will fix it.`),
     emailSignoff(),
   ].join('\n')
   return emailShell({ preheader: `Your ${input.name} page is live on LankaNewHomes. Register and get Verified.`, title: developerInviteSubject(input.name), body, footerPill: true })
