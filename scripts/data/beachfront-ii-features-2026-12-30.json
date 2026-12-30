@@ -1,0 +1,221 @@
+{
+ "_note": "Owner 2026-12-30: key features for Beachfront Phase II, from Prime Residencies brochure specifications page and project page.",
+ "beachfront-phase-ii-uswetakeiyawa": {
+  "addKeyFeatures": [
+   [
+    "Building Structure",
+    "Foundation",
+    "Pile foundation with RCC framed structure"
+   ],
+   [
+    "Building Structure",
+    "Super structure",
+    "RCC columns, beams, slabs and masonry walls"
+   ],
+   [
+    "Finishes",
+    "Living floors",
+    "High-quality porcelain tiles in living, dining and bedrooms"
+   ],
+   [
+    "Finishes",
+    "Balcony floors",
+    "Non-slip porcelain or ceramic tiles"
+   ],
+   [
+    "Finishes",
+    "Internal walls",
+    "Smooth plaster, wall putty and two coats of emulsion paint"
+   ],
+   [
+    "Finishes",
+    "External walls",
+    "Semi-rough plaster with weather-shield paint system"
+   ],
+   [
+    "Finishes",
+    "Doors",
+    "Engineered solid timber main and internal doors with timber frames"
+   ],
+   [
+    "Finishes",
+    "Windows",
+    "Powder-coated aluminium glazed windows and fanlights"
+   ],
+   [
+    "Finishes",
+    "Locks",
+    "Mortice lock on main door, knob locks on other doors"
+   ],
+   [
+    "Kitchen",
+    "Pantry cabinets",
+    "Fully fitted modern pantry cabinets (appliances not included)"
+   ],
+   [
+    "Kitchen",
+    "Sink",
+    "Stainless steel sink with drainer and swan-neck tap"
+   ],
+   [
+    "Kitchen",
+    "Worktop",
+    "Worktop with tiled backsplash"
+   ],
+   [
+    "Bathrooms",
+    "Fittings",
+    "Rocell fittings in all bathrooms"
+   ],
+   [
+    "Bathrooms",
+    "Shower",
+    "Tempered glass shower cubicle"
+   ],
+   [
+    "Bathrooms",
+    "Hot water",
+    "Geyser for shower and wash basin in every bathroom"
+   ],
+   [
+    "Bathrooms",
+    "Sanitaryware",
+    "WC with hand bidet, wash basin, mirror and mirror light"
+   ],
+   [
+    "Bathrooms",
+    "Accessories",
+    "Soap tray, toothbrush holder, toilet paper holder, robe hook, towel rail"
+   ],
+   [
+    "Bathrooms",
+    "Wall tiles",
+    "Ceramic or porcelain tiles up to ceiling; non-slip floor tiles"
+   ],
+   [
+    "Bathrooms",
+    "Bathtubs",
+    "Bathtubs, as described in the developer's brochure"
+   ],
+   [
+    "Comfort & Tech",
+    "Smart home",
+    "Integrated smart home features"
+   ],
+   [
+    "Comfort & Tech",
+    "Power supply",
+    "400V / 30A three-phase supply"
+   ],
+   [
+    "Comfort & Tech",
+    "AC provision",
+    "AC power points in bedrooms and living room"
+   ],
+   [
+    "Comfort & Tech",
+    "Ceiling fans",
+    "Ceiling fans in living room and bedrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "TV & phone points",
+    "Telephone and TV outlets in living room and all bedrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "Electrical protection",
+    "MCB and RCCB (ABB / Siemens or equivalent)"
+   ],
+   [
+    "Utilities",
+    "Water supply",
+    "National Water Supply connection, underground sump and overhead tanks"
+   ],
+   [
+    "Utilities",
+    "Separate meters",
+    "Individual electricity and water meters"
+   ],
+   [
+    "Building Services",
+    "Lifts",
+    "Access-controlled lifts; cards open only your own floor and common areas"
+   ],
+   [
+    "Building Services",
+    "Backup generator",
+    "Standby generator for common areas and amenities only"
+   ],
+   [
+    "Building Services",
+    "Garbage point",
+    "Garbage collection point"
+   ],
+   [
+    "Safety & Security",
+    "Fire safety",
+    "Fire protection and alarm system"
+   ],
+   [
+    "Safety & Security",
+    "Surveillance",
+    "Digital surveillance on common areas; CCTV at entrance, lift lobby and roof terrace"
+   ],
+   [
+    "Views & Orientation",
+    "Ocean view",
+    "Indian Ocean views from the balconies, with glimpses of the Colombo skyline"
+   ],
+   [
+    "Layout & Space",
+    "Balconies",
+    "Every unit has a balcony; floor areas quoted with balconies"
+   ],
+   [
+    "Layout & Space",
+    "Dual-key units",
+    "Dual-key 2-bedroom units with a mini pantry (sink, base cupboard, counter) for the rentable room"
+   ],
+   [
+    "Layout & Space",
+    "Type M suite",
+    "3-bedroom, 2,273 sq ft unit with jacuzzi, dressing areas, powder room and servant's room with toilet"
+   ]
+  ],
+  "addAmenities": [
+   [
+    "Meeting Room",
+    "Meeting hub"
+   ],
+   [
+    "Driver's Rest Room",
+    "Drivers' rest area"
+   ],
+   [
+    "Garden",
+    "Beach garden with landscaped palm grove"
+   ],
+   [
+    "EV Charging",
+    "Common car charging bay"
+   ]
+  ],
+  "addOwnership": [
+   [
+    "Ownership & Purchase",
+    "Purchase Requirements",
+    "Reservation LKR 1,000,000; full payment within 30 days of reservation"
+   ]
+  ],
+  "sources": [
+   "https://www.primeresidencies.lk/residencies/beachfront-phase-ii/",
+   "https://primeresidencies.eme-devops.com/2025/08/Beachfront-Phase-II-Brochure.pdf",
+   "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-1.jpg ... -11.jpg"
+  ],
+  "add": {
+   "parking": "One reserved parking slot per apartment",
+   "brochureUrl": "https://primeresidencies.eme-devops.com/2025/08/Beachfront-Phase-II-Brochure.pdf"
+  }
+ }
+}

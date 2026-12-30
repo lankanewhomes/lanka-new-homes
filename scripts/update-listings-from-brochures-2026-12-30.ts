@@ -97,6 +97,18 @@ for (const [slug, u] of Object.entries<any>(data)) {
     log.push(`amenity + ${name}`)
   }
   if (amChanged) set.amenities = am
+  // Ownership & Services: [[group, field, value]], group "Ownership & Purchase" or "After-Sales & Services"
+  const own = (p.ownershipServices ?? []).map((g: any) => ({ ...g, items: [...(g.items ?? [])] }))
+  let ownChanged = false
+  for (const [group, field, value] of u.addOwnership ?? []) {
+    let g = own.find((x: any) => x.key === group)
+    if (!g) { g = { key: group, items: [] }; own.push(g) }
+    if (g.items.some((i: any) => (i.field ?? i.field_other) === field)) { log.push(`ownership exists ${field}`); continue }
+    g.items.push({ field, value })
+    ownChanged = true
+    log.push(`ownership + ${group}: ${field}`)
+  }
+  if (ownChanged) set.ownershipServices = own
   console.log(`${slug} (id ${p.id}): ${log.join('; ')}`)
   if (apply && Object.keys(set).length) { await payload.update({ collection: 'projects', id: p.id, data: set, overrideAccess: true }); console.log('  -> saved') }
 }
