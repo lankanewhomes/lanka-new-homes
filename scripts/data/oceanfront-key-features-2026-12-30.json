@@ -1,0 +1,162 @@
+{
+ "_note": "Owner 2026-12-30: need key features for Oceanfront Marine Drive. From the ICC brochure specifications page, podium plan and oceanfrontmarinedrive.com.",
+ "oceanfront-marine-drive-colombo-06": {
+  "addKeyFeatures": [
+   [
+    "Building & Structure",
+    "Structure",
+    "Reinforced concrete structure"
+   ],
+   [
+    "Building & Structure",
+    "Walls",
+    "Internal walls: concrete walls / cellular blocks; External walls: concrete wall / cellular blocks"
+   ],
+   [
+    "Finishes",
+    "Walls & Ceilings",
+    "Internal walls and soffits: skim coat, acrylic filler and 2 coats of emulsion paint; External walls: weatherproof paint system; Gypsum / cement board concealed ceiling with emulsion paint where applicable"
+   ],
+   [
+    "Finishes",
+    "Flooring",
+    "Porcelain tiles (600 x 600 mm) in bedrooms, living, dining and pantry; Timber skirting"
+   ],
+   [
+    "Finishes",
+    "Doors & Windows",
+    "Main door: timber / engineered door with key card lock; Internal doors: plywood / timber / engineered doors with knob lock; Tinted double-glazed windows in powder-coated aluminium frames"
+   ],
+   [
+    "Finishes",
+    "Balconies",
+    "Timber outdoor tiles (300 x 300 mm)"
+   ],
+   [
+    "Bathrooms",
+    "Bathrooms",
+    "GROHE fittings; Porcelain floor and wall tiles"
+   ],
+   [
+    "Bathrooms",
+    "Hot Water",
+    "Available"
+   ],
+   [
+    "Layout & Space",
+    "Living Areas",
+    "Open-plan living, dining and kitchen"
+   ],
+   [
+    "Comfort & Tech",
+    "Air Conditioning",
+    "Mini VRF A/C in living/dining and bedrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "Internet & TV",
+    "FTTH (fibre to the home) for TV, data and telephone"
+   ],
+   [
+    "Views",
+    "Views",
+    "Sea view or city view, depending on the apartment"
+   ],
+   [
+    "Utilities",
+    "Electricity",
+    "Three-phase power connection"
+   ],
+   [
+    "Utilities",
+    "Sewage",
+    "Connected to the city sewer line"
+   ],
+   [
+    "Building Services",
+    "Standby generator for full electrical de",
+    "Standby generator for full electrical demand"
+   ],
+   [
+    "Building Services",
+    "Passenger lifts",
+    "Passenger lifts, service lift and fire lift"
+   ],
+   [
+    "Building Services",
+    "Fire protection and detection system as ",
+    "Fire protection and detection system as per fire regulations"
+   ],
+   [
+    "Building Services",
+    "Drinking water bottling plant",
+    "Drinking water bottling plant"
+   ],
+   [
+    "Safety & Security",
+    "24-hour security",
+    "24-hour security"
+   ],
+   [
+    "Safety & Security",
+    "CCTV in common areas",
+    "CCTV in common areas"
+   ],
+   [
+    "Safety & Security",
+    "Key card operated apartment main door",
+    "Key card operated apartment main door"
+   ],
+   [
+    "Ownership",
+    "Management",
+    "Developed, built and managed by ICC (contractor, developer and property manager)"
+   ],
+   [
+    "Ownership",
+    "Guarantee",
+    "Guarantee by ICC (terms not published)"
+   ]
+  ],
+  "addAmenities": [
+   [
+    "Reception & Lobby",
+    "Reception area with front office (podium, 3rd floor)"
+   ],
+   [
+    "Kids Pool",
+    "Podium, 3rd floor"
+   ],
+   [
+    "Jacuzzi",
+    "Podium, 3rd floor"
+   ],
+   [
+    "Poolside Lounge",
+    "Pool deck with sun deck (podium, 3rd floor)"
+   ],
+   [
+    "BBQ Area",
+    "Podium, 3rd floor"
+   ],
+   [
+    "Lounge",
+    "Outdoor lounge (podium, 3rd floor)"
+   ],
+   [
+    "Garden",
+    "Podium, 3rd floor"
+   ],
+   [
+    "Changing Rooms",
+    "Podium, 3rd floor"
+   ]
+  ],
+  "sources": [
+   "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Broucher.pdf (Specifications page; Podium Level 3rd Floor plan; ICC as contractor, developer and property manager; open-concept living/kitchen page)",
+   "https://oceanfrontmarinedrive.com/ (Ocean & City Views, Guarantee by ICC, managed by ICC)",
+   "https://oceanfrontmarinedrive.com/amenities/ (pool on 3rd floor with all recreational facilities)",
+   "https://oceanfrontmarinedrive.com/apartments/ (Sea / City Views per type)"
+  ]
+ }
+}
