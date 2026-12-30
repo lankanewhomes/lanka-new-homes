@@ -6,6 +6,7 @@ import { shownMarketingBadges } from "@/lib/marketing-badges";
 import { datePostedField, placeFields, sellerField } from "@/lib/listing-jsonld";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getLandBySlug } from "@/lib/land-store";
+import { findCutOffTarget } from "@/lib/cut-off-link";
 import { projects } from "@/data/projects";
 import { getAllProjects, getProjectBySlug } from "@/lib/project-store";
 import { getNeighborhoodBySlug } from "@/lib/neighborhood-store";
@@ -131,6 +132,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     }
     // A land listing opened under /projects/ (AI assistants guess this address): send the visitor to the real page instead of a 404 (GA4, 2026-12-06).
     if (await getLandBySlug(slug)) permanentRedirect(`/land/${slug}`);
+    // A link cut off in the middle ("/projects/prime-", "/projects/rush-court-5-colombo"; Search Console 404 list, 2026-12-30).
+    const cutOffTarget = await findCutOffTarget(slug, "/projects");
+    if (cutOffTarget) permanentRedirect(cutOffTarget);
     return notFound();
   }
 

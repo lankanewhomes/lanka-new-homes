@@ -6,6 +6,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CheckCircle2, CircleDollarSign, Compass, HousePlus, Layers, MapPin, Ruler, Tag } from "lucide-react";
 import { getLandBySlug, getSimilarLandCandidates } from "@/lib/land-store";
 import { buildLandDetailRows, formatLandSize, landToProjectShape } from "@/lib/land-to-project";
+import { findCutOffTarget } from "@/lib/cut-off-link";
 import { getNeighborhoodBySlug } from "@/lib/neighborhood-store";
 import { pickSimilarListings } from "@/lib/similar-listings";
 import { SimilarListingsSection } from "@/components/marketplace/similar-listings";
@@ -77,6 +78,9 @@ export default async function LandDetailPage({ params }: LandPageProps) {
     const upper = slug.search(/[A-Z]/);
     const cleaned = upper > 0 ? slug.slice(0, upper).replace(/-+$/, "") : "";
     if (cleaned && (await getLandBySlug(cleaned))) permanentRedirect(`/land/${cleaned}`);
+    // A link cut off in the middle ("/land/luxora-"; Search Console 404 list, 2026-12-30).
+    const cutOffTarget = await findCutOffTarget(slug, "/land");
+    if (cutOffTarget) permanentRedirect(cutOffTarget);
     return notFound();
   }
 

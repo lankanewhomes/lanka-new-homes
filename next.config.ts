@@ -144,6 +144,13 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/advertise", permanent: true },
       { source: "/pricing-preview", destination: "/advertise", permanent: true },
       { source: "/projects/cinnamon-grove-villas", destination: "/projects", permanent: true },
+      // Search Console "Not found (404)" export, 2026-12-30 (owner: "fix it"): cut-off or guessed section addresses go to the section itself.
+      // Cut-off listing links ("/projects/prime-") are handled in the project and land pages (src/lib/cut-off-link.ts).
+      { source: "/pro", destination: "/projects", permanent: true },
+      { source: "/project", destination: "/projects", permanent: true },
+      { source: "/land/district", destination: "/land", permanent: true },
+      { source: "/&", destination: "/", permanent: true },
+      { source: "/\\$", destination: "/", permanent: true },
       // Marina Square listing renamed 2026-11-09 (owner request).
       { source: "/projects/marina-square-colombo-15", destination: "/projects/marina-square-uptown-colombo", permanent: true },
       { source: "/listing-preview/marina-square-colombo-15", destination: "/listing-preview/marina-square-uptown-colombo", permanent: true },

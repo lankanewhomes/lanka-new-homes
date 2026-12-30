@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProfileSeoSections } from "@/components/marketplace/profile-seo-sections";
 import { buildProfileSeo, profileMeta } from "@/lib/profile-seo";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { DeveloperProfileView } from "@/components/marketplace/developer-profile-view";
 import { getFeaturedData } from "@/lib/featured/store";
 import { hasSocialIconsPerk, onlyWhatsApp } from "@/lib/featured/engine";
@@ -11,6 +11,7 @@ import { getAllLands } from "@/lib/land-store";
 import { getAllProjects } from "@/lib/project-store";
 import { getApprovedReviewsByDeveloperSlug } from "@/lib/review-store";
 import { withSocial } from "@/lib/seo";
+import { toWhatsAppNumber } from "@/lib/whatsapp";
 
 // Regenerate at most once a minute so admin edits (e.g. status changes)
 // show up without waiting for the next deploy.
@@ -77,7 +78,18 @@ export async function generateMetadata({ params }: DeveloperProfilePageProps): P
 export default async function DeveloperProfilePage({ params }: DeveloperProfilePageProps) {
   const { slug } = await params;
   const developer = await getDeveloperBySlug(slug);
-  if (!developer || developer.hiddenFromSite) return notFound();
+  if (!developer || developer.hiddenFromSite) {
+    // Old WhatsApp buttons linked to the bare number, so Google kept "/developers/+94772614428" (Search Console 404 list, 2026-12-30): send it to
+    // the developer with that number, or to the developers list when nobody has it any more.
+    let typed = slug;
+    try { typed = decodeURIComponent(slug); } catch { /* keep it as typed */ }
+    if (/^[+\s]*94[\d\s]{9,}$/.test(typed)) {
+      const number = toWhatsAppNumber(typed);
+      const owner = number ? (await getAllDevelopers()).find((entry) => toWhatsAppNumber(entry.socialLinks?.whatsapp) === number) : undefined;
+      permanentRedirect(owner ? `/developers/${owner.slug}` : "/developers");
+    }
+    return notFound();
+  }
 
   const allProjects = await getAllProjects();
   const allLands = await getAllLands();
