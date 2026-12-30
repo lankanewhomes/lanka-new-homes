@@ -1,0 +1,213 @@
+{
+ "oceanfront-marine-drive-colombo-06": {
+  "add": {
+   "startingPriceLkr": 85000000,
+   "parking": "1 car park per apartment",
+   "financingOptions": "Up to 120% financing through HNB (ICC Properties YouTube, Dec 2025)",
+   "bankingPartners": "HNB",
+   "road": "Marine Drive",
+   "typeNote_suggest": "(not empty, no change) Serviced apartments"
+  },
+  "addNotes": {
+   "startingPriceLkr": "Current value is 0. Source: https://www.oceanfrontcondos.lk/marinedrive price banner image https://www.oceanfrontcondos.lk/wp-content/uploads/2025/07/Price-01-01-011-scaled.png (\"85 MILLION UPWARDS\") and ICC Properties YouTube https://www.youtube.com/watch?v=3vKfPzC8D2c (2026-01-27: \"prices starting from LKR 85 Mn\")",
+   "parking": "https://oceanfrontmarinedrive.com/apartments/ lists 1 car parking per unit type; brochure drawings show 1 car icon per type",
+   "financingOptions": "https://www.youtube.com/watch?v=OYao-cXSEsE and https://www.youtube.com/watch?v=NLVH8iDyIdk"
+  },
+  "addFloorPlans": [
+   {
+    "planName": "Type A (M) - 3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1569,
+    "parkingSpaces": 1,
+    "imageUrl": "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Type-A-3BR-M.png",
+    "source": "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Broucher.pdf page 16 (built-up area printed on drawing); same drawing on https://oceanfrontmarinedrive.com/apartments/",
+    "note": "Mirrored version of the same type; same area"
+   },
+   {
+    "planName": "Type B (M) - 2 Bedroom",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1032,
+    "parkingSpaces": 1,
+    "imageUrl": "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Type-B-2BR-M.png",
+    "source": "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Broucher.pdf page 17 (built-up area printed on drawing); same drawing on https://oceanfrontmarinedrive.com/apartments/",
+    "note": "Mirrored version of the same type; same area"
+   },
+   {
+    "planName": "Type C (M) - 2 Bedroom",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1069,
+    "parkingSpaces": 1,
+    "imageUrl": "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Type-C-2BR-M.png",
+    "source": "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Broucher.pdf page 18 (built-up area printed on drawing); same drawing on https://oceanfrontmarinedrive.com/apartments/",
+    "note": "Mirrored version of the same type; same area"
+   }
+  ],
+  "floorPlansAlreadyOnListing": "Type A 3BR/3BA 1,569 (p16), Type B 2BR/2BA 1,032 (p17), Type C 2BR/2BA 1,069 (p18), Type D 2BR/2BA 912 (p19): all match the brochure; brochure has 7 types in total, one of each per typical floor",
+  "addBlockPlans": [
+   [
+    "https://www.oceanfrontcondos.lk/wp-content/uploads/2024/08/CAM-003.png",
+    "Podium level - 3rd floor (facilities)"
+   ],
+   [
+    null,
+    "Typical apartment floor (7 apartments: Types A, A(M), B, B(M), C, C(M), D; sea view and city view sides)"
+   ]
+  ],
+  "addBlockPlanFiles": [
+   [
+    "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\ocean\\plans\\typical-apartment-floor.jpg",
+    "Typical apartment floor",
+    "brochure page 15 (left half); not published as a separate image on the developer sites"
+   ],
+   [
+    "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\ocean\\plans\\podium-level-3rd-floor.jpg",
+    "Podium level - 3rd floor",
+    "brochure page 15 (right half); prefer the direct CAM-003.png above"
+   ]
+  ],
+  "addGallery": [
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/RECEPTON.RGB_color-scaled.jpg",
+    "Reception"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/LIFT.RGB_color-scaled.jpg",
+    "Lift lobby"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/10/BEDROOM.RGB_color-scaled.jpg",
+    "Bedroom"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/POOL-LOUNGE-004.effectsResult-scaled.jpg",
+    "Pool deck"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/10/POOL-LOUNGE-002.effectsResult-scaled.jpg",
+    "Poolside lounge"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/10/POOL-LOUNGE002.effectsResult-scaled.jpg",
+    "Infinity pool and podium"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/POOL-FULL-WIDE.effectsResult-scaled.jpg",
+    "Pool deck with loungers"
+   ],
+   [
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/GYM-001.effectsResult-1-scaled.jpg",
+    "Gym with sea view"
+   ]
+  ],
+  "galleryMaybeDuplicates": "Living renders CAM-006, CAM-010, cam-005, Cam-007, LIVING-01/02/03 (2025/10/*-scaled.jpg) may already be our living-room photos; compare before adding",
+  "addVideos": [
+   [
+    "Oceanfront Service Apartments Marine Drive (3:38)",
+    "https://www.youtube.com/watch?v=VO4mbPsXvFs"
+   ],
+   [
+    "Oceanfront Service Apartments Marine Drive - Amenities",
+    "https://www.youtube.com/watch?v=imksFxHw1mA"
+   ],
+   [
+    "Oceanfront rises on Marine Drive",
+    "https://www.youtube.com/watch?v=vdDPjA5nOig"
+   ],
+   [
+    "Oceanfront Marine Drive, Built Beyond Expectations",
+    "https://www.youtube.com/watch?v=vg3AMvZaIv4"
+   ],
+   [
+    "The Oceanfront Service Apartments - Marine Drive",
+    "https://www.youtube.com/watch?v=62uYJPY6VVw"
+   ],
+   [
+    "Oceanfront Serviced Apartments Marine Drive | Sri Lanka",
+    "https://www.youtube.com/watch?v=C7wo1K6VISk"
+   ],
+   [
+    "Oceanfront Service Apartments Marine Drive | Sri Lanka (from LKR 85 Mn)",
+    "https://www.youtube.com/watch?v=3vKfPzC8D2c"
+   ],
+   [
+    "Oceanfront Marine Drive - 120% financing by HNB (living room)",
+    "https://www.youtube.com/watch?v=OYao-cXSEsE"
+   ],
+   [
+    "Oceanfront Marine Drive - 120% financing (bedroom)",
+    "https://www.youtube.com/watch?v=NLVH8iDyIdk"
+   ],
+   [
+    "Benefits of Oceanfront Service Apartments by ICC",
+    "https://www.youtube.com/watch?v=YvMhk_pB1aQ"
+   ],
+   [
+    "Why Overseas Sri Lankans Should Invest in Oceanfront Marine Drive",
+    "https://www.youtube.com/watch?v=oDQH5Pouysw"
+   ],
+   [
+    "Website hero video",
+    "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Video02.mp4"
+   ]
+  ],
+  "videosLeftOut": "https://www.youtube.com/watch?v=h-r-jiasVd8 (What is a serviced apartment? general explainer). No videos on oceanfrontcondos.lk/marinedrive. Facebook not checked (login wall).",
+  "addNearby": [
+   [
+    "Landmark",
+    "Shopping malls"
+   ],
+   [
+    "Landmark",
+    "Private hospitals"
+   ],
+   [
+    "Landmark",
+    "Schools"
+   ],
+   [
+    "Landmark",
+    "Banks"
+   ],
+   [
+    "Landmark",
+    "Supermarkets"
+   ],
+   [
+    "Landmark",
+    "Cinemas"
+   ],
+   [
+    "Landmark",
+    "Restaurants and nightlife"
+   ]
+  ],
+  "addNearbyNote": "Brochure Coastal Comfort page and location map name only categories, no names or distances",
+  "addKeyFeatures": [],
+  "addAmenities": [
+   [
+    "Sun Deck",
+    "On the 3rd-floor podium (brochure plan item 05)"
+   ],
+   [
+    "Pool Deck",
+    "On the 3rd-floor podium (brochure plan item 04)"
+   ]
+  ],
+  "conflicts": [
+   "Floors: our 22. Brochure intro page says \"Rising 21 floors high with 118 apartments\"; oceanfrontcondos.lk/marinedrive says \"Soaring 21 floors\"; oceanfrontmarinedrive.com home says \"Rising 22 floors\" / \"22 Floors\". 2 of 3 developer sources say 21.",
+   "Unit sizes: oceanfrontmarinedrive.com/apartments/ text table differs from the drawings (e.g. A(M) 1,032, B 1,069, B(M) 912); brochure drawings and the plan PNGs agree with our listing; keep ours.",
+   "Not published anywhere: completion/handover date, payment plan, per-type prices, architect/contractor names (ICC is contractor, developer and property manager)."
+  ],
+  "sources": [
+   "https://oceanfrontmarinedrive.com/wp-content/uploads/2025/11/Broucher.pdf",
+   "https://oceanfrontmarinedrive.com/",
+   "https://oceanfrontmarinedrive.com/apartments/",
+   "https://oceanfrontmarinedrive.com/gallery/",
+   "https://www.oceanfrontcondos.lk/marinedrive",
+   "https://www.youtube.com/@ICCProperties"
+  ]
+ }
+}
