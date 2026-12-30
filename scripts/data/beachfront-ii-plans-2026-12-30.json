@@ -1,0 +1,109 @@
+{
+ "_note": "Prime Residencies Beachfront Phase II page and unit drawings, 2026-12-30 (owner: these have floor plans, check again). Size and type printed on each drawing; bathrooms = rooms labelled TOILET (servant toilet and powder room not counted); Types J and K shown as 3 bedrooms as the developer page lists them (drawing labels 2 bedrooms + a servant room).",
+ "beachfront-phase-ii-uswetakeiyawa": {
+  "addFloorPlans": [
+   {
+    "planName": "Type A",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 850,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-2.jpg"
+   },
+   {
+    "planName": "Type B",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 846,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-1.jpg"
+   },
+   {
+    "planName": "Type C",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 741,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-4.jpg"
+   },
+   {
+    "planName": "Type D",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 741,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-3.jpg"
+   },
+   {
+    "planName": "Type E",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1118,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-5.jpg"
+   },
+   {
+    "planName": "Type G",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1118,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-6.jpg"
+   },
+   {
+    "planName": "Type H",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1125,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-7.jpg"
+   },
+   {
+    "planName": "Type J",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1726,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-8.jpg"
+   },
+   {
+    "planName": "Type K",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1512,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-9.jpg"
+   },
+   {
+    "planName": "Type L",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 2274,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-10.jpg"
+   },
+   {
+    "planName": "Type M",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 2273,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-11.jpg"
+   }
+  ],
+  "sources": [
+   "https://www.primeresidencies.lk/residencies/beachfront-phase-ii/"
+  ]
+ }
+}
