@@ -23,6 +23,8 @@ export type DeveloperInviteInput = {
   /** Buyer enquiries already sent to them (owner, 2026-12-28: "add the leads info but blurred"). Only the date, listing and how
    *  the buyer asked are real; the buyer's name and number are never put in the email, a blurred placeholder stands in. */
   leads?: { date: string; listing: string; how: string }[]
+  /** Leave out the "View your page" button (e.g. a brand whose listings sit under another company's page). */
+  noPageButton?: boolean
   siteUrl?: string
 }
 
@@ -86,7 +88,7 @@ export function renderDeveloperInviteHTML(input: DeveloperInviteInput): string {
     emailHero(`Your ${esc(input.name)} page is live.`, 'Register to see your leads and get the Verified Developer badge.'),
     emailPara(`Hello ${esc(input.name)} team, we created a free developer page for your company so buyers can find your projects.`),
     emailPara('LankaNewHomes is a free website where buyers in Sri Lanka and abroad browse new homes, apartments and land, with real prices, floor plans and photos, and send enquiries straight to developers.', true),
-    emailButton('View your page', `${site}/developers/${input.slug}?${utm}`, undefined, { bg: '#1c1c20', fg: '#ffffff' }),
+    input.noPageButton ? '' : emailButton('View your page', `${site}/developers/${input.slug}?${utm}`, undefined, { bg: '#1c1c20', fg: '#ffffff' }),
     // Enquiries before the listings (owner, 2026-12-28: "have the enquiries before showing the listings").
     ...(leadsSection.length ? leadsSection : enquiriesSection),
     ...listingsSection,
