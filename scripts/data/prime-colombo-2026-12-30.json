@@ -1,0 +1,159 @@
+{
+  "newDevelopers": [],
+  "listings": [
+    {
+      "slug": "the-prime-colombo-colombo-09",
+      "name": "The Prime Colombo",
+      "developerSlug": "prime-lands",
+      "type": "Apartments",
+      "status": "Under Construction",
+      "statusNote": null,
+      "constructionStatus": "Under Construction",
+      "constructionStageNote": "Construction commenced in 2026; estimated completion November 2030 (developer).",
+      "isMoveInNow": false,
+      "completionYear": 2030,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [],
+      "location": "Baseline Road, Colombo 09",
+      "road": "Baseline Road",
+      "city": "Colombo 9",
+      "district": "Colombo",
+      "province": "Western",
+      "neighborhoodSlug": "dematagoda",
+      "coordinates": { "lat": 6.9282004545277, "lng": 79.879172381543 },
+      "floors": 40,
+      "units": null,
+      "availableUnits": null,
+      "carparkLevels": 7,
+      "bedrooms": "2, 3",
+      "bathrooms": "2",
+      "floorAreaRange": "892 - 1,240 sq ft",
+      "parking": "7 floors of parking, with ample visitor parking",
+      "ownership": null,
+      "startingPriceLkr": 50000000,
+      "priceRange": "LKR 50,000,000 upwards",
+      "paymentPlan": "Reservation LKR 1 million, LKR 4 million two weeks after reservation, 25% completed within the month of reservation, 4.5% quarterly payments up to October 2030, 7.5% balance on handover.",
+      "summary": "Two- and three-bedroom apartments in a Ground + 39 floor tower facing Baseline Road, Colombo 09, from LKR 50 million, with completion estimated for November 2030.",
+      "description": "The Prime Colombo is a Prime Residencies tower facing Baseline Road in Colombo 09. The building rises Ground + 39 floors plus a rooftop, with 7 floors of parking; the homes start from the 9th floor. Construction commenced in 2026 and the developer estimates completion in November 2030.\n\nThe developer publishes four apartment types: two-bedroom Types 3 and 4 at 892 sq ft, and three-bedroom Types 1 and 2 at 1,236 and 1,240 sq ft, each with two bathrooms. Shared spaces include an adults' pool and a kiddies' pool, a gym and an open-to-sky outdoor gym, a jogging track, pickleball courts, a yoga deck, a roof garden terrace, a café, a business lounge and a multipurpose function hall. Prices start from LKR 50 million.",
+      "highlights": [
+        "Ground + 39 floors plus rooftop, homes from the 9th floor",
+        "2 and 3 bedroom apartments from 892 to 1,240 sq ft",
+        "From LKR 50,000,000",
+        "Estimated completion November 2030 (developer)"
+      ],
+      "amenities": [
+        ["Pool", "Adults' pool"],
+        ["Kids Pool", "Kiddies' pool"],
+        ["Gym", "Gym"],
+        ["Outdoor Gym", "Open-to-sky outdoor gym, described by the developer as the tallest"],
+        ["Jogging Track", "Jogging track"],
+        ["Pickleball Court", "Sports area with pickleball courts"],
+        ["Yoga Deck", "Yoga deck"],
+        ["Roof Terrace", "Roof garden terrace"],
+        ["Rooftop", "Dancing floor at the rooftop for Zumba and aerobics"],
+        ["Cafe", "Cafeteria / café"],
+        ["Lounge", "Business lounge and shisha lounge"],
+        ["Function Room", "Multipurpose function hall"],
+        ["Reception & Lobby", "Reception"],
+        ["Children's Area", "Kids' play area"]
+      ],
+      "keyFeatures": [
+        {
+          "key": "safety-security",
+          "label": null,
+          "items": [
+            ["Security", "24-hour security"],
+            ["CCTV", "CCTV cameras"]
+          ]
+        },
+        {
+          "key": "building-services",
+          "label": null,
+          "items": [
+            ["Food delivery", "Doorstep UberEats delivery"],
+            ["Prayer rooms", "Prayer rooms in the building"]
+          ]
+        },
+        {
+          "key": "building-structure",
+          "label": null,
+          "items": [
+            ["Floors", "Ground + 39 floors + rooftop"],
+            ["Residential floors", "Residences start from the 9th floor"]
+          ]
+        }
+      ],
+      "floorPlans": [
+        { "planName": "Type 1", "bedrooms": 3, "bathrooms": 2, "floorAreaSqFt": 1236, "interiorSizeSqFt": null, "balconySizeSqFt": null, "terraceSqFt": null, "floorRange": null, "startingPriceLkr": 0, "availability": "Available", "unitsInPlan": null, "unitsAvailable": null, "image": "https://primeresidencies.eme-devops.com/2025/10/9-Type-1.png" },
+        { "planName": "Type 2", "bedrooms": 3, "bathrooms": 2, "floorAreaSqFt": 1240, "interiorSizeSqFt": null, "balconySizeSqFt": null, "terraceSqFt": null, "floorRange": null, "startingPriceLkr": 0, "availability": "Available", "unitsInPlan": null, "unitsAvailable": null, "image": "https://primeresidencies.eme-devops.com/2025/10/9-Type-2.png" },
+        { "planName": "Type 3", "bedrooms": 2, "bathrooms": 2, "floorAreaSqFt": 892, "interiorSizeSqFt": null, "balconySizeSqFt": null, "terraceSqFt": null, "floorRange": null, "startingPriceLkr": 0, "availability": "Available", "unitsInPlan": null, "unitsAvailable": null, "image": "https://primeresidencies.eme-devops.com/2025/10/9-Type-3.png" },
+        { "planName": "Type 4", "bedrooms": 2, "bathrooms": 2, "floorAreaSqFt": 892, "interiorSizeSqFt": null, "balconySizeSqFt": null, "terraceSqFt": null, "floorRange": null, "startingPriceLkr": 0, "availability": "Available", "unitsInPlan": null, "unitsAvailable": null, "image": "https://primeresidencies.eme-devops.com/2025/10/9-Type-4.png" }
+      ],
+      "images": [
+        ["https://primeresidencies.eme-devops.com/2025/10/Colombo-09-scaled-1.png", "Tower on Baseline Road, aerial view"],
+        ["https://primeresidencies.eme-devops.com/2025/10/POOL-1-scaled.jpg", "Pool deck at dusk"],
+        ["https://primeresidencies.eme-devops.com/2025/10/POOL-3-scaled.jpg", "Pool with city view"],
+        ["https://primeresidencies.eme-devops.com/2025/10/LIVING-1_1-scaled.jpg", "Living area"],
+        ["https://primeresidencies.eme-devops.com/2025/10/OUTDOOR-GYM_1-scaled.jpg", "Open-to-sky outdoor gym"],
+        ["https://primeresidencies.eme-devops.com/2025/10/COFFEE-1_1.jpg", "Café"],
+        ["https://primeresidencies.eme-devops.com/2025/10/KIDS-PALY-ROOM-scaled.jpeg", "Kids' play room"],
+        ["https://primeresidencies.eme-devops.com/2025/10/KIDS-PLAY-AREA_5.jpg", "Kids' play area"],
+        ["https://primeresidencies.eme-devops.com/2025/10/ZUMBA.jpg", "Rooftop dancing floor"],
+        ["https://primeresidencies.eme-devops.com/2025/10/Col-9-1920x1080-1-scaled.jpg", "Tower at night"]
+      ],
+      "brochureUrl": null,
+      "videos": [
+        ["The Prime Colombo | A Smarter Way to Own Colombo", "https://www.youtube.com/watch?v=oWuyAM4ET1c"],
+        ["PRIME COLOMBO 09 | Live Closer to Everything", "https://www.youtube.com/watch?v=WUlxAuGvIsQ"]
+      ],
+      "nearby": [
+        ["Hospital", "Lady Ridgeway Hospital", null],
+        ["Hospital", "National Hospital", null],
+        ["Hospital", "Asiri Central Hospital", null],
+        ["Hospital", "Nawaloka Hospital", null],
+        ["School", "Zahira College", null],
+        ["School", "Ananda College", null],
+        ["School", "Musaeus College", null],
+        ["School", "St. Bridget's Convent", null]
+      ],
+      "contact": {
+        "name": "Prime Residencies",
+        "email": "info@primeresidencies.lk",
+        "phone": "+94 710 777 666",
+        "address": "No.75, D.S. Senanayake Mawatha, Colombo 08",
+        "hours": "Mon-Fri 8:30 AM - 5:30 PM, Sat 8:30 AM - 1:30 PM"
+      },
+      "whatsapp": null,
+      "sourceUrl": "https://www.primeresidencies.lk/residencies/colombo-09-facing-baseline-road/",
+      "referenceLinks": [
+        ["Developer project page", "https://www.primeresidencies.lk/residencies/colombo-09-facing-baseline-road/", "Read 2026-12-30."],
+        ["Developer virtual tour", "https://taupe-clafoutis-3100b0.netlify.app", "Linked from the project page."]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [
+          "Reservation: LKR 1 million",
+          "LKR 4 million two weeks from reservation",
+          "Complete 25% within the month of reservation",
+          "4.5% quarterly payments up to October 2030",
+          "Handover: 7.5% balance"
+        ],
+        "downPayment": "25% within the month of reservation",
+        "installmentSchedule": "4.5% quarterly up to October 2030",
+        "reservationDeposit": "LKR 1 million",
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [
+        ["https://primeresidencies.eme-devops.com/2025/10/9.1.png", "Typical floor plan"]
+      ],
+      "roadMapImages": [],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "Bathrooms (2 for every type) are printed on the developer's plan drawings (bath icon in the legend), not in page text; bedrooms and floor areas are in page text and on the drawings. Floors 40 = the developer's 'Ground + 39 floors + Rooftop'. Unit count, per-type prices, ownership and floor ranges per type are not published. Brochure is behind an email form, not linked. Page also gives +94 710 777 333 (reservations) and +94 706 295 591 (form section); contact uses the hotline +94 710 777 666 as the owner asked. The tower-at-night image carries the developer's marketing text. Virtual tour is a netlify.app link from the page, kept in reference links only."
+    }
+  ]
+}

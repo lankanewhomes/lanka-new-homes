@@ -1,0 +1,331 @@
+{
+ "_note": "Prime Residencies own pages, 2026-12-30 (owner: make sure you get the floor plan and everything). Bathrooms printed on the drawings legend.",
+ "j-adore-negombo": {
+  "addFloorPlans": [
+   {
+    "planName": "Type B | E, White Suites",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 900,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/white-tower-type-b-new.jpg"
+   },
+   {
+    "planName": "Type L | M, Emerald Suites",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 601,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-l-new.jpg"
+   },
+   {
+    "planName": "Type N | P | Q | R | U | V, Emerald Suites",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 721,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-n-new.jpg"
+   },
+   {
+    "planName": "Type S | T, Emerald Suites",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "floorAreaSqFt": 581,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-s-new.jpg"
+   },
+   {
+    "planName": "Type A | F, White Suites",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1220,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/white-tower-type-a-new.jpg"
+   },
+   {
+    "planName": "Type C | D, White Suites",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1094,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/white-tower-type-c-new.jpg"
+   },
+   {
+    "planName": "Type A | B, Emerald Suites",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1036,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-a-new.jpg"
+   },
+   {
+    "planName": "Type C | D | G | H, Emerald Suites",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 975,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-c-new.jpg"
+   },
+   {
+    "planName": "Type E | F, Emerald Suites",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1021,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-e-new.jpg"
+   },
+   {
+    "planName": "Type G | J, White Presidential Suites",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 2119,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/white-tower-type-g-new.jpg"
+   },
+   {
+    "planName": "Type H, White Presidential Suite",
+    "bedrooms": 3,
+    "bathrooms": 4,
+    "floorAreaSqFt": 2189,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/white-tower-type-h-new.jpg"
+   }
+  ],
+  "addBlockPlans": [
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/typical-floorplan-6th-12th-floor.jpg",
+    "Emerald Tower typical floor plan, 6th to 12th floor"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/typical-floorplan-13th-24th-floor.jpg",
+    "Emerald Tower typical floor plan, 13th to 24th floor"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/typical-floorplan-white-presidential-suite.jpg",
+    "White Presidential Suite floor plan"
+   ]
+  ],
+  "planDrawingsWithoutDetails": [
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/emarald-tower-type-j-new.jpg",
+    "Type J | K, Emerald Suites, 702 sq ft (page says 2 bedrooms, drawing legend says 1 bedroom and 1 bathroom: conflict, ask developer)"
+   ]
+  ],
+  "sources": [
+   "https://www.primeresidencies.lk/residencies/jadore/"
+  ]
+ },
+ "the-colombo-border-peliyagoda": {
+  "addFloorPlans": [
+   {
+    "planName": "Type B (1-4), Tower Brielle",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 961,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/cl-border-type-b-brielle.jpg"
+   },
+   {
+    "planName": "Type A/B/G/H, Tower Cosmos/Amaā",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 789,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/cl-border-type-a-tower-cosmos.jpg"
+   },
+   {
+    "planName": "Type C/D/E/F, Tower Cosmos/Amaā",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 974,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/cl-border-type-b-tower-cosmos.jpg"
+   },
+   {
+    "planName": "Type A (1-4), Tower Brielle",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "floorAreaSqFt": 1478,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/cl-border-type-a-brielle.jpg"
+   },
+   {
+    "planName": "Penthouse Type B, Tower Brielle",
+    "bedrooms": 3,
+    "bathrooms": 4,
+    "floorAreaSqFt": 2146,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": "Penthouse (upper and lower floors)",
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/cl-border-penthouse-type-b-lower-floor.jpg"
+   },
+   {
+    "planName": "Penthouse Type A, Tower Brielle",
+    "bedrooms": 4,
+    "bathrooms": 5,
+    "floorAreaSqFt": 2988,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": "Penthouse (upper and lower floors)",
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://primeresidencies.eme-devops.com/2025/06/cl-border-penthouse-type-a-upper-floor.jpg"
+   }
+  ],
+  "addBlockPlans": [
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/the-colombo-border-tower-brielle.jpg",
+    "Master plan, Tower Brielle"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/penthouse-lower-upper-floor.jpg",
+    "Penthouse floors (upper and lower)"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/typical-floor-plan-colombo-border.jpg",
+    "Master plan, Towers Amaā and Cosmos"
+   ]
+  ],
+  "planDrawingsWithoutDetails": [
+   [
+    "https://primeresidencies.eme-devops.com/2025/06/cl-border-penthouse-type-b-upper-floor.jpg",
+    "Penthouse Type B, upper floor (second drawing of the same 2,146 sq ft unit)"
+   ]
+  ],
+  "sources": [
+   "https://www.primeresidencies.lk/residencies/the-colombo-border/"
+  ]
+ },
+ "beachfront-phase-ii-uswetakeiyawa": {
+  "addFloorPlans": [],
+  "addBlockPlans": [
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beach-front-1st-floor-floorplan.jpg",
+    "Floor plan, 1st floor"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beach-front-2nd-14th-floor-floorplan.jpg",
+    "Typical floor plan, 2nd to 14th floor"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beach-front-15th-floor-floorplan.jpg",
+    "Floor plan, 15th floor"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beach-front-rooftop-floorplan.jpg",
+    "Floor plan, rooftop terrace"
+   ]
+  ],
+  "planDrawingsWithoutDetails": [
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-2.jpg",
+    "Type A, 1 bedroom, 850 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-1.jpg",
+    "Type B, 1 bedroom, 846 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-4.jpg",
+    "Type C, 1 bedroom, 741 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-3.jpg",
+    "Type D, 1 bedroom, 741 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-5.jpg",
+    "Type E (Ocean Suite), 2 bedrooms, 1,118 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-6.jpg",
+    "Type G (Ocean Suite), 2 bedrooms, 1,118 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-7.jpg",
+    "Type H (Ocean Suite), 2 bedrooms, 1,125 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-8.jpg",
+    "Type J (Ocean Penthouse), 3 bedrooms, 1,726 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-9.jpg",
+    "Type K (Ocean Penthouse), 3 bedrooms, 1,512 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-10.jpg",
+    "Type L (Ocean Penthouse), 3 bedrooms, 2,274 sq ft with balconies"
+   ],
+   [
+    "https://primeresidencies.eme-devops.com/2025/07/beachfront-phase-2-floor-plan-new-11.jpg",
+    "Type M (Ocean Penthouse), 3 bedrooms, 2,273 sq ft with balconies"
+   ]
+  ],
+  "sources": [
+   "https://www.primeresidencies.lk/residencies/beachfront-phase-ii/"
+  ]
+ }
+}

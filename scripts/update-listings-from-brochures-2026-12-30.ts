@@ -11,7 +11,9 @@ import fs from 'node:fs'
 import { config as loadEnv } from 'dotenv'
 loadEnv({ path: path.join(process.cwd(), '.env.local') })
 const apply = process.argv.includes('--apply')
-const data = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts/data/listing-updates-2026-12-30.json'), 'utf8'))
+// --data <file> picks another update file (default: the UDA + Ru Residencies one).
+const dataArg = process.argv.indexOf('--data')
+const data = JSON.parse(fs.readFileSync(path.join(process.cwd(), dataArg > 0 ? process.argv[dataArg + 1] : 'scripts/data/listing-updates-2026-12-30.json'), 'utf8'))
 const cfg = ((await import('../payload.config')) as any).default
 const { getPayload } = await import('payload')
 const sharp = (await import('sharp')).default
@@ -57,6 +59,21 @@ for (const [slug, u] of Object.entries<any>(data)) {
     log.push(`plan + ${f.planName}${image ? ' (with drawing)' : ''}`)
   }
   if (plansChanged) set.floorPlans = plans
+  // whole-floor / master plans (appended when that label is not there yet)
+  const blocks = [...(p.blockPlanImages ?? [])]
+  let blocksChanged = false
+  for (const [url, label] of u.addBlockPlans ?? []) {
+    if (blocks.some((b: any) => b.label === label)) { log.push(`block plan exists ${label}`); continue }
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const buf = await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 2400, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
+      blocks.push({ label, image: apply ? await mirrorToR2(`projects/${slug}/block-plans/${slug}_${kebab(label)}.jpg`, buf, 'image/jpeg') : url })
+      blocksChanged = true
+      log.push(`block plan + ${label}`)
+    } catch (e: any) { log.push(`block plan failed ${label}: ${e.message}`) }
+  }
+  if (blocksChanged) set.blockPlanImages = blocks
   // key features
   const groups = (p.unitFeatures ?? []).map((g: any) => ({ ...g, items: [...(g.items ?? [])] }))
   let kfChanged = false
