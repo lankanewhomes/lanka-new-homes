@@ -20228,6 +20228,17 @@ body:has(.compare-bar) {
     repeating-linear-gradient(90deg, transparent 0 31px, rgba(86, 122, 80, 0.18) 31px 32px);
 }
 
+/* Shown when the developer has published no ownership details (owner 2026-12-30). */
+.ownership-services-empty {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #1c1c20;
+}
+
 .ownership-services-shell h2 {
   position: relative;
   z-index: 1;

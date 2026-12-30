@@ -246,7 +246,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </section>
 
         <KeyFeaturesSection unitFeatures={scopedValuesToYes(project.unitFeatures)} />
-        <OwnershipServicesSection ownershipServices={project.ownershipServices} />
+        <OwnershipServicesSection ownershipServices={project.ownershipServices} showWhenEmpty />
 
         <AmenitiesShowcaseSection amenities={project.amenities} gallery={project.gallery} heroImage={project.heroImage} />
 

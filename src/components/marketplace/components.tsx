@@ -732,7 +732,8 @@ export function ProjectHero({
   // own profile page "Follow" button uses (use-saved-profile.ts).
   const { saved: followingDeveloper, toggle: toggleFollowDeveloper } = useSavedDeveloper(project.developerSlug);
   const hasKeyFeatures = normalizeUnitFeaturesForDisplay(project.unitFeatures).some((group) => group.items.length > 0);
-  const hasOwnershipServices = normalizeUnitFeaturesForDisplay(project.ownershipServices).some((group) => group.items.length > 0);
+  // Projects always show the Ownership & Services box (owner 2026-12-30); land only when it has data.
+  const hasOwnershipServices = !project.isLand || normalizeUnitFeaturesForDisplay(project.ownershipServices).some((group) => group.items.length > 0);
   const hasCommercialAreas = (project.commercialAreas?.length ?? 0) > 0;
   const fallbackPhotoLabels = [
     "Exterior",
@@ -3457,14 +3458,25 @@ export function KeyFeaturesSection({ unitFeatures, floorPlan, floorPlanLabel = "
   );
 }
 
-export function OwnershipServicesSection({ ownershipServices, title = "Ownership & Services" }: { ownershipServices: unknown; title?: string }) {
+export function OwnershipServicesSection({ ownershipServices, title = "Ownership & Services", showWhenEmpty = false }: { ownershipServices: unknown; title?: string; showWhenEmpty?: boolean }) {
   const { t } = useListingT();
   const groups = normalizeUnitFeaturesForDisplay(ownershipServices)
     .map((group) => ({ ...group, items: group.items.filter((item) => hasDisplayValue(item.value)) }))
     .filter((group) => group.items.length > 0);
   // Both groups start collapsed, like Key Features.
   const [openKey, setOpenKey] = useState<string | null>(null);
-  if (!groups.length) return null;
+  if (!groups.length && !showWhenEmpty) return null;
+  // Owner 2026-12-30: "we need to have this section on all listings". When the developer publishes
+  // nothing on ownership, the box still shows and points buyers to the developer (no made-up facts).
+  if (!groups.length) {
+    return (
+      <section id="ownership-services" className="ownership-services-shell" aria-label="Ownership and services">
+        <div className="ownership-services-pattern" aria-hidden="true" />
+        <h2>{t(title)}</h2>
+        <p className="ownership-services-empty">{t("The developer has not published ownership details for this project yet. Ask them about freehold or leasehold, title deeds, foreign buyers and after-sales service.")}</p>
+      </section>
+    );
+  }
 
   return (
     <section id="ownership-services" className="ownership-services-shell" aria-label="Ownership and services">
