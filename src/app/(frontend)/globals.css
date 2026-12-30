@@ -21776,10 +21776,12 @@ body:has(.request-info-overlay) .listing-hero-quickjump-bar { display: none; }
 /* Now selling: green #2E7D4F, white text (brand sheet, 2026-12-08). */
 :root .badge-st-selling { background: #2e7d4f !important; color: #fff !important; }
 :root .badge-st-available { background: #0f766e !important; color: #fff !important; }
-:root .badge-st-nearly { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #1c1c20 !important; }
+/* The outlined badges repeat their class on the element (span.x) so the border beats the
+   ":root .listing-hero-tags span { border: 0 !important }" reset above (owner 2026-12-30: Completed badge had no border). */
+:root .badge-st-nearly, :root span.badge-st-nearly.badge-st-nearly { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #1c1c20 !important; }
 :root .badge-st-pre { background: #f1ecf3 !important; color: #1c1c20 !important; }
 :root .badge-st-building { background: #f4efcf !important; color: #1c1c20 !important; }
-:root .badge-st-done { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #b9b6ae !important; }
+:root .badge-st-done, :root span.badge-st-done.badge-st-done { background: #fff !important; color: #1c1c20 !important; border: 1.5px solid #b9b6ae !important; }
 :root .badge-st-sold,
 :root .listing-hero-tag-sold-out,
 :root .listing-grid-card-status-sold-out,
