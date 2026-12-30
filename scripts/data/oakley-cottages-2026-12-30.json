@@ -1,0 +1,147 @@
+{
+  "newDevelopers": [],
+  "listings": [
+    {
+      "slug": "oakley-cottages-nuwara-eliya",
+      "name": "Oakley Cottages",
+      "developerSlug": "prime-lands",
+      "type": "Apartments",
+      "status": "Now Selling",
+      "statusNote": null,
+      "constructionStatus": null,
+      "constructionStageNote": "The developer lists the project as ongoing; no construction stage or completion date is published.",
+      "isMoveInNow": false,
+      "completionYear": null,
+      "availabilityBadge": null,
+      "locationBadges": [],
+      "marketingBadges": [],
+      "location": "Overlooking Gregory Lake, Nuwara Eliya",
+      "road": null,
+      "city": "Nuwara Eliya",
+      "district": "Nuwara Eliya",
+      "province": "Central",
+      "neighborhoodSlug": "nuwara-eliya",
+      "coordinates": { "lat": 6.9643196, "lng": 80.7744891 },
+      "floors": null,
+      "units": 370,
+      "availableUnits": null,
+      "carparkLevels": null,
+      "bedrooms": "2, 3",
+      "bathrooms": null,
+      "floorAreaRange": null,
+      "parking": null,
+      "ownership": null,
+      "startingPriceLkr": 71000000,
+      "priceRange": "LKR 71,000,000 upwards",
+      "paymentPlan": "1% monthly instalments.",
+      "summary": "370 two- and three-bedroom boutique apartments on 14 acres overlooking Gregory Lake in Nuwara Eliya, a Prime Group project from LKR 71 million.",
+      "description": "Oakley Cottages is a Prime Group project in Nuwara Eliya, overlooking Gregory Lake. The developer describes 370 boutique apartments on a 14-acre site, in two precincts: the Gregory Lake Wing and the Forest Wing. The architecture draws on Georgian and Edwardian styles and British colonial heritage, and the project is built around an equestrian lifestyle theme.\n\nHomes are two- and three-bedroom apartments. The developer's master plan also shows the Oakley Clubhouse, Oakley Cottage, the Oakley Grand Garden and the Oakley Stable. The developer notes the site is close to the Nuwara Eliya Golf Club, with schools, banks, restaurants, hospitals and shopping nearby. Prices start from LKR 71 million, with 1% monthly instalments.",
+      "highlights": [
+        "370 boutique apartments on 14 acres",
+        "2 and 3 bedroom apartments",
+        "Overlooking Gregory Lake, close to Nuwara Eliya Golf Club",
+        "From LKR 71,000,000, 1% monthly instalments"
+      ],
+      "amenities": [
+        ["Clubhouse", "Oakley Clubhouse"],
+        ["Garden", "Oakley Grand Garden"],
+        ["Lake View", "Overlooking Gregory Lake, with misty mountain views"]
+      ],
+      "keyFeatures": [
+        {
+          "key": "general-features",
+          "label": null,
+          "items": [
+            ["Site", "14 acres"],
+            ["Apartments", "370 boutique apartments"],
+            ["Lifestyle", "Equestrian lifestyle theme"]
+          ]
+        },
+        {
+          "key": "building-structure",
+          "label": null,
+          "items": [
+            ["Wings", "Gregory Lake Wing and Forest Wing"],
+            ["Architecture", "Georgian and Edwardian-inspired, British colonial heritage"]
+          ]
+        },
+        {
+          "key": "outdoor",
+          "label": null,
+          "items": [
+            ["Stable", "Oakley Stable, on the developer's master plan"]
+          ]
+        }
+      ],
+      "floorPlans": [],
+      "images": [
+        ["https://plcms.primelands.lk/images/261218171255Oakley_Cottage_1200x540_7.webp", "Aerial view above Gregory Lake"],
+        ["https://plcms.primelands.lk/images/261218171253Oakley_Cottage_1200x540_12.webp", "Aerial view of the apartment wings"],
+        ["https://plcms.primelands.lk/images/261218171230Oakley_Cottage_1200x540_92.webp", "Apartment wing facade"],
+        ["https://plcms.primelands.lk/images/261218171236Oakley_Cottage_1200x540_87.webp", "Entrance drive and porte-cochère"],
+        ["https://plcms.primelands.lk/images/261218171242Oakley_Cottage_1200x540_15.webp", "Canal walkway and bridge"],
+        ["https://plcms.primelands.lk/images/261218171245Oakley_Cottage_1200x540_21.webp", "Apartment wing from the garden"],
+        ["https://plcms.primelands.lk/images/261218171247Oakley_Cottage_1200x540_3.webp", "Clubhouse and garden terrace"],
+        ["https://plcms.primelands.lk/images/261218171250Oakley_Cottage_1200x540_86.webp", "Outdoor dining on the lawn"],
+        ["https://plcms.primelands.lk/images/261218171259Oakley_Cottage_1200x540_35.webp", "Gardens with gazebos, aerial view"],
+        ["https://plcms.primelands.lk/images/261218171201Oakley_Cottage_1200x540_40.webp", "Horse paddock"],
+        ["https://plcms.primelands.lk/images/261218171203Oakley_Cottage_1200x540_24.webp", "Garden gazebos"],
+        ["https://plcms.primelands.lk/images/261218171209Oakley_Cottage_1200x540_27.webp", "Children's play area"],
+        ["https://plcms.primelands.lk/images/261218171211Oakley_Cottage_1200x540_20.webp", "Landscaped parking court"],
+        ["https://plcms.primelands.lk/images/261218171214Oakley_Cottage_1200x540_36.webp", "Dining deck beside the paddock"],
+        ["https://plcms.primelands.lk/images/261218171216Oakley_Cottage_1200x540_73.webp", "Living room and kitchen"],
+        ["https://plcms.primelands.lk/images/261218171218Oakley_Cottage_1200x540_76.webp", "Dining area"],
+        ["https://plcms.primelands.lk/images/261218171220Oakley_Cottage_1200x540_82.webp", "Kitchen"],
+        ["https://plcms.primelands.lk/images/261218171222Oakley_Cottage_1200x540_68.webp", "Living room"],
+        ["https://plcms.primelands.lk/images/261218171237Oakley_Cottage_1200x540_80.webp", "Dining room"],
+        ["https://plcms.primelands.lk/images/261218171224Oakley_Cottage_1200x540_75.webp", "Bedroom"]
+      ],
+      "brochureUrl": null,
+      "videos": [],
+      "nearby": [
+        ["Landmark", "Gregory Lake", null],
+        ["Landmark", "Nuwara Eliya Golf Club", null],
+        ["Landmark", "Victoria Park", null],
+        ["Landmark", "Gregory Park", null],
+        ["Landmark", "Race Course Ground", null],
+        ["Transport", "Nuwara Eliya bus stand", null],
+        ["Shopping", "Keells Super", null]
+      ],
+      "contact": {
+        "name": "Prime Lands",
+        "email": "info@primelands.lk",
+        "phone": "+94 112 699 822",
+        "address": "No.75, D.S. Senanayake Mawatha, Borella, Colombo 08",
+        "hours": "Everyday 8:30 AM - 8:00 PM"
+      },
+      "whatsapp": "+94 112 699 822",
+      "sourceUrl": "https://www.primelands.lk/apartment/OAKLEY-COTTAGES-NUWARA-ELIYA/en",
+      "referenceLinks": [
+        ["Developer project page", "https://www.primelands.lk/apartment/OAKLEY-COTTAGES-NUWARA-ELIYA/en", "Read 2026-12-30."],
+        ["Developer Instagram", "https://www.instagram.com/primelands/", "2BR and 3BR, from 71M, hotline 1322."]
+      ],
+      "pgUrl": null,
+      "ownershipServices": [],
+      "pricingDetails": {
+        "paymentPlanItems": [
+          "1% monthly instalments"
+        ],
+        "downPayment": null,
+        "installmentSchedule": "1% monthly",
+        "reservationDeposit": null,
+        "bankingPartners": null,
+        "financingOptions": null,
+        "incentives": []
+      },
+      "blockPlanImages": [
+        ["https://plcms.primelands.lk/images/261218171258Oakley_Cottage__BOD_PL_1200x540.webp", "Master plan"]
+      ],
+      "roadMapImages": [
+        ["https://plcms.primelands.lk/images/261218171258Oakley_Cottage_Road_Map_PL_1200x540.webp", "Location map"]
+      ],
+      "constructionUpdates": [],
+      "planDrawingsWithoutDetails": [],
+      "todo": "No unit floor plans, sizes, bathroom counts, floor counts, parking, completion date or ownership are published on the developer page, so those are left empty. Security/CCTV are not mentioned by the developer, so no safety key features. Page status is 'ONGOING'; set to Now Selling with no construction status. Pin is from the developer's embedded Google Map ('Oakley Cottage'). Page hotline is 1322 (in the project's Inquire box); contact phone uses the Prime Lands general number +94 112 699 822, which is also the project's WhatsApp button. Nearby places are labels on the developer's location map. Several renders (paddock, play area, parking court) show things the page text does not list, so they are not added as amenities. Images are 1200 x 540 webp; plcms.primelands.lk returned HTTP 406 to some fast repeated downloads."
+    }
+  ]
+}
