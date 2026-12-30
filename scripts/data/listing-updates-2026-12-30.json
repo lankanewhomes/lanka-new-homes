@@ -1,0 +1,521 @@
+{
+ "green-arcade-residencies-kottawa": {
+  "add": {
+   "bedrooms": "2-3",
+   "bathrooms": "2",
+   "floorAreaRange": "750 - 1,050 sq ft",
+   "floors": 10,
+   "road": "Kottawa - Malabe Road",
+   "brochureUrl": "https://www.uda.gov.lk/upload/attach/housing/green_arcade_brochure.pdf",
+   "reservationDeposit": "Rs 1 million reservation fee, paid as part of the down payment at the time of reservation",
+   "downPayment": "25% of the down payment within 2 months (the Rs 1 million reservation fee counts towards it)",
+   "installmentSchedule": "Balance paid in instalments through a mortgage arrangement",
+   "pricingNotes": [
+    "The UDA says the price changes with the actual floor area and floor level (reservation form)."
+   ],
+   "videos": [
+    {
+     "label": "Green Arcade Residencies video (UDA)",
+     "embedUrl": "https://www.youtube.com/watch?v=_Tgqs11uB9s",
+     "thumbnail": null
+    }
+   ]
+  },
+  "addFloorPlans": [
+   {
+    "planName": "Type B - 3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 22500000,
+    "availability": "Available",
+    "imageUrl": null
+   },
+   {
+    "planName": "Type C - 3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1050,
+    "startingPriceLkr": null,
+    "availability": "Available",
+    "imageUrl": null
+   }
+  ],
+  "fillFloorPlans": [
+   {
+    "match": "2 Bedroom Apartment (2 bed, 2 bath, 750 sq ft)",
+    "set": {
+     "startingPriceLkr": 17770000
+    },
+    "why": "Brochure Type A is the only 2-bedroom type; housing.uda.lk publishes 2-bedroom 750 sq ft from Rs 17.77 million. Optional rename to 'Type A - 2 Bedroom'."
+   }
+  ],
+  "addKeyFeatures": [
+   [
+    "Safety & Security",
+    "CCTV",
+    "CCTV coverage"
+   ],
+   [
+    "Finishes",
+    "Tiled Flooring",
+    "Tiled flooring with modern designs and textures"
+   ],
+   [
+    "Bathrooms",
+    "Bathroom Fittings",
+    "High quality standard bathroom fittings"
+   ],
+   [
+    "Bathrooms",
+    "Hot Water Provision",
+    "Provision for hot water facilities for bathrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "A/C Provision",
+    "Provision for air conditioning and similar facilities"
+   ]
+  ],
+  "addAmenities": [],
+  "conflicts": [
+   "Type C: the brochure headline says '3 Bedrooms + 2 Bath - 1050 Sq. ft', but its room list names 2 bedrooms with attached bathrooms plus a common bathroom (3). Patch uses the headline figure 2; owner may want to ask the UDA.",
+   "Type C price: housing.uda.lk gives one price for all 3-bedroom units (950-1,050 sq ft from Rs 22.5 million); Type B (950, the smallest) gets Rs 22.5 million, Type C left without a price."
+  ],
+  "sources": [
+   "https://www.uda.gov.lk/upload/attach/housing/green_arcade_brochure.pdf",
+   "https://www.uda.gov.lk/upload/attach/housing/green_arcade_application.pdf",
+   "https://www.uda.gov.lk/housing-projects.html",
+   "https://housing.uda.lk/Clients/greenArcade.aspx",
+   "https://housing.uda.lk/assets1/img/green%20arcade/GA%20price1.png",
+   "https://housing.uda.lk/assets1/img/green%20arcade/GA%20price2.png"
+  ]
+ },
+ "viyathpura-pannipitiya": {
+  "add": {
+   "bedrooms": "2-3",
+   "bathrooms": "2",
+   "floorAreaRange": "750 - 1,270 sq ft",
+   "floors": 10,
+   "brochureUrl": "https://www.uda.gov.lk/upload/attach/housing/viyathpura_brochure.pdf",
+   "downPayment": "25% of the down payment paid with the application",
+   "installmentSchedule": "Balance paid in four instalments",
+   "bankingPartners": "Bank of Ceylon, National Savings Bank, People's Bank",
+   "incentives": [
+    "Sri Lankans living abroad and foreign nationals get up to 10% discount for upfront payment in US dollars (terms and conditions apply)"
+   ],
+   "pricingNotes": [
+    "The UDA says the price changes with the actual floor area and floor level (reservation form)."
+   ],
+   "videos": [
+    {
+     "label": "Viyathpura video (UDA)",
+     "embedUrl": "https://www.youtube.com/watch?v=jz9QjYmJ3Gk",
+     "thumbnail": null
+    }
+   ]
+  },
+  "addFloorPlans": [
+   {
+    "planName": "Type B - 3 Bedroom",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 950,
+    "startingPriceLkr": 20000000,
+    "availability": "Available",
+    "imageUrl": null
+   }
+  ],
+  "fillFloorPlans": [
+   {
+    "match": "2 Bedroom Apartment (2 bed, 2 bath, 750 sq ft)",
+    "set": {
+     "startingPriceLkr": 15700000
+    },
+    "why": "Brochure Type A is the only 2-bedroom type (750 sq ft, 2 bath); UDA publishes 2-bedroom from Rs 15.7 million. Optional rename to 'Type A - 2 Bedroom'."
+   }
+  ],
+  "addKeyFeatures": [
+   [
+    "Finishes",
+    "Tiled Flooring",
+    "Tiled flooring with modern designs and textures"
+   ],
+   [
+    "Bathrooms",
+    "Bathroom Fittings",
+    "High quality standard bathroom fittings"
+   ],
+   [
+    "Bathrooms",
+    "Hot Water Provision",
+    "Provision for hot water facilities for bathrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "A/C Provision",
+    "Provision for air conditioning and similar facilities"
+   ]
+  ],
+  "addAmenities": [],
+  "conflicts": [
+   "Type names: the listing description says Types A and B are three-bedroom and Type C two-bedroom, and that bathroom counts were read off the plan drawings. The brochure names Type A = 2 bedrooms + 2 bath, 750 sq ft and Type B = 3 bedrooms + 2 bath, 950 sq ft. Description text should be corrected by the owner (not changed by this patch).",
+   "The 3-bedroom range on the UDA leaflet goes up to 1,270 sq ft, but the brochure shows no type larger than 950 sq ft; no plan added for the larger size. The reservation form lists a 1,050 sq ft 3-bedroom option (no plan, no bathroom count published for it).",
+   "The brochure says 'less than 1.5 km from Kalalgoda junction'; the listing uses the leaflet's 'less than 2.8 km from Thalawathugoda junction'. Both are UDA figures, not a contradiction.",
+   "Type B price: UDA publishes 3-bedroom 'from Rs 20 million'; given to Type B because it is the smallest 3-bedroom type."
+  ],
+  "sources": [
+   "https://www.uda.gov.lk/upload/attach/housing/viyathpura_brochure.pdf",
+   "https://www.uda.gov.lk/upload/attach/housing/viyathpura_application.pdf",
+   "https://www.uda.gov.lk/upload/attach/housing-project-ad/Viyathpura%20.jpg",
+   "https://www.uda.gov.lk/housing-projects.html",
+   "https://housing.uda.lk/Clients/viyathpura.aspx"
+  ]
+ },
+ "crescendo-apartments-malabe": {
+  "add": {
+   "bedrooms": "2-3",
+   "bathrooms": "2-3",
+   "floorAreaRange": "700 - 900 sq ft (condominium area)",
+   "road": "3rd Lane, off Chandrika Kumarathunga Mawatha",
+   "brochureUrl": "https://www.uda.gov.lk/upload/attach/housing-project-ad/03_UDA-Malabe-Broch-dm-1.jpg",
+   "bankingPartners": "Bank of Ceylon, National Savings Bank, People's Bank",
+   "financingOptions": "25-year payment plan with a 6.25% interest rate; bank loans with repayment of up to 25 years",
+   "videos": [
+    {
+     "label": "Crescendo Apartments video (UDA)",
+     "embedUrl": "https://www.youtube.com/watch?v=wH9nso5zZsw",
+     "thumbnail": null
+    }
+   ]
+  },
+  "addFloorPlans": [],
+  "fillFloorPlans": [],
+  "addKeyFeatures": [
+   [
+    "Finishes",
+    "Tiled Flooring",
+    "Tiled flooring with modern designs and textures"
+   ],
+   [
+    "Bathrooms",
+    "Bathroom Fittings",
+    "High quality standard bathroom fittings"
+   ],
+   [
+    "Bathrooms",
+    "Hot Water Provision",
+    "Provision for hot water facilities for bathrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "A/C Provision",
+    "Provision for air conditioning and similar facilities"
+   ]
+  ],
+  "addAmenities": [],
+  "conflicts": [
+   "Floor plan sizes: the brochure gives Type A 2 bedrooms 700 sq ft and Type B 3 bedrooms 900 sq ft (condominium area), but the listing's plans are A1, A2 and B1-B4 (from housing.uda.lk, which shows A1, A2, B1, B2, C1, C2), all at 0 sq ft. The brochure drawings are the same drawings as the Transhub brochure and do not match the housing.uda.lk A1 drawing, so sizes were NOT copied onto A1-B4. Owner/UDA to confirm which plans 700 and 900 belong to.",
+   "Bathrooms: brochure Type A lists a common bathroom and a servants' bathroom (2); Type B lists an attached, a common and a servants' bathroom (3). Matches the listing (2 and 3).",
+   "road comes from the brochure's location map labels (3rd Lane, Chandrika Kumarathunga Mw); drop it if map labels are not enough."
+  ],
+  "sources": [
+   "https://www.uda.gov.lk/upload/attach/housing-project-ad/03_UDA-Malabe-Broch-dm-1.jpg",
+   "https://www.uda.gov.lk/upload/attach/housing-project-ad/03_UDA-Malabe-Broch-dm-2.jpg",
+   "https://www.uda.gov.lk/housing-projects.html",
+   "https://housing.uda.lk/Clients/crescendo.aspx"
+  ]
+ },
+ "transhub-residencies-makumbura": {
+  "add": {
+   "bedrooms": "2-3",
+   "bathrooms": "2-3",
+   "floorAreaRange": "700 - 900 sq ft (condominium area)",
+   "road": "High Level Road",
+   "brochureUrl": "https://www.uda.gov.lk/upload/attach/housing-project-ad/02_UDA-Makumbura-Broch-dm-1.jpg",
+   "bankingPartners": "Bank of Ceylon, National Savings Bank, People's Bank",
+   "financingOptions": "25-year payment plan with a 6.25% interest rate; bank loans with repayment of up to 25 years"
+  },
+  "addFloorPlans": [],
+  "fillFloorPlans": [
+   {
+    "match": "Type 1A - 3 Bedroom",
+    "set": {
+     "floorAreaSqFt": 900
+    },
+    "why": "Brochure Type B (3 bedrooms, 900 sq ft condominium area) uses the same drawing as housing.uda.lk TYPE-1A (identical room numbering 1-13)."
+   }
+  ],
+  "addKeyFeatures": [
+   [
+    "Finishes",
+    "Tiled Flooring",
+    "Tiled flooring with modern designs and textures"
+   ],
+   [
+    "Bathrooms",
+    "Bathroom Fittings",
+    "High quality standard bathroom fittings"
+   ],
+   [
+    "Bathrooms",
+    "Hot Water Provision",
+    "Provision for hot water facilities for bathrooms"
+   ],
+   [
+    "Comfort & Tech",
+    "A/C Provision",
+    "Provision for air conditioning and similar facilities"
+   ]
+  ],
+  "addAmenities": [],
+  "conflicts": [
+   "Bathrooms on 3-bedroom plans: listing Types 1A and 1B say 2 bathrooms; the brochure's 3-bedroom type lists an attached bathroom, a common bathroom and a servants' bathroom (3), and the UDA TYPE-1A drawing labels a master toilet, common toilet and maid toilet. The listing's own description also names three toilets. Suggest 3; not changed.",
+   "Types 1B, 2A, 2B: brochure gives 2-bedroom 700 sq ft and 3-bedroom 900 sq ft but only one drawing each, so sizes were not put on 1B/2A/2B; owner/UDA to confirm.",
+   "The render caption in the brochure reads 'Makumbura | Tudawe Brothers (Pvt) Ltd'; its role (contractor?) is not stated, so not added to contractor.",
+   "The 25-year 6.25% payment plan and bank partner list are the same in the Crescendo and Transhub brochures."
+  ],
+  "sources": [
+   "https://www.uda.gov.lk/upload/attach/housing-project-ad/02_UDA-Makumbura-Broch-dm-1.jpg",
+   "https://www.uda.gov.lk/upload/attach/housing-project-ad/02_UDA-Makumbura-Broch-dm-2.jpg",
+   "https://www.uda.gov.lk/housing-projects.html",
+   "https://housing.uda.lk/Clients/transhub.aspx",
+   "https://housing.uda.lk/assets1/img/transhub/TYPE-1A.jpg"
+  ]
+ },
+ "harbour-view-residencies-colombo-13": {
+  "add": {
+   "bedrooms": "2",
+   "bathrooms": "1",
+   "floorAreaRange": "550 sq ft",
+   "floors": 15,
+   "brochureUrl": "https://www.uda.gov.lk/upload/attach/housing-project-ad/Harbourview-English.jpg",
+   "downPayment": "Rs 1,000,000 of the down payment plus taxes, paid with the application",
+   "installmentSchedule": "Balance paid in four instalments",
+   "paymentPlanItems": [
+    "Special 5-year payment plans for Sri Lankans working abroad"
+   ],
+   "incentives": [
+    "Sri Lankans living abroad and foreign nationals: 10% discount for upfront payment in US dollars",
+    "Sri Lankans living abroad and foreign nationals: 5% discount for payment in 2 instalments in US dollars"
+   ],
+   "pricingNotes": [
+    "The UDA says the price changes with the actual floor area and floor level (reservation form). From Rs 11 million plus taxes, US$ 32,500 upwards."
+   ]
+  },
+  "addFloorPlans": [],
+  "fillFloorPlans": [],
+  "addKeyFeatures": [],
+  "addAmenities": [],
+  "conflicts": [
+   "Not a brochure contradiction, but the listing description says the unit drawing marks each layout at 500 sq ft, while the UDA leaflet and reservation form both say 550 sq ft. Owner may want to drop that sentence.",
+   "No brochure PDF exists for Harbour View: the UDA page (housing-projects.html#Section10) only has the reservation application and three leaflet images (Sinhala, Tamil, English). brochureUrl points at the English leaflet image."
+  ],
+  "sources": [
+   "https://www.uda.gov.lk/housing-projects.html#Section10",
+   "https://www.uda.gov.lk/upload/attach/housing/Harbourview-Application.pdf",
+   "https://www.uda.gov.lk/upload/attach/housing-project-ad/Harbourview-English.jpg",
+   "https://housing.uda.lk/Clients/harbourView.aspx"
+  ]
+ },
+ "ru-residencies-nugegoda": {
+  "add": {
+   "availableUnits": 12,
+   "startingPriceLkr": 45000000,
+   "priceRange": "From Rs 45M",
+   "parking": "Reserved and visitor parking"
+  },
+  "addFloorPlans": [
+   {
+    "planName": "Type B",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1460,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://www.ruresidencies.com/images/UNIT%20B-R1_page-0001.jpg",
+    "note": "3 Bedroom + 2 Bathroom + Maid's Room & Toilet (page); drawing also 1460 SqFt"
+   },
+   {
+    "planName": "Type C",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1406,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://www.ruresidencies.com/images/UNIT%20C-R1_page-0001.jpg",
+    "note": "3 Bedroom + 2 Bathroom + Maid's Toilet; drawing 1406 SqFt"
+   },
+   {
+    "planName": "Type D",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1377,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://www.ruresidencies.com/images/UNIT%20D-R1_page-0001.jpg",
+    "note": "3 Bedroom + 2 Bathroom + Maid's Toilet; drawing 1377 SqFt"
+   },
+   {
+    "planName": "Type E",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1439,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://www.ruresidencies.com/images/UNIT%20E-R1_page-0001.jpg",
+    "note": "3 Bedroom + 2 Bathroom + Maid's Toilet; drawing 1439 SqFt"
+   },
+   {
+    "planName": "Type H",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1252,
+    "interiorSizeSqFt": null,
+    "balconySizeSqFt": null,
+    "floorRange": null,
+    "startingPriceLkr": 0,
+    "availability": "Available",
+    "imageUrl": "https://www.ruresidencies.com/images/UNIT%20H-R1_page-0001.jpg",
+    "note": "3 Bedroom + 2 Bathroom + Maid's Room & Toilet; drawing 1252 SqFt"
+   }
+  ],
+  "addAmenities": [
+   [
+    "Gym",
+    "Fully-equipped gymnasium"
+   ],
+   [
+    "Pool",
+    "Rooftop swimming pool"
+   ],
+   [
+    "Function Room",
+    "Rooftop function area"
+   ],
+   [
+    "Meeting Room",
+    "Common conference hall"
+   ]
+  ],
+  "addKeyFeatures": [
+   [
+    "Safety & Security",
+    "Security",
+    "24/7 advanced security"
+   ],
+   [
+    "Safety & Security",
+    "CCTV",
+    "CCTV surveillance"
+   ],
+   [
+    "Building Services",
+    "Elevators",
+    "2 premium passenger lifts"
+   ],
+   [
+    "Building Services",
+    "Standby Power",
+    "Generator power backup"
+   ],
+   [
+    "Building Services",
+    "Fire Safety",
+    "Fire safety systems"
+   ],
+   [
+    "Utilities",
+    "Garbage",
+    "Advanced waste management"
+   ],
+   [
+    "Kitchen",
+    "Pantry",
+    "10-foot pantry cupboard with granite top"
+   ],
+   [
+    "Kitchen",
+    "Fittings",
+    "Elcardo aluminium fittings, Macply cabinet doors"
+   ],
+   [
+    "Comfort & Tech",
+    "Air Conditioning",
+    "Pre-installed A/C units in all bedrooms"
+   ],
+   [
+    "Layout & Space",
+    "Wardrobes",
+    "Built-in wardrobes"
+   ],
+   [
+    "Bathrooms",
+    "Hot Water",
+    "Hot water in main bathrooms"
+   ],
+   [
+    "Bathrooms",
+    "Sanitaryware",
+    "Rocell sanitaryware"
+   ],
+   [
+    "Finishes",
+    "Flooring",
+    "Lanka Tile flooring"
+   ],
+   [
+    "Finishes",
+    "Windows",
+    "Aluminium-framed windows"
+   ]
+  ],
+  "conflicts": [
+   "Type A size: residences page 1,460 sq ft vs drawing 1467 SqFt (our floorAreaRange top 1,467 matches drawing)",
+   "Type F: residences page 3 bedroom + 2 bathroom, 1,350 sq ft vs drawing FLOOR AREA 81.140 SqM / 873 SqFt; our description calls 873 sq ft a two-bedroom unit",
+   "Unit types: site shows 7 types (A,B,C,D,E,F,H; no G, UNIT G image 404) vs our description \"eight unit types\" / \"Unit types A to H\"",
+   "Our bedrooms \"2-3\": site page text lists every type as 3 bedroom",
+   "Address: home page \"6C, Pelawatte Road, Nugegoda\" vs drawings \"No. 08, 6C, 6C1/1, Chapel Lane, Nugegoda\" (our listing: Chapel Lane)",
+   "Contact: site hotline 077 211 2117 / info@ruresidencies.com vs our contact +94 773 711 444 / sales@ruresidencieslk.com; ruresidencieslk.com now redirects to /lander (parked domain)",
+   "Status: home page \"Ready for Possession 2026\" vs our status \"Coming Soon\" (completionYear 2026 agrees)",
+   "Developer name on drawings: \"RU ISURU COMPANY (PVT) LTD\" vs our description \"Ru Isuru Homes (Pvt) Ltd\""
+  ],
+  "planDrawingsWithoutDetails": [
+   [
+    "https://www.ruresidencies.com/images/UNIT%20A-R1_page-0001.jpg",
+    "Type A (page: 3 bed + 2 bath + maid room & toilet, 1,460 sq ft; drawing: 1467 SqFt) - held for size conflict"
+   ],
+   [
+    "https://www.ruresidencies.com/images/UNIT%20F-R1_page-0001.jpg",
+    "Type F (page: 3 bed + 2 bath, 1,350 sq ft; drawing: 873 SqFt) - held for size conflict"
+   ]
+  ],
+  "sources": [
+   "https://www.ruresidencies.com/residences",
+   "https://www.ruresidencies.com/",
+   "https://www.ruresidencies.com/amenities",
+   "https://www.ruresidencies.com/location",
+   "https://www.ruresidencies.com/gallery",
+   "https://www.ruresidencies.com/schedule-viewing",
+   "https://www.ruresidencies.com/images/UNIT%20A-R1_page-0001.jpg",
+   "https://www.ruresidencies.com/images/UNIT%20B-R1_page-0001.jpg",
+   "https://www.ruresidencies.com/images/UNIT%20C-R1_page-0001.jpg",
+   "https://www.ruresidencies.com/images/UNIT%20D-R1_page-0001.jpg",
+   "https://www.ruresidencies.com/images/UNIT%20E-R1_page-0001.jpg",
+   "https://www.ruresidencies.com/images/UNIT%20F-R1_page-0001.jpg",
+   "https://www.ruresidencies.com/images/UNIT%20H-R1_page-0001.jpg"
+  ]
+ }
+}
