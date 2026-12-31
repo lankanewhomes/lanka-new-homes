@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import { WILLOW_COURT_THEME } from "@/components/web-design-sample/theme-willow-court";
-import { SampleSite } from "@/components/web-design-sample/sample-site";
+import { SAMPLE_THEMES } from "@/components/web-design-sample/sample-themes";
+import { WillowCourtSite } from "@/components/web-design-sample/sites/willow-court";
 import { withSocial } from "@/lib/seo";
 
-export const metadata: Metadata = withSocial({
-  title: WILLOW_COURT_THEME.metaTitle,
-  description: WILLOW_COURT_THEME.metaDescription,
-}, { path: "/web-design/sample/willow-court" });
+const theme = SAMPLE_THEMES.willowCourt;
 
-// Sixth sample — Willow Court, mid-market family townhouses. The
-// `fontVariables` wrapper shadows the Cormorant/DM Sans variables the parent
-// (sample) layout sets on <html> (Halcyon's own fonts) with Willow Court's
-// own Poppins + Source Sans 3 pair, for everything inside this div — see
-// theme-willow-court.ts and (sample)/layout.tsx's own comment.
-export default function WillowCourtSamplePage() {
-  return (
-    <div className={WILLOW_COURT_THEME.fontVariables}>
-      <SampleSite theme={WILLOW_COURT_THEME} />
-    </div>
-  );
+export const metadata: Metadata = withSocial({ title: theme.metaTitle, description: theme.metaDescription }, { path: "/web-design/sample/willow-court" });
+
+// Willow Court: family townhouses, with a clickable street and a monthly payment planner.
+export default function SamplePage() {
+  return <WillowCourtSite />;
 }

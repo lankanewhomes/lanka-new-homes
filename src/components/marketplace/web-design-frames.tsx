@@ -26,12 +26,12 @@ const AUTO_SCROLL_PX_PER_SECOND = 90;
  * at public/web-design/marquee-<id>.jpg — regenerate if a sample's hero
  * design changes. */
 export const SAMPLE_SITES = [
-  { id: "halcyon", label: "Halcyon Residences", propertyType: "Garden villas", browserUrl: "halcyonresidences.lk", embedSrc: "/web-design/sample/embed", href: "/web-design/sample", heroImage: "/web-design/marquee-halcyon.jpg" },
-  { id: "meridian", label: "Meridian Heights", propertyType: "Apartment tower", browserUrl: "meridianheights.lk", embedSrc: "/web-design/sample/meridian/embed", href: "/web-design/sample/meridian", heroImage: "/web-design/marquee-meridian.jpg" },
-  { id: "azure-cove", label: "Azure Cove", propertyType: "Beachfront villas", browserUrl: "azurecove.lk", embedSrc: "/web-design/sample/azure-cove/embed", href: "/web-design/sample/azure-cove", heroImage: "/web-design/marquee-azure-cove.jpg" },
-  { id: "obsidian", label: "Obsidian Villas", propertyType: "Architectural villas", browserUrl: "obsidianvillas.lk", embedSrc: "/web-design/sample/obsidian/embed", href: "/web-design/sample/obsidian", heroImage: "/web-design/marquee-obsidian.jpg" },
-  { id: "highgrove", label: "Highgrove Estate", propertyType: "Hillside villas", browserUrl: "highgroveestate.lk", embedSrc: "/web-design/sample/highgrove/embed", href: "/web-design/sample/highgrove", heroImage: "/web-design/marquee-highgrove.jpg" },
-  { id: "willow-court", label: "Willow Court", propertyType: "Townhouses", browserUrl: "willowcourt.lk", embedSrc: "/web-design/sample/willow-court/embed", href: "/web-design/sample/willow-court", heroImage: "/web-design/marquee-willow-court.jpg" },
+  { id: "halcyon", label: "Halcyon Residences", propertyType: "Garden villas", feature: "A site plan buyers can click, plot by plot", browserUrl: "halcyonresidences.lk", embedSrc: "/web-design/sample/embed", href: "/web-design/sample", heroImage: "/web-design/marquee-halcyon.jpg" },
+  { id: "meridian", label: "Meridian Heights", propertyType: "Apartment tower", feature: "Pick a floor and see the view from it", browserUrl: "meridianheights.lk", embedSrc: "/web-design/sample/meridian/embed", href: "/web-design/sample/meridian", heroImage: "/web-design/marquee-meridian.jpg" },
+  { id: "azure-cove", label: "Azure Cove", propertyType: "Beachfront villas", feature: "One day at the beach, told as you scroll", browserUrl: "azurecove.lk", embedSrc: "/web-design/sample/azure-cove/embed", href: "/web-design/sample/azure-cove", heroImage: "/web-design/marquee-azure-cove.jpg" },
+  { id: "obsidian", label: "Obsidian Villas", propertyType: "Architectural villas", feature: "A photo that buyers drag from negative to print", browserUrl: "obsidianvillas.lk", embedSrc: "/web-design/sample/obsidian/embed", href: "/web-design/sample/obsidian", heroImage: "/web-design/marquee-obsidian.jpg" },
+  { id: "highgrove", label: "Highgrove Estate", propertyType: "Hillside villas", feature: "Choose a villa by its height on the hill", browserUrl: "highgroveestate.lk", embedSrc: "/web-design/sample/highgrove/embed", href: "/web-design/sample/highgrove", heroImage: "/web-design/marquee-highgrove.jpg" },
+  { id: "willow-court", label: "Willow Court", propertyType: "Townhouses", feature: "A street of houses to tap, and a monthly payment planner", browserUrl: "willowcourt.lk", embedSrc: "/web-design/sample/willow-court/embed", href: "/web-design/sample/willow-court", heroImage: "/web-design/marquee-willow-court.jpg" },
 ] as const;
 
 /** How many sites the hero marquee shows — capped so the hero stays light as

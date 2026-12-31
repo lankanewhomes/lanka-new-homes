@@ -1,0 +1,432 @@
+/* Highgrove Estate: mist grey at the top of the page, deep valley green at the bottom, brewed-tea amber. Newsreader. */
+.smp-root[data-theme="highgrove"] {
+  --c-bg: #dfe4e2;
+  --c-ink: #1f2f2b;
+  --c-line: rgba(31, 47, 43, 0.3);
+  --c-accent: #b4551a;
+  --c-on-accent: #fff;
+  --c-plan-out: #c9d4cd;
+  --valley: #172a24;
+  --tea: #b4551a;
+}
+
+[data-theme="highgrove"] h1,
+[data-theme="highgrove"] h2,
+[data-theme="highgrove"] h3 {
+  letter-spacing: -0.035em;
+}
+
+[data-theme="highgrove"] h2 {
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1;
+}
+
+[data-theme="highgrove"] .smp-header {
+  color: #fff;
+}
+
+[data-theme="highgrove"] .smp-brand {
+  font-family: var(--display);
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+
+[data-theme="highgrove"][data-scrolled="yes"] .smp-header,
+[data-theme="highgrove"] .smp-header.is-open {
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+.hig-altitude {
+  display: none;
+}
+
+/* Hero: mist lifts from the bottom as you scroll */
+.hig-hero {
+  position: relative;
+  min-height: 116svh;
+  padding: calc(var(--bh) + 110px) var(--gutter) 0;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hig-hero img {
+  object-position: 72% center;
+}
+
+.hig-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(23, 42, 46, 0.62), rgba(23, 42, 46, 0.1) 60%);
+}
+
+.hig-mist {
+  position: absolute;
+  inset: auto -10% 0;
+  z-index: 1;
+  height: 62%;
+  background:
+    radial-gradient(60% 46% at 24% 84%, rgba(223, 228, 226, 0.95), transparent),
+    radial-gradient(56% 40% at 78% 78%, rgba(223, 228, 226, 0.85), transparent),
+    linear-gradient(180deg, transparent 40%, #dfe4e2 96%);
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 34%));
+}
+
+.hig-hero h1,
+.hig-hero p {
+  position: relative;
+  z-index: 2;
+}
+
+.hig-hero h1 {
+  max-width: 9ch;
+  font-size: clamp(56px, 9.8vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.hig-hero p {
+  margin-top: 26px;
+  font-size: 21px;
+}
+
+.hig-letter {
+  padding: 50px var(--gutter) 120px;
+}
+
+.hig-letter p {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-family: var(--display);
+  font-size: clamp(27px, 3.4vw, 50px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+/* The hill */
+.hig-hill > h2 {
+  max-width: 12ch;
+  padding: 0 var(--gutter);
+}
+
+.hig-hill-scroll {
+  overflow-x: auto;
+}
+
+.hig-hill svg {
+  display: block;
+}
+
+.hig-hill-scroll svg {
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+.hig-hill-ground { fill: #3f6148; }
+.hig-hill-row { fill: none; stroke: #6d8d65; stroke-width: 9; stroke-dasharray: 15 5; stroke-linecap: round; opacity: 0.6; }
+.hig-hill-level { stroke: var(--tea); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.hig-hill-height { fill: var(--tea); font-size: 21px; font-weight: 500; }
+
+.hig-house {
+  cursor: pointer;
+}
+
+.hig-house path,
+.hig-house rect:not([fill]) {
+  fill: #1f2f2b;
+  transition: fill 0.25s ease;
+}
+
+.hig-house text {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.hig-house:hover path,
+.hig-house:hover rect:not([fill]),
+.hig-house[aria-pressed="true"] path,
+.hig-house[aria-pressed="true"] rect:not([fill]) {
+  fill: var(--tea);
+}
+
+.hig-house:focus-visible {
+  outline: 2px solid var(--tea);
+}
+
+.hig-hill-card {
+  display: grid;
+  gap: 36px;
+  padding: 60px var(--gutter) 80px;
+  background: #3f6148;
+  color: #f1f4ec;
+  --c-ink: #f1f4ec;
+  --c-plan-wall: #f1f4ec;
+  --c-plan-floor: #3f6148;
+  --c-plan-out: #4f7457;
+}
+
+.hig-hill-card h3 {
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: 1;
+}
+
+.hig-hill-card p {
+  max-width: 40ch;
+  margin-top: 16px;
+}
+
+.hig-hill-card a {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 24px;
+  background: #f1f4ec;
+  color: var(--valley);
+  font-weight: 500;
+}
+
+.hig-hill-card a:hover {
+  background: var(--tea);
+  color: #fff;
+}
+
+/* The estate */
+.hig-estate {
+  display: grid;
+  gap: 54px;
+  padding: 100px var(--gutter);
+}
+
+.hig-estate figure > div {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.hig-estate figcaption {
+  padding-top: 10px;
+  font-family: var(--display);
+  font-style: italic;
+}
+
+.hig-estate-copy p {
+  max-width: 46ch;
+  margin-top: 22px;
+}
+
+.hig-pool {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: start center;
+  padding: 110px var(--gutter);
+  overflow: hidden;
+  color: #fff;
+}
+
+.hig-pool img {
+  transform: scale(1.16) translateY(calc((var(--p, 0.5) - 0.5) * 13%));
+}
+
+.hig-pool::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(15, 28, 30, 0.66), transparent 60%);
+}
+
+.hig-pool h2 {
+  position: relative;
+  z-index: 2;
+  max-width: 14ch;
+  text-align: center;
+}
+
+/* The road up */
+.hig-road {
+  padding: 100px 0 0;
+  background: #c3cfc6;
+}
+
+.hig-road h2 {
+  max-width: 13ch;
+  padding: 0 var(--gutter);
+}
+
+.hig-road ol {
+  display: grid;
+  margin: 50px var(--gutter);
+}
+
+.hig-road li {
+  position: relative;
+  padding: 0 0 30px 30px;
+  border-left: 2px solid var(--tea);
+}
+
+.hig-road li:last-child {
+  border-color: transparent;
+}
+
+.hig-road li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tea);
+}
+
+.hig-road strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hig-road li span {
+  display: block;
+  margin-top: 6px;
+}
+
+.hig-road-photo {
+  position: relative;
+  height: 70svh;
+}
+
+.hig-enquire {
+  display: grid;
+  gap: 44px;
+  padding: 100px var(--gutter);
+  background: var(--valley);
+  color: #e6ece5;
+  --c-ink: #e6ece5;
+  --c-line: rgba(230, 236, 229, 0.4);
+}
+
+.hig-enquire div > p {
+  max-width: 42ch;
+  margin-top: 20px;
+}
+
+.hig-enquire .smp-form-chosen strong {
+  color: #f0a56f;
+}
+
+.hig-footer {
+  padding: 26px var(--gutter) 96px;
+  background: var(--valley);
+  color: #a9b8b0;
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  [data-theme="highgrove"] .smp-brand {
+    font-size: 33px;
+  }
+
+  /* Height marker: slides down the right edge as the page goes down the hill */
+  .hig-altitude {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 40;
+    width: 0;
+  }
+
+  .hig-altitude p {
+    position: sticky;
+    top: calc(100svh - 76px);
+    height: 40px;
+  }
+
+  .hig-altitude span {
+    position: absolute;
+    right: 24px;
+    padding: 8px 14px;
+    background: var(--tea);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .hig-hill > h2 {
+    margin-bottom: -90px;
+    margin-left: 46%;
+    max-width: 11ch;
+    padding-left: 0;
+  }
+
+  .hig-hill-card {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 90px;
+    padding-block: 50px 110px;
+  }
+
+  .hig-estate {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 90px 100px;
+    padding-block: 170px;
+  }
+
+  .hig-estate .is-tall {
+    grid-row: 1 / 3;
+  }
+
+  .hig-estate .is-tall > div {
+    aspect-ratio: 4 / 5.4;
+  }
+
+  .hig-pool {
+    min-height: 118svh;
+    padding-top: 170px;
+  }
+
+  .hig-road {
+    padding-top: 150px;
+  }
+
+  .hig-road ol {
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    margin-block: 90px 80px;
+  }
+
+  .hig-road li {
+    padding: 26px 24px 0 0;
+    border-left: 0;
+    border-top: 2px solid var(--tea);
+  }
+
+  .hig-road li:last-child {
+    border-color: transparent;
+  }
+
+  .hig-road li::before {
+    top: -8px;
+    left: 0;
+  }
+
+  .hig-road li:nth-child(3) { margin-bottom: 0; }
+
+  .hig-road strong {
+    font-size: 42px;
+  }
+
+  .hig-enquire {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 100px;
+    padding-block: 140px;
+  }
+
+  .hig-footer {
+    padding-bottom: 40px;
+  }
+}

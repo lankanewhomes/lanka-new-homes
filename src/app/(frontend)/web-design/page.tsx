@@ -110,7 +110,7 @@ export default function WebDesignPage() {
         <div className="wdx-section-head" data-reveal>
           <h2>See what your site could look like.</h2>
           <p>
-            We built six complete sample homepages for six fictional developments, each with its own look. Pick one,
+            We built six complete sample homepages for six fictional developments, each with its own look and its own special feature. Pick one,
             then open the full page.
           </p>
         </div>

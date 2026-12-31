@@ -3,15 +3,14 @@
 import { FormEvent, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { buildInternationalPhone, cleanNationalNumber, DEFAULT_PHONE_COUNTRY, getPhoneCountries, getPhoneCountry, isPlausiblePhone, parseInternationalInput } from "@/lib/phone";
-import type { SampleResidence } from "./theme-types";
 
 // A demo form: it validates and shows a confirmation but sends NOTHING (no
 // request leaves the page), so a visitor poking at the sample can never create
 // a real lead. The phone box takes a number from any country — the same
-// worldwide picker as the LankaNewHomes enquiry forms. `residences` fills the
-// "I'm interested in" dropdown, so it lists whichever theme's own villas/
-// units/suites are showing.
-export function SampleEnquiryForm({ residences }: { residences: readonly SampleResidence[] }) {
+// worldwide picker as the LankaNewHomes enquiry forms. `interests` fills the
+// "I'm interested in" dropdown; `chosen` is the home the visitor picked on the
+// page (a plot, a floor, a house), shown above the fields and carried along.
+export function SampleEnquiryForm({ interests, chosen }: { interests: readonly string[]; chosen?: string }) {
   const [country, setCountry] = useState(DEFAULT_PHONE_COUNTRY);
   const [national, setNational] = useState("");
   const [sent, setSent] = useState(false);
@@ -32,18 +31,19 @@ export function SampleEnquiryForm({ residences }: { residences: readonly SampleR
   if (sent) {
     return (
       <div className="smp-form-sent" role="status">
-        <h3>Thank you — this is a sample.</h3>
+        <h3>Thank you. This is a sample.</h3>
         <p>
           Nothing was sent. On a real site this enquiry would reach your sales team straight away, by email and WhatsApp,
           with the buyer&apos;s number saved with its country code.
         </p>
-        <button type="button" className="smp-btn smp-btn-ghost-dark" onClick={() => setSent(false)}>Try again</button>
+        <button type="button" className="smp-form-again" onClick={() => setSent(false)}>Try again</button>
       </div>
     );
   }
 
   return (
     <form className="smp-form" onSubmit={onSubmit}>
+      {chosen ? <p className="smp-form-chosen">You are asking about <strong>{chosen}</strong></p> : null}
       <label className="smp-field">
         <span>Full name</span>
         <input name="name" required placeholder="Your name" autoComplete="name" />
@@ -94,10 +94,8 @@ export function SampleEnquiryForm({ residences }: { residences: readonly SampleR
       <label className="smp-field">
         <span>I&apos;m interested in</span>
         <select name="interest" defaultValue="">
-          <option value="" disabled>Choose a villa type</option>
-          {residences.map((residence) => (
-            <option key={residence.key} value={residence.key}>{residence.name}</option>
-          ))}
+          <option value="" disabled>Choose a home</option>
+          {interests.map((interest) => <option key={interest} value={interest}>{interest}</option>)}
           <option value="unsure">Not sure yet</option>
         </select>
       </label>
@@ -106,8 +104,8 @@ export function SampleEnquiryForm({ residences }: { residences: readonly SampleR
         <textarea name="message" rows={3} placeholder="Anything you'd like us to know" />
       </label>
       {error ? <p className="smp-form-error">{error}</p> : null}
-      <button type="submit" className="smp-btn smp-btn-brass smp-form-submit">Send enquiry</button>
-      <p className="smp-form-note">Sample form — nothing is sent.</p>
+      <button type="submit" className="smp-form-submit">Send enquiry</button>
+      <p className="smp-form-note">Sample form. Nothing is sent.</p>
     </form>
   );
 }

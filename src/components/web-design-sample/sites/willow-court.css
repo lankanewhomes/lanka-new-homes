@@ -1,0 +1,465 @@
+/* Willow Court: a painted street. Sky blue, plum ink, and the colours of the front walls. Poppins, big and cheerful. */
+.smp-root[data-theme="willow-court"] {
+  --c-bg: #fff;
+  --c-ink: #35203f;
+  --c-line: rgba(53, 32, 63, 0.25);
+  --c-accent: #e5533d;
+  --c-on-accent: #fff;
+  --c-plan-out: #d5ecdc;
+  --sky: #bfe3f5;
+  --plum: #35203f;
+  --sun: #f3b72f;
+}
+
+[data-theme="willow-court"] h1,
+[data-theme="willow-court"] h2,
+[data-theme="willow-court"] h3 {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+[data-theme="willow-court"] h2 {
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 1.02;
+}
+
+[data-theme="willow-court"] .smp-header {
+  color: var(--plum);
+}
+
+[data-theme="willow-court"] .smp-brand {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+[data-theme="willow-court"][data-scrolled="yes"] .smp-header,
+[data-theme="willow-court"] .smp-header.is-open {
+  background: #fff;
+}
+
+[data-theme="willow-court"] .smp-header-cta,
+[data-theme="willow-court"] .smp-form-submit,
+.wil-button {
+  border-radius: 14px;
+}
+
+.wil-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 26px;
+  background: var(--c-accent);
+  color: #fff;
+  font-weight: 700;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wil-button:hover {
+  transform: translateY(-3px);
+}
+
+/* The street */
+.wil-hero {
+  padding-top: calc(var(--bh) + 92px);
+  background: linear-gradient(180deg, var(--sky), #e6f4fa 70%, #fff 70%);
+}
+
+.wil-hero-copy {
+  padding: 0 var(--gutter);
+}
+
+.wil-hero h1 {
+  font-size: clamp(64px, 12.4vw, 200px);
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+}
+
+.wil-hero-copy p {
+  max-width: 40ch;
+  margin-top: 18px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.wil-street {
+  margin-top: 24px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.wil-street svg {
+  display: block;
+  width: 100%;
+  min-width: 1000px;
+  height: auto;
+  padding-top: 24px;
+  overflow: visible;
+}
+
+.wil-sun { fill: var(--sun); }
+.wil-roof { fill: var(--plum); }
+.wil-window { fill: #dff1f8; transition: fill 0.3s ease; }
+.wil-frame { fill: none; stroke: #fff; stroke-width: 3; }
+.wil-rail { fill: none; stroke: var(--plum); stroke-width: 1.8; }
+.wil-door { fill: var(--plum); transition: fill 0.3s ease; }
+.wil-bush { fill: #4f9b63; }
+.wil-number { fill: #fff; }
+.wil-lane { fill: #cfc7d3; }
+.wil-lane-line { stroke: #fff; stroke-width: 3; stroke-dasharray: 26 20; }
+
+.wil-house {
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wil-house text {
+  fill: var(--plum);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wil-house:hover {
+  transform: translateY(-7px);
+}
+
+.wil-house:hover .wil-window,
+.wil-house[aria-pressed="true"] .wil-window {
+  fill: #ffe08a;
+}
+
+.wil-house[aria-pressed="true"] {
+  transform: translateY(-14px);
+}
+
+.wil-house:focus-visible {
+  outline: 3px solid var(--plum);
+}
+
+.wil-pick {
+  display: grid;
+  gap: 18px;
+  padding: 34px var(--gutter) 80px;
+}
+
+.wil-pick-number {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--plum);
+  border-radius: 18px;
+  background: linear-gradient(var(--wall), var(--wall)) 0 100% / 100% 22% no-repeat;
+  font-family: var(--display);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.wil-pick h2 {
+  font-size: 34px;
+}
+
+/* Inside */
+.wil-inside {
+  padding: 80px var(--gutter);
+  background: #d5ecdc;
+  --c-plan-floor: #fff;
+  --c-plan-out: #b8dcc4;
+}
+
+.wil-inside-head {
+  display: grid;
+  gap: 22px;
+}
+
+.wil-toggle {
+  display: inline-flex;
+  justify-self: start;
+  padding: 5px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.wil-toggle button {
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.wil-toggle button[aria-pressed="true"] {
+  background: var(--plum);
+  color: #fff;
+}
+
+.wil-photos {
+  display: grid;
+  gap: 24px;
+}
+
+.wil-photos figure > div {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.wil-photos figcaption {
+  padding-top: 10px;
+}
+
+/* Monthly payment */
+.wil-monthly {
+  display: grid;
+  gap: 44px;
+  padding: 90px var(--gutter);
+  background: var(--plum);
+  color: #fff;
+}
+
+.wil-monthly > div:first-child > p {
+  max-width: 44ch;
+  margin-top: 18px;
+}
+
+.wil-payment strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(46px, 6.6vw, 104px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: var(--sun);
+}
+
+.wil-sliders {
+  display: grid;
+  gap: 26px;
+}
+
+.wil-sliders label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  font-size: 19px;
+}
+
+.wil-sliders output {
+  font-weight: 700;
+}
+
+.wil-sliders input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 36px;
+  accent-color: var(--sun);
+}
+
+/* Steps */
+.wil-steps {
+  padding: 90px var(--gutter);
+}
+
+.wil-steps ol {
+  display: grid;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.wil-steps li {
+  padding: 28px 24px 34px;
+  border-radius: 20px;
+}
+
+.wil-steps li:nth-child(1) { background: #fbe3a8; }
+.wil-steps li:nth-child(2) { background: #ffd0c4; }
+.wil-steps li:nth-child(3) { background: #d5ecdc; }
+.wil-steps li:nth-child(4) { background: var(--sky); }
+
+.wil-steps h3 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.wil-steps li p {
+  margin-top: 10px;
+}
+
+/* Around here */
+.wil-around {
+  display: grid;
+  gap: 40px;
+  padding: 80px var(--gutter);
+  background: var(--sun);
+}
+
+.wil-around > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wil-around text {
+  fill: var(--plum);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.wil-ring { fill: #f8cb62; }
+.wil-ring.is-1 { fill: #fbdc93; }
+.wil-ring.is-2 { fill: #fff0c9; }
+.wil-pin { fill: var(--c-accent); stroke: #fff; stroke-width: 4; }
+.wil-home { fill: var(--plum); }
+
+.wil-around ul {
+  margin-top: 30px;
+}
+
+.wil-around li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(53, 32, 63, 0.35);
+  font-size: 19px;
+}
+
+/* Questions */
+.wil-questions {
+  display: grid;
+  gap: 34px;
+  padding: 90px var(--gutter);
+}
+
+.wil-questions details {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.wil-questions summary {
+  padding: 20px 0;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wil-questions details p {
+  max-width: 60ch;
+  padding-bottom: 24px;
+}
+
+.wil-enquire {
+  display: grid;
+  gap: 40px;
+  padding: 90px var(--gutter);
+  background: var(--sky);
+  --c-line: rgba(53, 32, 63, 0.45);
+}
+
+.wil-enquire div > p {
+  max-width: 42ch;
+  margin-top: 18px;
+}
+
+.wil-footer {
+  padding: 30px var(--gutter) 96px;
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  [data-theme="willow-court"] .smp-brand {
+    font-size: 28px;
+  }
+
+  .wil-hero {
+    padding-top: calc(var(--bh) + 100px);
+  }
+
+  .wil-hero-copy {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .wil-hero h1 {
+    font-size: min(12.4vw, 24svh);
+  }
+
+  .wil-street {
+    margin-top: 10px;
+    overflow: visible;
+  }
+
+  .wil-street svg {
+    min-width: 0;
+  }
+
+  .wil-pick {
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 34px;
+    padding-bottom: 110px;
+  }
+
+  .wil-pick > p:not(.wil-pick-number) {
+    max-width: 38ch;
+  }
+
+  .wil-inside {
+    padding-block: 120px;
+  }
+
+  .wil-inside-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .wil-inside > svg {
+    width: min(1100px, 100%);
+    margin: -40px auto -20px;
+  }
+
+  .wil-photos {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  .wil-photos figure > div {
+    aspect-ratio: auto;
+    height: 400px;
+  }
+
+  .wil-monthly,
+  .wil-around,
+  .wil-questions,
+  .wil-enquire {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 100px;
+    padding-block: 130px;
+  }
+
+  .wil-questions {
+    grid-template-columns: 1fr 1.4fr;
+    align-items: start;
+  }
+
+  .wil-steps {
+    padding-block: 130px;
+  }
+
+  .wil-steps ol {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .wil-steps li {
+    min-height: 240px;
+  }
+
+  .wil-footer {
+    padding-bottom: 36px;
+  }
+}

@@ -1,7 +1,6 @@
-import { SampleSite } from "@/components/web-design-sample/sample-site";
+import { HalcyonSite } from "@/components/web-design-sample/sites/halcyon";
 
-// The same sample without the "this is a sample" bar — what the device frames
-// on /web-design load (an iframe of the real page, so it never goes out of date).
+// The same page without the sample bar, loaded by the device frames on /web-design.
 export default function SampleEmbedPage() {
-  return <SampleSite embedded />;
+  return <HalcyonSite embedded />;
 }

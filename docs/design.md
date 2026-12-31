@@ -3082,3 +3082,23 @@ Homepage hero text (owner, 2026-12-15: "no bold for hero home page texts"): head
 `PriceGuidePage` (`price-guide-page.tsx`, the apartment-prices-in-colombo style guides) shows the areas with `PriceStairs` (`price-stairs.tsx`, client component): a white board (hairline `#e4e0d6`, 32px padding, 20px/16px on phones) with one column per area, cheapest to dearest "From" price left to right. Column height = From price, price above the column, area name and project count below. Stone bars `#e4e0d6`, hover orange `#f99958`, active (tap, hover or focus) brand orange `#f47b36`; ink `#1c1c20`, muted `#6b6355`, square corners, regular weight. The picked area's numbers (From, Range or "Single price", Typical start) show in a Stone `#f1f0ec` strip underneath; the first (cheapest) area is picked by default. All areas' detail text stays in the HTML (`hidden`). On a phone the chart scrolls sideways (min width 860px). Classes `.pg-st-*` in `globals.css`. Earlier 10-card grid and a bar-row table were rejected.
 - Homepage slideshow dots: each dot button is a 24px tap area with a 12px dot drawn by `::before` (owner OK 2026-12-17). Keep tap areas
   at least 24px for any small control.
+
+## Sample developer websites rebuilt, one design each (owner, 2026-12-30: "feel like a 10 000 dollars worth website")
+
+Replaces everything above about the shared `.smp-*` template, `theme-*.ts`, `sample-data.ts`, `sample-site.tsx` and `location-map.tsx` (all deleted). The six samples used to be one layout in six colour sets; now each is its own page with its own stylesheet and one signature feature. Routes are unchanged.
+
+| Sample | Look | Signature feature |
+|---|---|---|
+| Halcyon | leaf green, araliya yellow, Cormorant | clickable site plan of 32 plots |
+| Meridian | night blue, lamp yellow, Space Grotesk | choose a floor, the view changes |
+| Azure Cove | white, lagoon, coral, Fraunces italic | one day pinned to the scroll, sunrise to night |
+| Obsidian | black and white, Archivo 900 | drag from negative to print |
+| Highgrove | mist to valley green, tea amber, Newsreader | villas on a cut through the hill, height marker |
+| Willow Court | sky blue, plum, painted walls, Poppins | street of houses to tap, monthly payment planner |
+
+- Code: `src/components/web-design-sample/sites/<name>.tsx` + `.css` (class prefix `hal- mer- azu- obs- hig- wil-`). Shared: `sample-shell.tsx` (sample bar, header, phone bar, scroll motion), `plan-drawing.tsx` + `plans.ts` (furnished floor plans drawn from a room list), `sample-enquiry-form.tsx`, `sample-themes.ts` (titles, fonts), `sample.css` (shared rules only).
+- What the visitor picks (plot, floor, house, villa) is carried into the enquiry form.
+- Still made up and still says so: sample bar, footer note, "Price on request" (never an invented price), form sends nothing, `noindex`. The Willow Court planner uses the visitor's own numbers.
+- Photos are Unsplash free licence; use real Sri Lankan places where possible. Never use a real project's renders here.
+- A nested section that changes `--c-ink` must also set `--c-plan-wall`, or its floor plan keeps the page's ink colour.
+- A new sample = one site file, one stylesheet, two route files, one line in `SAMPLE_THEMES` and one in `SAMPLE_SITES` (`web-design-frames.tsx`, with its `feature` text).

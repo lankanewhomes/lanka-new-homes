@@ -1,0 +1,595 @@
+/* Halcyon Residences: leaf green on pale morning green, araliya yellow, tall Cormorant headlines. */
+.smp-root[data-theme="halcyon"] {
+  --c-bg: #e6ede0;
+  --c-ink: #14291d;
+  --c-line: rgba(20, 41, 29, 0.28);
+  --c-accent: #1d4a30;
+  --c-on-accent: #f3f8ee;
+  --c-plan-out: #cfdec3;
+  --leaf: #1d4a30;
+  --deep: #10261a;
+  --petal: #f6d35b;
+}
+
+[data-theme="halcyon"] h1,
+[data-theme="halcyon"] h2,
+[data-theme="halcyon"] h3 {
+  letter-spacing: -0.025em;
+}
+
+[data-theme="halcyon"] h2 {
+  font-size: clamp(42px, 6.2vw, 92px);
+  line-height: 0.96;
+}
+
+[data-theme="halcyon"] .smp-header {
+  color: #fff;
+}
+
+[data-theme="halcyon"] .smp-brand {
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="halcyon"][data-scrolled="yes"] .smp-header,
+[data-theme="halcyon"] .smp-header.is-open {
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+.hal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 27px;
+  background: var(--petal);
+  color: var(--deep);
+  font-weight: 500;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hal-button:hover {
+  transform: translateY(-3px);
+}
+
+/* Hero: the photo closes into an arched garden window as you scroll. */
+.hal-hero {
+  height: 175svh;
+}
+
+.hal-hero-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hal-hero-frame {
+  --side: 10%;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc(var(--p, 0) * 21%) calc(var(--p, 0) * var(--side)) 0 round calc(var(--p, 0) * 50vw) calc(var(--p, 0) * 50vw) 0 0);
+}
+
+.hal-hero-frame img {
+  transform: scale(calc(1 + var(--p, 0) * 0.14));
+}
+
+.hal-hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 28, 17, 0.82), transparent 26%, transparent 30%, rgba(10, 28, 17, 0.72) 58%, rgba(10, 28, 17, 0.88));
+  opacity: calc(1 - var(--p, 0) * 1.6);
+}
+
+.hal-hero-copy {
+  position: absolute;
+  inset: auto var(--gutter) 88px;
+  color: #fff;
+  opacity: calc(1 - var(--p, 0) * 3);
+}
+
+.hal-hero-copy h1 {
+  max-width: 11ch;
+  font-size: clamp(54px, 9.4vw, 148px);
+  line-height: 0.86;
+}
+
+.hal-hero-copy > p {
+  max-width: 44ch;
+  margin-top: 22px;
+}
+
+.hal-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 26px;
+}
+
+.hal-hero-link {
+  border-bottom: 1px solid currentColor;
+}
+
+/* Statement: words darken one by one with the scroll. */
+.hal-statement {
+  height: 190svh;
+}
+
+.hal-statement p {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 0.24em;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  font-family: var(--display);
+  font-size: clamp(40px, 6.4vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.hal-statement span {
+  opacity: clamp(0.14, calc(var(--p, 1) * (var(--n) + 5) * 1.15 - var(--i)), 1);
+}
+
+/* Site plan */
+.hal-plan {
+  padding: 90px var(--gutter);
+  background: var(--deep);
+  color: #e8f0e1;
+}
+
+.hal-plan h2 {
+  max-width: 12ch;
+}
+
+.hal-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 26px 0;
+}
+
+.hal-filter button {
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  opacity: 0.72;
+}
+
+.hal-filter button[aria-pressed="true"] {
+  border-color: var(--petal);
+  opacity: 1;
+}
+
+.hal-plan-scroll {
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+}
+
+.hal-map {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.hal-map-land { fill: #1c3f2a; }
+.hal-map-road { fill: none; stroke: #6d8a70; stroke-width: 24; }
+.hal-map-lawn { fill: #2d5c3b; }
+.hal-map-pool { fill: #8fd0cf; }
+.hal-map-club { fill: #e8f0e1; }
+.hal-map-club-text { fill: var(--deep); font-size: 14px; }
+.hal-map-tree circle:first-child { fill: #3f7a4b; }
+.hal-map-tree circle:last-child { fill: #5b9a5f; }
+
+.hal-plot {
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+.hal-plot text {
+  fill: var(--deep);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.hal-plot-land { fill: #5c8f5c; transition: fill 0.25s ease; }
+.hal-plot-roof { fill: #dfead3; transition: fill 0.25s ease; }
+.hal-plot.is-reserved .hal-plot-land { fill: #2c5238; }
+.hal-plot.is-reserved .hal-plot-roof { fill: #476c50; }
+.hal-plot.is-reserved text { fill: #a9c0a8; }
+.hal-plot.is-dim { opacity: 0.22; }
+.hal-plot:hover .hal-plot-roof { fill: #fff; }
+.hal-plot[aria-pressed="true"] .hal-plot-land { fill: #fff; }
+.hal-plot[aria-pressed="true"] .hal-plot-roof { fill: var(--petal); }
+.hal-plot[aria-pressed="true"] text { fill: var(--deep); }
+.hal-plot:focus-visible { outline: none; }
+.hal-plot:focus-visible .hal-plot-land { stroke: #fff; stroke-width: 4; }
+
+.hal-plot-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 24px;
+}
+
+.hal-plot-card > :not(.hal-plot-number, .hal-plot-status) {
+  grid-column: 1 / -1;
+}
+
+.hal-plot-number {
+  font-family: var(--display);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hal-plot-status {
+  color: var(--petal);
+}
+
+.hal-plot-status.is-reserved {
+  color: #a9c0a8;
+}
+
+.hal-plot-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 200px 200px 0 0;
+}
+
+.hal-plot-card h3 {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.hal-plot-card .hal-button {
+  margin-top: 20px;
+}
+
+/* Villas: one open at a time */
+.hal-villas {
+  padding: 110px var(--gutter) 90px;
+}
+
+.hal-villas > h2 {
+  max-width: 17ch;
+  margin-bottom: 60px;
+}
+
+.hal-villa {
+  border-top: 1px solid var(--c-line);
+}
+
+.hal-villa:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.hal-villa button {
+  width: 100%;
+  display: grid;
+  gap: 2px 20px;
+  padding: 22px 0;
+}
+
+.hal-villa button span {
+  font-family: var(--display);
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hal-villa button small {
+  font-family: var(--body);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.hal-villa button:hover span {
+  transform: translateX(14px);
+}
+
+.hal-villa-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hal-villa.is-open .hal-villa-fold {
+  grid-template-rows: 1fr;
+}
+
+.hal-villa-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 28px;
+}
+
+.hal-villa-photo {
+  position: relative;
+  min-height: 300px;
+}
+
+.hal-villa-detail {
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+  padding-bottom: 36px;
+}
+
+.hal-villa-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hal-villa-foot a {
+  border-bottom: 1px solid currentColor;
+}
+
+/* Gallery strip */
+.hal-strip {
+  display: flex;
+  gap: 14px;
+  padding: 0 var(--gutter) 110px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--leaf) transparent;
+}
+
+.hal-strip figure {
+  flex: 0 0 74vw;
+  scroll-snap-align: center;
+}
+
+.hal-strip figure > div {
+  position: relative;
+  height: min(64svh, 640px);
+}
+
+.hal-strip figcaption {
+  padding: 12px 0;
+}
+
+/* Planting */
+.hal-garden {
+  background: var(--leaf);
+  color: #f0f6ea;
+}
+
+.hal-garden-photo {
+  position: relative;
+  min-height: 420px;
+}
+
+.hal-garden-copy {
+  padding: 70px var(--gutter);
+}
+
+.hal-garden dl {
+  margin: 44px 0 36px;
+}
+
+.hal-garden dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(240, 246, 234, 0.25);
+}
+
+.hal-garden dt {
+  font-family: var(--display);
+  font-size: 34px;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.hal-garden dd {
+  text-align: right;
+}
+
+/* Location: each line is as long as the drive */
+.hal-location {
+  padding: 110px var(--gutter);
+}
+
+.hal-location ol {
+  margin-top: 54px;
+}
+
+.hal-location li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  background: linear-gradient(var(--leaf), var(--leaf)) 0 100% / calc(var(--m) / 15 * 100%) 2px no-repeat;
+}
+
+.hal-location strong {
+  min-width: 1.25em;
+  font-family: var(--display);
+  font-size: clamp(52px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hal-location li span {
+  font-size: 19px;
+}
+
+.hal-enquire {
+  display: grid;
+  gap: 44px;
+  padding: 90px var(--gutter);
+  background: var(--petal);
+  --c-line: rgba(16, 38, 26, 0.45);
+}
+
+.hal-enquire div > p {
+  max-width: 44ch;
+  margin-top: 22px;
+}
+
+.hal-footer {
+  padding: 30px var(--gutter) 96px;
+  background: var(--deep);
+  color: #b9ccb7;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.hal-footer p:last-child {
+  max-width: 78ch;
+}
+
+.hal-wordmark {
+  margin-left: -0.05em;
+  color: #e6ede0;
+  font-family: var(--display);
+  font-size: 30vw;
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+
+@media (min-width: 900px) {
+  [data-theme="halcyon"] .smp-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  [data-theme="halcyon"] .smp-nav {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  [data-theme="halcyon"] .smp-brand {
+    grid-column: 2;
+    font-size: 40px;
+  }
+
+  [data-theme="halcyon"] .smp-header-cta {
+    justify-self: end;
+    border-radius: 22px;
+  }
+
+  .hal-hero-frame {
+    --side: 28%;
+  }
+
+  .hal-hero-copy {
+    bottom: 48px;
+    display: grid;
+    grid-template: 1fr auto / 1fr 340px;
+    align-items: end;
+    gap: 0 60px;
+  }
+
+  .hal-hero-copy h1 {
+    grid-row: 1 / 3;
+  }
+
+  .hal-hero-copy > p {
+    margin: 0;
+  }
+
+  .hal-plan {
+    padding-block: 130px;
+  }
+
+  .hal-plan-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .hal-filter {
+    margin: 0;
+  }
+
+  .hal-plan-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .hal-plan-scroll {
+    margin: 0;
+    padding: 0;
+  }
+
+  .hal-map {
+    min-width: 0;
+  }
+
+  .hal-villas {
+    padding-block: 160px 130px;
+  }
+
+  .hal-villa button {
+    grid-template-columns: 1fr 240px 120px;
+    align-items: baseline;
+  }
+
+  .hal-villa-inner {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 60px;
+  }
+
+  .hal-villa-photo {
+    min-height: 540px;
+    margin-bottom: 36px;
+  }
+
+  .hal-strip figure {
+    flex-basis: 32vw;
+  }
+
+  .hal-strip .is-wide {
+    flex-basis: 60vw;
+  }
+
+  .hal-garden {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hal-garden-copy {
+    padding: 120px var(--gutter) 120px 80px;
+  }
+
+  .hal-location {
+    padding-block: 160px;
+  }
+
+  .hal-enquire {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 100px;
+    padding-block: 130px;
+  }
+
+  .hal-footer {
+    padding-bottom: 40px;
+  }
+}

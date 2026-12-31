@@ -1,0 +1,508 @@
+/* Meridian Heights: the city after sunset. Night blue and lamp yellow, Space Grotesk set large. */
+.smp-root[data-theme="meridian"] {
+  --c-bg: #0d1220;
+  --c-ink: #f0ece6;
+  --c-line: rgba(240, 236, 230, 0.3);
+  --c-accent: #ffc55c;
+  --c-on-accent: #0d1220;
+  --night: #0d1220;
+  --lamp: #ffc55c;
+}
+
+[data-theme="meridian"] h1,
+[data-theme="meridian"] h2 {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+[data-theme="meridian"] h2 {
+  font-size: clamp(38px, 5vw, 76px);
+  line-height: 0.98;
+}
+
+[data-theme="meridian"] .smp-brand {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="meridian"][data-scrolled="yes"] .smp-header,
+[data-theme="meridian"] .smp-header.is-open {
+  background: var(--night);
+}
+
+.mer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 26px;
+  background: var(--lamp);
+  color: var(--night);
+  font-weight: 500;
+  transition: background-color 0.25s ease;
+}
+
+.mer-button:hover {
+  background: #fff;
+}
+
+/* Hero */
+.mer-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: calc(var(--bh) + 96px) var(--gutter) 88px;
+  overflow: hidden;
+}
+
+.mer-hero img {
+  object-position: 84% center;
+  transform: scale(1.12) translateY(calc((var(--p, 0.5) - 0.5) * 12%));
+}
+
+.mer-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 12, 34, 0.72), rgba(20, 12, 34, 0.12) 52%, rgba(13, 18, 32, 0.94));
+}
+
+.mer-hero > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.mer-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(52px, 10.2vw, 172px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.mer-hero-foot {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.mer-hero-foot p {
+  max-width: 34ch;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* Floor explorer */
+.mer-explore {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.mer-view {
+  opacity: 0;
+  transform: scale(1.18) translateY(calc((var(--lift) - 0.5) * 9%));
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mer-view.is-on {
+  opacity: 1;
+}
+
+.mer-explore-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 18, 32, 0.95), rgba(13, 18, 32, 0.55) 55%, rgba(13, 18, 32, 0.85));
+}
+
+.mer-explore-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 30px 24px;
+  padding: 100px var(--gutter) 70px;
+}
+
+.mer-tower {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mer-tower-mast {
+  stroke: #f0ece6;
+  stroke-width: 1.5;
+}
+
+.mer-floor {
+  cursor: pointer;
+}
+
+.mer-floor-slab {
+  fill: #1a2236;
+  stroke: #0d1220;
+  stroke-width: 1.5;
+}
+
+.mer-window {
+  fill: #313d5b;
+}
+
+.mer-window.is-lit {
+  fill: #c99b4c;
+}
+
+.mer-floor.is-on .mer-floor-slab {
+  fill: #fff;
+}
+
+.mer-floor.is-on .mer-window {
+  fill: var(--lamp);
+}
+
+.mer-floor-number {
+  margin-top: 24px;
+  font-family: var(--display);
+  font-size: clamp(130px, 21vw, 330px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.82;
+  letter-spacing: -0.08em;
+}
+
+.mer-floor-number span {
+  display: block;
+  margin-bottom: 14px;
+  font: 400 17px/1 var(--body);
+  letter-spacing: 0;
+}
+
+.mer-slider input {
+  width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  accent-color: var(--lamp);
+  cursor: ew-resize;
+}
+
+.mer-explore-facts {
+  grid-column: 1 / -1;
+}
+
+.mer-explore-facts > p {
+  max-width: 34ch;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+[data-theme="meridian"] dl {
+  margin: 24px 0 28px;
+}
+
+[data-theme="meridian"] dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+[data-theme="meridian"] dd {
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Homes: inside, the lamps are on */
+.mer-homes {
+  padding: 70px var(--gutter) 80px;
+  background: var(--lamp);
+  color: var(--night);
+  --c-ink: var(--night);
+  --c-line: rgba(13, 18, 32, 0.35);
+  --c-plan-wall: var(--night);
+  --c-plan-floor: var(--lamp);
+  --c-plan-out: rgba(13, 18, 32, 0.09);
+}
+
+.mer-homes-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.45em;
+  margin-bottom: 40px;
+  font-family: var(--display);
+  font-size: clamp(38px, 6.6vw, 108px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.mer-homes-tabs button {
+  opacity: 0.32;
+  transition: opacity 0.3s ease;
+}
+
+.mer-homes-tabs button:hover {
+  opacity: 0.65;
+}
+
+.mer-homes-tabs button[aria-selected="true"] {
+  opacity: 1;
+}
+
+.mer-homes-tabs button:focus-visible {
+  outline-color: var(--night);
+}
+
+.mer-home {
+  display: grid;
+  gap: 36px;
+}
+
+.mer-home-plan {
+  animation: mer-plan 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mer-plan {
+  from { opacity: 0; transform: translateX(40px); }
+}
+
+.mer-home-text > p {
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.mer-homes .mer-button {
+  background: var(--night);
+  color: #fff;
+}
+
+/* What is inside */
+.mer-inside-photo {
+  position: relative;
+  min-height: 380px;
+}
+
+.mer-inside-photo img {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.mer-inside-photo img.is-on {
+  opacity: 1;
+}
+
+.mer-inside-list {
+  padding: 70px var(--gutter);
+}
+
+.mer-inside-list h2 {
+  margin-bottom: 36px;
+}
+
+.mer-inside-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: start;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.mer-inside-list i {
+  font-family: var(--display);
+  font-size: 50px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  transition: color 0.3s ease;
+}
+
+.mer-inside-list button[aria-pressed="true"] i {
+  color: var(--lamp);
+}
+
+.mer-inside-list strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.mer-inside-list > p {
+  padding-top: 20px;
+  border-top: 1px solid var(--c-line);
+}
+
+/* Building progress */
+.mer-build {
+  padding: 100px var(--gutter);
+  background: #e8e4dd;
+  color: var(--night);
+  --c-line: rgba(13, 18, 32, 0.3);
+}
+
+.mer-build h2 {
+  max-width: 13ch;
+}
+
+.mer-build-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 200px;
+  margin: 46px 0 34px;
+}
+
+.mer-build-bars i {
+  flex: 1;
+  height: calc(12% + var(--i) * 3.2%);
+  background: repeating-linear-gradient(0deg, rgba(13, 18, 32, 0.28) 0 1px, transparent 1px 7px);
+}
+
+.mer-build-bars .is-built {
+  background: var(--night);
+}
+
+.mer-build ol {
+  display: grid;
+}
+
+.mer-build li {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.mer-build li strong {
+  font-weight: 500;
+}
+
+.mer-build > p {
+  max-width: 52ch;
+  margin-top: 30px;
+}
+
+/* Enquire */
+.mer-enquire {
+  position: relative;
+  padding: 220px 0 0;
+}
+
+.mer-enquire-card {
+  position: relative;
+  padding: 44px var(--gutter);
+  background: var(--night);
+}
+
+.mer-enquire-card > p {
+  margin: 16px 0 30px;
+}
+
+.mer-footer {
+  display: grid;
+  gap: 14px;
+  padding: 40px var(--gutter) 100px;
+  font-size: 14px;
+  color: #aab0bf;
+}
+
+.mer-footer p:first-child {
+  color: var(--c-ink);
+  font-size: 17px;
+}
+
+@media (min-width: 900px) {
+  [data-theme="meridian"] .smp-brand {
+    font-size: 23px;
+  }
+
+  .mer-hero {
+    padding-bottom: 44px;
+  }
+
+  .mer-hero-foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .mer-explore-grid {
+    grid-template-columns: 230px minmax(0, 1fr) 320px;
+    align-items: end;
+    gap: 72px;
+    min-height: 100svh;
+    padding: 110px var(--gutter) 60px;
+  }
+
+  .mer-tower {
+    max-height: calc(100svh - 170px);
+  }
+
+  .mer-explore-facts {
+    grid-column: auto;
+  }
+
+  .mer-homes {
+    padding-block: 110px 120px;
+  }
+
+  .mer-home {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+    gap: 90px;
+  }
+
+  .mer-inside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100svh;
+  }
+
+  .mer-inside-list {
+    align-self: center;
+    padding: 100px var(--gutter) 100px 72px;
+  }
+
+  .mer-build {
+    padding-block: 140px;
+  }
+
+  .mer-build-bars {
+    gap: 6px;
+    height: 340px;
+    margin-top: -40px;
+  }
+
+  .mer-build ol {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+  }
+
+  .mer-build li {
+    display: grid;
+    align-content: start;
+  }
+
+  .mer-enquire {
+    padding: 100px var(--gutter);
+  }
+
+  .mer-enquire-card {
+    width: min(560px, 100%);
+    margin-left: auto;
+    padding: 52px;
+  }
+
+  .mer-footer {
+    grid-template-columns: 1fr 2fr;
+    padding-bottom: 44px;
+  }
+}

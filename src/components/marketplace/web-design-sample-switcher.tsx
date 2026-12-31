@@ -39,7 +39,7 @@ export function SampleSiteSwitcher() {
 
       <div className="wdx-sample-foot">
         <Link href={selected.href} className="fdv-cta-primary">Open the full sample <ArrowRight size={16} aria-hidden="true" /></Link>
-        <p>Sample design — a fictional development ({selected.propertyType.toLowerCase()}) with illustrative images, prices and contact details.</p>
+        <p>Special feature: {selected.feature.charAt(0).toLowerCase() + selected.feature.slice(1)}. The development is made up, to show what yours could look like.</p>
       </div>
     </div>
   );
