@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check } from "lucide-react";
 import { ScrollReveal } from "@/components/marketplace/scroll-reveal";
 import { SampleSiteSwitcher } from "@/components/marketplace/web-design-sample-switcher";
 import { WebDesignQuickjump } from "@/components/marketplace/web-design-quickjump";
+import { SAMPLE_PAGES } from "@/components/web-design-sample/sample-pages";
 import { withSocial } from "@/lib/seo";
 
 // Dropped the editorial Fraunces serif this page used to share with
@@ -23,15 +25,20 @@ export const metadata: Metadata = withSocial({
   openGraph: {
     title: "Website Design for Property Developers",
     description:
-      "Beyond your LankaNewHomes listing — we design and build dedicated project websites for developers, or redesign an existing one, from scratch.",
+      "Beyond your LankaNewHomes listing: we design and build dedicated project websites for developers, or redesign an existing one, from scratch.",
     url: "/web-design",
     type: "website",
   },
 }, { path: "/web-design" });
 
-const HOMEPAGE_SECTIONS = [
-  "Hero and key facts",
-  "Residences with plans and pricing",
+/** Every page a visitor can open: the inner pages plus one homepage each. */
+const SAMPLE_COUNT = Object.keys(SAMPLE_PAGES).length;
+const SAMPLE_PAGE_COUNT = Object.values(SAMPLE_PAGES).reduce((total, pages) => total + Object.keys(pages).length + 1, 0);
+
+const WEBSITE_PARTS = [
+  "A page for each home type",
+  "Floor plans and room sizes",
+  "What is still available",
   "Photo gallery",
   "Amenities",
   "Location and nearby places",
@@ -39,23 +46,24 @@ const HOMEPAGE_SECTIONS = [
   "Payment plan",
   "Enquiry form and WhatsApp",
   "Brochure download",
-  "Buyers from any country",
 ] as const;
 
+/** Each one opens the sample page in its picture. */
 const BUILD_ITEMS = [
-  { title: "Hero and key facts", body: "Your best render first, with the facts buyers look for." },
-  { title: "Plans and pricing", body: "Every plan, size and price in one clear table." },
-  { title: "Photo gallery", body: "Renders and site photos in a fast gallery." },
-  { title: "Location and nearby places", body: "A map and real travel times." },
-  { title: "Construction progress", body: "Show the build as it happens." },
-  { title: "Enquiry form and WhatsApp", body: "Leads go straight to your team." },
+  { title: "Homes and floor plans", body: "A page for every home, with a plan that lights up room by room.", href: "halcyon/pool-villa", shot: "halcyon-plan" },
+  { title: "What is still available", body: "Buyers tap a plot and ask about that exact one.", href: "halcyon/availability", shot: "halcyon-availability" },
+  { title: "Photo gallery", body: "Renders and site photos that open full screen.", href: "azure-cove/gallery", shot: "azure-cove-gallery" },
+  { title: "Location and nearby places", body: "A map and real travel times.", href: "halcyon/location", shot: "halcyon-location" },
+  { title: "Building progress", body: "The tower on screen grows with the real one.", href: "meridian/progress", shot: "meridian-progress" },
+  { title: "Payment steps", body: "When each payment is due, and what is finished by then.", href: "willow-court/buying", shot: "willow-court-buying" },
 ] as const;
 
 const FAQS = [
-  { q: "Do I need a website if I already have a LankaNewHomes listing?", a: "Most developers end up with both. A listing gets your project discovered by buyers already searching; a website is where every other lead lands — a Facebook ad, a signboard QR code, a referral, a business card." },
+  { q: "Do I need a website if I already have a LankaNewHomes listing?", a: "Most developers end up with both. A listing gets your project discovered by buyers already searching; a website is where every other lead lands: a Facebook ad, a signboard QR code, a referral, a business card." },
   { q: "Can you redesign the website I already have?", a: "Yes. We rebuild it on the same domain, keep the content that's still good and improve the rest." },
+  { q: "How many pages will my website have?", a: "As many as your project needs. Our samples have eight or nine: one for each home type, plus pages like location, building progress and contact. A small project can start with one." },
   { q: "Will it work well on a phone?", a: "Every site is designed mobile-first, then scaled up for larger screens." },
-  { q: "How do buyers get in touch?", a: "Through the enquiry form, WhatsApp click-to-chat and brochure downloads — wired in from the start so an enquiry reaches your team." },
+  { q: "How do buyers get in touch?", a: "Through the enquiry form, WhatsApp click-to-chat and brochure downloads, set up from the start so an enquiry reaches your team." },
   { q: "Will I see it before it's built?", a: "Yes. You review the design first, and changes at that stage are quick." },
   { q: "How much does it cost?", a: "It depends on the size of the project and what you need, so we quote for each one. Tell us about it and we'll come back to you." },
 ] as const;
@@ -74,7 +82,7 @@ export default function WebDesignPage() {
           <div className="fdv-hero-content">
             <h1 className="fdv-hero-headline">A website as serious as your project.</h1>
             <p className="fdv-hero-sub">
-              We design and build a dedicated website for your development — built around your renders, floor plans
+              We design and build a dedicated website for your development, built around your renders, floor plans
               and brand, not a generic template. A new site if you don&apos;t have one, or a rebuild if the one you have
               isn&apos;t working.
             </p>
@@ -86,9 +94,9 @@ export default function WebDesignPage() {
 
           {/* The old hero chip list, as a card beside the copy. */}
           <div className="wdx-hero-checklist">
-            <p className="wdx-hero-checklist-title">Everything we can put on your homepage</p>
-            <ul aria-label="What we can put on your homepage">
-              {HOMEPAGE_SECTIONS.map((label) => (
+            <p className="wdx-hero-checklist-title">What we can put on your website</p>
+            <ul aria-label="What we can put on your website">
+              {WEBSITE_PARTS.map((label) => (
                 <li key={label}>
                   <Check size={14} strokeWidth={2.5} aria-hidden="true" />
                   {label}
@@ -96,9 +104,9 @@ export default function WebDesignPage() {
               ))}
             </ul>
             <div className="wdx-hero-facts" aria-label="At a glance">
-              <div><small>Sample sites</small><strong>6</strong></div>
+              <div><small>Sample sites</small><strong>{SAMPLE_COUNT}</strong></div>
+              <div><small>Pages to open</small><strong>{SAMPLE_PAGE_COUNT}</strong></div>
               <div><small>Built for</small><strong>Mobile</strong></div>
-              <div><small>Sign-off</small><strong>Yours</strong></div>
             </div>
           </div>
         </div>
@@ -147,15 +155,15 @@ export default function WebDesignPage() {
       <section className="fdv-box fdv-box--sage" id="built" aria-label="What we can build">
         <div className="wdx-section-head" data-reveal>
           <h2>What we can build.</h2>
-          <p>Pick what your project needs. Nothing is forced on you.</p>
+          <p>Pick what your project needs. Tap one to see a working example.</p>
         </div>
         <div className="fdv-box-grid fdv-box-grid--3" data-reveal>
-          {BUILD_ITEMS.map((item, index) => (
-            <div className="fdv-box-card" key={item.title}>
-              <span className="fdv-box-card-num">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{item.title}</h3>
+          {BUILD_ITEMS.map((item) => (
+            <Link className="fdv-box-card wdx-build" href={`/web-design/sample/${item.href}`} key={item.title}>
+              <span className="wdx-shot-photo"><Image src={`/web-design/pages/${item.shot}.webp`} alt="" fill sizes="(max-width: 900px) 100vw, 390px" /></span>
+              <h3>{item.title} <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></h3>
               <p>{item.body}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

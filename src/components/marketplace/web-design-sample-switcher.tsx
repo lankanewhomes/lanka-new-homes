@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SAMPLE_SITES, SampleDevices } from "./web-design-frames";
+import { SAMPLE_PAGE_SHOTS, SAMPLE_SITES, SampleDevices } from "./web-design-frames";
 
 type SampleId = (typeof SAMPLE_SITES)[number]["id"];
 type Side = "left" | "right";
@@ -127,8 +128,28 @@ export function SampleSiteSwitcher() {
         })}
       </div>
 
+      {/* Pictures of the pages inside. The next design's are fetched ahead, so a slide never arrives with empty boxes. */}
+      <div className="wdx-shots-stack">
+        {SAMPLE_SITES.map((site) => {
+          const isCurrent = site.id === currentId;
+          if (!isCurrent && !(inView && site.id === upcoming)) return null;
+          return (
+            <ul className={`wdx-shots${isCurrent ? " is-current" : ""}`} key={site.id} aria-label={`Pages inside ${site.label}`} aria-hidden={!isCurrent}>
+              {SAMPLE_PAGE_SHOTS[site.id].map((shot) => (
+                <li key={shot.page}>
+                  <Link href={`/web-design/sample/${site.id}/${shot.page}`} className="wdx-shot">
+                    <span className="wdx-shot-photo"><Image src={`/web-design/pages/${site.id}-${shot.page}.webp`} alt="" fill loading={inView ? "eager" : "lazy"} sizes="(max-width: 900px) 68vw, 290px" /></span>
+                    <span className="wdx-shot-label">{shot.label} <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          );
+        })}
+      </div>
+
       <div className="wdx-sample-foot">
-        <Link href={selected.href} className="fdv-cta-primary">Open the full sample <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href={selected.href} className="fdv-cta-primary">Open the full website <ArrowRight size={16} aria-hidden="true" /></Link>
         {/* All captions share one grid cell, so a longer one never moves the page below. */}
         <div className="wdx-slide-captions">
           {SAMPLE_SITES.map((site) => (

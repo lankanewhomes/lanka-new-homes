@@ -34,6 +34,17 @@ export const SAMPLE_SITES = [
   { id: "willow-court", label: "Willow Court", propertyType: "Townhouses", feature: "A street of houses to tap, and a monthly payment planner", browserUrl: "willowcourt.lk", embedSrc: "/web-design/sample/willow-court/embed", href: "/web-design/sample/willow-court", heroImage: "/web-design/marquee-willow-court.jpg" },
 ] as const;
 
+/** Inner pages shown as pictures under each preview on /web-design. The pictures are real screenshots of those pages at
+ * public/web-design/pages/<sample>-<page>.webp (1280 x 800 screen, saved 720 wide): retake one when its page changes. */
+export const SAMPLE_PAGE_SHOTS: Record<(typeof SAMPLE_SITES)[number]["id"], readonly { page: string; label: string }[]> = {
+  halcyon: [{ page: "villas", label: "The villas" }, { page: "pool-villa", label: "One villa" }, { page: "availability", label: "Available plots" }, { page: "garden", label: "The garden" }],
+  meridian: [{ page: "homes", label: "The homes" }, { page: "penthouse", label: "One home, day and night" }, { page: "building", label: "Opening hours" }, { page: "progress", label: "Building progress" }],
+  "azure-cove": [{ page: "villas", label: "The villas" }, { page: "life-here", label: "Month by month" }, { page: "owning", label: "Owning one" }, { page: "gallery", label: "Gallery" }],
+  obsidian: [{ page: "villas", label: "The villas" }, { page: "monolith", label: "One villa" }, { page: "architecture", label: "Sun and shade" }, { page: "specification", label: "Materials" }],
+  highgrove: [{ page: "villas", label: "The villas" }, { page: "estate", label: "The tea estate" }, { page: "weekend", label: "A weekend there" }, { page: "getting-here", label: "The road up" }],
+  "willow-court": [{ page: "homes", label: "Which home fits" }, { page: "family", label: "One home" }, { page: "buying", label: "Payment steps" }, { page: "neighbourhood", label: "The area" }],
+};
+
 /** How many sites the hero marquee shows — capped so the hero stays light as
  * more samples get added (owner, 2026-09-28: "create more 10 sample
  * websites"); the full list above is always browsable in the Live Sample
