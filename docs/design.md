@@ -3102,3 +3102,4 @@ Replaces everything above about the shared `.smp-*` template, `theme-*.ts`, `sam
 - Photos are Unsplash free licence; use real Sri Lankan places where possible. Never use a real project's renders here.
 - A nested section that changes `--c-ink` must also set `--c-plan-wall`, or its floor plan keeps the page's ink colour.
 - A new sample = one site file, one stylesheet, two route files, one line in `SAMPLE_THEMES` and one in `SAMPLE_SITES` (`web-design-frames.tsx`, with its `feature` text).
+- On `/web-design` the six designs slide by themselves, right to left, every 7 seconds (owner, 2026-12-30). A picked tab stays 20 seconds. It waits while off screen, under the mouse, paused with "Pause slides", or while the next design is still loading; it never starts for reduced-motion visitors. Only the current, leaving and next previews are loaded.

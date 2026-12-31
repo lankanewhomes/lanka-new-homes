@@ -57,17 +57,18 @@ const HERO_MARQUEE_COUNT = 4;
  * exactly what their listing looks like on LankaNewHomes, not a standalone
  * site design the way the /web-design samples are.
  */
-export function ScaledPreview({ src, title, base, autoScroll = true }: { src: string; title: string; base: { width: number; height: number }; autoScroll?: boolean }) {
+export function ScaledPreview({ src, title, base, autoScroll = true, eager = false, onLoad }: { src: string; title: string; base: { width: number; height: number }; autoScroll?: boolean; eager?: boolean; onLoad?: () => void }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState<number | null>(null);
 
   // Fit the iframe's true width to the box it sits in. ResizeObserver fires once
   // when it starts observing, which gives the first measurement.
+  // Zero width means the box is hidden (the laptop on phones): load nothing.
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return;
-    const observer = new ResizeObserver(() => setScale(wrap.clientWidth / base.width));
+    const observer = new ResizeObserver(() => setScale(wrap.clientWidth > 0 ? wrap.clientWidth / base.width : null));
     observer.observe(wrap);
     return () => observer.disconnect();
   }, [base.width]);
@@ -152,7 +153,8 @@ export function ScaledPreview({ src, title, base, autoScroll = true }: { src: st
           ref={frameRef}
           src={src}
           title={title}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          onLoad={onLoad}
           tabIndex={-1}
           style={{ width: base.width, height: base.height, transform: `scale(${scale})` }}
         />
@@ -165,14 +167,14 @@ export function ScaledPreview({ src, title, base, autoScroll = true }: { src: st
  * building block SampleDevices below adds the phone to. Defaults to
  * Halcyon's own embed/URL so the hero's fixed (never-switched) preview needs
  * no props. */
-function HeroLaptopPreview({ embedSrc = SAMPLE_SITES[0].embedSrc, browserUrl = SAMPLE_SITES[0].browserUrl, title = "Sample developer website on a desktop screen" }: { embedSrc?: string; browserUrl?: string; title?: string }) {
+function HeroLaptopPreview({ embedSrc = SAMPLE_SITES[0].embedSrc, browserUrl = SAMPLE_SITES[0].browserUrl, title = "Sample developer website on a desktop screen", eager }: { embedSrc?: string; browserUrl?: string; title?: string; eager?: boolean }) {
   return (
     <div className="wdx-laptop">
       <div className="wdx-browser-bar" aria-hidden="true">
         <span className="wdx-browser-dots"><i /><i /><i /></span>
         <span className="wdx-browser-url">{browserUrl}</span>
       </div>
-      <ScaledPreview src={embedSrc} title={title} base={DESKTOP} />
+      <ScaledPreview src={embedSrc} title={title} base={DESKTOP} eager={eager} />
     </div>
   );
 }
@@ -216,13 +218,13 @@ export function HeroMarquee() {
  * shown in the hero (next to the headline, always Halcyon's) and again in
  * the full sample band below it, where SampleSwitcher (below) drives which
  * one shows via `embedSrc`/`browserUrl`/`label`. */
-export function SampleDevices({ embedSrc = SAMPLE_SITES[0].embedSrc, browserUrl = SAMPLE_SITES[0].browserUrl, label = SAMPLE_SITES[0].label }: { embedSrc?: string; browserUrl?: string; label?: string }) {
+export function SampleDevices({ embedSrc = SAMPLE_SITES[0].embedSrc, browserUrl = SAMPLE_SITES[0].browserUrl, label = SAMPLE_SITES[0].label, eager, onLoad }: { embedSrc?: string; browserUrl?: string; label?: string; eager?: boolean; onLoad?: () => void }) {
   return (
     <div className="wdx-devices">
-      <HeroLaptopPreview embedSrc={embedSrc} browserUrl={browserUrl} title={`${label} — desktop preview`} />
+      <HeroLaptopPreview embedSrc={embedSrc} browserUrl={browserUrl} title={`${label} — desktop preview`} eager={eager} />
       <div className="wdx-phone">
         <div className="wdx-phone-notch" aria-hidden="true" />
-        <ScaledPreview src={embedSrc} title={`${label} — phone preview`} base={PHONE} />
+        <ScaledPreview src={embedSrc} title={`${label} — phone preview`} base={PHONE} eager={eager} onLoad={onLoad} />
       </div>
     </div>
   );

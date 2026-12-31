@@ -21175,6 +21175,52 @@ body:has(.compare-bar) {
 }
 .wdx-sample--light .wdx-sample-foot p { color: #6b6355; }
 
+/* The sample designs slide by themselves (owner, 2026-12-30). Slides share one grid cell; .wdx-sample clips them. */
+.wdx-slides { display: grid; }
+.wdx-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+}
+.wdx-slide.is-waiting {
+  transform: translateX(115%);
+  visibility: hidden;
+  transition: none;
+}
+.wdx-slide.is-leaving-left,
+.wdx-slide.is-leaving-right {
+  visibility: hidden;
+  transition-delay: 0s, 0.9s;
+}
+.wdx-slide.is-leaving-left { transform: translateX(-115%); }
+.wdx-slide.is-leaving-right { transform: translateX(115%); }
+.wdx-slide-captions { display: grid; }
+.wdx-slide-captions p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.wdx-slide-captions p.is-current { visibility: visible; }
+.wdx-slide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--fdv-ink);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.wdx-slide-toggle:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .wdx-slide,
+  .wdx-slide.is-leaving-left,
+  .wdx-slide.is-leaving-right { transition: none; }
+  .wdx-slide-toggle { display: none; }
+}
+
 /* /web-design hero (2026-11-07): brand-orange main button and a two-column checklist, as in the approved redesign example. */
 .wdx-page .fdv-hero-ctas .fdv-cta-final-button {
   background: #f47b36;
