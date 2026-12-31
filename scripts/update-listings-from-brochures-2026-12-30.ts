@@ -18,10 +18,18 @@ const cfg = ((await import('../payload.config')) as any).default
 const { getPayload } = await import('payload')
 const sharp = (await import('sharp')).default
 const { mirrorToR2 } = await import('../src/lib/listing-import/mirror')
+const { OWNERSHIP_FIELD_OPTIONS } = await import('../src/collections/shared-fields')
 const payload = await getPayload({ config: cfg })
 const empty = (v: any) => v == null || v === '' || v === 0 || (Array.isArray(v) && v.length === 0)
 const kebab = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-const GROUP_KEY: Record<string, string> = { 'Safety & Security': 'safety-security', 'Building Services': 'building-services', Utilities: 'utilities' }
+// A drawing can be a web address or a local file (a page cut from a brochure PDF that has no web image).
+const readImage = async (src: string): Promise<Buffer> => {
+  if (!/^https?:\/\//i.test(src)) return fs.readFileSync(src)
+  const res = await fetch(src, { headers: { 'User-Agent': 'Mozilla/5.0' } })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return Buffer.from(await res.arrayBuffer())
+}
+const GROUP_KEY: Record<string, string> ={ 'Safety & Security': 'safety-security', 'Building Services': 'building-services', Utilities: 'utilities' }
 for (const [slug, u] of Object.entries<any>(data)) {
   if (slug.startsWith('_')) continue
   const r: any = await payload.find({ collection: 'projects', where: { slug: { equals: slug } }, depth: 0, limit: 1, overrideAccess: true })
@@ -48,9 +56,7 @@ for (const [slug, u] of Object.entries<any>(data)) {
     let image: string | undefined
     if (f.imageUrl) {
       try {
-        const res = await fetch(f.imageUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } })
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const buf = await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 2400, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
+        const buf = await sharp(await readImage(f.imageUrl)).rotate().resize({ width: 2400, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
         image = apply ? await mirrorToR2(`projects/${slug}/floor-plans/${slug}_${kebab(f.planName)}.jpg`, buf, 'image/jpeg') : f.imageUrl
       } catch (e: any) { log.push(`plan image failed ${f.planName}: ${e.message}`) }
     }
@@ -65,9 +71,7 @@ for (const [slug, u] of Object.entries<any>(data)) {
   for (const [url, label] of u.addBlockPlans ?? []) {
     if (blocks.some((b: any) => b.label === label)) { log.push(`block plan exists ${label}`); continue }
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const buf = await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 2400, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
+      const buf = await sharp(await readImage(url)).rotate().resize({ width: 2400, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
       blocks.push({ label, image: apply ? await mirrorToR2(`projects/${slug}/block-plans/${slug}_${kebab(label)}.jpg`, buf, 'image/jpeg') : url })
       blocksChanged = true
       log.push(`block plan + ${label}`)
@@ -104,7 +108,8 @@ for (const [slug, u] of Object.entries<any>(data)) {
     let g = own.find((x: any) => x.key === group)
     if (!g) { g = { key: group, items: [] }; own.push(g) }
     if (g.items.some((i: any) => (i.field ?? i.field_other) === field)) { log.push(`ownership exists ${field}`); continue }
-    g.items.push({ field, value })
+    // Fields outside the fixed list (e.g. "Rental Returns") go in field_other, like the backend form does.
+    g.items.push(OWNERSHIP_FIELD_OPTIONS.includes(field) ? { field, value } : { field_other: field, value })
     ownChanged = true
     log.push(`ownership + ${group}: ${field}`)
   }

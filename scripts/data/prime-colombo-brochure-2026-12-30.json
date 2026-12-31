@@ -1,0 +1,185 @@
+{
+ "_note": "Owner 2026-12-30: \"prime colombo get the borchure and update it\". From Prime Residencies brochure https://primeresidencies.eme-devops.com/2026/07/COLOMBO-09-E-BROUCHER.pdf (plan drawings cut from its pages).",
+ "the-prime-colombo-colombo-09": {
+  "add": {
+   "brochureUrl": "https://primeresidencies.eme-devops.com/2026/07/COLOMBO-09-E-BROUCHER.pdf"
+  },
+  "addFloorPlans": [
+   {
+    "planName": "Type 5",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 892,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-05.jpg"
+   },
+   {
+    "planName": "Type 6",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1125,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-06.jpg"
+   },
+   {
+    "planName": "Type 7",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "floorAreaSqFt": 1143,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-07.jpg"
+   },
+   {
+    "planName": "Type 8",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 851,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-08.jpg"
+   },
+   {
+    "planName": "Type 9",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 903,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-09.jpg"
+   },
+   {
+    "planName": "Type 10",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 851,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-10.jpg"
+   },
+   {
+    "planName": "Type 11",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 964,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-11.jpg"
+   },
+   {
+    "planName": "Type 12",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 964,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-12.jpg"
+   },
+   {
+    "planName": "Type 13",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 851,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-13.jpg"
+   },
+   {
+    "planName": "Type 14",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 760,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-14.jpg"
+   },
+   {
+    "planName": "Type 15",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 760,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-15.jpg"
+   },
+   {
+    "planName": "Type 16",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 760,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-16.jpg"
+   },
+   {
+    "planName": "Type 17",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 832,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-17.jpg"
+   },
+   {
+    "planName": "Type 18",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "floorAreaSqFt": 992,
+    "imageUrl": "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\type-18.jpg"
+   }
+  ],
+  "addBlockPlans": [
+   [
+    "C:\\Users\\rupan\\AppData\\Local\\Temp\\claude\\s\\775996814608\\scratchpad\\pg-pdf\\pcb\\plans\\typical-floor-key-plan.jpg",
+    "Typical floor key plan (18 apartments)"
+   ]
+  ],
+  "addAmenities": [
+   [
+    "Sky Lounge",
+    "Rooftop sky lounge"
+   ],
+   [
+    "Concierge",
+    "On-site concierge on the ground floor"
+   ],
+   [
+    "Meeting Room",
+    "Meeting room on the ground floor"
+   ],
+   [
+    "Reception & Lobby",
+    "Visitors lobby and lounge with a reception desk"
+   ],
+   [
+    "Resident Lounge",
+    "Members lounge on the 8th floor podium"
+   ],
+   [
+    "Kids Pool",
+    "Kids pool on the 8th floor podium"
+   ],
+   [
+    "Poolside Lounge",
+    "Pool lounge area and deck"
+   ],
+   [
+    "Walking Track",
+    "Rooftop walking paths"
+   ],
+   [
+    "Garden",
+    "The Gardens on the 8th floor podium"
+   ],
+   [
+    "Children's Area",
+    "Kids-only club on the 8th floor podium"
+   ]
+  ],
+  "addKeyFeatures": [
+   [
+    "Building Services",
+    "Standby Power",
+    "Backup generator"
+   ],
+   [
+    "Unit Features",
+    "Air Conditioning",
+    "AC in the master bedroom"
+   ],
+   [
+    "Unit Features",
+    "Balconies",
+    "2 to 4 balconies per apartment, with green-scaped terraces"
+   ]
+  ],
+  "addOwnership": [
+   [
+    "Ownership & Purchase",
+    "Rental Returns",
+    "Developer says 6 to 7%+ rental yields"
+   ],
+   [
+    "Ownership & Purchase",
+    "Purchase Requirements",
+    "Flexible 4-year payment plan, with no down payment options (developer)"
+   ]
+  ]
+ }
+}
