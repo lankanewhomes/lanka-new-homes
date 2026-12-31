@@ -53,6 +53,10 @@
   transition: background-color 0.25s ease;
 }
 
+.azu-more {
+  border-bottom: 1px solid currentColor;
+}
+
 .azu-button:hover {
   background: #fff;
 }
@@ -359,7 +363,7 @@
   font-size: 14px;
 }
 
-.azu-footer p:first-child {
+.azu-footer p:first-of-type {
   font-family: var(--display);
   font-size: 24px;
   font-style: italic;
@@ -454,6 +458,10 @@
     grid-template-columns: 1.2fr 1fr;
     gap: 100px;
     padding-block: 150px;
+  }
+
+  .azu-footer .smp-footer-menu {
+    grid-column: 1 / -1;
   }
 
   .azu-footer {

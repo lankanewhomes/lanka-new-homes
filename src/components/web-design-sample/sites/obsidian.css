@@ -97,6 +97,11 @@
   color: #fff;
 }
 
+.obs-more {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
 .obs-manifesto {
   display: grid;
   gap: 40px;

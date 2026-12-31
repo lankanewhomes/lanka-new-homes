@@ -157,6 +157,20 @@
   fill: #c99b4c;
 }
 
+.mer-floor.is-planned .mer-floor-slab {
+  fill: transparent;
+  stroke: rgba(240, 236, 230, 0.35);
+  stroke-dasharray: 3 3;
+}
+
+.mer-floor.is-planned .mer-window {
+  fill: transparent;
+}
+
+.mer-more {
+  border-bottom: 1px solid currentColor;
+}
+
 .mer-floor.is-on .mer-floor-slab {
   fill: #fff;
 }
@@ -415,7 +429,7 @@
   color: #aab0bf;
 }
 
-.mer-footer p:first-child {
+.mer-footer p:first-of-type {
   color: var(--c-ink);
   font-size: 17px;
 }
@@ -499,6 +513,10 @@
     width: min(560px, 100%);
     margin-left: auto;
     padding: 52px;
+  }
+
+  .mer-footer .smp-footer-menu {
+    grid-column: 1 / -1;
   }
 
   .mer-footer {

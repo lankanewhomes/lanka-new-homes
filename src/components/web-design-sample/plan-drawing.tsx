@@ -13,6 +13,8 @@ const LABELS: Record<RoomKind, string> = {
   stair: "Stairs", hall: "Entry", deck: "Deck", garden: "Garden", pool: "Pool", car: "Parking",
 };
 
+export const roomLabel = ([kind, , , , , text]: PlanRoom) => text ?? LABELS[kind];
+
 type Edge = { vertical: boolean; at: number; from: number; to: number };
 
 /** The stretch of wall two rooms share, if any. */
@@ -71,7 +73,9 @@ function furniture([kind, x, y, w, h]: PlanRoom): ReactNode {
   }
 }
 
-export function PlanDrawing({ rooms, label }: { rooms: readonly PlanRoom[]; label: string }) {
+/** `highlight`: index of a room to light up. */
+export function PlanDrawing({ rooms, label, highlight }: { rooms: readonly PlanRoom[]; label: string; highlight?: number | null }) {
+  const lit = highlight === null || highlight === undefined ? undefined : rooms[highlight];
   const inside = rooms.filter(([kind]) => !OUTSIDE.includes(kind));
   const windows: ReactNode[] = [];
   const openings: ReactNode[] = [];
@@ -127,11 +131,12 @@ export function PlanDrawing({ rooms, label }: { rooms: readonly PlanRoom[]; labe
         </g>
       ))}
       {inside.map((room) => <rect key={`${room[1]}-${room[2]}`} x={room[1]} y={room[2]} width={room[3]} height={room[4]} className="smp-plan-room" />)}
+      {lit ? <rect x={lit[1]} y={lit[2]} width={lit[3]} height={lit[4]} className="smp-plan-lit" /> : null}
       {openings}
       {windows}
       <g className="smp-plan-furniture">{inside.map((room) => <g key={`${room[1]}-${room[2]}`}>{furniture(room)}</g>)}</g>
-      {rooms.map(([kind, x, y, w, h, text]) => (
-        <text key={`${x}-${y}`} x={x + w / 2} y={y + h - 7} textAnchor="middle" className="smp-plan-label">{text ?? LABELS[kind]}</text>
+      {rooms.map((room) => (
+        <text key={`${room[1]}-${room[2]}`} x={room[1] + room[3] / 2} y={room[2] + room[4] - 7} textAnchor="middle" className="smp-plan-label">{roomLabel(room)}</text>
       ))}
     </svg>
   );

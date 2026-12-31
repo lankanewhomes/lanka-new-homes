@@ -15,9 +15,9 @@ import {
   workSansAzure,
 } from "@/lib/local-fonts";
 
-export type SampleTheme = { id: string; name: string; metaTitle: string; metaDescription: string; fontVariables: string };
+export type SampleTheme = { id: "halcyon" | "meridian" | "azure-cove" | "obsidian" | "highgrove" | "willow-court"; name: string; metaTitle: string; metaDescription: string; fontVariables: string };
 
-const theme = (id: string, name: string, fontVariables: string): SampleTheme => ({
+const theme = (id: SampleTheme["id"], name: string, fontVariables: string): SampleTheme => ({
   id,
   name,
   fontVariables,

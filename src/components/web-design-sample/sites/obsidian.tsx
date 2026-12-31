@@ -1,21 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { PlanDrawing } from "../plan-drawing";
-import { PLANS } from "../plans";
 import { SampleEnquiryForm } from "../sample-enquiry-form";
-import { SampleHeader, SampleShell } from "../sample-shell";
-import { photo, SAMPLE_NOTE, SAMPLE_THEMES } from "../sample-themes";
-import "./obsidian.css";
+import { samplePath } from "../sample-pages";
+import { photo } from "../sample-themes";
+import { HOUSES } from "./obsidian-data";
+import { ObsidianFrame } from "./obsidian-frame";
 
-const LINKS = [["#light", "Light"], ["#villas", "Villas"], ["#materials", "Materials"], ["#place", "Place"]] as const;
-
-const HOUSES = [
-  { name: "Monolith", beds: "4 bedrooms", size: "2,900 sq ft", state: "Available", rooms: PLANS.monolith },
-  { name: "Courtyard", beds: "4 bedrooms, study", size: "3,400 sq ft", state: "Available", rooms: PLANS.courtyard },
-  { name: "Pavilion", beds: "4 bedrooms, study", size: "4,100 sq ft", state: "Reserved", rooms: PLANS.pavilion },
-] as const;
 
 const MATERIALS = [
   { name: "Concrete", text: "Poured on site against timber boards. The grain stays in the wall.", image: "1774516534469-207d101681e1" },
@@ -41,7 +35,7 @@ function LightStudy() {
         </label>
         <p aria-hidden="true"><span>Negative</span><span>Print</span></p>
       </div>
-      <p>Drag across the room. The shadows were planned as carefully as the light.</p>
+      <p>Drag across the room. The shadows were planned as carefully as the light. <Link href={samplePath("obsidian", "architecture")} className="obs-more">Watch a whole day of it</Link></p>
     </section>
   );
 }
@@ -59,7 +53,7 @@ function Houses() {
             <span>{item.beds}</span><span>{item.size}</span><span>{item.state}</span>
           </button>
         ))}
-        <a href="#enquire">Ask for the {house.name} drawings and price</a>
+        <Link href={samplePath("obsidian", house.slug)}>Go inside the {house.name}</Link>
       </div>
     </section>
   );
@@ -68,8 +62,7 @@ function Houses() {
 export function ObsidianSite({ embedded = false }: { embedded?: boolean }) {
   const [material, setMaterial] = useState(0);
   return (
-    <SampleShell theme={SAMPLE_THEMES.obsidian} embedded={embedded}>
-      <SampleHeader brand="O" label="Obsidian Villas" links={LINKS} cta="Visit" />
+    <ObsidianFrame embedded={embedded}>
       <main>
         <section className="obs-hero" data-track="">
           <Image src={photo("1791882895753-91928fe75c67", 2400)} alt="A wide-roofed villa in deep planting, seen from above in black and white" fill priority sizes="100vw" className="smp-cover" />
@@ -114,7 +107,6 @@ export function ObsidianSite({ embedded = false }: { embedded?: boolean }) {
           </div>
         </section>
       </main>
-      <footer className="obs-footer"><p>{SAMPLE_NOTE}</p></footer>
-    </SampleShell>
+    </ObsidianFrame>
   );
 }

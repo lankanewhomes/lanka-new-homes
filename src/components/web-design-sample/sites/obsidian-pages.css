@@ -1,0 +1,429 @@
+/* Obsidian Villas, inner pages. Black or white, one thing per screen. */
+
+/* Villas: three walls of photograph */
+.obsp-wall {
+  padding-top: calc(var(--bh) + 68px);
+}
+
+.obsp-wall a {
+  position: relative;
+  height: 64svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-bottom: 8px solid #000;
+}
+
+.obsp-wall img {
+  filter: grayscale(1) contrast(1.15) brightness(0.5) !important;
+  transition: filter 0.5s ease, transform 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.obsp-wall a:hover img,
+.obsp-wall a:focus-visible img {
+  filter: grayscale(1) invert(1) contrast(1.1) brightness(0.55) !important;
+  transform: scale(1.04);
+}
+
+.obsp-wall strong,
+.obsp-wall span {
+  position: relative;
+  z-index: 1;
+}
+
+.obsp-wall strong {
+  margin-left: -0.04em;
+  padding: 0 var(--gutter);
+  font-family: var(--display);
+  font-size: clamp(60px, 16.4vw, 310px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+
+.obsp-wall span {
+  align-self: flex-start;
+  margin: 22px var(--gutter) 20px;
+  padding: 6px 12px;
+  background: #000;
+}
+
+/* One villa */
+.obsp-title {
+  padding-top: calc(var(--bh) + 96px);
+  background: #fff;
+  color: #000;
+}
+
+.obsp-title h1 {
+  font-size: calc(158vw / var(--letters));
+  line-height: 0.74;
+  letter-spacing: -0.075em !important;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.obsp-title > div {
+  position: relative;
+  height: 74svh;
+  margin-top: -1.2vw;
+  overflow: hidden;
+}
+
+.obsp-title img,
+.obsp-shots img,
+.obsp-rules img {
+  transform: scale(1.16) translateY(calc((var(--p, 0.5) - 0.5) * 12%));
+}
+
+.obsp-say {
+  display: grid;
+  gap: 44px;
+  padding: 100px var(--gutter);
+}
+
+.obsp-say h2 {
+  font-size: clamp(42px, 6.6vw, 116px) !important;
+}
+
+.obsp-say p {
+  max-width: 42ch;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.obsp-say ul {
+  margin: 30px 0;
+}
+
+.obsp-say li {
+  padding: 10px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.obsp-say a {
+  display: inline-block;
+  padding: 18px 26px;
+  background: #fff;
+  color: #000;
+  font-weight: 500;
+}
+
+.obsp-say a:hover {
+  background: #000;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.obsp-plan {
+  padding: 90px var(--gutter);
+  background: #fff;
+  color: #000;
+  --c-ink: #000;
+  --c-line: rgba(0, 0, 0, 0.35);
+  --c-plan-wall: #000;
+  --c-plan-floor: #fff;
+  --c-plan-out: #e4e4e4;
+  --c-accent: #000;
+}
+
+.obsp-plan .smp-walk button[aria-pressed="true"] {
+  padding-inline: 12px;
+  background: #000;
+  color: #fff;
+}
+
+.obsp-shots {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.obsp-shots > div {
+  position: relative;
+  height: 74vw;
+  overflow: hidden;
+}
+
+.obsp-next {
+  display: grid;
+  gap: 18px;
+  padding: 90px var(--gutter);
+  background: #fff;
+  color: #000;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.obsp-next:hover {
+  background: #000;
+  color: #fff;
+}
+
+.obsp-next strong {
+  margin-left: -0.04em;
+  font-family: var(--display);
+  font-size: clamp(56px, 15vw, 270px);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+}
+
+/* Architecture: the sun over a courtyard */
+.obsp-sun {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: start;
+  padding: calc(var(--bh) + 92px) var(--gutter) 90px;
+}
+
+.obsp-sun h1 {
+  font-size: clamp(96px, 17vw, 300px);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+}
+
+.obsp-sun > p {
+  max-width: 32ch;
+  min-height: 4.4em;
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.obsp-sun svg {
+  display: block;
+  width: 134%;
+  margin-left: -17%;
+  height: auto;
+}
+
+.obsp-sun input {
+  width: 100%;
+  height: 52px;
+  accent-color: #fff;
+  cursor: ew-resize;
+}
+
+.obsp-sun > .obsp-sun-hint {
+  min-height: 0;
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.obsp-rules {
+  display: grid;
+  gap: 90px;
+  padding: 90px 0;
+  background: #fff;
+  color: #000;
+}
+
+.obsp-rules article > div {
+  position: relative;
+  height: 80vw;
+  overflow: hidden;
+}
+
+.obsp-rules :is(h2, p) {
+  padding: 0 var(--gutter);
+}
+
+.obsp-rules h2 {
+  position: relative;
+  width: fit-content;
+  margin-top: -0.6em;
+  padding-top: 0.16em;
+  padding-right: 0.24em;
+  background: #fff;
+}
+
+.obsp-rules p {
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+/* Specification */
+.obsp-spec {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: 50px;
+  padding: calc(var(--bh) + 120px) var(--gutter) 80px;
+}
+
+.obsp-spec [role="tab"] {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(46px, 6.8vw, 118px);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  color: #000;
+  -webkit-text-stroke: 1.5px #fff;
+  paint-order: stroke fill;
+}
+
+.obsp-spec [role="tab"]:hover,
+.obsp-spec [role="tab"][aria-selected="true"] {
+  color: #fff;
+}
+
+.obsp-spec dl {
+  animation: obs-plan 0.5s steps(6);
+}
+
+.obsp-spec dl div {
+  padding: 16px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.obsp-spec dt {
+  font-weight: 700;
+}
+
+.obsp-spec > p {
+  max-width: 50ch;
+}
+
+/* Visit */
+.obsp-visit {
+  display: grid;
+  gap: 40px;
+  padding: calc(var(--bh) + 110px) var(--gutter) 80px;
+  background: #fff;
+  color: #000;
+  --c-ink: #000;
+  --c-line: rgba(0, 0, 0, 0.5);
+  --c-accent: #000;
+  --c-on-accent: #fff;
+}
+
+.obsp-visit h1 {
+  margin-left: -0.05em;
+  font-size: 33vw;
+  line-height: 0.76;
+}
+
+.obsp-visit > div:not(#enquire) p {
+  max-width: 34ch;
+  margin-bottom: 18px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .obsp-wall {
+    padding-top: calc(var(--bh) + 84px);
+  }
+
+  .obsp-wall a {
+    height: 80svh;
+  }
+
+  .obsp-title h1 {
+    font-size: calc(162vw / var(--letters));
+  }
+
+  .obsp-title > div {
+    height: 92svh;
+  }
+
+  .obsp-say {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: end;
+    gap: 90px;
+    padding-block: 160px;
+  }
+
+  .obsp-plan {
+    padding-block: 130px;
+  }
+
+  .obsp-shots {
+    grid-template-columns: 1.7fr 1fr;
+  }
+
+  .obsp-shots > div {
+    height: 48vw;
+  }
+
+  .obsp-shots > div:last-child {
+    grid-column: 1 / -1;
+    height: 100svh;
+  }
+
+  .obsp-sun {
+    grid-template-columns: 1fr 340px;
+    align-content: end;
+    align-items: end;
+    padding-bottom: 40px;
+  }
+
+  .obsp-sun h1 {
+    font-size: min(17vw, 26svh);
+  }
+
+  .obsp-sun svg {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-left: 0;
+    max-height: 56svh;
+  }
+
+  .obsp-sun label {
+    grid-column: 1;
+  }
+
+  .obsp-sun > .obsp-sun-hint {
+    grid-column: 2;
+    align-self: center;
+    padding-left: 24px;
+  }
+
+  .obsp-rules {
+    gap: 170px;
+    padding-block: 150px;
+  }
+
+  .obsp-rules article {
+    width: 66vw;
+  }
+
+  .obsp-rules article:nth-child(even) {
+    margin-left: auto;
+  }
+
+  .obsp-rules article > div {
+    height: 42vw;
+  }
+
+  .obsp-spec {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 60px 90px;
+  }
+
+  .obsp-spec dl {
+    min-height: 420px;
+  }
+
+  .obsp-spec dl div {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+  }
+
+  .obsp-visit {
+    grid-template-columns: 1fr 440px;
+    gap: 60px;
+    padding-bottom: 110px;
+  }
+
+  .obsp-visit h1 {
+    grid-column: 1 / -1;
+    font-size: 29vw;
+  }
+}

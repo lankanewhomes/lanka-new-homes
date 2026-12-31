@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PlanDrawing } from "../plan-drawing";
-import { PLANS } from "../plans";
 import { SampleEnquiryForm } from "../sample-enquiry-form";
-import { SampleHeader, SampleShell, useScrollScene } from "../sample-shell";
-import { photo, SAMPLE_NOTE, SAMPLE_THEMES } from "../sample-themes";
-import "./azure-cove.css";
+import { useScrollScene } from "../sample-shell";
+import { samplePath } from "../sample-pages";
+import { photo } from "../sample-themes";
+import { MONTHS, VILLAS } from "./azure-cove-data";
+import { AzureCoveFrame } from "./azure-cove-frame";
 
-const LINKS = [["#day", "A day here"], ["#villas", "Villas"], ["#season", "The seasons"], ["#getting-here", "Getting here"]] as const;
 
 const DAY = [
   { time: "6:10", title: "The beach is still yours.", text: "The path from your deck to the sand is forty steps. Nobody else uses it.", image: "1589534345827-e619f9b2dd2b", tint: "#f6dcb4", ink: "#3d2a14" },
@@ -19,13 +20,6 @@ const DAY = [
   { time: "20:45", title: "Only the waves after this.", text: "Low lights, no road noise, and somebody at the gate all night.", image: "1671739961759-dcfdabf1cf6c", tint: "#23304f", ink: "#f0e9ee" },
 ] as const;
 
-const VILLAS = [
-  { name: "Reef Suite", facts: "1 bedroom, 750 sq ft", rooms: PLANS.seaSuite, image: "1790276317950-cd0cad99655d", text: "One generous room, one wide deck. Made for two people and a suitcase." },
-  { name: "Horizon Villa", facts: "2 bedrooms, 1,400 sq ft", rooms: PLANS.seaVilla, image: "1790276319296-1a47fce989ff", text: "Two bedrooms, both with the sea in the window, and a plunge pool off the deck." },
-  { name: "Tidewater Villa", facts: "3 bedrooms, 2,100 sq ft", rooms: PLANS.seaHouse, image: "1776761420412-e6451f458162", text: "The one closest to the water. Its deck is as wide as the house." },
-] as const;
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 const SEASONS = [
   { name: "Calm swimming", months: [0, 1, 2, 3, 10, 11] },
   { name: "Whale watching", months: [0, 1, 2, 3, 10, 11] },
@@ -56,8 +50,7 @@ function Day() {
 
 export function AzureCoveSite({ embedded = false }: { embedded?: boolean }) {
   return (
-    <SampleShell theme={SAMPLE_THEMES.azureCove} embedded={embedded}>
-      <SampleHeader brand="Azure Cove" label="Azure Cove" links={LINKS} cta="Plan a visit" />
+    <AzureCoveFrame embedded={embedded}>
       <main>
         <section className="azu-hero" data-track="">
           <Image src={photo("1734279135136-dcaca9fdffaf", 2400)} alt="Mirissa bay from above, palms in front and a long curve of sand" fill priority sizes="100vw" className="smp-cover" />
@@ -80,7 +73,7 @@ export function AzureCoveSite({ embedded = false }: { embedded?: boolean }) {
                 <p>{villa.facts}</p>
                 <PlanDrawing rooms={villa.rooms} label={`Floor plan of the ${villa.name}`} />
                 <p>{villa.text}</p>
-                <a href="#enquire">Price on request</a>
+                <Link href={samplePath("azure-cove", villa.slug)}>See inside</Link>
               </div>
             </article>
           ))}
@@ -104,7 +97,7 @@ export function AzureCoveSite({ embedded = false }: { embedded?: boolean }) {
               </tbody>
             </table>
           </div>
-          <p data-rv="">Away for part of the year? The on-site team airs the rooms, waters the garden and has the lights on when you land.</p>
+          <p data-rv="">Away for part of the year? The on-site team airs the rooms, waters the garden and has the lights on when you land. <Link href={samplePath("azure-cove", "owning")} className="azu-more">How owning one works</Link></p>
         </section>
 
         <section className="azu-here" id="getting-here">
@@ -124,7 +117,6 @@ export function AzureCoveSite({ embedded = false }: { embedded?: boolean }) {
           <SampleEnquiryForm interests={VILLAS.map((villa) => villa.name)} />
         </section>
       </main>
-      <footer className="azu-footer"><p>Azure Cove, Mirissa</p><p>{SAMPLE_NOTE}</p></footer>
-    </SampleShell>
+    </AzureCoveFrame>
   );
 }

@@ -1,0 +1,578 @@
+/* Highgrove Estate, inner pages. Height, weather and tea decide the layouts. */
+[data-theme="highgrove"] main h1 {
+  font-size: clamp(48px, 7.6vw, 126px);
+  line-height: 0.93;
+  letter-spacing: -0.05em;
+}
+
+/* Villas, in order of height */
+.higp-list {
+  display: grid;
+  padding-top: calc(var(--bh) + 68px);
+}
+
+.higp-list-photo {
+  position: relative;
+  height: 38svh;
+}
+
+.higp-list-photo img,
+.higp-weekend-photo img {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.higp-list-photo img.is-on,
+.higp-weekend-photo img.is-on {
+  opacity: 1;
+}
+
+.higp-list > div:last-child {
+  padding: 40px var(--gutter) 70px;
+}
+
+.higp-list ol {
+  margin: 36px 0 26px;
+}
+
+.higp-list li a {
+  display: grid;
+  grid-template-columns: 116px 1fr auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--c-line);
+  transition: color 0.25s ease, padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.higp-list li a:hover {
+  padding-left: 14px;
+  color: var(--tea);
+}
+
+.higp-list strong {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.higp-list small {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.higp-list .is-taken a {
+  color: #5e6e69;
+}
+
+/* Villa and estate hero, mist at the foot */
+.higp-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--bh) + 60px) var(--gutter) 160px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.higp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(23, 42, 46, 0.68), rgba(23, 42, 46, 0.25) 70%);
+}
+
+.higp-hero h1 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(66px, 13vw, 220px) !important;
+}
+
+.higp-hero.is-tall h1 {
+  max-width: 9ch;
+  font-size: clamp(54px, 9.6vw, 160px) !important;
+}
+
+.higp-about {
+  display: grid;
+  gap: 34px;
+  padding: 50px var(--gutter) 100px;
+}
+
+.higp-about p {
+  max-width: 46ch;
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+.higp-plan {
+  padding: 80px var(--gutter);
+  background: #3f6148;
+  color: #f1f4ec;
+  --c-ink: #f1f4ec;
+  --c-line: rgba(241, 244, 236, 0.35);
+  --c-plan-wall: #f1f4ec;
+  --c-plan-floor: #3f6148;
+  --c-plan-out: #4f7457;
+  --c-accent: #e08a4c;
+}
+
+.higp-photos {
+  display: grid;
+  gap: 40px;
+  padding: 90px 0;
+}
+
+.higp-photos figure > div {
+  position: relative;
+  height: 74vw;
+}
+
+.higp-photos figcaption {
+  padding: 10px var(--gutter);
+  font-family: var(--display);
+  font-size: 19px;
+  font-style: italic;
+}
+
+.higp-pick {
+  padding: 20px var(--gutter) 100px;
+}
+
+.higp-pick ul {
+  margin-top: 40px;
+}
+
+.higp-pick li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.higp-pick strong {
+  grid-row: 1 / 3;
+  font-family: var(--display);
+  font-size: clamp(48px, 6vw, 92px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.higp-pick a,
+.higp-invite a {
+  border-bottom: 1px solid currentColor;
+  font-weight: 500;
+}
+
+.higp-next {
+  display: grid;
+  gap: 8px;
+  padding: 100px var(--gutter);
+  background: var(--valley);
+  color: #e6ece5;
+  transition: background-color 0.4s ease;
+}
+
+.higp-next:hover {
+  background: var(--tea);
+}
+
+.higp-next strong {
+  font-family: var(--display);
+  font-size: clamp(56px, 10vw, 168px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* The estate: the day of a leaf */
+.higp-leaf {
+  display: grid;
+  gap: 70px;
+  padding: 40px 0 100px;
+}
+
+.higp-leaf article {
+  display: grid;
+  gap: 24px;
+}
+
+.higp-leaf-photo {
+  position: relative;
+  height: 90vw;
+}
+
+.higp-leaf article > div:last-child {
+  padding: 0 var(--gutter);
+}
+
+.higp-leaf h2 {
+  margin: 4px 0 14px;
+}
+
+.higp-leaf p {
+  max-width: 40ch;
+}
+
+.higp-leaf p:first-child {
+  color: #97430f;
+  font-size: 19px;
+}
+
+.higp-keep {
+  display: grid;
+  gap: 44px;
+  padding: 100px var(--gutter);
+  background: var(--valley);
+  color: #e6ece5;
+}
+
+.higp-keep dl div {
+  padding: 20px 0;
+  border-top: 1px solid rgba(230, 236, 229, 0.35);
+}
+
+.higp-keep dt {
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* A weekend: the page takes the colour of the sky */
+.higp-weekend {
+  height: calc(var(--scenes) * 85svh);
+  background: var(--sky);
+  color: var(--sky-ink);
+  transition: background-color 1s ease, color 1s ease;
+}
+
+.higp-weekend-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: 48svh 1fr;
+  padding-top: calc(var(--bh) + 68px);
+}
+
+.higp-weekend-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.higp-weekend-copy {
+  padding: 26px var(--gutter);
+  animation: higp-lift 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes higp-lift {
+  from { opacity: 0; transform: translateY(34px); }
+}
+
+.higp-weekend-copy h2 {
+  margin: 8px 0 14px;
+}
+
+.higp-weekend-copy p {
+  max-width: 38ch;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.higp-invite {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  padding: 110px var(--gutter);
+}
+
+/* Getting here: the road, drawn as you scroll */
+.higp-climb {
+  padding: calc(var(--bh) + 110px) 0 80px;
+  background: #c3cfc6;
+}
+
+.higp-climb h1 {
+  max-width: 13ch;
+  padding: 0 var(--gutter);
+}
+
+.higp-climb-scroll {
+  overflow-x: auto;
+}
+
+.higp-climb svg {
+  display: block;
+  width: 100%;
+  min-width: 780px;
+  height: auto;
+}
+
+.higp-climb-hill { fill: #3f6148; }
+.higp-climb-road { fill: none; stroke: #f0a56f; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; animation: higp-drive 3.2s cubic-bezier(0.45, 0, 0.3, 1) both; }
+
+@keyframes higp-drive {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.higp-climb circle { fill: #fff; stroke: var(--tea); stroke-width: 5; }
+.higp-climb text { fill: var(--c-ink); font-family: var(--display); font-size: 31px; letter-spacing: -0.02em; }
+.higp-climb .is-small { font-family: var(--body); font-size: 17px; letter-spacing: 0; }
+
+.higp-climb ol {
+  display: grid;
+  gap: 26px;
+  padding: 44px var(--gutter) 0;
+}
+
+.higp-climb h2 {
+  font-size: 32px !important;
+}
+
+.higp-ways {
+  position: relative;
+  padding: 60vw var(--gutter) 60px;
+  color: #fff;
+}
+
+.higp-ways::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(23, 42, 36, 0.92) 55%);
+}
+
+.higp-ways dl {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 26px;
+}
+
+.higp-ways dt {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.higp-ways dd {
+  max-width: 38ch;
+}
+
+/* Contact */
+.higp-contact {
+  position: relative;
+  display: grid;
+  gap: 44px;
+  padding: calc(var(--bh) + 120px) 0 0;
+  color: #fff;
+}
+
+.higp-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(23, 42, 40, 0.5);
+}
+
+.higp-contact > div {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--gutter);
+}
+
+.higp-contact > div:not(.higp-contact-card) p {
+  max-width: 42ch;
+  margin-top: 20px;
+}
+
+.higp-contact .higp-contact-card {
+  padding: 40px var(--gutter);
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+@media (min-width: 900px) {
+  .higp-list {
+    grid-template-columns: 44% 1fr;
+    min-height: 100svh;
+    padding-top: calc(var(--bh) + 84px);
+  }
+
+  .higp-list-photo {
+    position: sticky;
+    top: calc(var(--bh) + 84px);
+    height: calc(100svh - var(--bh) - 84px);
+  }
+
+  .higp-list > div:last-child {
+    padding: 60px var(--gutter) 60px 70px;
+  }
+
+  .higp-list li a {
+    grid-template-columns: 170px 1fr auto;
+  }
+
+  .higp-list strong {
+    font-size: 50px;
+  }
+
+  .higp-about {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 90px;
+    padding-block: 90px 150px;
+  }
+
+  .higp-plan {
+    padding-block: 120px;
+  }
+
+  .higp-photos {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    gap: 40px;
+    padding: 140px var(--gutter);
+  }
+
+  .higp-photos figure > div { height: 42vw; }
+  .higp-photos figure:last-child { margin-top: 14vw; }
+  .higp-photos figure:last-child > div { height: 34vw; }
+  .higp-photos figcaption { padding-inline: 0; }
+
+  .higp-pick {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 90px;
+    padding-block: 60px 150px;
+  }
+
+  .higp-pick ul {
+    margin: 0;
+  }
+
+  .higp-pick li {
+    grid-template-columns: 1fr 120px 120px;
+  }
+
+  .higp-pick strong {
+    grid-row: auto;
+  }
+
+  .higp-leaf {
+    gap: 150px;
+    padding: 60px var(--gutter) 170px;
+  }
+
+  .higp-leaf article {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 90px;
+  }
+
+  .higp-leaf article:nth-child(even) {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .higp-leaf article:nth-child(even) .higp-leaf-photo {
+    order: 2;
+  }
+
+  .higp-leaf-photo {
+    height: 44vw;
+  }
+
+  .higp-keep {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 90px;
+    padding-block: 150px;
+  }
+
+  .higp-weekend-pin {
+    grid-template: 1fr / 1fr 1fr;
+    padding-top: calc(var(--bh) + 84px);
+  }
+
+  .higp-weekend-photo {
+    order: 2;
+  }
+
+  .higp-weekend-copy {
+    align-self: end;
+    padding: 0 60px 70px var(--gutter);
+  }
+
+  .higp-weekend-copy h2 {
+    margin: 16px 0 24px;
+    font-size: clamp(60px, 7vw, 116px) !important;
+    line-height: 0.95;
+  }
+
+  .higp-invite {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px 90px;
+    padding-block: 150px;
+  }
+
+  .higp-invite h2 {
+    grid-row: 1 / 3;
+  }
+
+  .higp-climb {
+    padding-top: calc(var(--bh) + 130px);
+  }
+
+  .higp-climb h1 {
+    max-width: 12ch;
+    font-size: clamp(56px, 6.4vw, 104px) !important;
+  }
+
+  .higp-climb-scroll {
+    margin-top: -170px;
+    overflow: hidden;
+  }
+
+  .higp-climb ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .higp-ways {
+    min-height: 100svh;
+    display: grid;
+    align-content: end;
+    padding-block: 200px 70px;
+  }
+
+  .higp-ways dl {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+  }
+
+  .higp-contact {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    min-height: 100svh;
+    padding: calc(var(--bh) + 130px) var(--gutter) 60px;
+  }
+
+  .higp-contact > div {
+    padding: 0;
+  }
+
+  .higp-contact .higp-contact-card {
+    padding: 44px;
+  }
+}

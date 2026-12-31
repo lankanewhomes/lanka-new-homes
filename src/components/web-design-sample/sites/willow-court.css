@@ -303,6 +303,14 @@
   height: auto;
 }
 
+.wil-more {
+  display: inline-block;
+  margin-top: 30px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
 .wil-around text {
   fill: var(--plum);
   font-size: 17px;

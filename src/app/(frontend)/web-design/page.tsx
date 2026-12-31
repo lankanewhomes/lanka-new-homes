@@ -18,7 +18,7 @@ import { withSocial } from "@/lib/seo";
 export const metadata: Metadata = withSocial({
   title: "Website Design for Property Developers",
   description:
-    "Beyond your LankaNewHomes listing: we design and build dedicated project websites for developers, or redesign an existing one. See a sample homepage.",
+    "Beyond your LankaNewHomes listing: we design and build dedicated project websites for developers, or redesign an existing one. Click through six sample websites.",
   alternates: { canonical: "/web-design" },
   openGraph: {
     title: "Website Design for Property Developers",
@@ -106,12 +106,12 @@ export default function WebDesignPage() {
 
       {/* Redesign 2026-11-07 (owner): sample sites now come right after the hero, on a cream box with the site's grid lines;
           then listing-vs-website, what we can build, process (cream), FAQ (lilac). No two neighbours share a background. */}
-      <section className="fdv-box fdv-box--cream wdx-sample wdx-sample--light" id="sample" aria-label="Sample homepage">
+      <section className="fdv-box fdv-box--cream wdx-sample wdx-sample--light" id="sample" aria-label="Sample websites">
         <div className="wdx-section-head" data-reveal>
           <h2>See what your site could look like.</h2>
           <p>
-            We built six complete sample homepages for six fictional developments, each with its own look and its own special feature. Pick one,
-            then open the full page.
+            We built six complete sample websites for six fictional developments. Each has its own look and eight or nine pages: homes, floor plans, the
+            neighbourhood, a visit form and more. Pick one, then open it and click around.
           </p>
         </div>
         <div data-reveal>

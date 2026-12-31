@@ -215,6 +215,10 @@
   margin-top: 22px;
 }
 
+.hig-more {
+  border-bottom: 1px solid currentColor;
+}
+
 .hig-pool {
   position: relative;
   min-height: 100svh;

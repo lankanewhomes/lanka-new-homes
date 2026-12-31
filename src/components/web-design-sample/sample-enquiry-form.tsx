@@ -1,8 +1,15 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useSyncExternalStore } from "react";
 import { ChevronDown } from "lucide-react";
 import { buildInternationalPhone, cleanNationalNumber, DEFAULT_PHONE_COUNTRY, getPhoneCountries, getPhoneCountry, isPlausiblePhone, parseInternationalInput } from "@/lib/phone";
+
+const noSubscription = () => () => {};
+
+/** The home picked on another page of the sample arrives as ?home=... (see askPath in sample-pages.ts). */
+function useHomeFromAddress() {
+  return useSyncExternalStore(noSubscription, () => new URLSearchParams(window.location.search).get("home")?.slice(0, 40) ?? "", () => "");
+}
 
 // A demo form: it validates and shows a confirmation but sends NOTHING (no
 // request leaves the page), so a visitor poking at the sample can never create
@@ -11,6 +18,8 @@ import { buildInternationalPhone, cleanNationalNumber, DEFAULT_PHONE_COUNTRY, ge
 // "I'm interested in" dropdown; `chosen` is the home the visitor picked on the
 // page (a plot, a floor, a house), shown above the fields and carried along.
 export function SampleEnquiryForm({ interests, chosen }: { interests: readonly string[]; chosen?: string }) {
+  const fromAddress = useHomeFromAddress();
+  const home = chosen ?? fromAddress;
   const [country, setCountry] = useState(DEFAULT_PHONE_COUNTRY);
   const [national, setNational] = useState("");
   const [sent, setSent] = useState(false);
@@ -43,7 +52,7 @@ export function SampleEnquiryForm({ interests, chosen }: { interests: readonly s
 
   return (
     <form className="smp-form" onSubmit={onSubmit}>
-      {chosen ? <p className="smp-form-chosen">You are asking about <strong>{chosen}</strong></p> : null}
+      {home ? <p className="smp-form-chosen">You are asking about <strong>{home}</strong></p> : null}
       <label className="smp-field">
         <span>Full name</span>
         <input name="name" required placeholder="Your name" autoComplete="name" />

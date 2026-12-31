@@ -1,32 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { PlanDrawing } from "../plan-drawing";
-import { PLANS } from "../plans";
 import { SampleEnquiryForm } from "../sample-enquiry-form";
-import { SampleHeader, SampleShell, useScrollScene } from "../sample-shell";
-import { photo, SAMPLE_NOTE, SAMPLE_THEMES } from "../sample-themes";
-import "./highgrove.css";
+import { useScrollScene } from "../sample-shell";
+import { samplePath } from "../sample-pages";
+import { photo } from "../sample-themes";
+import { TYPES, VILLAS } from "./highgrove-data";
+import { HighgroveFrame } from "./highgrove-frame";
 
-const LINKS = [["#hill", "The hill"], ["#estate", "The estate"], ["#pool", "The pool"], ["#road", "The road up"]] as const;
 const TOP = 1184;
 const BOTTOM = 942;
 const STEPS = 60;
-
-const TYPES = {
-  ridge: { name: "Ridge Villa", facts: "3 bedrooms, 2,100 sq ft", rooms: PLANS.ridge, text: "Along the top of the hill, on one level, with the terrace looking straight down the rows." },
-  tea: { name: "Tea House", facts: "3 bedrooms, 1,750 sq ft", rooms: PLANS.teaHouse, text: "In the middle of the tea. The veranda is the main room, and the rest of the house knows it." },
-  valley: { name: "Valley Villa", facts: "4 bedrooms and a study, 3,200 sq ft", rooms: PLANS.valley, text: "The largest, with a pool whose far edge disappears into the valley." },
-} as const;
-
-// Eight villas along the slope: x and y sit on the drawn hillside below.
-const VILLAS = [
-  { x: 214, y: 118, height: 1168, type: "ridge" }, { x: 316, y: 132, height: 1151, type: "ridge" },
-  { x: 438, y: 186, height: 1112, type: "tea" }, { x: 540, y: 236, height: 1078, type: "tea" },
-  { x: 640, y: 280, height: 1049, type: "tea" }, { x: 748, y: 318, height: 1021, type: "valley" },
-  { x: 862, y: 352, height: 996, type: "valley" }, { x: 984, y: 380, height: 973, type: "valley" },
-] as const;
 
 const ROAD = [["Kandy", "Start here"], ["Gampola", "Fuel, fruit, last big shops"], ["Pussellawa", "The road starts to climb"], ["Highgrove", "Windows down, engine off"]] as const;
 
@@ -80,7 +67,7 @@ function Hill({ picked, onPick }: { picked: number; onPick: (index: number) => v
           <h3>{type.name}</h3>
           <p>Villa {picked + 1}, at {villa.height} metres. {type.facts}.</p>
           <p>{type.text}</p>
-          <a href="#enquire">Ask about villa {picked + 1}</a>
+          <Link href={samplePath("highgrove", type.slug)}>Go inside the {type.name}</Link>
         </div>
         <PlanDrawing key={type.name} rooms={type.rooms} label={`Main floor plan of the ${type.name}`} />
       </div>
@@ -92,8 +79,7 @@ export function HighgroveSite({ embedded = false }: { embedded?: boolean }) {
   const [picked, setPicked] = useState(3);
   const [asked, setAsked] = useState(false);
   return (
-    <SampleShell theme={SAMPLE_THEMES.highgrove} embedded={embedded}>
-      <SampleHeader brand="Highgrove" label="Highgrove Estate" links={LINKS} cta="Come and stay" />
+    <HighgroveFrame embedded={embedded}>
       <Altitude />
       <main>
         <section className="hig-hero" data-track="">
@@ -115,6 +101,7 @@ export function HighgroveSite({ embedded = false }: { embedded?: boolean }) {
             <h2>The tea was here first. It stays.</h2>
             <p>The estate keeps plucking, all year. Owners get a walking path through the rows, a share of the season&apos;s tea, and neighbours who know the weather.</p>
             <p>For the house: spring water, a fireplace in every living room, a caretaker who lives on the hill, and backup power for the stormy weeks.</p>
+            <p><Link href={samplePath("highgrove", "estate")} className="hig-more">Follow a leaf from this hill to a cup</Link></p>
           </div>
           <figure data-rv=""><div><Image src={photo("1564889054706-1d6953ba63c8")} alt="Wooden chairs on a deck facing a green hill" fill sizes="(min-width: 900px) 40vw, 100vw" className="smp-cover" /></div><figcaption>The deck outside villa 4</figcaption></figure>
         </section>
@@ -138,7 +125,6 @@ export function HighgroveSite({ embedded = false }: { embedded?: boolean }) {
           <SampleEnquiryForm interests={Object.values(TYPES).map((type) => type.name)} chosen={asked ? `villa ${picked + 1}` : undefined} />
         </section>
       </main>
-      <footer className="hig-footer"><p>{SAMPLE_NOTE}</p></footer>
-    </SampleShell>
+    </HighgroveFrame>
   );
 }

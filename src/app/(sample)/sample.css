@@ -44,6 +44,10 @@ html:has(.smp-root) {
   --bh: 0px;
 }
 
+.smp-root[data-embedded="yes"] .smp-banner {
+  display: none;
+}
+
 .smp-root *,
 .smp-root *::before,
 .smp-root *::after {
@@ -247,6 +251,60 @@ html:has(.smp-root) {
   font-weight: 500;
 }
 
+.smp-plan-lit {
+  fill: var(--c-accent);
+  opacity: 0.45;
+}
+
+/* Plan with its rooms listed beside it */
+.smp-walk {
+  display: grid;
+  gap: 28px;
+}
+
+.smp-walk button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-line);
+  transition: padding 0.3s ease;
+}
+
+.smp-walk button span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.smp-walk button[aria-pressed="true"] {
+  padding-left: 12px;
+  border-color: currentColor;
+}
+
+/* ---- Footer menu ---- */
+.smp-footer-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  margin-bottom: 36px;
+  font-size: 16px;
+}
+
+.smp-footer-menu p {
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.smp-footer-menu li a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.smp-footer-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* ---- Enquiry form ---- */
 .smp-form {
   display: grid;
@@ -437,6 +495,7 @@ html:has(.smp-root) {
     transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .smp-nav a[aria-current],
   .smp-nav a:hover,
   .smp-link:hover {
     background-size: 100% 1px;
@@ -451,6 +510,12 @@ html:has(.smp-root) {
     color: var(--c-on-accent);
     font-size: 16px;
     font-weight: 500;
+  }
+
+  .smp-walk {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 72px;
   }
 
   .smp-menu-toggle,

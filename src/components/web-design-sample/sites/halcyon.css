@@ -590,6 +590,14 @@
   }
 
   .hal-footer {
-    padding-bottom: 40px;
+    position: relative;
+    padding: 70px var(--gutter) 40px;
+  }
+
+  .hal-footer p:last-child {
+    position: absolute;
+    top: 76px;
+    right: var(--gutter);
+    max-width: 46ch;
   }
 }
