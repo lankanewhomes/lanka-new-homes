@@ -4,7 +4,8 @@
    Computers: one line. Tablets: price across the top, facts three across. Phones: price across the top, facts two across.
    The 1px gap on a line-coloured background draws the lines between boxes for any number of facts. */
 .row {
-  margin-top: 12px;
+  /* Owner 2027-01-02: more room under the badges on computers too, same as phones. */
+  margin-top: 24px;
   padding: 18px;
   background-color: #f4f1ea;
   background-image:
