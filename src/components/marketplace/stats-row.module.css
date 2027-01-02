@@ -1,0 +1,96 @@
+/* Facts row under the badges on project pages (owner 2027-01-02, built on Zion, then "implement on other pages...
+   make it live"). Price first, then up to six facts, each a white box with a thin icon on top, the value, and a
+   small label under it. The boxes sit on a soft beige background with thin grid lines.
+   Computers: one line. Tablets: price across the top, facts three across. Phones: price across the top, facts two across.
+   The 1px gap on a line-coloured background draws the lines between boxes for any number of facts. */
+.row {
+  margin-top: 12px;
+  padding: 18px;
+  background-color: #f4f1ea;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(31, 31, 31, 0.06) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, rgba(31, 31, 31, 0.06) 27px 28px);
+}
+.row :global(.listing-hero-stats-chips) {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.5fr) repeat(var(--facts-rest, 6), minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  border: 1px solid #e4e0d6;
+  background: #e4e0d6;
+}
+.row :global(.listing-hero-stat-chip) {
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 12px;
+  background: #fff;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+}
+/* Fills the rest of its row, so no empty cell shows when the facts don't divide evenly. */
+.row :global(.listing-hero-stat-chip:last-child) {
+  grid-column-end: -1;
+}
+.row :global(.listing-hero-stat-chip-content) {
+  flex: 1 1 auto;
+  width: 100%;
+  gap: 6px;
+}
+.row :global(.listing-hero-stat-chip-icon) {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.1;
+  color: #1f1f1f;
+  flex: none;
+}
+/* Icons without rounded ends or corners */
+.row :global(.listing-hero-stat-chip-icon),
+.row :global(.listing-hero-stat-chip-icon) * {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.row :global(.listing-hero-stat-chip-icon) rect {
+  rx: 0;
+  ry: 0;
+}
+.row :global(.listing-hero-stat-chip-value) {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: normal;
+}
+.row :global(.listing-hero-stat-chip:first-child .listing-hero-stat-chip-value) {
+  white-space: nowrap;
+}
+/* Labels line up across the row even when one value runs onto two lines. */
+.row :global(.listing-hero-stat-chip-label) {
+  margin-top: auto;
+  font-size: 12px;
+  white-space: normal;
+}
+@media (max-width: 1023px) {
+  .row :global(.listing-hero-stats-chips) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .row :global(.listing-hero-stat-chip:first-child) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .row {
+    padding: 12px;
+  }
+  .row :global(.listing-hero-stats-chips) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row :global(.listing-hero-stat-chip) {
+    padding: 18px 14px;
+  }
+  .row :global(.listing-hero-stat-chip-value),
+  .row :global(.listing-hero-stat-chip-label) {
+    font-size: 13px;
+  }
+}

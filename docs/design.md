@@ -1025,6 +1025,20 @@ from this pattern directly instead of the pre-Neighborhood-step version.
 
 ## Stats chips vs fact sheet (project, floor-plan, plot pages)
 
+**Project page facts row (owner 2027-01-02, replaces the chip order below on
+project pages only):** `ProjectStatsChips factsRow` inside
+`stats-row.module.css` `.row`. Price first (banknote icon), then up to six
+facts in this order: Property type · Beds · Baths · SqFt · Parking · District
+(beds/baths worked out from the floor plans; Listing status left out, the
+badge shows it; other picked facts, then Move in · Floors · Total Units ·
+Floor plans · Building status · Ownership fill gaps). White boxes, thin
+square-ended 28px icon on top, 14px value, 12px label aligned to the bottom,
+on a beige (#f4f1ea) background with thin grid lines. One line on computers;
+tablets price across the top then 3 across; phones price across the top then
+2 across, all boxes shown. A long parking note shows as "Available" (the fact
+sheet keeps the full text); "(total area)" moves into the label ("SqFt, total
+area"). Floor plan and land plot pages keep the old chips.
+
 Two places on a detail page list facts: the icon **chips** right under the
 hero (`ProjectStatsChips`, `.listing-hero-stats-chips`) and the 2-per-row
 **fact sheet** under Overview (`ProjectNarrativeDetails`,

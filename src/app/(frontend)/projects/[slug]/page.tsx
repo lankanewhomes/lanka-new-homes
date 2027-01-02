@@ -22,6 +22,7 @@ import { FeaturedSlot } from "@/components/featured/featured-slot";
 import { getFeaturedData } from "@/lib/featured/store";
 import { activeItems, selectFeatured } from "@/lib/featured/engine";
 import { ListingDisclaimer } from "@/components/marketplace/listing-disclaimer";
+import statsRow from "@/components/marketplace/stats-row.module.css";
 import {
   AmenitiesShowcaseSection,
   CommercialAreasSection,
@@ -235,7 +236,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       />
 
       <div className="project-page-content">
-        <ProjectStatsChips project={project} />
+        {/* Facts row (owner 2027-01-02): price and six facts, one line on computers. */}
+        <div className={statsRow.row}>
+          <ProjectStatsChips project={project} factsRow />
+        </div>
         <ProjectDescriptionSection project={project} developer={developer} />
 
         <ProjectNarrativeDetails project={project} />

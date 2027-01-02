@@ -135,6 +135,11 @@ import {
   CookingPot,
   Snowflake,
   Eye,
+  MoveDiagonal,
+  Banknote,
+  KeyRound,
+  CarFront,
+  Hotel,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLanguage, useLanguage } from "@/components/layout/language-provider";
@@ -2060,7 +2065,20 @@ function pickDefaultChips(candidates: StatChip[], defaultKeys: string[], overflo
     .slice(0, DEFAULT_DESKTOP_CHIP_CAP);
 }
 
-export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt" }: { project: Project; floorPlan?: FloorPlan; areaUnit?: "SqFt" | "perches" }) {
+// Facts row on project pages (owner 2027-01-02, built on Zion, "implement on other pages... make it live"):
+// thin icons picked to match each fact.
+const FACTS_ROW_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
+  "Price range": Banknote,
+  "Property type": Hotel,
+  SqFt: MoveDiagonal,
+  "Listing status": KeyRound,
+  Parking: CarFront,
+  "Floor plans": LayoutPanelLeft,
+};
+const FACTS_ROW_ORDER = ["Property type", "Beds", "Baths", "SqFt", "Parking", "District"];
+const FACTS_ROW_MAX = 6;
+
+export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", factsRow = false }: { project: Project; floorPlan?: FloorPlan; areaUnit?: "SqFt" | "perches"; /** Project page facts row: price, then up to six facts in a fixed order, all shown on phones too (style: stats-row.module.css). */ factsRow?: boolean }) {
   const { t, tPrice } = useListingT();
   const formatArea = (value: number) => value.toLocaleString("en-US");
   // Same rule as the badge: a move-in year is a chip only while it's still
@@ -2140,18 +2158,62 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt" }: { p
         floorPlan ? FLOOR_PLAN_STAT_OVERFLOW_KEYS : PROJECT_STAT_OVERFLOW_KEYS,
       );
 
+  // Facts row (owner 2027-01-02): price, then property type, beds, baths, size, parking and district; beds and baths
+  // come from the floor plans when there are any. Listing status is left out (the badge shows it). Other facts the
+  // developer picked, then a few short real facts (move-in year, floors, units...), fill any gap, up to six.
+  if (factsRow && !floorPlan) {
+    const range = (values: number[]) => {
+      const real = values.filter((value) => value > 0);
+      if (!real.length) return "";
+      const low = Math.min(...real);
+      const high = Math.max(...real);
+      return low === high ? String(low) : `${low} - ${high}`;
+    };
+    const fromPlans: Record<string, string> = {
+      Beds: range(project.floorPlans.map((plan) => plan.bedrooms)),
+      Baths: range(project.floorPlans.map((plan) => plan.bathrooms)),
+    };
+    const pick = (key: string): StatChip | undefined =>
+      fromPlans[key] ? { key, value: fromPlans[key] } : available.find((item) => item.key === key);
+    const price = available.find((item) => item.key === "Price range");
+    const facts = FACTS_ROW_ORDER.map(pick).filter((item): item is StatChip => Boolean(item));
+    const spare = ["Move in", "Floors", "Total Units", "Floor plans", "Building status", "Ownership"];
+    for (const item of [...stats, ...available.filter((chip) => spare.includes(chip.key))]) {
+      if (facts.length >= FACTS_ROW_MAX) break;
+      if (item.key === "Price range" || item.key === "Listing status" || facts.some((fact) => fact.key === item.key)) continue;
+      facts.push(item);
+    }
+    const shown = facts.slice(0, FACTS_ROW_MAX).map((item) => {
+      // "(total area)" moves into the label so the size stays on one line.
+      if (item.key === "SqFt" && item.value.includes("(total area)")) return { ...item, value: item.value.replace(/\s*\(total area\)/, ""), label: "SqFt, total area" };
+      // A long parking note (the fact sheet keeps it) shows as "Available" (owner 2027-01-02: "too much text").
+      if (item.key === "Parking" && item.value.length > 14 && !/^\s*no\b/i.test(item.value)) return { ...item, value: "Available" };
+      return item;
+    });
+    stats.splice(0, stats.length, ...(price ? [price] : []), ...shown);
+  }
+
   const mobileVisibleKeys = new Set<string>(
     project.mobileVisibleStats?.length
       ? project.mobileVisibleStats
       : stats.slice(0, DEFAULT_MOBILE_CHIP_CAP).map((item) => item.key)
   );
 
+  // The facts row shows every box on phones too (two across).
+  if (factsRow && !floorPlan) for (const item of stats) mobileVisibleKeys.add(item.key);
+
   if (!stats.length) return null;
 
   return (
-    <div className="listing-hero-stats-chips stats-chips-mobile-limited" role="list" aria-label="Project summary stats">
+    <div
+      className="listing-hero-stats-chips stats-chips-mobile-limited"
+      role="list"
+      aria-label="Project summary stats"
+      style={factsRow && !floorPlan ? ({ "--facts-rest": Math.max(stats.length - 1, 1) } as React.CSSProperties) : undefined}
+    >
       {stats.map((item) => {
-        const Icon = STAT_CHIP_ICON[item.key] ?? Building2;
+        const houseType = item.key === "Property type" && /house|villa|bungalow/i.test(item.value);
+        const Icon = factsRow && !floorPlan ? (houseType ? House : FACTS_ROW_ICON[item.key] ?? STAT_CHIP_ICON[item.key] ?? Building2) : STAT_CHIP_ICON[item.key] ?? Building2;
         const label = t(item.label ?? statDisplayLabel(item.key));
         return (
           <div key={item.key} role="listitem" className={`listing-hero-stat-chip${mobileVisibleKeys.has(item.key) ? " mobile-stat-visible" : ""}`}>
