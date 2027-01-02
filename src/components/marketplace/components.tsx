@@ -137,7 +137,7 @@ import {
   Eye,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FACTS_ROW_SQUARE_ICON, FactGenericIcon, FactHouseIcon } from "@/components/marketplace/facts-row-icons";
+import { FACTS_ROW_KEEP_ORIGINAL, FACTS_ROW_SQUARE_ICON, FactGenericIcon, FactHouseIcon } from "@/components/marketplace/facts-row-icons";
 import { SiteLanguage, useLanguage } from "@/components/layout/language-provider";
 import { compactLkr, formatLkr, formatMoney, formatOfficeHours, splitSentences, stripSqFt, withSqFt } from "@/lib/format";
 
@@ -2226,7 +2226,7 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       {stats.map((item) => {
         const houseType = item.key === "Property type" && /house|villa|bungalow/i.test(item.value);
         // Facts row: square-cornered icons only (facts-row-icons.tsx).
-        const Icon = factsRow && !floorPlan ? (houseType ? FactHouseIcon : FACTS_ROW_SQUARE_ICON[item.key] ?? FactGenericIcon) : STAT_CHIP_ICON[item.key] ?? Building2;
+        const Icon = factsRow && !floorPlan ? (houseType ? FactHouseIcon : FACTS_ROW_KEEP_ORIGINAL.includes(item.key) ? STAT_CHIP_ICON[item.key] ?? FactGenericIcon : FACTS_ROW_SQUARE_ICON[item.key] ?? FactGenericIcon) : STAT_CHIP_ICON[item.key] ?? Building2;
         const label = t(item.label ?? statDisplayLabel(item.key));
         return (
           <div key={item.key} role="listitem" className={`listing-hero-stat-chip${mobileVisibleKeys.has(item.key) ? " mobile-stat-visible" : ""}${item.key === phoneWideKey ? " facts-row-phone-wide" : ""}`}>

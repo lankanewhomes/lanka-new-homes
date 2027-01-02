@@ -48,12 +48,12 @@ export const FactDocumentIcon = squareIcon(["M5 2h10l4 4v16H5z", "M15 2v4h4", "M
 export const FactAvailableIcon = squareIcon(["M3 3h18v18H3z", "M7 12l3 3 7-7"]);
 export const FactGenericIcon = squareIcon(["M4 4h16v16H4z", "M4 10h16", "M10 10v10"]);
 
-/** Facts row icon for each fact; anything not listed gets FactGenericIcon. */
+/** Facts row icon for each fact; anything not listed gets FactGenericIcon. Beds and Baths keep their original
+ * icons (owner 2027-01-02: "Bath is fine. Beds is fine"), see FACTS_ROW_KEEP_ORIGINAL. */
+export const FACTS_ROW_KEEP_ORIGINAL = ["Beds", "Baths"];
 export const FACTS_ROW_SQUARE_ICON: Record<string, ComponentType<IconProps>> = {
   "Price range": FactPriceIcon,
   "Property type": FactApartmentIcon,
-  Beds: FactBedIcon,
-  Baths: FactBathIcon,
   SqFt: FactSizeIcon,
   Parking: FactParkingIcon,
   "Carpark levels": FactParkingIcon,
