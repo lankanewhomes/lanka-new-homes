@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { ADD_ONS, CONTACT, EXTRA_SPOT, PROJECT_OPTIONS, tierFromPrice, FOUNDING_PARTNER, LEAD_NOTE, LEAD_PRICE_USD, LEAD_TYPES, MAX_PINNED_PER_PAGE, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIERS, TIER_ORDER, TIER_RANK, type AddOnType, type FeaturedTier, type Placement } from "@/lib/featured/config";
+import { ADD_ONS, CONTACT, SPOT_PRICING, tierFromPrice, FOUNDING_PARTNER, LEAD_NOTE, LEAD_PRICE_USD, LEAD_TYPES, MAX_PINNED_PER_PAGE, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIERS, TIER_ORDER, TIER_RANK, type AddOnType, type FeaturedTier, type Placement } from "@/lib/featured/config";
 import { AdvertisePackages } from "@/components/featured/advertise-packages";
 import { FEATURED_DEMO } from "@/lib/featured/demo";
 import "@/components/featured/featured.css";
@@ -81,9 +81,9 @@ export default function AdvertisePage() {
               <li key={tier}>
                 <a className="adv-glance-card" href="#packages">
                   <span className="adv-glance-name">{TIERS[tier].name}</span>
-                  <span className="adv-glance-price">{PROJECT_OPTIONS[tier] ? "From " : ""}{rs(tierFromPrice(tier))}</span>
+                  <span className="adv-glance-price">{SPOT_PRICING[tier] ? "From " : ""}{rs(tierFromPrice(tier))}</span>
                   <span className="adv-glance-unit">per month</span>
-                  <span className="adv-glance-note">{EXTRA_SPOT[tier] ? "1 or more projects" : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots} projects` : `${TIERS[tier].projectSlots} project`}</span>
+                  <span className="adv-glance-note">{SPOT_PRICING[tier] ? `1 to ${SPOT_PRICING[tier].max} projects` : `${TIERS[tier].projectSlots} project`}</span>
                 </a>
               </li>
             ))}
@@ -123,7 +123,7 @@ export default function AdvertisePage() {
             <tbody>
               <tr>
                 <th scope="row">Projects promoted at a time</th>
-                {TIERS_ASC.map((tier) => <td key={tier}>{EXTRA_SPOT[tier] ? `1 or more (${rs(EXTRA_SPOT[tier].priceLkrPerMonth)} each above ${EXTRA_SPOT[tier].above})` : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots}` : TIERS[tier].projectSlots}</td>)}
+                {TIERS_ASC.map((tier) => <td key={tier}>{SPOT_PRICING[tier] ? `1 to ${SPOT_PRICING[tier].max} (${rs(SPOT_PRICING[tier].extra)} a month for each one after the first)` : TIERS[tier].projectSlots}</td>)}
               </tr>
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.label}>

@@ -10,7 +10,7 @@
 // supabase/migrations/20261121120000_featured_placements.sql, then book real packages in /dashboard/featured.
 // ============================================================================================================================
 import type { Developer, Project } from "@/types";
-import { TIERS, type AddOnType, type FeaturedTier } from "./config";
+import type { AddOnType, FeaturedTier } from "./config";
 import type { AddOnBooking, FeaturedPackage, FeaturedState } from "./types";
 
 // Master switches, set at BUILD time (NEXT_PUBLIC_ values are inlined).
@@ -83,7 +83,7 @@ export function buildDemoState(projects: Project[], developers: Developer[], now
   for (const plan of DEMO_PLAN) {
     const own = byDeveloper.get(plan.developerSlug) ?? [];
     if (!own.length) continue;
-    const slots = TIERS[plan.tier].projectSlots;
+    const slots = plan.tier === "featured" ? 1 : plan.tier === "premium" ? 3 : 6; // sample sizes for the preview
     packages.push({
       id: `demo-${plan.developerSlug}`,
       developerSlug: plan.developerSlug,

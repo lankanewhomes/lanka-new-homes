@@ -4,7 +4,7 @@ import { getPayload } from "payload";
 import config from "../../../payload.config";
 import { supabaseAdmin } from "@/lib/supabase";
 import type { Session } from "@/app/(dashboard)/dashboard/_data/session";
-import { ADD_ONS, TIERS, type AddOnType, type FeaturedTier } from "./config";
+import { ADD_ONS, SPOT_PRICING, TIERS, type AddOnType, type FeaturedTier } from "./config";
 import { FEATURED_DEMO } from "./demo";
 import { toDay, websiteUrl } from "./engine";
 import { getFeaturedAdminData } from "./store";
@@ -24,14 +24,18 @@ const id = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${Math.rand
 const isDay = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);
 const DEMO_RESULT: WriteResult = { ok: false, demo: true, message: "Demo preview: nothing was saved. Saving is switched off while the demo flag is on." };
 
-export async function assignPackage(session: Session, input: { developerSlug: string; tier: FeaturedTier; startDate: string; endDate: string; foundingPartner: boolean }): Promise<WriteResult> {
+export async function assignPackage(session: Session, input: { developerSlug: string; tier: FeaturedTier; startDate: string; endDate: string; foundingPartner: boolean; slots?: number }): Promise<WriteResult> {
   if (session.role !== "admin") return { ok: false, message: "Only an admin can assign a package." };
   if (!TIERS[input.tier]) return { ok: false, message: "Unknown tier." };
   if (!isDay(input.startDate) || !isDay(input.endDate) || input.endDate < input.startDate) return { ok: false, message: "Check the start and end dates." };
+  // How many projects the package promotes (owner, 2027-01-02: priced per project). Featured is always 1.
+  const slots = Math.round(input.slots ?? TIERS[input.tier].projectSlots);
+  const maxSlots = SPOT_PRICING[input.tier]?.max ?? TIERS[input.tier].projectSlots;
+  if (!(slots >= 1 && slots <= maxSlots)) return { ok: false, message: `${TIERS[input.tier].name} can promote 1 to ${maxSlots} ${maxSlots === 1 ? "project" : "projects"}.` };
   if (FEATURED_DEMO) return DEMO_RESULT;
   const { error } = await supabaseAdmin.from("featured_packages").insert({
     id: id("pkg"), developer_slug: input.developerSlug, tier: input.tier, start_date: input.startDate, end_date: input.endDate,
-    slots: TIERS[input.tier].projectSlots, project_slugs: [], founding_partner: input.foundingPartner,
+    slots, project_slugs: [], founding_partner: input.foundingPartner,
   });
   return error ? { ok: false, message: `Not saved: ${error.message}` } : { ok: true, message: "Package assigned. Now pick its projects." };
 }

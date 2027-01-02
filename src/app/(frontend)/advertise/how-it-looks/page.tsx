@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ADD_ONS, CONTACT, EXTRA_SPOT, PROJECT_OPTIONS, projectOptionLabel, TIERS } from "@/lib/featured/config";
+import { ADD_ONS, CONTACT, SPOT_PRICING, TIERS } from "@/lib/featured/config";
 import { ADVERTISE_PUBLIC } from "@/lib/featured/demo";
 import { HeroDrawing, PlacementMock, mockGrid, type MockKind } from "./placement-mock";
 
@@ -44,8 +44,8 @@ const ELITE: Spot[] = [
 ];
 
 const rs = (amount: number) => `Rs. ${amount.toLocaleString("en-US")}`;
-// "1 project Rs. 40,000, 2 projects Rs. 50,000 or up to 3 projects Rs. 60,000 a month."
-const sizes = (tier: "premium" | "elite") => (PROJECT_OPTIONS[tier] ?? []).map((o) => `${projectOptionLabel(tier, o)} ${rs(o.priceLkrPerMonth)}`).join(", ").replace(/, ([^,]*)$/, " or $1");
+// "Rs. 40,000 a month for 1 project, then Rs. 10,000 for each extra project, up to 10."
+const sizes = (tier: "premium" | "elite") => `${rs(TIERS[tier].priceLkrPerMonth)} a month for 1 project, then ${rs(SPOT_PRICING[tier]?.extra ?? 0)} for each extra project, up to ${SPOT_PRICING[tier]?.max ?? 1}.`;
 
 function Section({ id, title, sub, spots, tone }: { id: string; title: string; sub: string; spots: Spot[]; tone: string }) {
   return (
@@ -85,8 +85,8 @@ export default function HowItLooksPage() {
         </div>
       </section>
       <Section id="featured" tone="fdv-box--cream" title={`Featured, ${rs(TIERS.featured.priceLkrPerMonth)} a month`} sub={`${TIERS.featured.projectSlots} project. ${TIERS.featured.tagline}`} spots={FEATURED} />
-      <Section id="premium" tone="fdv-box--gray" title={`Premium, from ${rs(PROJECT_OPTIONS.premium?.[0]?.priceLkrPerMonth ?? TIERS.premium.priceLkrPerMonth)} a month`} sub={`${sizes("premium")} a month, then ${rs(EXTRA_SPOT.premium?.priceLkrPerMonth ?? 0)} for each extra project. Everything in Featured, plus:`} spots={PREMIUM} />
-      <Section id="elite" tone="fdv-box--cream" title={`Elite, from ${rs(PROJECT_OPTIONS.elite?.[0]?.priceLkrPerMonth ?? TIERS.elite.priceLkrPerMonth)} a month`} sub={`${sizes("elite")} a month, then ${rs(EXTRA_SPOT.elite?.priceLkrPerMonth ?? 0)} for each extra project. Everything in Premium, first in every rotation, plus:`} spots={ELITE} />
+      <Section id="premium" tone="fdv-box--gray" title={`Premium, from ${rs(TIERS.premium.priceLkrPerMonth)} a month`} sub={`${sizes("premium")} Everything in Featured, plus:`} spots={PREMIUM} />
+      <Section id="elite" tone="fdv-box--cream" title={`Elite, from ${rs(TIERS.elite.priceLkrPerMonth)} a month`} sub={`${sizes("elite")} Everything in Premium, first in every rotation, plus:`} spots={ELITE} />
       <Section id="extras" tone="fdv-box--gray" title="Paid extras" sub="Sold on their own, each with its own monthly price." spots={extras} />
     </div>
   );

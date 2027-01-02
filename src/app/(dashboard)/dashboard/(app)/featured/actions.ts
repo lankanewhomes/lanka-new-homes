@@ -11,7 +11,7 @@ const back = (path: string, result: WriteResult): never => redirect(`${path}?${n
 export async function assignPackageAction(form: FormData) {
   const session = await getSession();
   if (!session) redirect("/developers/login");
-  back("/dashboard/featured", await assignPackage(session, { developerSlug: text(form, "developer"), tier: text(form, "tier") as FeaturedTier, startDate: text(form, "start"), endDate: text(form, "end"), foundingPartner: form.get("founding") === "on" }));
+  back("/dashboard/featured", await assignPackage(session, { developerSlug: text(form, "developer"), tier: text(form, "tier") as FeaturedTier, startDate: text(form, "start"), endDate: text(form, "end"), foundingPartner: form.get("founding") === "on", slots: Number(text(form, "slots")) || 1 }));
 }
 
 export async function saveProjectsAction(form: FormData) {

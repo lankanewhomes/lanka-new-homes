@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FOUNDING_PARTNER, TERM_DISCOUNTS, TIERS, priceWithDiscount } from "./config";
+import { FOUNDING_PARTNER, TERM_DISCOUNTS, TIERS, priceWithDiscount, tierPrice } from "./config";
 
 describe("discounts", () => {
   it("applies 10 / 15 / 25 percent for 3 / 6 / 12 months", () => {
@@ -26,7 +26,11 @@ describe("discounts", () => {
 describe("tiers", () => {
   it("has the agreed prices and slots", () => {
     expect(TIERS.featured).toMatchObject({ priceLkrPerMonth: 25_000, projectSlots: 1 });
-    expect(TIERS.premium).toMatchObject({ priceLkrPerMonth: 60_000, projectSlots: 3 });
-    expect(TIERS.elite).toMatchObject({ priceLkrPerMonth: 120_000, projectSlots: 6 });
+    expect(TIERS.premium).toMatchObject({ priceLkrPerMonth: 40_000, projectSlots: 1 });
+    expect(TIERS.elite).toMatchObject({ priceLkrPerMonth: 75_000, projectSlots: 1 });
+    // Owner 2027-01-02: Premium Rs. 40,000 + 10,000 per extra project, Elite Rs. 75,000 + 15,000 per extra.
+    expect([1, 2, 3, 6, 10].map((n) => tierPrice("premium", n))).toEqual([40_000, 50_000, 60_000, 90_000, 130_000]);
+    expect([1, 2, 3, 6, 10].map((n) => tierPrice("elite", n))).toEqual([75_000, 90_000, 105_000, 150_000, 210_000]);
+    expect(tierPrice("featured", 1)).toBe(25_000);
   });
 });

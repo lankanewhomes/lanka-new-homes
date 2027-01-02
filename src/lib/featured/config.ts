@@ -27,8 +27,8 @@ export const TIERS: Record<
   },
   premium: {
     name: "Premium",
-    priceLkrPerMonth: 60_000,
-    projectSlots: 3,
+    priceLkrPerMonth: 40_000, // for 1 project; more projects cost SPOT_PRICING.premium.extra each (owner, 2027-01-02)
+    projectSlots: 1,
     inherits: "featured",
     tagline: "Top of the page where buyers decide.",
     includes: [
@@ -43,8 +43,8 @@ export const TIERS: Record<
   },
   elite: {
     name: "Elite",
-    priceLkrPerMonth: 120_000,
-    projectSlots: 6,
+    priceLkrPerMonth: 75_000, // for 1 project; more projects cost SPOT_PRICING.elite.extra each (owner, 2027-01-02)
+    projectSlots: 1,
     inherits: "premium",
     tagline: "First in every rotation, with no competitors beside you.",
     includes: [
@@ -62,41 +62,31 @@ export const TIERS: Record<
   },
 };
 
-// Smaller sizes of Premium and Elite, picked from a drop-down on the package card (owner, 2027-01-02: "there should be a drop down";
-// card picks: Elite 1 project Rs. 75,000, Premium 1 project Rs. 40,000, 2 projects Premium Rs. 50,000 / Elite Rs. 90,000).
-// Every feature of the package, fewer project spots. The last entry is the full package from TIERS. Same pay-ahead and Founding Partner discounts.
+// Premium and Elite are priced by how many projects they promote, picked from a drop-down on the package card (owner, 2027-01-02:
+// "there should be a drop down", then card pick "Yes, put them live": "Premium is Rs. 40,000 plus 10,000 for each extra. Elite is
+// Rs. 75,000 plus 15,000 for each extra."). TIERS holds the 1-project price. Every size gets every feature of the package, and the same
+// pay-ahead and Founding Partner discounts. Featured is 1 project only.
+export const SPOT_PRICING: Partial<Record<FeaturedTier, { extra: number; max: number }>> = {
+  premium: { extra: 10_000, max: 10 },
+  elite: { extra: 15_000, max: 10 },
+};
+/** Monthly price of a package promoting `projects` projects. */
+export function tierPrice(tier: FeaturedTier, projects = 1): number {
+  const extra = SPOT_PRICING[tier]?.extra ?? 0;
+  return TIERS[tier].priceLkrPerMonth + Math.max(0, projects - 1) * extra;
+}
 export type ProjectOption = { projects: number; priceLkrPerMonth: number };
-export const PROJECT_OPTIONS: Partial<Record<FeaturedTier, ProjectOption[]>> = {
-  premium: [
-    { projects: 1, priceLkrPerMonth: 40_000 },
-    { projects: 2, priceLkrPerMonth: 50_000 },
-    { projects: 3, priceLkrPerMonth: 60_000 },
-    // More than 3: full Premium plus Rs. 15,000 a month for each extra spot (owner, 2027-01-02, card pick "Extras at Rs. 15,000 each").
-    { projects: 4, priceLkrPerMonth: 75_000 },
-    { projects: 5, priceLkrPerMonth: 90_000 },
-  ],
-  elite: [
-    { projects: 1, priceLkrPerMonth: 75_000 },
-    { projects: 2, priceLkrPerMonth: 90_000 },
-    { projects: 6, priceLkrPerMonth: 120_000 },
-    // More than 6: full Elite plus Rs. 15,000 a month for each extra spot (owner, 2027-01-02, card pick "Rs. 15,000 each a month").
-    { projects: 8, priceLkrPerMonth: 150_000 },
-    { projects: 10, priceLkrPerMonth: 180_000 },
-  ],
-};
-// Price of each extra project above the full package.
-export const EXTRA_SPOT: Partial<Record<FeaturedTier, { above: number; priceLkrPerMonth: number }>> = {
-  premium: { above: 3, priceLkrPerMonth: 15_000 },
-  elite: { above: 6, priceLkrPerMonth: 15_000 },
-};
-/** "1 project", "2 projects", "Up to 6 projects" (the full package). */
-export function projectOptionLabel(tier: FeaturedTier, option: ProjectOption): string {
-  if (option.projects === TIERS[tier].projectSlots && option.projects > 1) return `Up to ${option.projects} projects`;
+/** The drop-down choices: 1 to max projects with their monthly price. */
+export const PROJECT_OPTIONS: Partial<Record<FeaturedTier, ProjectOption[]>> = Object.fromEntries(
+  (Object.keys(SPOT_PRICING) as FeaturedTier[]).map((tier) => [tier, Array.from({ length: SPOT_PRICING[tier]!.max }, (_, index) => ({ projects: index + 1, priceLkrPerMonth: tierPrice(tier, index + 1) }))]),
+);
+/** "1 project", "2 projects". */
+export function projectOptionLabel(_tier: FeaturedTier, option: ProjectOption): string {
   return `${option.projects} ${option.projects === 1 ? "project" : "projects"}`;
 }
 /** Lowest monthly price of a package, for "from Rs. ..." lines. */
 export function tierFromPrice(tier: FeaturedTier): number {
-  return Math.min(TIERS[tier].priceLkrPerMonth, ...(PROJECT_OPTIONS[tier] ?? []).map((o) => o.priceLkrPerMonth));
+  return TIERS[tier].priceLkrPerMonth;
 }
 
 export type AddOnType =

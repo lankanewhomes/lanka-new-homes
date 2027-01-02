@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { CONTACT, EXTRA_SPOT, PROJECT_OPTIONS, FOUNDING_PARTNER, TERM_DISCOUNTS, TIERS, TIER_ORDER, priceWithDiscount, projectOptionLabel, type FeaturedTier } from "@/lib/featured/config";
+import { CONTACT, PROJECT_OPTIONS, SPOT_PRICING, FOUNDING_PARTNER, TERM_DISCOUNTS, TIERS, TIER_ORDER, priceWithDiscount, projectOptionLabel, type FeaturedTier } from "@/lib/featured/config";
 
 // The package cards on /advertise with a "how long" switch (1, 3, 6, 12 months) and a Founding Partner switch.
 // Every number comes from src/lib/featured/config.ts through priceWithDiscount, so the cards can never disagree with the dashboard.
@@ -36,9 +36,9 @@ export function AdvertisePackages() {
       <div className="fdv-box-grid fdv-box-grid--3 adv-tiers">
         {TIERS_ASC.map((tier) => {
           const options = PROJECT_OPTIONS[tier];
-          const picked = options?.find((o) => o.projects === (size[tier] ?? TIERS[tier].projectSlots));
+          const picked = options?.find((o) => o.projects === (size[tier] ?? 1));
           const info = picked ? { ...TIERS[tier], priceLkrPerMonth: picked.priceLkrPerMonth, projectSlots: picked.projects } : TIERS[tier];
-          const sizeLabel = picked && picked.projects !== TIERS[tier].projectSlots ? ` for ${projectOptionLabel(tier, picked)}` : "";
+          const sizeLabel = picked ? ` for ${projectOptionLabel(tier, picked)}` : "";
           const price = priceWithDiscount(info.priceLkrPerMonth, months, founding);
           const perMonth = Math.round(price.total / months);
           const popular = tier === "premium";
@@ -49,7 +49,7 @@ export function AdvertisePackages() {
               {options ? (
                 <label className="adv-size-select">
                   <span className="adv-sr">How many {TIERS[tier].name} projects</span>
-                  <select value={picked?.projects ?? TIERS[tier].projectSlots} onChange={(event) => setSize((s) => ({ ...s, [tier]: Number(event.target.value) }))}>
+                  <select value={picked?.projects ?? 1} onChange={(event) => setSize((s) => ({ ...s, [tier]: Number(event.target.value) }))}>
                     {options.map((o) => <option key={o.projects} value={o.projects}>{projectOptionLabel(tier, o)}</option>)}
                   </select>
                 </label>
@@ -62,7 +62,7 @@ export function AdvertisePackages() {
                 {months === 1 && price.saved === 0 ? "Billed monthly" : `${rs(price.total)} for ${months} ${months === 1 ? "month" : "months"}`}
                 {price.saved > 0 ? <em>You save {rs(price.saved)}</em> : null}
               </p>
-              {EXTRA_SPOT[tier] ? <p className="adv-extra-note">More than {EXTRA_SPOT[tier].above}? {rs(EXTRA_SPOT[tier].priceLkrPerMonth)} a month for each extra project.</p> : null}
+              {SPOT_PRICING[tier] ? <p className="adv-extra-note">{rs(SPOT_PRICING[tier].extra)} a month for each extra project. More than {SPOT_PRICING[tier].max}? Ask us.</p> : null}
               <p className="adv-slots">{info.projectSlots} {info.projectSlots === 1 ? "project" : "projects"} promoted at a time</p>
               <ul>
                 {info.includes.map((line) => <li key={line}><Check size={16} strokeWidth={1.5} aria-hidden="true" /><span>{line}</span></li>)}

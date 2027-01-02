@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageHero } from "../../_components/PageHero";
 import { getSession } from "../../_data/session";
-import { TIERS, TIER_ORDER, priceWithDiscount, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIER_RANK, type Placement } from "@/lib/featured/config";
+import { SPOT_PRICING, TIERS, TIER_ORDER, priceWithDiscount, tierPrice, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIER_RANK, type Placement } from "@/lib/featured/config";
 import { FEATURED_DEMO } from "@/lib/featured/demo";
 import { isActive } from "@/lib/featured/engine";
 import { manageableDeveloperSlugs } from "@/lib/featured/admin";
@@ -85,7 +85,8 @@ export default async function FeaturedAdminPage({ searchParams }: { searchParams
           <h2 className="text-xl font-medium">Assign a package</h2>
           <form action={assignPackageAction} className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <label className="text-sm">Developer<select name="developer" className={input} required>{devsWithProjects.map((developer) => <option key={developer.slug} value={developer.slug}>{developer.name}</option>)}</select></label>
-            <label className="text-sm">Tier<select name="tier" className={input}>{[...TIER_ORDER].reverse().map((tier) => <option key={tier} value={tier}>{TIERS[tier].name}: {rs(TIERS[tier].priceLkrPerMonth)}/month, {TIERS[tier].projectSlots} {TIERS[tier].projectSlots === 1 ? "project" : "projects"}</option>)}</select></label>
+            <label className="text-sm">Tier<select name="tier" className={input}>{[...TIER_ORDER].reverse().map((tier) => <option key={tier} value={tier}>{TIERS[tier].name}: {rs(TIERS[tier].priceLkrPerMonth)}/month for 1 project{SPOT_PRICING[tier] ? `, +${rs(SPOT_PRICING[tier].extra)} each extra` : ""}</option>)}</select></label>
+            <label className="text-sm">Projects<input type="number" name="slots" min={1} max={10} defaultValue={1} className={input} /><small className="text-[#6b6355]">Featured is always 1. Premium and Elite: 1 to 10.</small></label>
             <label className="text-sm">Start date<input type="date" name="start" className={input} required defaultValue={today} /></label>
             <label className="text-sm">End date<input type="date" name="end" className={input} required /></label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="founding" /> Founding Partner (50% off first 6 months)</label>
@@ -93,9 +94,9 @@ export default async function FeaturedAdminPage({ searchParams }: { searchParams
           </form>
           <details className="mt-4 text-sm">
             <summary className="cursor-pointer">Price check</summary>
-            <table className="mt-2 text-left text-sm"><thead><tr><th className="pr-4">Tier</th><th className="pr-4">1 mo</th><th className="pr-4">3 mo</th><th className="pr-4">6 mo</th><th>12 mo</th></tr></thead>
+            <table className="mt-2 text-left text-sm"><thead><tr><th className="pr-4">Tier (1 project)</th><th className="pr-4">1 mo</th><th className="pr-4">3 mo</th><th className="pr-4">6 mo</th><th>12 mo</th></tr></thead>
               <tbody>{[...TIER_ORDER].reverse().map((tier) => <tr key={tier}><td className="pr-4">{TIERS[tier].name}</td>{[1, 3, 6, 12].map((m) => <td key={m} className="pr-4">{rs(priceWithDiscount(TIERS[tier].priceLkrPerMonth, m).total)}</td>)}</tr>)}</tbody></table>
-            <p className="mt-1 text-xs text-[#6b6355]">Prices are edited in src/lib/featured/config.ts.</p>
+            <p className="mt-1 text-xs text-[#6b6355]">Per month for more projects: Premium {[2, 3, 6, 10].map((n) => `${n} = ${rs(tierPrice("premium", n))}`).join(", ")}. Elite {[2, 3, 6, 10].map((n) => `${n} = ${rs(tierPrice("elite", n))}`).join(", ")}. Prices are edited in src/lib/featured/config.ts.</p>
           </details>
         </section>
       ) : null}
