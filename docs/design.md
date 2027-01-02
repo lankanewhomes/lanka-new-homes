@@ -1028,7 +1028,7 @@ from this pattern directly instead of the pre-Neighborhood-step version.
 **Project page facts row (owner 2027-01-02, replaces the chip order below on
 project pages only):** `ProjectStatsChips factsRow` inside
 `stats-row.module.css` `.row`. Price first (banknote icon), then up to six
-facts in this order: Property type · Beds · Baths · SqFt · Parking · District
+facts (up to eight since 2027-01-02) in this order: Property type · Beds · Baths · SqFt · Parking · District
 (beds/baths worked out from the floor plans; Listing status left out, the
 badge shows it; other picked facts, then Move in · Floors · Total Units ·
 Floor plans · Building status · Ownership fill gaps). White boxes, thin

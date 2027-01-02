@@ -236,7 +236,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       />
 
       <div className="project-page-content">
-        {/* Facts row (owner 2027-01-02): price and six facts, one line on computers. */}
+        {/* Facts row (owner 2027-01-02): price and up to eight facts, one line on computers. */}
         <div className={statsRow.row}>
           <ProjectStatsChips project={project} factsRow />
         </div>

@@ -2074,11 +2074,12 @@ const FACTS_ROW_ICON: Record<string, React.ComponentType<{ className?: string }>
   "Listing status": KeyRound,
   Parking: CarFront,
   "Floor plans": LayoutPanelLeft,
+  "EV charging": Zap,
 };
 const FACTS_ROW_ORDER = ["Property type", "Beds", "Baths", "SqFt", "Parking", "District"];
-const FACTS_ROW_MAX = 6;
+const FACTS_ROW_MAX = 8;
 
-export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", factsRow = false }: { project: Project; floorPlan?: FloorPlan; areaUnit?: "SqFt" | "perches"; /** Project page facts row: price, then up to six facts in a fixed order, all shown on phones too (style: stats-row.module.css). */ factsRow?: boolean }) {
+export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", factsRow = false }: { project: Project; floorPlan?: FloorPlan; areaUnit?: "SqFt" | "perches"; /** Project page facts row: price, then up to eight facts in a fixed order, all shown on phones too (style: stats-row.module.css). */ factsRow?: boolean }) {
   const { t, tPrice } = useListingT();
   const formatArea = (value: number) => value.toLocaleString("en-US");
   // Same rule as the badge: a move-in year is a chip only while it's still
@@ -2160,7 +2161,7 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
 
   // Facts row (owner 2027-01-02): price, then property type, beds, baths, size, parking and district; beds and baths
   // come from the floor plans when there are any. Listing status is left out (the badge shows it). Other facts the
-  // developer picked, then a few short real facts (move-in year, floors, units...), fill any gap, up to six.
+  // developer picked, then a few short real facts (move-in year, floors, units...), fill any gap, EV charging last, up to eight (owner 2027-01-02: "add 2 more").
   if (factsRow && !floorPlan) {
     const range = (values: number[]) => {
       const real = values.filter((value) => value > 0);
@@ -2177,8 +2178,9 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       fromPlans[key] ? { key, value: fromPlans[key] } : available.find((item) => item.key === key);
     const price = available.find((item) => item.key === "Price range");
     const facts = FACTS_ROW_ORDER.map(pick).filter((item): item is StatChip => Boolean(item));
-    const spare = ["Move in", "Floors", "Total Units", "Floor plans", "Building status", "Ownership"];
-    for (const item of [...stats, ...available.filter((chip) => spare.includes(chip.key))]) {
+    const spare = ["Move in", "Floors", "Total Units", "Floor plans", "Units available", "Building status", "Ownership", "Sales started"];
+    const ev: StatChip[] = project.amenities.some((amenity) => amenity.name === "EV Charging") ? [{ key: "EV charging", value: "Yes" }] : [];
+    for (const item of [...stats, ...available.filter((chip) => spare.includes(chip.key)), ...ev]) {
       if (facts.length >= FACTS_ROW_MAX) break;
       if (item.key === "Price range" || item.key === "Listing status" || facts.some((fact) => fact.key === item.key)) continue;
       facts.push(item);
@@ -2210,6 +2212,7 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       role="list"
       aria-label="Project summary stats"
       style={factsRow && !floorPlan ? ({ "--facts-rest": Math.max(stats.length - 1, 1) } as React.CSSProperties) : undefined}
+      data-facts={factsRow && !floorPlan && stats.length > 7 ? "two-rows" : undefined}
     >
       {stats.map((item) => {
         const houseType = item.key === "Property type" && /house|villa|bungalow/i.test(item.value);

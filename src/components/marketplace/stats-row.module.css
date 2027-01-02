@@ -1,5 +1,5 @@
 /* Facts row under the badges on project pages (owner 2027-01-02, built on Zion, then "implement on other pages...
-   make it live"). Price first, then up to six facts, each a white box with a thin icon on top, the value, and a
+   make it live"). Price first, then up to eight facts, each a white box with a thin icon on top, the value, and a
    small label under it. The boxes sit on a soft beige background with thin grid lines.
    Computers: one line. Tablets: price across the top, facts three across. Phones: price across the top, facts two across.
    The 1px gap on a line-coloured background draws the lines between boxes for any number of facts. */
@@ -70,6 +70,22 @@
   margin-top: auto;
   font-size: 12px;
   white-space: normal;
+}
+/* More than six facts (owner 2027-01-02: "add 2 more"): price on the left over two rows, facts four across. */
+@media (min-width: 1024px) {
+  .row :global(.listing-hero-stats-chips[data-facts="two-rows"]) {
+    grid-template-columns: minmax(170px, 1.4fr) repeat(4, minmax(0, 1fr));
+  }
+  .row :global(.listing-hero-stats-chips[data-facts="two-rows"] .listing-hero-stat-chip:first-child) {
+    grid-row: span 2;
+    justify-content: center;
+  }
+  .row :global(.listing-hero-stats-chips[data-facts="two-rows"] .listing-hero-stat-chip:first-child .listing-hero-stat-chip-content) {
+    flex: none;
+  }
+  .row :global(.listing-hero-stats-chips[data-facts="two-rows"] .listing-hero-stat-chip:first-child .listing-hero-stat-chip-label) {
+    margin-top: 0;
+  }
 }
 @media (max-width: 1023px) {
   .row :global(.listing-hero-stats-chips) {
