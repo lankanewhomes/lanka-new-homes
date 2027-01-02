@@ -28,9 +28,9 @@ describe("tiers", () => {
     expect(TIERS.featured).toMatchObject({ priceLkrPerMonth: 25_000, projectSlots: 1 });
     expect(TIERS.premium).toMatchObject({ priceLkrPerMonth: 40_000, projectSlots: 1 });
     expect(TIERS.elite).toMatchObject({ priceLkrPerMonth: 75_000, projectSlots: 1 });
-    // Owner 2027-01-02: Premium Rs. 40,000 + 10,000 per extra project, Elite Rs. 75,000 + 15,000 per extra.
-    expect([1, 2, 3, 6, 10].map((n) => tierPrice("premium", n))).toEqual([40_000, 50_000, 60_000, 90_000, 130_000]);
-    expect([1, 2, 3, 6, 10].map((n) => tierPrice("elite", n))).toEqual([75_000, 90_000, 105_000, 150_000, 210_000]);
+    // Owner 2027-01-02: Premium Rs. 40,000 + 15,000 per extra project, Elite Rs. 75,000 + 25,000 per extra.
+    expect([1, 2, 3, 6, 10].map((n) => tierPrice("premium", n))).toEqual([40_000, 55_000, 70_000, 115_000, 175_000]);
+    expect([1, 2, 3, 6, 10].map((n) => tierPrice("elite", n))).toEqual([75_000, 100_000, 125_000, 200_000, 300_000]);
     expect(tierPrice("featured", 1)).toBe(25_000);
   });
 });

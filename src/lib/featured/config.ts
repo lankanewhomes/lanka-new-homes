@@ -64,11 +64,12 @@ export const TIERS: Record<
 
 // Premium and Elite are priced by how many projects they promote, picked from a drop-down on the package card (owner, 2027-01-02:
 // "there should be a drop down", then card pick "Yes, put them live": "Premium is Rs. 40,000 plus 10,000 for each extra. Elite is
-// Rs. 75,000 plus 15,000 for each extra."). TIERS holds the 1-project price. Every size gets every feature of the package, and the same
+// Rs. 75,000 plus 15,000 for each extra.", then the extras went up to Premium 15,000 / Elite 25,000). TIERS holds the 1-project price. Every size gets every feature of the package, and the same
 // pay-ahead and Founding Partner discounts. Featured is 1 project only.
 export const SPOT_PRICING: Partial<Record<FeaturedTier, { extra: number; max: number }>> = {
-  premium: { extra: 10_000, max: 10 },
-  elite: { extra: 15_000, max: 10 },
+  // Extras raised the same day (owner card pick "Elite 25,000, Premium 15,000": big developers can pay more).
+  premium: { extra: 15_000, max: 10 },
+  elite: { extra: 25_000, max: 10 },
 };
 /** Monthly price of a package promoting `projects` projects. */
 export function tierPrice(tier: FeaturedTier, projects = 1): number {
