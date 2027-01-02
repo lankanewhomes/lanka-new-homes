@@ -48,9 +48,13 @@ describe('locked reminder', () => {
 
 describe('who is locked', () => {
   it('locks a developer with no linked account, not a registered one, not an agency', () => {
-    expect(leadsLockedFor({ name: 'A' }, false)).toBe(true)
-    expect(leadsLockedFor({ name: 'A', user: 5 }, false)).toBe(false)
-    expect(leadsLockedFor({ name: 'A', user: { id: 5 } }, false)).toBe(false)
-    expect(leadsLockedFor({ name: 'A' }, true)).toBe(false)
+    const later = Date.parse('2027-02-01T00:00:00Z')
+    expect(leadsLockedFor({ name: 'A' }, false, later)).toBe(true)
+    expect(leadsLockedFor({ name: 'A', user: 5 }, false, later)).toBe(false)
+    expect(leadsLockedFor({ name: 'A', user: { id: 5 } }, false, later)).toBe(false)
+    expect(leadsLockedFor({ name: 'A' }, true, later)).toBe(false)
+  })
+  it('sends every lead unblurred during the two-week open window (owner 2027-01-02)', () => {
+    expect(leadsLockedFor({ name: 'A' }, false, Date.parse('2027-01-05T00:00:00Z'))).toBe(false)
   })
 })

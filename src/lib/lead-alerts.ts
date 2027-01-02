@@ -116,8 +116,12 @@ const text = (value: unknown): string => (typeof value === 'string' ? value.trim
  * email masked and a "Register and get Verified" button instead of the reply buttons. Not applied to an agency that handles the sale (it has no
  * developer account to register). LEAD_ALERTS_LOCK=false switches this off everywhere (kill switch). */
 export const LOCKED_FROM = 'developers@lankanewhomes.com'
-export function leadsLockedFor(developerDoc: AnyDoc, viaAgency: boolean): boolean {
+/** Owner 2027-01-02: "the leads from now, I want to run it for 2 weeks ... send it without blur". Until this time every developer gets the
+ * full contact details; after it the register-to-see rule comes back by itself. */
+export const LEADS_UNLOCKED_UNTIL = Date.parse('2027-01-17T05:00:00Z') // end of Sat 16 Jan 2027, Toronto time
+export function leadsLockedFor(developerDoc: AnyDoc, viaAgency: boolean, now: number = Date.now()): boolean {
   if (process.env.LEAD_ALERTS_LOCK === 'false') return false
+  if (now < LEADS_UNLOCKED_UNTIL) return false
   return !viaAgency && !relId(developerDoc.user)
 }
 
