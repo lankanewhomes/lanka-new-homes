@@ -1030,7 +1030,7 @@ project pages only):** `ProjectStatsChips factsRow` inside
 `stats-row.module.css` `.row`. Price first (banknote icon), then up to six
 facts (up to eight since 2027-01-02) in this order: Property type · Beds · Baths · SqFt · Parking · Balcony (size range from the floor plans, label "Balcony, SqFt", else "Yes" from Key Features; replaced District 2027-01-02)
 (beds/baths worked out from the floor plans; Listing status left out, the
-badge shows it; other picked facts, then Move in · Floors · Total Units ·
+badge shows it, and so do Building/Construction status (left out 2027-01-02); other picked facts, then Move in · Floors · Total Units ·
 Floor plans · Building status · Ownership fill gaps). White boxes, thin
 square-ended 28px icon on top, 14px value, 12px label aligned to the bottom,
 on a beige (#f4f1ea) background with thin grid lines. One line on computers;

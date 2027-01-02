@@ -2188,13 +2188,15 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       key === "Balcony" ? balcony : fromPlans[key] ? { key, value: fromPlans[key] } : available.find((item) => item.key === key);
     const price = available.find((item) => item.key === "Price range");
     const facts = FACTS_ROW_ORDER.map(pick).filter((item): item is StatChip => Boolean(item));
-    const spare = ["Move in", "Floors", "Total Units", "Floor plans", "Units available", "Building status", "Ownership", "Sales started"];
+    const spare = ["Move in", "Floors", "Total Units", "Floor plans", "Units available", "Ownership", "Sales started"];
+    // Statuses are on the badges already (owner 2027-01-02: "we don't need it because it's already on the badge").
+    const onBadge = ["Listing status", "Building status", "Construction status"];
     const ev: StatChip[] = project.amenities.some((amenity) => amenity.name === "EV Charging") ? [{ key: "EV charging", value: "Yes" }] : [];
     // District only fills a gap now (it gave way to Balcony), after everything else.
     const district = available.filter((chip) => chip.key === "District");
     for (const item of [...stats.filter((chip) => chip.key !== "District"), ...available.filter((chip) => spare.includes(chip.key)), ...ev, ...district]) {
       if (facts.length >= FACTS_ROW_MAX) break;
-      if (item.key === "Price range" || item.key === "Listing status" || facts.some((fact) => fact.key === item.key)) continue;
+      if (item.key === "Price range" || onBadge.includes(item.key) || facts.some((fact) => fact.key === item.key)) continue;
       facts.push(item);
     }
     const shown = facts.slice(0, FACTS_ROW_MAX).map((item) => {
