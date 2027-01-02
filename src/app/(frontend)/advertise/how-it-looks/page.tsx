@@ -85,8 +85,8 @@ export default function HowItLooksPage() {
         </div>
       </section>
       <Section id="featured" tone="fdv-box--cream" title={`Featured, ${rs(TIERS.featured.priceLkrPerMonth)} a month`} sub={`${TIERS.featured.projectSlots} project. ${TIERS.featured.tagline}`} spots={FEATURED} />
-      <Section id="premium" tone="fdv-box--gray" title={`Premium, from ${rs(PROJECT_OPTIONS.premium?.[0]?.priceLkrPerMonth ?? TIERS.premium.priceLkrPerMonth)} a month`} sub={`${sizes("premium")} a month. Everything in Featured, plus:`} spots={PREMIUM} />
-      <Section id="elite" tone="fdv-box--cream" title={`Elite, from ${rs(PROJECT_OPTIONS.elite?.[0]?.priceLkrPerMonth ?? TIERS.elite.priceLkrPerMonth)} a month`} sub={`${sizes("elite")} a month, then ${rs(EXTRA_SPOT.priceLkrPerMonth)} for each extra project. Everything in Premium, first in every rotation, plus:`} spots={ELITE} />
+      <Section id="premium" tone="fdv-box--gray" title={`Premium, from ${rs(PROJECT_OPTIONS.premium?.[0]?.priceLkrPerMonth ?? TIERS.premium.priceLkrPerMonth)} a month`} sub={`${sizes("premium")} a month, then ${rs(EXTRA_SPOT.premium?.priceLkrPerMonth ?? 0)} for each extra project. Everything in Featured, plus:`} spots={PREMIUM} />
+      <Section id="elite" tone="fdv-box--cream" title={`Elite, from ${rs(PROJECT_OPTIONS.elite?.[0]?.priceLkrPerMonth ?? TIERS.elite.priceLkrPerMonth)} a month`} sub={`${sizes("elite")} a month, then ${rs(EXTRA_SPOT.elite?.priceLkrPerMonth ?? 0)} for each extra project. Everything in Premium, first in every rotation, plus:`} spots={ELITE} />
       <Section id="extras" tone="fdv-box--gray" title="Paid extras" sub="Sold on their own, each with its own monthly price." spots={extras} />
     </div>
   );

@@ -83,7 +83,7 @@ export default function AdvertisePage() {
                   <span className="adv-glance-name">{TIERS[tier].name}</span>
                   <span className="adv-glance-price">{PROJECT_OPTIONS[tier] ? "From " : ""}{rs(tierFromPrice(tier))}</span>
                   <span className="adv-glance-unit">per month</span>
-                  <span className="adv-glance-note">{tier === EXTRA_SPOT.tier ? "1 or more projects" : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots} projects` : `${TIERS[tier].projectSlots} project`}</span>
+                  <span className="adv-glance-note">{EXTRA_SPOT[tier] ? "1 or more projects" : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots} projects` : `${TIERS[tier].projectSlots} project`}</span>
                 </a>
               </li>
             ))}
@@ -123,7 +123,7 @@ export default function AdvertisePage() {
             <tbody>
               <tr>
                 <th scope="row">Projects promoted at a time</th>
-                {TIERS_ASC.map((tier) => <td key={tier}>{tier === EXTRA_SPOT.tier ? `1 or more (${rs(EXTRA_SPOT.priceLkrPerMonth)} each above ${EXTRA_SPOT.above})` : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots}` : TIERS[tier].projectSlots}</td>)}
+                {TIERS_ASC.map((tier) => <td key={tier}>{EXTRA_SPOT[tier] ? `1 or more (${rs(EXTRA_SPOT[tier].priceLkrPerMonth)} each above ${EXTRA_SPOT[tier].above})` : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots}` : TIERS[tier].projectSlots}</td>)}
               </tr>
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.label}>

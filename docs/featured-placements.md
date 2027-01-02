@@ -130,7 +130,7 @@ A listing counts as sold out when its status or its Availability Badge says "Sol
 
 ## Paid spots back ON, smaller package sizes (owner, 2027-01-02)
 - `FEATURED_ON_SITE = true` again (card pick "Go live and turn plans on"). No package or add-on was running that day (checked with `scripts/featured-active-check.ts`), so nothing shows until one is booked. The homepage "Featured projects" section stays off through its own switch `HOME_FEATURED_SECTION = false`.
-- Drop-down on the Premium and Elite cards (`PROJECT_OPTIONS` in config.ts): Premium 1 project Rs. 40,000, 2 Rs. 50,000, up to 3 Rs. 60,000. Elite 1 project Rs. 75,000, 2 Rs. 90,000, up to 6 Rs. 120,000, then Rs. 15,000 a month for each extra (`EXTRA_SPOT`; 8 = Rs. 150,000, 10 = Rs. 180,000). Same pay-ahead and Founding Partner discounts.
+- Drop-down on the Premium and Elite cards (`PROJECT_OPTIONS` in config.ts): Premium 1 project Rs. 40,000, 2 Rs. 50,000, up to 3 Rs. 60,000, then Rs. 15,000 a month for each extra (4 = Rs. 75,000, 5 = Rs. 90,000). Elite 1 project Rs. 75,000, 2 Rs. 90,000, up to 6 Rs. 120,000, then Rs. 15,000 a month for each extra (`EXTRA_SPOT`; 8 = Rs. 150,000, 10 = Rs. 180,000). Same pay-ahead and Founding Partner discounts.
 - WhatsApp Live Chat is listed as a paid extra with "Price coming soon". The popup itself (`whatsapp-live-chat.tsx` and its preview page) is not on the live site.
 - `/advertise/how-it-looks` shows real pictures (public/advertise/how-it-looks/*.webp). Rule (owner: "always update when we change something"): any change to a package, price, extra or paid spot also updates this page and its pictures.
 - Lands cannot be in a package yet: packages hold project slugs only, and the /land page slot shows projects.

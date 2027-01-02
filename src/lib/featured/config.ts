@@ -71,6 +71,9 @@ export const PROJECT_OPTIONS: Partial<Record<FeaturedTier, ProjectOption[]>> = {
     { projects: 1, priceLkrPerMonth: 40_000 },
     { projects: 2, priceLkrPerMonth: 50_000 },
     { projects: 3, priceLkrPerMonth: 60_000 },
+    // More than 3: full Premium plus Rs. 15,000 a month for each extra spot (owner, 2027-01-02, card pick "Extras at Rs. 15,000 each").
+    { projects: 4, priceLkrPerMonth: 75_000 },
+    { projects: 5, priceLkrPerMonth: 90_000 },
   ],
   elite: [
     { projects: 1, priceLkrPerMonth: 75_000 },
@@ -81,7 +84,11 @@ export const PROJECT_OPTIONS: Partial<Record<FeaturedTier, ProjectOption[]>> = {
     { projects: 10, priceLkrPerMonth: 180_000 },
   ],
 };
-export const EXTRA_SPOT = { tier: "elite" as FeaturedTier, above: 6, priceLkrPerMonth: 15_000 };
+// Price of each extra project above the full package.
+export const EXTRA_SPOT: Partial<Record<FeaturedTier, { above: number; priceLkrPerMonth: number }>> = {
+  premium: { above: 3, priceLkrPerMonth: 15_000 },
+  elite: { above: 6, priceLkrPerMonth: 15_000 },
+};
 /** "1 project", "2 projects", "Up to 6 projects" (the full package). */
 export function projectOptionLabel(tier: FeaturedTier, option: ProjectOption): string {
   if (option.projects === TIERS[tier].projectSlots && option.projects > 1) return `Up to ${option.projects} projects`;

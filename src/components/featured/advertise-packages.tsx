@@ -62,7 +62,7 @@ export function AdvertisePackages() {
                 {months === 1 && price.saved === 0 ? "Billed monthly" : `${rs(price.total)} for ${months} ${months === 1 ? "month" : "months"}`}
                 {price.saved > 0 ? <em>You save {rs(price.saved)}</em> : null}
               </p>
-              {tier === EXTRA_SPOT.tier ? <p className="adv-extra-note">More than {EXTRA_SPOT.above}? {rs(EXTRA_SPOT.priceLkrPerMonth)} a month for each extra project.</p> : null}
+              {EXTRA_SPOT[tier] ? <p className="adv-extra-note">More than {EXTRA_SPOT[tier].above}? {rs(EXTRA_SPOT[tier].priceLkrPerMonth)} a month for each extra project.</p> : null}
               <p className="adv-slots">{info.projectSlots} {info.projectSlots === 1 ? "project" : "projects"} promoted at a time</p>
               <ul>
                 {info.includes.map((line) => <li key={line}><Check size={16} strokeWidth={1.5} aria-hidden="true" /><span>{line}</span></li>)}
