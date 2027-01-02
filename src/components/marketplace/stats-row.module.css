@@ -99,7 +99,9 @@
   }
 }
 @media (max-width: 767px) {
+  /* Owner 2027-01-02: more room between the badges and this section on phones. */
   .row {
+    margin-top: 24px;
     padding: 12px;
   }
   .row :global(.listing-hero-stats-chips) {
