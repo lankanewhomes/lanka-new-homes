@@ -29,6 +29,7 @@ const PREMIUM: Spot[] = [
   { kind: "search-bar", where: "Search box, phone and desktop", title: "Photo card in the search box", text: "The moment a buyer taps the search box, your project is there with its photo, before they type." },
   { kind: "guide", where: "Buying guides", title: "Cards inside matching guides", text: "Guides on the topic your project fits show its card between the paragraphs." },
   { kind: "directory", image: "/advertise/how-it-looks/directory.webp", where: "Developers page", title: "Pinned on the developers list", text: "Your company is at the top of the developers list, marked Featured." },
+  { kind: "facebook-cover", where: "Our social media", title: "1 social media post a month", text: "We post about one of your listings on our Facebook, Instagram and TikTok once a month (per company, not per project)." },
   { kind: "logo-video", image: "/advertise/how-it-looks/logo-video.webp", where: "Your cards", title: "Your logo and video on your cards", text: "Your cards show your company logo and play your project video." },
 ];
 
@@ -39,7 +40,7 @@ const ELITE: Spot[] = [
   { kind: "logo-bar", where: "Homepage", title: "Logo in the homepage developer row", text: "Your logo in the row of developers on the homepage." },
   { kind: "social-icons", image: "/advertise/how-it-looks/social-icons.webp", where: "Your listing pages", title: "Your social media icons", text: "Facebook, Instagram, TikTok and YouTube icons on your listings and profile. Other packages show only WhatsApp and Request info." },
   { kind: "competitor-free", where: "Your listing pages", title: "No competitors on your pages", text: "No other developer's paid projects appear on your project pages." },
-  { kind: "email", where: "Weekly email", title: "First in our weekly email", text: "Your listing opens our weekly email to subscribers, and we make 2 social posts about it each month." },
+  { kind: "email", where: "Weekly email", title: "First in our weekly email", text: "Your listing opens our weekly email to subscribers, and we make 4 social media posts a month about your listings (per company, not per project)." },
   { kind: "facebook-cover", where: "Our Facebook page", title: "On our Facebook page cover", text: "Your project is the cover picture of the LankaNewHomes Facebook page." },
 ];
 

@@ -39,6 +39,7 @@ export const TIERS: Record<
       "Project cards inside matching guides",
       "Pinned on the /developers directory",
       "Developer logo + video on your cards",
+      "1 social media post a month about your listings (per company, not per project)", // owner, 2027-01-02 card pick "Premium 1, Elite 4"
     ],
   },
   elite: {
@@ -56,7 +57,8 @@ export const TIERS: Record<
       "1 week on the homepage hero every month",
       "Your social media icons (Facebook, Instagram, TikTok, YouTube) on your listings and profile", // owner, 2026-12-09: Elite only; everyone else gets the WhatsApp and Request info buttons
       "Competitor-free project pages (no other developer's featured projects on yours)",
-      "Your listing featured at the top of our weekly email to subscribers, plus 2 social posts a month", // owner, 2026-12-16: Elite only
+      "Your listing featured at the top of our weekly email to subscribers", // owner, 2026-12-16: Elite only
+      "4 social media posts a month about your listings (per company, not per project)", // owner, 2027-01-02 card pick "Premium 1, Elite 4" (was 2)
       "Your listing on our Facebook page cover", // owner, 2026-12-16: "only on elite"
     ],
   },
@@ -76,6 +78,8 @@ export function tierPrice(tier: FeaturedTier, projects = 1): number {
   const extra = SPOT_PRICING[tier]?.extra ?? 0;
   return TIERS[tier].priceLkrPerMonth + Math.max(0, projects - 1) * extra;
 }
+/** Social media posts we make each month for a company on each package (owner, 2027-01-02: "Premium 1, Elite 4"). Per company, not per project. */
+export const SOCIAL_POSTS_PER_MONTH: Record<FeaturedTier, number> = { featured: 0, premium: 1, elite: 4 };
 export type ProjectOption = { projects: number; priceLkrPerMonth: number };
 /** The drop-down choices: 1 to max projects with their monthly price. */
 export const PROJECT_OPTIONS: Partial<Record<FeaturedTier, ProjectOption[]>> = Object.fromEntries(

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { ADD_ONS, CONTACT, SPOT_PRICING, tierFromPrice, FOUNDING_PARTNER, LEAD_NOTE, LEAD_PRICE_USD, LEAD_TYPES, MAX_PINNED_PER_PAGE, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIERS, TIER_ORDER, TIER_RANK, type AddOnType, type FeaturedTier, type Placement } from "@/lib/featured/config";
+import { ADD_ONS, CONTACT, SOCIAL_POSTS_PER_MONTH, SPOT_PRICING, tierFromPrice, FOUNDING_PARTNER, LEAD_NOTE, LEAD_PRICE_USD, LEAD_TYPES, MAX_PINNED_PER_PAGE, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIERS, TIER_ORDER, TIER_RANK, type AddOnType, type FeaturedTier, type Placement } from "@/lib/featured/config";
 import { AdvertisePackages } from "@/components/featured/advertise-packages";
 import { FEATURED_DEMO } from "@/lib/featured/demo";
 import "@/components/featured/featured.css";
@@ -33,7 +33,7 @@ const COMPARE_ROWS = ([
   { label: "First in every rotation", min: "elite" },
   { label: "1 week on the homepage hero every month", min: "elite" },
   { label: "Competitor-free project pages", min: "elite" },
-  { label: "1 newsletter feature and 2 social posts a month", min: "elite" },
+  { label: "First in our weekly email", min: "elite" },
 ] as { label: string; min: FeaturedTier }[]).sort((a, b) => TIER_RANK[a.min] - TIER_RANK[b.min]);
 
 const ADD_ON_GROUPS: { title: string; items: AddOnType[] }[] = [
@@ -124,6 +124,10 @@ export default function AdvertisePage() {
               <tr>
                 <th scope="row">Projects promoted at a time</th>
                 {TIERS_ASC.map((tier) => <td key={tier}>{SPOT_PRICING[tier] ? `1 to ${SPOT_PRICING[tier].max} (${rs(SPOT_PRICING[tier].extra)} a month for each one after the first)` : TIERS[tier].projectSlots}</td>)}
+              </tr>
+              <tr>
+                <th scope="row">Social media posts a month (per company, not per project)</th>
+                {TIERS_ASC.map((tier) => <td key={tier}>{SOCIAL_POSTS_PER_MONTH[tier] || <><span aria-hidden="true" className="adv-dash">-</span><span className="adv-sr">None</span></>}</td>)}
               </tr>
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.label}>
