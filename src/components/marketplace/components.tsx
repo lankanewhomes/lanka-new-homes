@@ -2228,7 +2228,6 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       role="list"
       aria-label="Project summary stats"
       style={factsRow && !floorPlan ? ({ "--facts-rest": Math.max(stats.length - 1, 1) } as React.CSSProperties) : undefined}
-      data-facts={factsRow && !floorPlan && stats.length > 7 ? "two-rows" : undefined}
     >
       {stats.map((item) => {
         const houseType = item.key === "Property type" && /house|villa|bungalow/i.test(item.value);
