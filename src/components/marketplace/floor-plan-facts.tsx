@@ -7,6 +7,21 @@ import { formatMoney, type PriceDisplay } from "@/lib/format";
 import { floorRangeLabel } from "@/lib/floor-plan-title";
 import { FactSheetTable } from "@/components/marketplace/components";
 import { useListingT } from "@/lib/i18n/use-listing-t";
+import {
+  FactAspectIcon,
+  FactAvailableIcon,
+  FactCalendarIcon,
+  FactCornerIcon,
+  FactDoorIcon,
+  FactFloorPlansIcon,
+  FactFloorsIcon,
+  FactFurnishingIcon,
+  FactKeyIcon,
+  FactParkingIcon,
+  FactPriceIcon,
+  FactSizeIcon,
+  FactViewIcon,
+} from "@/components/marketplace/facts-row-icons";
 
 // Floor-plan page facts and chips, per the owner's spec of 2026-09-08
 // (docs/design.md "Floor plan page facts & chips"). Everything shown is a
@@ -221,9 +236,73 @@ function ChipRow({ chips, className }: { chips: Chip[]; className: string }) {
   );
 }
 
+// Facts row look on the floor plan page too (owner 2027-01-02: "what you did for listing detail facts section, do the
+// same thing for floor plans"): price first, then up to eight facts on one line on computers; phones show the price and
+// six facts two across, an odd last box full width. Square-cornered icons; Beds and Baths keep theirs (owner liked them).
+// Style: stats-row.module.css, wrapped by the page.
+const FACTS_ROW_PLAN_ICON: Record<FloorPlanChipKey | "price", ComponentType<{ className?: string }>> = {
+  price: FactPriceIcon,
+  planType: FactFloorPlansIcon,
+  beds: BedDouble,
+  baths: Bath,
+  totalSqFt: FactSizeIcon,
+  view: FactViewIcon,
+  aspect: FactAspectIcon,
+  furnishing: FactFurnishingIcon,
+  quickMoveIn: FactCalendarIcon,
+  availability: FactAvailableIcon,
+  handoverCondition: FactKeyIcon,
+  parking: FactParkingIcon,
+  maidsRoom: FactDoorIcon,
+  corner: FactCornerIcon,
+  floor: FactFloorsIcon,
+};
+
+function FloorPlanFactsRow({ floorPlan, project }: { floorPlan: FloorPlan; project?: Project }) {
+  const { t, tPrice } = useListingT();
+  // Availability is a status: the badges show it (owner 2027-01-02, same rule as the project page).
+  const facts = buildChips(floorPlan, FLOOR_PLAN_CHIPS_DESKTOP.filter((key) => key !== "availability"), 8, false);
+  const price = hasNumber(floorPlan.startingPriceLkr)
+    ? { key: "price" as const, value: `From ${formatMoney(floorPlan.startingPriceLkr, project)}`, label: "Price" }
+    : null;
+  if (!facts.length && !price) return null;
+  const mobileKeys = new Set<string>(facts.filter((chip) => FLOOR_PLAN_CHIPS_MOBILE.includes(chip.key) || FLOOR_PLAN_CHIPS_OVERFLOW.includes(chip.key)).slice(0, 6).map((chip) => chip.key));
+  const shown = facts.filter((chip) => mobileKeys.has(chip.key));
+  const phoneWideKey = shown.length % 2 === 1 ? shown[shown.length - 1].key : "";
+  const boxes = [...(price ? [price] : []), ...facts];
+  return (
+    <div
+      className="listing-hero-stats-chips stats-chips-mobile-limited"
+      role="list"
+      aria-label="Floor plan summary stats"
+      style={{ "--facts-rest": Math.max(boxes.length - 1, 1) } as React.CSSProperties}
+      data-price-first={price ? "" : undefined}
+    >
+      {boxes.map((chip) => {
+        const Icon = FACTS_ROW_PLAN_ICON[chip.key];
+        const visible = chip.key === "price" || mobileKeys.has(chip.key);
+        return (
+          <div
+            key={chip.key}
+            role="listitem"
+            className={`listing-hero-stat-chip${visible ? " mobile-stat-visible" : ""}${chip.key === phoneWideKey ? " facts-row-phone-wide" : ""}`}
+          >
+            <Icon className="listing-hero-stat-chip-icon" aria-hidden="true" />
+            <div className="listing-hero-stat-chip-content">
+              <span className="listing-hero-stat-chip-value">{tPrice(t(chip.value))}</span>
+              <span className="listing-hero-stat-chip-label">{t(chip.label)}</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 // Two rows are rendered — desktop (8) and mobile (6) differ in both set and
 // wording — and CSS shows one per breakpoint (≤980px), like the fact sheet.
-export function FloorPlanStatsChips({ floorPlan }: { floorPlan: FloorPlan; project?: Project }) {
+export function FloorPlanStatsChips({ floorPlan, project, factsRow = false }: { floorPlan: FloorPlan; project?: Project; /** The project-page facts row look (see FloorPlanFactsRow). */ factsRow?: boolean }) {
+  if (factsRow) return <FloorPlanFactsRow floorPlan={floorPlan} project={project} />;
   const desktop = buildChips(floorPlan, FLOOR_PLAN_CHIPS_DESKTOP, 9, false);
   const mobile = buildChips(floorPlan, FLOOR_PLAN_CHIPS_MOBILE, 7, true);
   if (!desktop.length && !mobile.length) return null;

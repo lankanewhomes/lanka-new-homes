@@ -46,6 +46,12 @@ export const FactCalendarIcon = squareIcon(["M3 5h18v16H3z", "M3 10h18", "M8 3v4
 export const FactLocationIcon = squareIcon(["M12 22 5 12V3h14v9z", "M10 6h4v4h-4z"]);
 export const FactDocumentIcon = squareIcon(["M5 2h10l4 4v16H5z", "M15 2v4h4", "M8 11h8", "M8 15h8"]);
 export const FactAvailableIcon = squareIcon(["M3 3h18v18H3z", "M7 12l3 3 7-7"]);
+export const FactViewIcon = squareIcon(["M3 5h18v14H3z", "M3 12h18", "M12 5v14"]);
+export const FactAspectIcon = squareIcon(["M12 2v20", "M2 12h20", "M12 5l3 7-3 7-3-7z"]);
+export const FactFurnishingIcon = squareIcon(["M4 10V6h16v4", "M2 10h20v7H2z", "M4 17v3", "M20 17v3"]);
+export const FactKeyIcon = squareIcon(["M2 9h8v6H2z", "M10 12h12", "M18 12v4", "M21 12v3"]);
+export const FactDoorIcon = squareIcon(["M5 21V3h14v18", "M3 21h18", "M14 12h1"]);
+export const FactCornerIcon = squareIcon(["M3 21V3h18", "M3 3h8v8H3z"]);
 export const FactGenericIcon = squareIcon(["M4 4h16v16H4z", "M4 10h16", "M10 10v10"]);
 
 /** Facts row icon for each fact; anything not listed gets FactGenericIcon. Beds and Baths keep their original

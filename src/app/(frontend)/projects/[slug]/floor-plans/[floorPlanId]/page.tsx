@@ -16,6 +16,7 @@ import { FloorPlanViewTracker } from "@/components/marketplace/view-tracker";
 import { SimilarListingsSection } from "@/components/marketplace/similar-listings";
 import { FloorPlanFactSheet, FloorPlanStatsChips } from "@/components/marketplace/floor-plan-facts";
 import { withProjectParking } from "@/lib/floor-plan-parking";
+import statsRow from "@/components/marketplace/stats-row.module.css";
 import {
   AmenitiesShowcaseSection,
   KeyFeaturesSection,
@@ -117,7 +118,10 @@ export default async function FloorPlanDetailPage({ params }: FloorPlanPageProps
       />
 
       <div className="project-page-content">
-        <FloorPlanStatsChips floorPlan={withProjectParking(floorPlan, project)} />
+        {/* Facts row, same look as the project page (owner 2027-01-02). */}
+        <div className={statsRow.row}>
+          <FloorPlanStatsChips floorPlan={withProjectParking(floorPlan, project)} project={project} factsRow />
+        </div>
         <ProjectDescriptionSection project={project} floorPlan={floorPlan} />
 
         <FloorPlanFactSheet
