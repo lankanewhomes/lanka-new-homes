@@ -2219,6 +2219,13 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
     const hasPrice = stats[0]?.key === "Price range";
     for (const item of stats.slice(0, (hasPrice ? 1 : 0) + 6)) mobileVisibleKeys.add(item.key);
   }
+  // Phones: when the facts don't fill the last pair, the last shown box goes full width (owner 2027-01-02:
+  // "if you don't have data for 6, just make the last box into a full width"). Never filled with made-up facts.
+  let phoneWideKey = "";
+  if (factsRow && !floorPlan) {
+    const shownFacts = stats.filter((item, index) => mobileVisibleKeys.has(item.key) && !(index === 0 && item.key === "Price range"));
+    if (shownFacts.length % 2 === 1) phoneWideKey = shownFacts[shownFacts.length - 1].key;
+  }
 
   if (!stats.length) return null;
 
@@ -2228,13 +2235,14 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       role="list"
       aria-label="Project summary stats"
       style={factsRow && !floorPlan ? ({ "--facts-rest": Math.max(stats.length - 1, 1) } as React.CSSProperties) : undefined}
+      data-price-first={factsRow && !floorPlan && stats[0]?.key === "Price range" ? "" : undefined}
     >
       {stats.map((item) => {
         const houseType = item.key === "Property type" && /house|villa|bungalow/i.test(item.value);
         const Icon = factsRow && !floorPlan ? (houseType ? House : FACTS_ROW_ICON[item.key] ?? STAT_CHIP_ICON[item.key] ?? Building2) : STAT_CHIP_ICON[item.key] ?? Building2;
         const label = t(item.label ?? statDisplayLabel(item.key));
         return (
-          <div key={item.key} role="listitem" className={`listing-hero-stat-chip${mobileVisibleKeys.has(item.key) ? " mobile-stat-visible" : ""}`}>
+          <div key={item.key} role="listitem" className={`listing-hero-stat-chip${mobileVisibleKeys.has(item.key) ? " mobile-stat-visible" : ""}${item.key === phoneWideKey ? " facts-row-phone-wide" : ""}`}>
             <Icon className="listing-hero-stat-chip-icon" aria-hidden="true" />
             <div className="listing-hero-stat-chip-content">
               <span className="listing-hero-stat-chip-value">{tPrice(t(item.value))}</span>

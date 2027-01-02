@@ -93,7 +93,8 @@
   .row :global(.listing-hero-stats-chips) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .row :global(.listing-hero-stat-chip:first-child) {
+  /* Only the price goes across the top; a listing with no price starts straight with the facts. */
+  .row :global(.listing-hero-stats-chips[data-price-first] .listing-hero-stat-chip:first-child) {
     grid-column: 1 / -1;
   }
 }
@@ -106,6 +107,9 @@
   }
   .row :global(.listing-hero-stat-chip) {
     padding: 18px 14px;
+  }
+  .row :global(.listing-hero-stat-chip.facts-row-phone-wide) {
+    grid-column: 1 / -1;
   }
   .row :global(.listing-hero-stat-chip-value),
   .row :global(.listing-hero-stat-chip-label) {
