@@ -1037,7 +1037,7 @@ on a beige (#f4f1ea) background with thin grid lines. One line on computers;
 tablets price across the top then 3 across; phones price across the top then
 2 across, price + first six facts (computers show up to eight); an odd last box goes full width on phones, and only the price (never a fact) spans the top. A long parking note shows as "Available" (the fact
 sheet keeps the full text); "(total area)" moves into the label ("SqFt, total
-area"). Floor plan and land plot pages keep the old chips.
+area"). Icons come from `facts-row-icons.tsx`: drawn with straight lines and square corners only, no rounded corners or curves (owner 2027-01-02: "make sure the icons all don't have radius"); a new fact needs a square icon there. Floor plan and land plot pages keep the old chips.
 
 Two places on a detail page list facts: the icon **chips** right under the
 hero (`ProjectStatsChips`, `.listing-hero-stats-chips`) and the 2-per-row

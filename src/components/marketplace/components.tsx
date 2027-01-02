@@ -135,13 +135,9 @@ import {
   CookingPot,
   Snowflake,
   Eye,
-  MoveDiagonal,
-  Banknote,
-  KeyRound,
-  CarFront,
-  Hotel,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FACTS_ROW_SQUARE_ICON, FactGenericIcon, FactHouseIcon } from "@/components/marketplace/facts-row-icons";
 import { SiteLanguage, useLanguage } from "@/components/layout/language-provider";
 import { compactLkr, formatLkr, formatMoney, formatOfficeHours, splitSentences, stripSqFt, withSqFt } from "@/lib/format";
 
@@ -2065,18 +2061,6 @@ function pickDefaultChips(candidates: StatChip[], defaultKeys: string[], overflo
     .slice(0, DEFAULT_DESKTOP_CHIP_CAP);
 }
 
-// Facts row on project pages (owner 2027-01-02, built on Zion, "implement on other pages... make it live"):
-// thin icons picked to match each fact.
-const FACTS_ROW_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
-  "Price range": Banknote,
-  "Property type": Hotel,
-  SqFt: MoveDiagonal,
-  "Listing status": KeyRound,
-  Parking: CarFront,
-  "Floor plans": LayoutPanelLeft,
-  "EV charging": Zap,
-  Balcony: DoorOpen,
-};
 // Owner 2027-01-02: "change this [District] to balcony".
 const FACTS_ROW_ORDER = ["Property type", "Beds", "Baths", "SqFt", "Parking", "Balcony"];
 const FACTS_ROW_MAX = 8;
@@ -2241,7 +2225,8 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
     >
       {stats.map((item) => {
         const houseType = item.key === "Property type" && /house|villa|bungalow/i.test(item.value);
-        const Icon = factsRow && !floorPlan ? (houseType ? House : FACTS_ROW_ICON[item.key] ?? STAT_CHIP_ICON[item.key] ?? Building2) : STAT_CHIP_ICON[item.key] ?? Building2;
+        // Facts row: square-cornered icons only (facts-row-icons.tsx).
+        const Icon = factsRow && !floorPlan ? (houseType ? FactHouseIcon : FACTS_ROW_SQUARE_ICON[item.key] ?? FactGenericIcon) : STAT_CHIP_ICON[item.key] ?? Building2;
         const label = t(item.label ?? statDisplayLabel(item.key));
         return (
           <div key={item.key} role="listitem" className={`listing-hero-stat-chip${mobileVisibleKeys.has(item.key) ? " mobile-stat-visible" : ""}${item.key === phoneWideKey ? " facts-row-phone-wide" : ""}`}>
