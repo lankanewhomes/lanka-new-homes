@@ -8,7 +8,7 @@ import { ListingGridCard } from "@/components/marketplace/listing-page";
 import { slimForHome } from "@/lib/home-slim";
 import { FeaturedTrack } from "@/components/featured/featured-track";
 import { MAX_PINNED_PER_PAGE, type Placement } from "@/lib/featured/config";
-import { FEATURED_DEMO } from "@/lib/featured/demo";
+import { FEATURED_DEMO, SHOW_DEMO_FLAGS } from "@/lib/featured/demo";
 import { activeBookings } from "@/lib/featured/engine";
 import { getFeaturedData } from "@/lib/featured/store";
 import { selectFeatured } from "@/lib/featured/engine";
@@ -175,7 +175,7 @@ export async function FeaturedSlot({ placement, context = {}, fallbackContexts =
           <FeaturedTrack placement={placement} projectSlug={project?.slug} developer={developer.slug} demo={FEATURED_DEMO} className="fp-dom">
             <div className="fp-dom-media">
               <Image src={bookingImage(booking, project?.heroImage)} alt={developer.name} width={900} height={560} sizes="(max-width: 760px) 100vw, 55vw" unoptimized />
-              <span className="fp-sponsored" style={{ position: "absolute", top: 10, left: 10 }}>Featured{FEATURED_DEMO ? " · demo" : ""}</span>
+              <span className="fp-sponsored" style={{ position: "absolute", top: 10, left: 10 }}>Featured{SHOW_DEMO_FLAGS ? " · demo" : ""}</span>
             </div>
             <div className="fp-dom-body">
               <span className="fp-dom-badge">Developer of the Month</span>
@@ -226,7 +226,7 @@ export async function FeaturedSlot({ placement, context = {}, fallbackContexts =
                 <FeaturedTrack key={booking.id} placement={placement} projectSlug={project.slug} developer={project.developerSlug} demo={FEATURED_DEMO}>
                   <Link href={`/projects/${project.slug}`} className="fp-city">
                     <Image src={bookingImage(booking, project.heroImage)} alt={`${project.name}, ${booking.city}`} width={400} height={520} sizes="(max-width: 760px) 50vw, 20vw" unoptimized />
-                    <span className="fp-sponsored">Featured{FEATURED_DEMO ? " · demo" : ""}</span>
+                    <span className="fp-sponsored">Featured{SHOW_DEMO_FLAGS ? " · demo" : ""}</span>
                     <span className="fp-city-text"><strong>{booking.city}</strong><span>{project.name}</span></span>
                   </Link>
                   {CITY_PATHS[booking.city ?? ""] ? <p style={{ margin: "6px 0 0", fontSize: 12 }}><Link href={CITY_PATHS[booking.city ?? ""]} style={{ textDecoration: "underline" }}>All homes in {booking.city}</Link></p> : null}
@@ -249,7 +249,7 @@ export async function FeaturedSlot({ placement, context = {}, fallbackContexts =
             <Link href={`/projects/${project.slug}`} className="fp-banner">
               <div className="fp-banner-media">
                 <Image src={project.heroImage} alt={`${project.name} in ${project.location}`} width={700} height={400} sizes="(max-width: 760px) 100vw, 340px" unoptimized />
-                <span className="fp-sponsored">Featured{FEATURED_DEMO ? " · demo" : ""}</span>
+                <span className="fp-sponsored">Featured{SHOW_DEMO_FLAGS ? " · demo" : ""}</span>
               </div>
               <div className="fp-banner-body">
                 <strong>{project.name}</strong>

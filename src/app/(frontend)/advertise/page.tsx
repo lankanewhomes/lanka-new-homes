@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { ADD_ONS, CONTACT, FOUNDING_PARTNER, LEAD_NOTE, LEAD_PRICE_USD, LEAD_TYPES, MAX_PINNED_PER_PAGE, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIERS, TIER_ORDER, TIER_RANK, type AddOnType, type FeaturedTier, type Placement } from "@/lib/featured/config";
+import { ADD_ONS, CONTACT, EXTRA_SPOT, PROJECT_OPTIONS, tierFromPrice, FOUNDING_PARTNER, LEAD_NOTE, LEAD_PRICE_USD, LEAD_TYPES, MAX_PINNED_PER_PAGE, PLACEMENT_LABEL, PLACEMENT_MIN_TIER, TIERS, TIER_ORDER, TIER_RANK, type AddOnType, type FeaturedTier, type Placement } from "@/lib/featured/config";
 import { AdvertisePackages } from "@/components/featured/advertise-packages";
 import { FEATURED_DEMO } from "@/lib/featured/demo";
 import "@/components/featured/featured.css";
@@ -37,7 +37,7 @@ const COMPARE_ROWS = ([
 ] as { label: string; min: FeaturedTier }[]).sort((a, b) => TIER_RANK[a.min] - TIER_RANK[b.min]);
 
 const ADD_ON_GROUPS: { title: string; items: AddOnType[] }[] = [
-  { title: "On the site", items: ["hero-slide", "announcement-bar", "developer-of-month", "new-launch", "city-tile", "website-link"] },
+  { title: "On the site", items: ["hero-slide", "announcement-bar", "developer-of-month", "new-launch", "city-tile", "website-link", "whatsapp-live-chat"] },
   { title: "Content and social", items: ["sponsored-article", "social-post", "reel", "newsletter"] },
 ];
 
@@ -70,6 +70,7 @@ export default function AdvertisePage() {
             <div className="fdv-hero-ctas">
               <a className="fdv-cta-final-button" href={`${CONTACT.whatsappHref}?text=${encodeURIComponent("Hi, I'd like to talk about advertising packages on LankaNewHomes.")}`}>WhatsApp {CONTACT.whatsappDisplay}</a>
               <a href="#packages" className="fdv-cta-secondary fdv-hero-explore-link">Compare packages</a>
+              <Link href="/advertise/how-it-looks" className="fdv-cta-secondary fdv-hero-explore-link">See how each package looks</Link>
             </div>
             <p className="fdv-hero-fineprint">{FEATURED_DEMO ? "Preview. This page is not public yet." : CONTACT.email}</p>
           </div>
@@ -80,9 +81,9 @@ export default function AdvertisePage() {
               <li key={tier}>
                 <a className="adv-glance-card" href="#packages">
                   <span className="adv-glance-name">{TIERS[tier].name}</span>
-                  <span className="adv-glance-price">{rs(TIERS[tier].priceLkrPerMonth)}</span>
+                  <span className="adv-glance-price">{PROJECT_OPTIONS[tier] ? "From " : ""}{rs(tierFromPrice(tier))}</span>
                   <span className="adv-glance-unit">per month</span>
-                  <span className="adv-glance-note">{TIERS[tier].projectSlots} {TIERS[tier].projectSlots === 1 ? "project" : "projects"}</span>
+                  <span className="adv-glance-note">{tier === EXTRA_SPOT.tier ? "1 or more projects" : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots} projects` : `${TIERS[tier].projectSlots} project`}</span>
                 </a>
               </li>
             ))}
@@ -122,7 +123,7 @@ export default function AdvertisePage() {
             <tbody>
               <tr>
                 <th scope="row">Projects promoted at a time</th>
-                {TIERS_ASC.map((tier) => <td key={tier}>{TIERS[tier].projectSlots}</td>)}
+                {TIERS_ASC.map((tier) => <td key={tier}>{tier === EXTRA_SPOT.tier ? `1 or more (${rs(EXTRA_SPOT.priceLkrPerMonth)} each above ${EXTRA_SPOT.above})` : PROJECT_OPTIONS[tier] ? `1 to ${TIERS[tier].projectSlots}` : TIERS[tier].projectSlots}</td>)}
               </tr>
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.label}>
@@ -160,7 +161,7 @@ export default function AdvertisePage() {
                         <p className="adv-addon-name">{info.name}</p>
                         <p className="adv-addon-text">{info.description}{info.max ? ` ${info.max}.` : ""}</p>
                       </div>
-                      <p className="adv-addon-price"><span>{rs(info.priceLkr)}</span>{info.unit}</p>
+                      <p className="adv-addon-price">{info.priceLkr > 0 ? <><span>{rs(info.priceLkr)}</span>{info.unit}</> : <span>Price coming soon</span>}</p>
                     </li>
                   );
                 })}

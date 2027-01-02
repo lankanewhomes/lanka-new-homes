@@ -62,6 +62,36 @@ export const TIERS: Record<
   },
 };
 
+// Smaller sizes of Premium and Elite, picked from a drop-down on the package card (owner, 2027-01-02: "there should be a drop down";
+// card picks: Elite 1 project Rs. 75,000, Premium 1 project Rs. 40,000, 2 projects Premium Rs. 50,000 / Elite Rs. 90,000).
+// Every feature of the package, fewer project spots. The last entry is the full package from TIERS. Same pay-ahead and Founding Partner discounts.
+export type ProjectOption = { projects: number; priceLkrPerMonth: number };
+export const PROJECT_OPTIONS: Partial<Record<FeaturedTier, ProjectOption[]>> = {
+  premium: [
+    { projects: 1, priceLkrPerMonth: 40_000 },
+    { projects: 2, priceLkrPerMonth: 50_000 },
+    { projects: 3, priceLkrPerMonth: 60_000 },
+  ],
+  elite: [
+    { projects: 1, priceLkrPerMonth: 75_000 },
+    { projects: 2, priceLkrPerMonth: 90_000 },
+    { projects: 6, priceLkrPerMonth: 120_000 },
+    // More than 6: full Elite plus Rs. 15,000 a month for each extra spot (owner, 2027-01-02, card pick "Rs. 15,000 each a month").
+    { projects: 8, priceLkrPerMonth: 150_000 },
+    { projects: 10, priceLkrPerMonth: 180_000 },
+  ],
+};
+export const EXTRA_SPOT = { tier: "elite" as FeaturedTier, above: 6, priceLkrPerMonth: 15_000 };
+/** "1 project", "2 projects", "Up to 6 projects" (the full package). */
+export function projectOptionLabel(tier: FeaturedTier, option: ProjectOption): string {
+  if (option.projects === TIERS[tier].projectSlots && option.projects > 1) return `Up to ${option.projects} projects`;
+  return `${option.projects} ${option.projects === 1 ? "project" : "projects"}`;
+}
+/** Lowest monthly price of a package, for "from Rs. ..." lines. */
+export function tierFromPrice(tier: FeaturedTier): number {
+  return Math.min(TIERS[tier].priceLkrPerMonth, ...(PROJECT_OPTIONS[tier] ?? []).map((o) => o.priceLkrPerMonth));
+}
+
 export type AddOnType =
   | "hero-slide"
   | "announcement-bar"
@@ -72,7 +102,8 @@ export type AddOnType =
   | "social-post"
   | "reel"
   | "newsletter"
-  | "website-link";
+  | "website-link"
+  | "whatsapp-live-chat";
 
 export const ADD_ONS: Record<
   AddOnType,
@@ -88,6 +119,8 @@ export const ADD_ONS: Record<
   reel: { name: "Reel", priceLkr: 20_000, unit: "each", description: "A short video reel about your project." },
   newsletter: { name: "Newsletter slot", priceLkr: 7_500, unit: "each", description: "A feature in our email newsletter." },
   // Owner, 2026-11-26: a developer who wants their own website on the Featured search cards pays extra. Price confirmed by the owner the same day: Rs 10,000 per month.
+  // Owner, 2027-01-02: "for the live chat. they need to pay", sold on its own, not inside a package. Price not set yet: 0 shows "Price coming soon".
+  "whatsapp-live-chat": { name: "WhatsApp Live Chat", priceLkr: 0, unit: "per month", description: "A chat window opens on your listing while a buyer is looking, so they can message you on WhatsApp in one tap. Every chat is saved as a lead.", durationDays: 30 },
   "website-link": { name: "Website link in search", priceLkr: 10_000, unit: "per month", description: "A link to your own website on your Featured cards in search as buyers type.", max: "Needs a Premium or Elite package", durationDays: 30 },
 };
 

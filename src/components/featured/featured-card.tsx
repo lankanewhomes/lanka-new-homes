@@ -2,13 +2,13 @@ import { ListingGridCard } from "@/components/marketplace/listing-page";
 import { FeaturedTrack } from "@/components/featured/featured-track";
 import { slimForHome } from "@/lib/home-slim";
 import { TIER_RANK, type FeaturedTier, type Placement } from "@/lib/featured/config";
-import { FEATURED_DEMO } from "@/lib/featured/demo";
+import { FEATURED_DEMO, SHOW_DEMO_FLAGS } from "@/lib/featured/demo";
 import { sellingLine } from "@/lib/featured/engine";
 import type { Developer, Project } from "@/types";
 import "./featured.css";
 
 export function DemoFlag() {
-  return FEATURED_DEMO ? <span className="fp-demo-flag" title="Demo data: removed before launch">DEMO</span> : null;
+  return SHOW_DEMO_FLAGS ? <span className="fp-demo-flag" title="Demo data: removed before launch">DEMO</span> : null;
 }
 
 /** The ordinary listing card, plus a "Featured" badge on the photo. Premium and Elite cards also show the developer's logo and a Video tag. */

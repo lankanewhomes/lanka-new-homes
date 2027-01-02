@@ -20,7 +20,7 @@ import { isInNewListingsWindow } from "@/lib/new-listings";
 import type { PopularGroup } from "@/lib/popular-searches";
 import type { Developer, HeroAd, Project } from "@/types";
 import { trackFeatured } from "@/components/featured/featured-track";
-import { FEATURED_ON_SITE } from "@/lib/featured/demo";
+import { HOME_FEATURED_SECTION } from "@/lib/featured/demo";
 import { SearchFeaturedStrip, readFeaturedSuggestions, useDefaultFeatured, type FeaturedSuggestion } from "@/components/featured/search-featured";
 
 // Real photos of each city (Wikimedia Commons), replacing generic Unsplash
@@ -325,7 +325,7 @@ export function HomeClient({
   const FEATURED_SECTION_CAP = 8;
   const featuredEligible = useMemo(
     // Off while Featured is off on the site (owner, 2026-12-23): no "Featured projects" section on the homepage.
-    () => (FEATURED_ON_SITE ? [...projects].filter((project) => project.isFeatured) : []).sort((a, b) => (b.finalScore ?? 0) - (a.finalScore ?? 0)),
+    () => (HOME_FEATURED_SECTION ? [...projects].filter((project) => project.isFeatured) : []).sort((a, b) => (b.finalScore ?? 0) - (a.finalScore ?? 0)),
     [projects]
   );
   // Flips true once, right after mount — the idiomatic hydration guard

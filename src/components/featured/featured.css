@@ -439,3 +439,8 @@
 .fp-tag-logo { position: relative; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid #e2ddd0; background: #fff; }
 .fp-tag-logo-img { object-fit: contain; padding: 3px; }
 .fp-tag-foot-name { font-size: 14px; font-weight: 700; }
+
+/* Premium / Elite card: how many projects drop-down (owner, 2027-01-02) */
+.adv-page .adv-size-select { display: block; margin: 4px 0 12px; }
+.adv-page .adv-size-select select { width: 100%; max-width: 240px; padding: 8px 32px 8px 12px; border: 1px solid #1f1f1f; border-radius: 0; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f1f1f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; color: #1f1f1f; font: inherit; font-size: 14px; appearance: none; cursor: pointer; }
+.adv-page .adv-extra-note { margin: 8px 0 0; font-size: 13px; color: #6b6355; }

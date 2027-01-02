@@ -70,6 +70,8 @@ const nextConfig: NextConfig = {
     : {}),
   // Fewer parallel page-builders keep the number of simultaneous database connections down during `next build`
   // (the Supabase pooler is small). Set NEXT_BUILD_CPUS=3 for Cloudflare builds; unset = Next default.
+  // A second local dev server (for example the Featured demo preview on another port) needs its own build folder. Unset = .next.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   ...(process.env.NEXT_BUILD_CPUS ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } } : {}),
   images: {
     loader: "custom",
