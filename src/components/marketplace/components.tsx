@@ -2075,8 +2075,10 @@ const FACTS_ROW_ICON: Record<string, React.ComponentType<{ className?: string }>
   Parking: CarFront,
   "Floor plans": LayoutPanelLeft,
   "EV charging": Zap,
+  Balcony: DoorOpen,
 };
-const FACTS_ROW_ORDER = ["Property type", "Beds", "Baths", "SqFt", "Parking", "District"];
+// Owner 2027-01-02: "change this [District] to balcony".
+const FACTS_ROW_ORDER = ["Property type", "Beds", "Baths", "SqFt", "Parking", "Balcony"];
 const FACTS_ROW_MAX = 8;
 
 export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", factsRow = false }: { project: Project; floorPlan?: FloorPlan; areaUnit?: "SqFt" | "perches"; /** Project page facts row: price, then up to eight facts in a fixed order, all shown on phones too (style: stats-row.module.css). */ factsRow?: boolean }) {
@@ -2174,13 +2176,23 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       Beds: range(project.floorPlans.map((plan) => plan.bedrooms)),
       Baths: range(project.floorPlans.map((plan) => plan.bathrooms)),
     };
+    // Balcony: the size range from the floor plans, else "Yes" when Key Features list a balcony.
+    const balconySizes = range(project.floorPlans.map((plan) => Math.round(plan.balconySizeSqFt ?? 0)));
+    const hasBalcony = (project.unitFeatures ?? []).some((group) => (group.items ?? []).some((item) => /^balcon(y|ies)$/i.test((item.field ?? "").trim())));
+    const balcony: StatChip | undefined = balconySizes
+      ? { key: "Balcony", value: balconySizes, label: "Balcony, SqFt" }
+      : hasBalcony
+        ? { key: "Balcony", value: "Yes" }
+        : undefined;
     const pick = (key: string): StatChip | undefined =>
-      fromPlans[key] ? { key, value: fromPlans[key] } : available.find((item) => item.key === key);
+      key === "Balcony" ? balcony : fromPlans[key] ? { key, value: fromPlans[key] } : available.find((item) => item.key === key);
     const price = available.find((item) => item.key === "Price range");
     const facts = FACTS_ROW_ORDER.map(pick).filter((item): item is StatChip => Boolean(item));
     const spare = ["Move in", "Floors", "Total Units", "Floor plans", "Units available", "Building status", "Ownership", "Sales started"];
     const ev: StatChip[] = project.amenities.some((amenity) => amenity.name === "EV Charging") ? [{ key: "EV charging", value: "Yes" }] : [];
-    for (const item of [...stats, ...available.filter((chip) => spare.includes(chip.key)), ...ev]) {
+    // District only fills a gap now (it gave way to Balcony), after everything else.
+    const district = available.filter((chip) => chip.key === "District");
+    for (const item of [...stats.filter((chip) => chip.key !== "District"), ...available.filter((chip) => spare.includes(chip.key)), ...ev, ...district]) {
       if (facts.length >= FACTS_ROW_MAX) break;
       if (item.key === "Price range" || item.key === "Listing status" || facts.some((fact) => fact.key === item.key)) continue;
       facts.push(item);
