@@ -2201,8 +2201,12 @@ export function ProjectStatsChips({ project, floorPlan, areaUnit = "SqFt", facts
       : stats.slice(0, DEFAULT_MOBILE_CHIP_CAP).map((item) => item.key)
   );
 
-  // The facts row shows every box on phones too (two across).
-  if (factsRow && !floorPlan) for (const item of stats) mobileVisibleKeys.add(item.key);
+  // The facts row on phones: the price and the first six facts, two across (owner 2027-01-02: "on desktop 8 and on mobile 6").
+  if (factsRow && !floorPlan) {
+    mobileVisibleKeys.clear();
+    const hasPrice = stats[0]?.key === "Price range";
+    for (const item of stats.slice(0, (hasPrice ? 1 : 0) + 6)) mobileVisibleKeys.add(item.key);
+  }
 
   if (!stats.length) return null;
 
